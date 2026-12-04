@@ -15,9 +15,11 @@ Canonical text, version, publication date, commit SHA, tag, SHA-256 checksum, ch
 
 ## Verify your copy
 
-```
+
+```text
 sha256sum LICENSE
 ```
+
 Compare the result with the checksum recorded for that tag in CHANGELOG.md, and compare the file against the same tag at https://github.com/segz7448/NSAL. A checksum shows the text matches. It does not prove who owns or wrote it.
 
 ## SPDX
