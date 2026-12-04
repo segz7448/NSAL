@@ -22,7 +22,7 @@ Commercial licensing contact: [PROJECT OWNER'S CONTACT]
 Governing law and venue (optional): [IF CHOSEN]
 ```
 
-This matches [templates/copyright-notice.txt](../templates/copyright-notice.txt) and the notice block in rc3/LICENSE. The RC3 license text names no Licensor, so copying it unchanged never copies Nova's name as holder (DD-9).
+License 12.1 also mentions dispute resolution in the notice, but the template has no field for it (open finding R3-12). This matches [templates/copyright-notice.txt](../templates/copyright-notice.txt) and the notice block in rc3/LICENSE. The RC3 license text names no Licensor, so copying it unchanged never copies Nova's name as holder (DD-9).
 
 ## Conformance checklist
 
@@ -36,7 +36,7 @@ This matches [templates/copyright-notice.txt](../templates/copyright-notice.txt)
 - [ ] Contribution terms are stated: none, DCO, a CLA, or an assignment. Assignments are never automatic.
 - [ ] No private agreements, personal data or secrets are in the repository.
 
-Run `tools/nsal-check.sh <path>` for the mechanical parts. It cannot judge legal compliance. See [COMPLIANCE-GUIDE.md](../COMPLIANCE-GUIDE.md).
+Run `tools/nsal-check.sh notice <path>` and `tools/nsal-check.sh version <path>` for the mechanical parts. It cannot judge legal compliance. See [COMPLIANCE-GUIDE.md](../COMPLIANCE-GUIDE.md).
 
 ## Conformance is self-declared
 

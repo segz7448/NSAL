@@ -44,7 +44,13 @@ Records contain personal data. Keep them outside the public repository, in acces
 
 ## 6. Validator
 
-`python3 tools/cla-record-check.py <record.json> [--cla CLA.md] [--merge-time ISO]` checks completeness, formats, that the checksum matches the supplied CLA file, and that the acceptance is not after the merge time. It rejects a record without a scope. It does not prove identity. A missing record is not a pass.
+`python3 tools/cla-record-check.py <record.json> [--cla CLA.md] [--merge-time ISO] [--mode completeness|enforce] [--compare OTHER.json]` does three different checks, and its output says which ran:
+
+1. **Completeness:** every field is present with an allowed value. Always runs.
+2. **Checksum match:** `cla_sha256` equals the SHA-256 of the CLA file given with `--cla`. Runs only when `--cla` is given.
+3. **Acceptance before merge:** the acceptance time is not after `--merge-time`. Runs only when `--merge-time` is given.
+
+A completeness-only run (the default, with neither option) is never proof of checks 2 or 3, and the tool prints what it did not verify. It never proves identity, consent or legal effect. `--mode enforce` fails unless both `--cla` and `--merge-time` are given; it is a design for a future owner-approved process and is not active. `--compare` reports a duplicate record ID or a conflicting record for the same account and contribution. A record without a scope is rejected. A missing record is not a pass.
 
 ## 7. What is not done
 
