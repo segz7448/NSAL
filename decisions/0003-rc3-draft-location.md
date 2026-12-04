@@ -1,8 +1,15 @@
 # ADR 0003: where RC3 lives while it is a draft
 
-Status: proposed with the RC3 pull request. The owner confirms or changes it at merge.
+Status: superseded in part on 2026-12-04. The owner answered "Yes" to making RC3 the root `LICENSE` (iMessage, 2026-12-04 4:29 AM PST). The original draft-location record follows, then the outcome.
 
 - RC2 remains the root `LICENSE` and is also preserved at `versions/rc2/LICENSE` (sha256 `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6`).
 - RC3 is at `rc3/LICENSE`. It is a candidate, not a release. No tag exists.
 - The workflow still verifies the root LICENSE against the recorded RC2 checksum and separately verifies `rc3/LICENSE` against the RC3 checksum recorded in CHANGELOG.md.
 - Making RC3 the root `LICENSE` is a separate owner decision. It would be a new commit that moves the RC2 checksum guard to `versions/rc2/LICENSE`. History is never rewritten and the published rc2 text is never edited.
+
+## Outcome (owner decision, 2026-12-04)
+
+- The root `LICENSE` is now the RC3 text, byte-identical to `rc3/LICENSE` (sha256 `602cc2ecf25ad1d9c3f36752b030515b04c9f2f3483453a1c6cf63dab1d394bc`). `rc3/LICENSE` stays as a preserved identical copy so existing links keep working.
+- RC2 is the historical baseline at `versions/rc2/LICENSE` (sha256 `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6`). The RC2 text was never edited. Git history is not rewritten.
+- The RC2 checksum guard moved from the root `LICENSE` to `versions/rc2/LICENSE`. The root `LICENSE` and `rc3/LICENSE` are both guarded against the RC3 checksum, and `tools/nsal-check.sh` also fails if they differ.
+- This does not make RC3 a release. No tag and no release exist. Legal review is still pending and the open decisions in legal/LEGAL-DECISIONS.md are still open.
