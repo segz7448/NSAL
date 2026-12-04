@@ -1,0 +1,14 @@
+# Legal and governance files need review by the code owner.
+/LICENSE @segz7448
+/COMMERCIAL-LICENSE.md @segz7448
+/CLA.md @segz7448
+/CONTRIBUTING.md @segz7448
+/VERSIONING.md @segz7448
+/GOVERNANCE.md @segz7448
+/SECURITY.md @segz7448
+/README.md @segz7448
+/CHANGELOG.md @segz7448
+/NOTICE @segz7448
+/legal/ @segz7448
+/templates/ @segz7448
+/.github/ @segz7448
