@@ -1,31 +1,49 @@
 # Governance
 
-Publisher and copyright holder: Nova Inc.
+Publisher and copyright holder claimed: Nova Inc. (entity details and ownership basis not yet verified, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md)). Repository owner and only maintainer: GitHub user `segz7448`. Legal status: **Release Candidate, drafted, not legally reviewed, not approved, not published.**
 
-## Release checklist (NSAL 1.0)
+## Release gates
 
-- [ ] Legal review completed by a qualified lawyer
-- [ ] Approval by the copyright holder
-- [ ] Final document verification (placeholders, links, version references)
-- [ ] Repository review
-- [ ] Version tag `nsal-1.0` created
-- [ ] Public announcement
+Gates and checklist: [templates/release-checklist.md](templates/release-checklist.md). Status: [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md). A failed gate blocks publication. No release or tag exists.
 
-None of these are complete yet. NSAL 1.0 must not be presented as a legally approved standard until they are.
+## Repository security status
 
-## Recommended GitHub settings
+Checked on 2026-12-04 through the GitHub settings pages while signed in as the owner. Words used: **Enabled and verified**, **Not enabled**, **Not applicable**, **Unable to verify**. A recommendation is never listed as enabled.
 
-Status of every item: **recommended, not configured or verified** unless a dated note below says otherwise.
+| Control | Status | Evidence and limits |
+|---|---|---|
+| Branch ruleset `protect-main` (default branch) | Enabled and verified | Ruleset list shows Active. Rules: pull request required (0 approvals), linear history, block force pushes, restrict deletions, conversation resolution. Bypass list empty. |
+| Required approvals | Not enabled | Only one maintainer exists. Requiring an approval would block the owner. A second reviewer is open item D13. |
+| Code owner review | Not enabled | `.github/CODEOWNERS` exists and names the owner for legal files, but code owner review is not required by the ruleset. |
+| Required status checks | Not enabled | The `documentation-check` workflow exists but is not marked required. |
+| Tag ruleset `protect-release-tags` | Enabled and verified | Active on all tags. Restricts updates, deletions and force pushes. Tag creation is not restricted. No tags exist yet. |
+| Signed commits or tags | Not enabled | No signing key exists. No signed release has been made. |
+| Private vulnerability reporting | Enabled and verified | Settings page offers "Disable" for it after enabling. |
+| Secret scanning and push protection | Enabled and verified | Settings page shows Secret Protection enabled and push protection on. |
+| Dependency graph | Enabled and verified | Toggle on. |
+| Dependabot alerts | Enabled and verified | Toggle on. No dependencies exist. |
+| Dependabot security updates | Not enabled | No dependencies. |
+| Dependabot version updates | Not applicable | No `dependabot.yml`. No package files. |
+| Workflow default token permissions | Enabled and verified (read-only) | Actions settings show read repository contents and packages only. The workflow also sets `contents: read`. |
+| Restriction of allowed Actions | Not enabled | All actions are allowed. The one workflow uses no third-party actions. |
+| Collaborators | Enabled and verified (none) | Access page shows 0 collaborators. |
+| Two-factor authentication on the owner account | Unable to verify fully | The owner's account uses 2FA; the last sign-in needed GitHub Mobile approval. Not independently audited. Required for any future maintainer. |
+| Security key or passkey | Unable to verify | Not checked. |
+| Backup mirror and offline archive | Not enabled | None created. Nothing may be called a backup until it exists and is verified. |
+| Release signing and checksums | Not enabled | Candidate checksum is recorded in CHANGELOG.md. No release exists. |
 
-| Area | Recommendation |
-|---|---|
-| Branch protection | Protect `main`: require pull requests, 1+ approval, no force push, no deletion |
-| LICENSE changes | CODEOWNERS entry requiring copyright holder review of `LICENSE`, `CLA.md` |
-| 2FA | Required for all maintainers and org members |
-| Release tags | Protect `nsal-*` tags with a tag ruleset |
-| Signed releases | Sign tags and commits (GPG or SSH) |
-| Dependabot | Enable for GitHub Actions if workflows are added |
-| Secret scanning | Enable with push protection |
-| Vulnerability reporting | Enable private vulnerability reporting |
-| Backup | Keep an offline archive of each tagged release and a mirror clone |
-| Release archival | Attach a source archive and checksum to each release |
+## Maintainer rules
+
+Use two-factor authentication with unique passwords, keep recovery methods current, give collaborators least privilege, review access periodically, and never store passwords, tokens, recovery codes or signing keys in this repository. If a secret is exposed, treat it as compromised, revoke it, check exposure and remove it from history.
+
+## Legal file changes
+
+Changes to LICENSE, COMMERCIAL-LICENSE.md, CLA.md, VERSIONING.md or GOVERNANCE.md must say whether legal meaning changes. A change to rights or restrictions is a MAJOR version change and needs legal review. A documentation edit must not silently change permissions.
+
+## Release integrity
+
+Record the approved text, version, commit SHA, tag, SHA-256 of `LICENSE`, date and approval status. Tag, sign where signing actually works, publish notes, archive the exact text, and keep an independent mirror. Fix defects with a new version, never an edited tag.
+
+## Remaining gaps
+
+Second reviewer, code owner review enforcement, required checks, signing, backup mirror, 2FA audit, restricted Actions list.

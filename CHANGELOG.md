@@ -9,6 +9,7 @@ Rework of the original candidate (preserved in Git history at commit `bc7f50143a
 - LICENSE rewritten: independent-adopter model, separated permissions, defined Commercial Use, ownership of modifications, limited patent license with termination, trademark section, termination with cure and reinstatement, statutory carve-out in disclaimer, authenticity clause. Governing law left open and flagged.
 - Replaced placeholder commercial contact with osh@novamail.store for Nova-owned projects only.
 - CLA rewritten as a license, not an assignment, with explicit commercial relicensing disclosure and no acceptance mechanism yet.
+- Candidate LICENSE SHA-256 (rc2, not a release, not approved): `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6`. It is the checksum of the file at commit `794f27b848c163705f7f8735a8ab9e637d8c8191`, checked from a fresh clone. A checksum shows text equality only.
 - Added NOTICE, CODE_OF_CONDUCT, templates/, legal/ documents, CODEOWNERS, documentation-check workflow, documentation issue template.
 
 ## [1.0-rc1] - 2026-12-04 (superseded)
