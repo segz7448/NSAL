@@ -21,7 +21,7 @@ Status words: **Implemented and verified**, **Implemented, not fully verified**,
 | 14 | Privacy, data, security boundaries | Implemented, not fully verified | [COMPLIANCE-GUIDE.md](../COMPLIANCE-GUIDE.md). |
 | 15 | Jurisdiction | Blocked by missing information | [docs/international-considerations.md](../docs/international-considerations.md); D1, D3 to D5. Nothing invented. |
 | 16 | Document architecture | Partial | Created: PATENT-POLICY, TRADEMARK-POLICY, REDISTRIBUTION-GUIDE, COMPLIANCE-GUIDE, COPYRIGHT-AND-ATTRIBUTION, docs/*, decisions/. Not created, with reason: CONTRIBUTOR-AGREEMENT.md and CONTRIBUTOR-GUIDE.md (CLA.md and CONTRIBUTING.md already serve; a copy would duplicate legal terms), COMMERCIAL-LICENSING.md (COMMERCIAL-LICENSE.md exists). |
-| 17 | Repository security | Partial | [GOVERNANCE.md](../GOVERNANCE.md) status table (verified 2026-12-04 by the earlier pass); [docs/security-standard.md](../docs/security-standard.md). Not enabled: approvals, status checks, signing, backup. |
+| 17 | Repository security | Partial | [GOVERNANCE.md](../GOVERNANCE.md) status table (verified 2026-12-04 by the earlier pass); [docs/security-standard.md](../docs/security-standard.md). Not enabled: approvals, signing, backup. The `check` status check has been required since 2026-12-04 (see GOVERNANCE.md). |
 | 18 | Release integrity | Partial | [docs/release-integrity.md](../docs/release-integrity.md) is a design. No tag, no signature. |
 | 19 | Versioning and change control | Partial | VERSIONING.md. No amendment process or migration guide yet. |
 | 20 | Governance | Partial | GOVERNANCE.md. Adopter recognition and compatibility verification are only the self-declared checklist. |

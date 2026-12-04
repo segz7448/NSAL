@@ -14,21 +14,23 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main ddd2f02)
+## Current verification (main 7f54fc4)
 
-Read from the GitHub public API and the repository on 2026-12-04, after PR #10 (the owner decision pass) merged.
+Read from the GitHub API and the repository on 2026-12-04, after PR #11 (the documentation and validator sync) merged.
 
 | Item | Record |
 |---|---|
-| Main head verified | `ddd2f02be4b1f4dace48aefb59f3125194074b4d` ("NSAL RC3 owner decision pass ... (#10)"), squash merge of PR #10 (https://github.com/segz7448/NSAL/pull/10) |
-| CI on the PR | https://github.com/segz7448/NSAL/actions/runs/47389465871 (run 20, pull request, head `36f8c11`), conclusion **success** |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47389812342 (run 21, push, `ddd2f02`), conclusion **success**; steps: set up job, fetch repository, contact and version consistency, repository checks, validator fixtures, complete job, all success |
-| Tests at `ddd2f02` | **129 of 129** validator fixtures passed locally on that tree (`tests/run-tests.sh`). The CI log fixture count was not read, so no count of tests run by CI is claimed; CI recorded the fixtures step as success |
+| Main head verified | `7f54fc4e58a88be6ca4f6fda48c1c00df9432815` ("Sync NSAL documentation and validator checks (#11)"), squash merge of PR #11 (https://github.com/segz7448/NSAL/pull/11) |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47398317256 (push, `7f54fc4`), conclusion **success**, job `check` passed |
+| Tests at `7f54fc4` | **185 of 185** validator fixtures passed (`tests/run-tests.sh`), run locally on the tree that matches main |
 | License checksum | SHA-256 `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` for root `LICENSE` and `rc3/LICENSE` (byte-identical). `versions/rc2/LICENSE` is `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` and unchanged |
-| Current repository state | 76 files at `ddd2f02` (77 with the documentation sync that adds `templates/commercial-agreement.txt`); `nsal-check.sh all` passes; no tag, no release; no LICENSE file changed by the documentation sync that follows |
-| This commit | The documentation and validator sync that carries this section adds 56 fixtures (185 of 185 passed locally on its working tree). **This report cannot record the CI result of the commit that carries it**; that is recorded in CHANGELOG.md after it lands and CI has run |
+| Repository state | 77 files at `7f54fc4`; no tag, no release; no LICENSE file changed |
+| Ruleset `protect-main` | Required status check `check` (GitHub Actions) enabled 2026-12-04 and read back through the rules API |
+| This commit | Any change after `7f54fc4` (this documentation pass, which also fixes the commercial agreement template, the CLA checker and the D14 record, and adds fixtures) is recorded in CHANGELOG.md once merged and CI has run. This report cannot record the CI result of the commit that carries it |
 
-This report does not constitute legal approval or a release.
+### Historical record (main ddd2f02, earlier pass, superseded by the table above)
+
+Main was `ddd2f02be4b1f4dace48aefb59f3125194074b4d` (PR #10), CI run https://github.com/segz7448/NSAL/actions/runs/47389812342 succeeded, and 129 fixtures passed locally at that time. Kept as history only.
 
 ## Earlier verification record (historical, main b596bcf)
 

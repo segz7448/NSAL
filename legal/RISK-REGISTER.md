@@ -14,7 +14,7 @@ In the Status column, Open means the risk remains. It does not mean an owner dec
 | R8 | Wide patent termination trigger (DD-7, D10). | Medium / Medium | Counsel review. | Open |
 | R9 | Single maintainer: no second reviewer, account compromise risk. | Medium / High | Second maintainer; 2FA audit; backup mirror. | Open |
 | R10 | No signing key; release authenticity cannot be shown. | Certain until fixed / Medium | Choose signing method (docs/release-integrity.md). | Open |
-| R11 | Required status checks not enforced. | Medium / Low | Mark documentation-check required after it is stable. | Open |
+| R11 | Required status checks not enforced. | Medium / Low | `check` (documentation-check job) was made a required status check on protect-main on 2026-12-04 and read back through the rules API. | Mitigated |
 | R12 | Adopters copy Nova-specific wording into their own license (DD-9). | Medium / Medium | Split clean adopter text. | Open |
 | R13 | Enforceability in any given country is unknown. | Certain / Unknown | Counsel by jurisdiction. | Open |
 | R14 | Fake "official" repositories or emails impersonating Nova. | Medium / Medium | Publish verification steps; one official repository. | Partly mitigated by docs only |
