@@ -1,0 +1,99 @@
+# Nova Source Available License (NSAL)
+
+**Version:** NSAL 1.0 RC3 (candidate) | **Status:** Release Candidate, pending legal review | **Publisher:** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
+
+Nova Source Available License. A reusable software licensing framework for community development, copyright protection and controlled commercial authorization.
+
+> **Which file is which.** The candidate text is [rc3/LICENSE](rc3/LICENSE) (RC3). The root [LICENSE](LICENSE) is the RC2 baseline, kept unchanged as history (also at [versions/rc2/LICENSE](versions/rc2/LICENSE)); see [decisions/0003](decisions/0003-rc3-draft-location.md) and [legal/RC2-TO-RC3.md](legal/RC2-TO-RC3.md). No release or tag exists.
+
+> NSAL is a **source-available** license. It is **not** an OSI-approved open source license, has **no official SPDX identifier**, and has **not been legally reviewed**. Do not rely on it as a validated legal instrument yet. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md).
+
+## What NSAL is and why it exists
+
+NSAL lets a developer publish source code openly while keeping commercial rights. Anyone can read, run, modify and share the code for noncommercial purposes. Commercial use needs a written agreement with the copyright holder. Access, use, modification, redistribution and commercial use are separate permissions.
+
+NSAL is a standalone standard. It does not depend on any Nova project, and adopting it does not give Nova any rights over your software.
+
+## What you can and cannot do
+
+| Activity | Without asking | Needs written commercial license |
+|---|---|---|
+| View, download, study | Yes | |
+| Personal, educational, research use | Yes | |
+| Evaluate for up to 30 days in total (no production use) | Yes | |
+| Noncommercial modification and bug fixes | Yes | |
+| Noncommercial redistribution and forks (notices kept) | Yes | |
+| Contribute improvements | Yes (see CLA) | |
+| Sell, sublicense or rent | | Yes |
+| Paid SaaS, paid API or commercial hosting | | Yes |
+| Use inside a for-profit company's operations (owner decision D8 open) | | Yes |
+| Work for a client or employer for compensation | | Yes |
+| Build into a paid or revenue-generating product | | Yes |
+| Marketplace listing, white-label, commercial repackaging | | Yes |
+| Remove notices, relicense, claim ownership | Never allowed | |
+
+Selling or using a modified version commercially still needs permission. Modifying does not make a use noncommercial. Ambiguous cases are listed in [legal/SCENARIOS-RC3.md](legal/SCENARIOS-RC3.md) (52 scenarios; 13 are not clear). Donations and sponsorship (D9) are not decided.
+
+## NSAL vs OSI-approved licenses
+
+| | NSAL | OSI-approved (MIT, Apache-2.0, GPL-3.0, MPL-2.0) |
+|---|---|---|
+| Source visible | Yes | Yes |
+| Free commercial use | No | Yes |
+| Meets the Open Source Definition | No | Yes |
+| Approved by OSI | No | Yes |
+
+NSAL's drafting references are the MIT License and the Apache License 2.0 (owner decision D15). The text is independently written, is not MIT or Apache, is not dual licensed, and unlike them reserves commercial use for written agreement. Comparison: [legal/COMPARATIVE-ANALYSIS.md](legal/COMPARATIVE-ANALYSIS.md) and [legal/LICENSE-COMPATIBILITY.md](legal/LICENSE-COMPATIBILITY.md).
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Developer finds NSAL software] --> B{What use?}
+    B -->|Personal, education, research, noncommercial| C[Use, modify, share under the license]
+    B -->|Commercial| D[Email the copyright holder]
+    D --> E{Written agreement signed by both?}
+    E -->|Yes| F[Commercial use as agreed]
+    E -->|No| G[No commercial use]
+    C --> H[Optional: contribute under the CLA]
+```
+
+## Independent adoption
+
+You can use NSAL for your own software. When you do:
+
+- You are the Licensor and keep your copyright. Nova gets nothing automatically.
+- You put your own copyright notice and your own commercial contact in the notice.
+- You decide who gets commercial permission and on what terms.
+- You are not a Nova representative.
+
+Steps: [ADOPTION.md](ADOPTION.md). Templates: [templates/](templates/). Example: [examples/independent-adoption](examples/independent-adoption/README.md).
+
+To add NSAL to an existing GitHub repository: copy the unmodified license text of your chosen version (the RC3 text names no Licensor), save it as `LICENSE`, fill the notice, add the version label and a commit, and open a pull request for review.
+
+## Commercial authorization for Nova-owned projects
+
+Official contact for projects whose copyright holder is Nova Inc.: **osh@novamail.store**. Do not send confidential business details in public issues. Process: [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md). This address is not the contact for software owned by other adopters.
+
+## Copyright
+
+Each copyright holder owns their own work. Contributors keep ownership of their contributions unless they sign a separate written assignment. Details: rc3/LICENSE Sections 5 and 6, [docs/copyright-ownership.md](docs/copyright-ownership.md) and [CLA.md](CLA.md).
+
+## Versions and verification
+
+Versions are `MAJOR.MINOR` and published as protected tags. See [VERSIONING.md](VERSIONING.md) to verify a copy against the official text. Beware of fake repositories and fake "official" emails.
+
+## Legal and technical documents
+
+Controlling text for the candidate: [rc3/LICENSE](rc3/LICENSE). Everything else explains it and grants nothing.
+[Commercial use matrix](docs/commercial-use-matrix.md) | [Adoption standard](docs/adoption-standard.md) | [Contributor rights](docs/contributor-rights.md) | [Patent policy](PATENT-POLICY.md) | [Trademark policy](TRADEMARK-POLICY.md) | [Redistribution guide](REDISTRIBUTION-GUIDE.md) | [Copyright and attribution](COPYRIGHT-AND-ATTRIBUTION.md) | [Compliance guide](COMPLIANCE-GUIDE.md) | [Enforcement model](docs/enforcement-model.md) | [International notes](docs/international-considerations.md) | [Release integrity](docs/release-integrity.md) | [Security standard](docs/security-standard.md) | [Legal architecture](docs/legal-architecture.md)
+
+Review package for counsel: [legal/AUDIT-PACKAGE.md](legal/AUDIT-PACKAGE.md). Known defects: [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md). Open owner decisions: [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md). Release readiness (most gates fail today): [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md).
+
+## What NSAL does not claim
+
+No OSI approval, no official SPDX identifier, no lawyer review yet (internal AI-assisted review is not independent legal review), no guarantee of enforcement in any country, and no compliance with any privacy or security law by adoption alone.
+
+## Project files
+
+[FAQ](FAQ.md) | [Adoption](ADOPTION.md) | [Contributing](CONTRIBUTING.md) | [CLA](CLA.md) | [Governance](GOVERNANCE.md) | [Security](SECURITY.md) | [Changelog](CHANGELOG.md) | [Code of Conduct](CODE_OF_CONDUCT.md) | [Notice](NOTICE)
