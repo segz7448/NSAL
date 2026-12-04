@@ -2,6 +2,10 @@
 
 All NSAL versions are Release Candidates until legal review and Nova Inc. approval are recorded. No release has been published and no tag exists.
 
+## [1.0-rc3 root swap] - 2026-12-04 (still not a release, not approved)
+
+Owner decision: RC3 becomes the root `LICENSE` (ADR 0003 outcome). The root `LICENSE` is now byte-identical to `rc3/LICENSE` (same SHA-256 as the RC3 candidate entry below). RC2 stays at `versions/rc2/LICENSE`, unedited, and its checksum guard moved there. `tools/nsal-check.sh` and `tests/run-tests.sh` were updated. No tag, no release.
+
 ## [1.0-rc3] - 2026-12-04 (candidate draft, not a release, not approved)
 
 Starting commit `e2ad93bb08a69751f5f3ea7adce49b12fd47a186` (main). RC2 is the historical baseline: root `LICENSE` is **not edited** and is also preserved at `versions/rc2/LICENSE`. RC3 is added at `rc3/LICENSE` (ADR 0003).
