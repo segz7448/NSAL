@@ -26,7 +26,7 @@ For an external lawyer. Everything below is in this repository at the commit nam
 | Termination | [docs/enforcement-model.md](../docs/enforcement-model.md) |
 | International | [docs/international-considerations.md](../docs/international-considerations.md) |
 | Scenario results | [SCENARIOS-RC3.md](SCENARIOS-RC3.md) (52), earlier [SCENARIOS.md](SCENARIOS.md), [SCENARIOS-v1.md](SCENARIOS-v1.md) |
-| Unresolved decisions | [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md) |
+| Owner decisions and evidence still missing | [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md) |
 | Known defects and risks | [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md), [RISK-REGISTER.md](RISK-REGISTER.md) |
 | Readiness | [RELEASE-READINESS.md](RELEASE-READINESS.md) |
 | History | [CHANGELOG.md](../CHANGELOG.md), git history; rc1 at `bc7f50143a13135fd7e49ce3f77f65ca7aa7b6b7` |
