@@ -11,6 +11,7 @@ Section numbers refer to [rc3/LICENSE](rc3/LICENSE) Section 8. No trademark regi
 | Modified products | Should say they are modified and not imply they are the original. |
 | Forks | May say "forked from X". |
 | Logos | No logo license is granted. |
+| The NOVA INC. logo | The animated logo at `assets/nova-inc-logo.svg` is an unregistered mark of Nova Inc. (owner-declared, not independently verified). The file is Covered Software under NSAL like every repository file (D14), but no trademark rights in the logo are granted to anyone. Showing it identifies the license family; it never implies registration, endorsement or affiliation. |
 | The name NSAL | A changed license text must not be called NSAL (11.1). |
 | Claims | No claim of registration or clearance is made (8.3). |
 | Misuse | Report to the mark holder. Enforcement is for the holder and counsel. |

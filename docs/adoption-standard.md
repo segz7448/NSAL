@@ -39,6 +39,16 @@ License 12.1 also mentions dispute resolution in the notice; the template has an
 
 Run `tools/nsal-check.sh notice <path>` and `tools/nsal-check.sh version <path>` for the mechanical parts. It cannot judge legal compliance. See [COMPLIANCE-GUIDE.md](../COMPLIANCE-GUIDE.md).
 
+## Brand identity (optional)
+
+An adopter may show the animated NOVA INC. logo under the `## License` heading of their own README to identify the NSAL license family. This is optional. It is not a condition of the license, it does not make Nova a party to the adopter's project, and it is not an endorsement or affiliation claim (rule 4). The logo is an unregistered mark of Nova Inc. (owner-declared, not independently verified); no trademark registration or clearance is claimed, and no trademark rights are granted by showing it.
+
+Copyable snippet:
+
+````html
+<p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
+````
+
 ## Conformance is self-declared
 
 Nova does not certify adopters. A project stating that it follows this standard is making its own statement. Nova has no authority over an adopter's project.

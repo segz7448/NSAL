@@ -14,19 +14,23 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main 7f54fc4)
+## Current verification (main 0ba142b)
 
-Read from the GitHub API and the repository on 2026-12-04, after PR #11 (the documentation and validator sync) merged.
+Read from the GitHub API and the repository on 2026-12-04, after PR #12 (the review round 3 sync) merged.
 
 | Item | Record |
 |---|---|
-| Main head verified | `7f54fc4e58a88be6ca4f6fda48c1c00df9432815` ("Sync NSAL documentation and validator checks (#11)"), squash merge of PR #11 (https://github.com/segz7448/NSAL/pull/11) |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47398317256 (push, `7f54fc4`), conclusion **success**, job `check` passed |
-| Tests at `7f54fc4` | **185 of 185** validator fixtures passed (`tests/run-tests.sh`), run locally on the tree that matches main |
+| Main head verified | `0ba142b72df2345b81364ea916a14adc72447e9c` ("NSAL review round 3 sync (governance, audit report, D0-D15, template, D14, CLA checker) (#12)"), squash merge of PR #12 (https://github.com/segz7448/NSAL/pull/12) |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47409313942 (push, `0ba142b`), conclusion **success**, job `check` passed |
+| Tests at `0ba142b` | **200 of 200** validator fixtures passed (`tests/run-tests.sh`), run locally on the tree that matches main |
 | License checksum | SHA-256 `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` for root `LICENSE` and `rc3/LICENSE` (byte-identical). `versions/rc2/LICENSE` is `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` and unchanged |
-| Repository state | 77 files at `7f54fc4`; no tag, no release; no LICENSE file changed |
+| Repository state | 77 files at `0ba142b`; no tag, no release; no LICENSE file changed |
 | Ruleset `protect-main` | Required status check `check` (GitHub Actions) enabled 2026-12-04 and read back through the rules API |
-| This commit | Any change after `7f54fc4` (this documentation pass, which also fixes the commercial agreement template, the CLA checker and the D14 record, and adds fixtures) is recorded in CHANGELOG.md once merged and CI has run. This report cannot record the CI result of the commit that carries it |
+| This commit | Any change after `0ba142b` (this brand identity pass, which adds the animated NOVA INC. logo, its README and adoption placements, and a `brand` validator check) is recorded in CHANGELOG.md once merged and CI has run. This report cannot record the CI result of the commit that carries it |
+
+### Historical record (main 7f54fc4, earlier pass, superseded by the table above)
+
+Main was `7f54fc4e58a88be6ca4f6fda48c1c00df9432815` (PR #11), CI run https://github.com/segz7448/NSAL/actions/runs/47398317256 succeeded, and 185 fixtures passed locally at that time. Kept as history only.
 
 ### Historical record (main ddd2f02, earlier pass, superseded by the table above)
 
