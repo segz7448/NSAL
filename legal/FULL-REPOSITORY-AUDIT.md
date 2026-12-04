@@ -8,7 +8,7 @@ The operative RC3 license text was not changed by the audit pass. A later owner 
 
 ## Current repository file count
 
-Files tracked in the repository at the commit this inventory describes: **77** (64 at the starting commit, 12 created by the audit pass and 1 added by the later documentation sync: `templates/commercial-agreement.txt`). The count in the first heading below is historical and stays as recorded; the created-files heading was raised by one. `tools/nsal-check.sh inventory` compares this inventory with the actual file list and fails on a missing, duplicate or fictional path.
+Files tracked in the repository at the commit this inventory describes: **78** (64 at the starting commit, 12 created by the audit pass, 1 added by the later documentation sync (`templates/commercial-agreement.txt`) and 1 added by the brand identity pass (`assets/nova-inc-logo.svg`)). The count in the first heading below is historical and stays as recorded; the created-files heading was raised by one. `tools/nsal-check.sh inventory` compares this inventory with the actual file list and fails on a missing, duplicate or fictional path.
 
 ## Tracked files at the starting commit (64)
 
@@ -79,7 +79,7 @@ Files tracked in the repository at the commit this inventory describes: **77** (
 | `tools/nsal-check.sh` | Validator | Yes | Only keyword and structure checks; no identity, claims, CLA, register, pinned, workflow or anchor checks | Extended with those checks and fixtures | none | Executed | CORRECTED |
 | `versions/rc2/LICENSE` | Historical RC2 baseline, never edited | Yes (read in full earlier; compared by checksum) | Unchanged; checksum matches the pinned and CHANGELOG records | None. Not edited | ADR 0001 | sha256 811b9ccb...; records and pinned checks; test fixture for archive change | VERIFIED |
 
-## Files created by this pass (13)
+## Files created by this pass (14)
 
 | Path | Purpose | Fully inspected | Current correctness | Correction made or required | Related finding or decision | Evidence or test | Final status |
 |---|---|---|---|---|---|---|---|
@@ -96,6 +96,7 @@ Files tracked in the repository at the commit this inventory describes: **77** (
 | `tools/cla-record-check.py` | Validator for CLA records | n/a | New | Created | D6 | Unit fixtures in tests/run-tests.sh | VERIFIED |
 | `examples/use-cases.md` | 15 worked use cases with clause cites | n/a | New | Created | R3-1 to R3-10 | links check | OPEN LEGAL REVIEW |
 | `templates/commercial-agreement.txt` | Draft Commercial Agreement template (not legally reviewed) | n/a | New | Created in the documentation sync after the owner decision pass | NSAL 3, 7.1 | Read against LICENSE 3.1 to 3.4, 7.1, 9.8, 12.3 | OPEN LEGAL REVIEW |
+| `assets/nova-inc-logo.svg` | Animated NOVA INC. logo, the license visual identity | n/a | New | Created in the brand identity pass | D2, D14 | nsal-check brand; XML well-formedness; rendered preview | VERIFIED |
 
 ## Non-file items inspected
 
