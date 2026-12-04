@@ -1,22 +1,21 @@
 # Redistribution guide (explanation, not part of the license)
 
-LICENSE Sections 2(d) and 5 control.
+Section numbers refer to [rc3/LICENSE](rc3/LICENSE) Sections 2 and 4.
 
 | Case | Allowed without agreement? | Must do |
 |---|---|---|
-| Unmodified source, noncommercial | Yes | Include LICENSE and all notices. |
-| Modified source, noncommercial | Yes | Same, and mark changed files with what changed and who changed them. |
-| Binary or built form, noncommercial | Not stated in rc2 (DD-5). Reading it as allowed, notices should travel with it. Counsel to settle. | Keep notices with the binary. |
-| Combined with other software | Only noncommercially; other parts keep their licenses | List third-party licenses. NSAL covers only the NSAL part. |
-| Any commercial redistribution | No | Section 3 agreement. |
-| Sublicensing | Not allowed | Recipients get their own license directly (see below). |
+| Unmodified source, noncommercial | Yes | Include the license text and all notices (4.1). |
+| Modified source, noncommercial | Yes | Same, mark changed files with what changed and who changed them. You license your Original Modifications to recipients under NSAL (5.4). |
+| Compiled binary, application package, container, noncommercial | Yes | Put the notice and a pointer to the license where users see it (documentation, notices file, about screen) and give the license text (4.1, 4.2). Source disclosure is not required (4.5). |
+| Documentation | Yes, as part of the above | Same. |
+| Bundle with other software, noncommercial | Yes if every license in the bundle allows it | Keep each component's notices (4.3). NSAL covers only the NSAL part. |
+| Any commercial redistribution (sale, marketplace, white-label, OEM, resale, bundling for consideration) | No | Commercial Agreement (3, 4.4). |
+| Sublicensing | Not granted | Recipients get licenses directly (2.2). |
 
 ## Downstream recipients
 
-A recipient gets a license directly from the Licensor on NSAL terms (Section 5). The distributor cannot give more than they hold, so a recipient never depends on the distributor's approval. A recipient who gets a copy from someone who did not comply still needs to check that the copy has the notices; if the Licensor's notices are missing, the recipient should get the code from the official source. Whether a recipient of a non-compliant copy is licensed is a legal question for counsel (scenario 30).
+A recipient gets a license directly from each Licensor of the portions they receive (2.2). Distributing is making a copy available under the license. It is not a sublicense, and a distributor cannot give more than they hold. A compliant recipient keeps their license even if the distributor's rights later end (9.6).
 
-A commercial agreement does not pass to recipients unless the agreement says so (commercial authorizations are not transferable by default).
+A commercial agreement does not pass to recipients unless it says so (3.4).
 
-## No contradiction check
-
-Section 2(d) permits noncommercial redistribution. Section 5 bars sublicensing by saying the recipient is licensed directly. These fit together because redistribution is distribution of copies, and the license comes from the Licensor, not from the distributor. Open: wording on binaries (DD-5).
+Open: a recipient who receives a copy from a distributor who stripped notices (R3-7).
