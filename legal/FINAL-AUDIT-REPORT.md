@@ -7,11 +7,12 @@ Status: prepared as a local working draft during the audit and correction passes
 - Starting commit: `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58` (main). Historical baseline, kept as recorded.
 - Audit pass: `ec9a790`, merged to main as PR #5 (squash).
 - Strict compliance pass: `eca7f90`, merged to main as PR #6 (squash).
-- Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
+- Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
+- Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
 ## Audit publication and current verification
 
-Facts below were read from the GitHub public API and the repository on 2026-12-04, before the correction pass that carries this report was committed.
+Facts below were read from the GitHub public API and the repository on 2026-12-04, after the Task 12 pass (PR #8) landed. The follow-up commit that carries this update cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
 | Item | Record |
 |---|---|
@@ -20,9 +21,9 @@ Facts below were read from the GitHub public API and the repository on 2026-12-0
 | Strict-pass commit | `eca7f901137042e2673769fb38cadc28077b29a0` (PR #6) |
 | Branch | `main` |
 | Report committed? | Yes. `legal/FINAL-AUDIT-REPORT.md` is tracked on main (created in the audit commit, rewritten in the strict-pass commit). |
-| Pushed? | Yes. The remote `main` head was `eca7f90` when checked through the API. |
-| Latest workflow run on main | https://github.com/segz7448/NSAL/actions/runs/47372452062 on `eca7f90`, event push, conclusion **success**. |
-| Earlier runs | Audit commit `ec9a790`: https://github.com/segz7448/NSAL/actions/runs/47367816185 (success). Starting commit: https://github.com/segz7448/NSAL/actions/runs/47336051728 (success). |
+| Pushed? | Yes. The remote `main` head was `b596bcf` when checked through the API. |
+| Latest workflow run on main | https://github.com/segz7448/NSAL/actions/runs/47379281825 on `b596bcf`, event push, conclusion **success**. |
+| Earlier runs | Correction pass `02ef886` (PR #7): https://github.com/segz7448/NSAL/actions/runs/47376148302 (success). Strict pass `eca7f90` (PR #6): https://github.com/segz7448/NSAL/actions/runs/47372452062 (success). Audit commit `ec9a790`: https://github.com/segz7448/NSAL/actions/runs/47367816185 (success). Starting commit: https://github.com/segz7448/NSAL/actions/runs/47336051728 (success). |
 | CI steps on the latest run | Set up job, fetch repository, contact and version consistency, repository checks (`nsal-check.sh all`), validator fixtures (`tests/run-tests.sh`) and complete job all concluded success. |
 | Tests executed locally | See "Tests actually run" below. These are local results of this working tree. |
 | Tests executed by CI | The CI steps above succeeded. The number of fixtures that passed inside the CI log was not read, so **no count of tests run by CI is claimed**. Local counts are not CI counts. |
