@@ -4,7 +4,7 @@ All NSAL versions are Release Candidates until legal review and Nova Inc. approv
 
 ## [Unreleased] - NSAL RC3 correction pass after the strict pass (2026-12-04, not a release, not approved)
 
-Based on main at `eca7f90` (strict pass, CI run https://github.com/segz7448/NSAL/actions/runs/47372452062, success). **The operative RC3 license text was not changed.** `LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` keep their recorded checksums. The SHA and CI run of the commit that carries this entry are recorded after it lands.
+Based on main at `eca7f90` (strict pass, CI run https://github.com/segz7448/NSAL/actions/runs/47372452062, success). **The operative RC3 license text was not changed.** `LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` keep their recorded checksums. Landed as PR #7, squash commit `02ef886b345ca9228d965ef917053e0fbe65ca77`, CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47375912555 (success).
 
 - README: the legal documents section now names the root `LICENSE` as the controlling RC3 text; `rc3/LICENSE` is a preserved byte-identical copy; RC2 stays historical. Validator check `canonical`.
 - legal/LEGAL-DECISIONS.md: the D12 row now says preliminary web searches are recorded and official register searches and professional clearance are not completed (status OPEN). Each of D1 to D14 has an "Evidence required to close it" line. D14 has an inventory of repository materials. No decision was made. Validator check `statusclaims`.

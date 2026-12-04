@@ -4,7 +4,7 @@ You can use NSAL for software you own. Nova gets no rights in your software by t
 
 1. **Check fit.** NSAL is source-available. It blocks free commercial use. If you want an open source license, use an OSI-approved one.
 2. **Check ownership.** Make sure you own the code, or have the owners' permission. Third-party code keeps its own license.
-3. **Pick a version.** Take the text from `rc3/LICENSE` (candidate only; no final release exists). Verify it using [VERSIONING.md](VERSIONING.md). Do not edit the text.
+3. **Pick a version.** Take the text from the root `LICENSE` of this repository, the canonical RC3 source (`rc3/LICENSE` is an identical preserved copy; candidate only, no final release exists). Verify it using [VERSIONING.md](VERSIONING.md). Do not edit the text.
 4. **Add files.** Save it unmodified as `LICENSE` in your repo root. The text names no Licensor. Add the notice from [templates/copyright-notice.txt](templates/copyright-notice.txt) with your name, year and **your own** commercial contact. Do not use Nova's address.
 5. **State the version.** Write "NSAL 1.0" in your README. Tooling may use `LicenseRef-NSAL-1.0` (a custom identifier, not an official SPDX one).
 6. **Explain it to users.** Use [templates/adoption-notice.txt](templates/adoption-notice.txt). Add your commercial request instructions ([templates/commercial-request.txt](templates/commercial-request.txt)).

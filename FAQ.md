@@ -38,7 +38,7 @@ Answers follow the RC3 candidate, which is the root [LICENSE](LICENSE) (identica
 
 **What happens if someone violates the license?** The Licensor may end their rights by written notice. If you cure within 30 days of the notice, nothing ends. After termination, rights return only by written confirmation. Recipients who comply keep their license.
 
-**Does NSAL give patent permissions?** A limited one for each owner's own portion and permitted uses (Section 7). It ends only for a party you sue over a patent in that party's portion. Unrelated patent claims end nothing.
+**Does NSAL give patent permissions?** A limited one for each owner's own portion and permitted uses (Section 7). It ends only for a party you sue over a patent in that party's portion. Unrelated patent claims end nothing. The grant covers only permitted uses, so a Commercial Agreement should state whether it includes patent permission (open finding R3-13).
 
 **Does NSAL give trademark rights?** No.
 
