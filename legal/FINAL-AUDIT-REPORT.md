@@ -2,6 +2,10 @@
 
 Status: prepared as a local working draft during the audit and correction passes of 2026-12-04 and subsequently committed (see "Audit publication and current verification"). Internal drafting and technical review. Not legal advice, not legal review, not legal approval, not a release.
 
+## Owner decision pass (2026-12-04, after PR #9)
+
+Based on main at `29a073f`. On the owner's instructions (ownership belongs to Nova Inc.; complete the license decisions; no lawyer; governing law Delaware plus United States federal law, exclusive Delaware courts, no additional forum) this pass decided D1 to D14 and closed R3-1 to R3-13, recorded in legal/LEGAL-DECISIONS.md and legal/DRAFTING-DEFECTS.md. **The operative RC3 text was changed** (1.10 donations paragraph, 1.13 affiliated organizations defined by control, 6.1 survival ends only under Section 9, 9.1 names Section 5.4, notes removed from 7.3 and 12.7). `LICENSE` and `rc3/LICENSE` are byte-identical with SHA-256 `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f`. `versions/rc2/LICENSE` is unchanged. These are owner decisions and declarations: not legal review, not independent verification of ownership, no trademark clearance, not a release. Earlier sections below describe the earlier passes as recorded and keep their original hashes where they say so.
+
 ## Commits
 
 - Starting commit: `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58` (main). Historical baseline, kept as recorded.
@@ -27,7 +31,7 @@ Facts below were read from the GitHub public API and the repository on 2026-12-0
 | CI steps on the latest run | Set up job, fetch repository, contact and version consistency, repository checks (`nsal-check.sh all`), validator fixtures (`tests/run-tests.sh`) and complete job all concluded success. |
 | Tests executed locally | See "Tests actually run" below. These are local results of this working tree. |
 | Tests executed by CI | The CI steps above succeeded. The number of fixtures that passed inside the CI log was not read, so **no count of tests run by CI is claimed**. Local counts are not CI counts. |
-| Operative license changed? | No. `LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` are unchanged from the starting commit. |
+| Operative license changed? | Not at the state this table records (main `b596bcf`). The later owner decision pass changed it; see above. |
 | Tag or release? | None. The API listed 0 tags and 0 releases. |
 
 This report does not constitute legal approval or a release.
@@ -36,8 +40,8 @@ This report does not constitute legal approval or a release.
 
 | Question | Answer |
 |---|---|
-| Operative RC3 text changed? | **No.** `git diff` for `LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` against the starting commit is empty. |
-| Root `LICENSE` and `rc3/LICENSE` byte-identical? | **Yes.** SHA-256 `602cc2ecf25ad1d9c3f36752b030515b04c9f2f3483453a1c6cf63dab1d394bc`. |
+| Operative RC3 text changed? | **Not in the earlier passes.** The owner decision pass amended it (see the section above). `versions/rc2/LICENSE` is unchanged. |
+| Root `LICENSE` and `rc3/LICENSE` byte-identical? | **Yes.** SHA-256 `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` (amended by the owner decision pass; the earlier pass recorded `602cc2ecf25ad1d9c3f36752b030515b04c9f2f3483453a1c6cf63dab1d394bc`). |
 | RC2 unchanged? | **Yes.** SHA-256 `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6`. |
 | CLA acceptance process implemented? | **No.** A proposal (docs/cla-acceptance-process.md), a record schema, a validator and a maintainer checklist exist and are tested. No method or private storage is chosen, the CLA is a draft and not in force, and counsel has not reviewed it. A contribution without a valid record is an NSAL-only contribution. |
 | Release gates blocked? | All twelve (A to L): none passes. See legal/RELEASE-READINESS.md. |
@@ -45,15 +49,15 @@ This report does not constitute legal approval or a release.
 
 ## RC3 findings
 
-All 13 R3 findings (R3-1 to R3-13) and the 2 open RC2 defects (DD-8, DD-10) remain **open**. None is marked resolved. 12 of the 14 RC2 defects are ADDRESSED IN DRAFT, which does not mean legally resolved. Analyses were written for R3-1 (boundary), R3-2 (withdrawal), R3-3 (compatibility template, all pairs NOT ASSESSED), R3-5, R3-6, R3-7, R3-8 and R3-10 (definition options, none added to the text). R3-4 and R3-9 are covered in the boundary analysis and COMMERCIAL-LICENSE.md. Details: legal/DRAFTING-DEFECTS.md.
+At the time of the earlier passes all 13 R3 findings and DD-8, DD-10 were open. The owner decision pass closed them by owner decision (2026-12-04); none is marked resolved with independent evidence. 12 of the 14 RC2 defects are ADDRESSED IN DRAFT, which does not mean legally resolved. Analyses were written for R3-1 (boundary), R3-2 (withdrawal), R3-3 (compatibility template, all pairs NOT ASSESSED), R3-5, R3-6, R3-7, R3-8 and R3-10 (definition options, none added to the text). R3-4 and R3-9 are covered in the boundary analysis and COMMERCIAL-LICENSE.md. Details: legal/DRAFTING-DEFECTS.md.
 
-## Owner decisions remaining
+## Owner decisions
 
-D1 to D14 are open (D0 and D15 are recorded owner decisions). Each has a full record in legal/LEGAL-DECISIONS.md with alternatives. No recommendation was converted into a decision.
+D0 to D15 are decided or declared by the owner as of 2026-12-04. Each has a full record in legal/LEGAL-DECISIONS.md with alternatives and the decision taken.
 
 ## External evidence missing
 
-Registered legal entity details (D1), ownership and assignment evidence (D2), trademark clearance (D12; only a preliminary web search exists in legal/TRADEMARK-RESEARCH.md), independent legal review, a chosen CLA method and private storage (D6), named reviewers (D13), a signing key and a backup mirror (none created), the branch-protection bypass list (not visible without sign-in), and reference copies of MIT and Apache (the `references/` folder named in the prompt does not exist; none were added).
+Independent verification of the legal entity (D1) and ownership evidence (D2; only the owner's declaration exists), trademark clearance (D12; only a preliminary web search exists in legal/TRADEMARK-RESEARCH.md), independent legal review (waived by the owner), CLA private storage and a first record (D6), a second reviewer (none named, D13), a signing key and a backup mirror (none created), the branch-protection bypass list (not visible without sign-in), and reference copies of MIT and Apache (the `references/` folder named in the prompt does not exist; none were added).
 
 ## Why the strict pass changed more files
 
