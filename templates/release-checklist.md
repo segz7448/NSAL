@@ -15,3 +15,7 @@ Do not tag or publish until every gate is checked and recorded with date and app
 
 Then: freeze text; record approval; record source commit SHA; create protected tag `nsal-X.Y`; sign if signing works; `sha256sum LICENSE`; attach documents; publish notes; archive the exact text; update CHANGELOG and docs; announce.
 Corrections ship as a new version, never an edited tag.
+
+## Mapping to the directive's gates A to L
+
+The ten gates above are the original checklist. The directive's gates A to L are assessed in [legal/RELEASE-READINESS.md](../legal/RELEASE-READINESS.md). Both must pass. Today most fail.

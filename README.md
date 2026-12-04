@@ -80,6 +80,17 @@ Each copyright holder owns their own work. Contributors keep ownership of their 
 
 Versions are `MAJOR.MINOR` and published as protected tags. See [VERSIONING.md](VERSIONING.md) to verify a copy against the official text. Beware of fake repositories and fake "official" emails.
 
+## Legal and technical documents
+
+Controlling text: [LICENSE](LICENSE). Everything else explains it and grants nothing.
+[Commercial use matrix](docs/commercial-use-matrix.md) | [Adoption standard](docs/adoption-standard.md) | [Contributor rights](docs/contributor-rights.md) | [Patent policy](PATENT-POLICY.md) | [Trademark policy](TRADEMARK-POLICY.md) | [Redistribution guide](REDISTRIBUTION-GUIDE.md) | [Copyright and attribution](COPYRIGHT-AND-ATTRIBUTION.md) | [Compliance guide](COMPLIANCE-GUIDE.md) | [Enforcement model](docs/enforcement-model.md) | [International notes](docs/international-considerations.md) | [Release integrity](docs/release-integrity.md) | [Security standard](docs/security-standard.md) | [Legal architecture](docs/legal-architecture.md)
+
+Review package for counsel: [legal/AUDIT-PACKAGE.md](legal/AUDIT-PACKAGE.md). Known defects: [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md). Release readiness (most gates fail today): [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md).
+
+## What NSAL does not claim
+
+No OSI approval, no official SPDX identifier, no legal review yet, no guarantee of enforcement in any country, and no compliance with any privacy or security law by adoption alone.
+
 ## Project files
 
 [FAQ](FAQ.md) | [Adoption](ADOPTION.md) | [Contributing](CONTRIBUTING.md) | [CLA](CLA.md) | [Governance](GOVERNANCE.md) | [Security](SECURITY.md) | [Changelog](CHANGELOG.md) | [Code of Conduct](CODE_OF_CONDUCT.md) | [Notice](NOTICE)

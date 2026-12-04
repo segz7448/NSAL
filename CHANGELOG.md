@@ -2,6 +2,14 @@
 
 All NSAL versions are Release Candidates until legal review and Nova Inc. approval are recorded. No release has been published and no tag exists.
 
+## [Unreleased] - directive pass 2026-12-04 (not a release, LICENSE unchanged)
+
+Starting commit `1285a7aca1f3ab32c1263527c34086246fb9152f`. LICENSE rc2 was **not** edited, so its recorded checksum is still valid.
+
+- Added: legal/BASELINE-REPORT, GAP-ANALYSIS, DRAFTING-DEFECTS (DD-1 to DD-14), COMPARATIVE-ANALYSIS, RISK-REGISTER, RELEASE-READINESS (gates A to L), AUDIT-PACKAGE; docs/ (commercial-use-matrix, adoption-standard, contributor-rights, legal-architecture, enforcement-model, international-considerations, release-integrity, security-standard); PATENT-POLICY, TRADEMARK-POLICY, REDISTRIBUTION-GUIDE, COPYRIGHT-AND-ATTRIBUTION, COMPLIANCE-GUIDE; decisions/0001; tools/nsal-check.sh.
+- Changed: legal/SCENARIOS.md now has 32 scenarios (old 23-row table kept as SCENARIOS-v1.md); CLA.md pointed to D4 for relicensing, corrected to D7; README links; workflow runs nsal-check.
+- Tests run on the branch: see the pull request description.
+
 ## [1.0-rc2] - 2026-12-04 (not a release)
 
 Rework of the original candidate (preserved in Git history at commit `bc7f50143a13135fd7e49ce3f77f65ca7aa7b6b7`).
