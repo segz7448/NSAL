@@ -1,3 +1,5 @@
+> Historical snapshot of the audit at starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58`. The "Final status" words and counts below (for example OPEN OWNER DECISION, 13 not clear scenarios) are as of that audit and are not current. Current status: [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md), [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md), [SCENARIOS-RC3.md](SCENARIOS-RC3.md) (43 clear, 9 not clear or partly clear) and [RELEASE-READINESS.md](RELEASE-READINESS.md).
+
 # Full repository audit and file inventory
 
 Audit pass of 2026-12-04. Starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58` on `main`. Every tracked file at that commit was opened and read in full. Internal drafting and technical review, not legal review. "Final status" uses: VERIFIED, CORRECTED, OPEN OWNER DECISION, OPEN LEGAL REVIEW, OPEN EXTERNAL EVIDENCE, NOT APPLICABLE. A file is VERIFIED only where the stated evidence supports it. A status of OPEN means a decision, review or evidence outside this repository is still required, even when the file itself was also corrected.
@@ -6,7 +8,7 @@ The operative RC3 license text was not changed by the audit pass. A later owner 
 
 ## Current repository file count
 
-Files tracked in the repository at the commit this inventory describes: **76** (64 at the starting commit plus 12 created by the audit pass). The count in each heading below is historical and stays as recorded. `tools/nsal-check.sh inventory` compares this inventory with the actual file list and fails on a missing, duplicate or fictional path.
+Files tracked in the repository at the commit this inventory describes: **77** (64 at the starting commit, 12 created by the audit pass and 1 added by the later documentation sync: `templates/commercial-agreement.txt`). The count in the first heading below is historical and stays as recorded; the created-files heading was raised by one. `tools/nsal-check.sh inventory` compares this inventory with the actual file list and fails on a missing, duplicate or fictional path.
 
 ## Tracked files at the starting commit (64)
 
@@ -77,7 +79,7 @@ Files tracked in the repository at the commit this inventory describes: **76** (
 | `tools/nsal-check.sh` | Validator | Yes | Only keyword and structure checks; no identity, claims, CLA, register, pinned, workflow or anchor checks | Extended with those checks and fixtures | none | Executed | CORRECTED |
 | `versions/rc2/LICENSE` | Historical RC2 baseline, never edited | Yes (read in full earlier; compared by checksum) | Unchanged; checksum matches the pinned and CHANGELOG records | None. Not edited | ADR 0001 | sha256 811b9ccb...; records and pinned checks; test fixture for archive change | VERIFIED |
 
-## Files created by this pass (12)
+## Files created by this pass (13)
 
 | Path | Purpose | Fully inspected | Current correctness | Correction made or required | Related finding or decision | Evidence or test | Final status |
 |---|---|---|---|---|---|---|---|
@@ -93,6 +95,7 @@ Files tracked in the repository at the commit this inventory describes: **76** (
 | `templates/maintainer-merge-checklist.md` | Maintainer checklist (proposal) | n/a | New | Created | D6 | Read back | OPEN OWNER DECISION |
 | `tools/cla-record-check.py` | Validator for CLA records | n/a | New | Created | D6 | Unit fixtures in tests/run-tests.sh | VERIFIED |
 | `examples/use-cases.md` | 15 worked use cases with clause cites | n/a | New | Created | R3-1 to R3-10 | links check | OPEN LEGAL REVIEW |
+| `templates/commercial-agreement.txt` | Draft Commercial Agreement template (not legally reviewed) | n/a | New | Created in the documentation sync after the owner decision pass | NSAL 3, 7.1 | Read against LICENSE 3.1 to 3.4, 7.1, 9.8, 12.3 | OPEN LEGAL REVIEW |
 
 ## Non-file items inspected
 

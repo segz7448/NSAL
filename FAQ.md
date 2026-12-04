@@ -44,7 +44,7 @@ Answers follow the RC3 candidate, which is the root [LICENSE](LICENSE) (identica
 
 **What does "affiliated organizations" mean for the 30 day Evaluation?** Organizations that control, are controlled by, or are under common control with you (1.13, owner decision closing R3-10, 2026-12-04).
 
-**Is NSAL legally reviewed?** No. Review is pending.
+**Is NSAL legally reviewed?** No. No lawyer has reviewed it. The owner waived counsel review on 2026-12-04 and made the license decisions himself; those are owner decisions, not legal review.
 
 **Does NSAL have an official SPDX identifier?** No. `LicenseRef-NSAL-1.0` is a custom local reference only.
 

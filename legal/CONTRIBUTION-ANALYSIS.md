@@ -31,7 +31,7 @@ A contributor submits a bug fix.
 | What may local law affect? | Whether a gratuitous license is revocable, moral rights, termination rights for authors in some countries, consumer-style protections. Unknown without counsel |
 | Are the CLA and NSAL consistent? | Partly. "Perpetual" in CLA 3(b) and the silence of LICENSE 6.1 differ in wording. The CLA also says withdrawal depends on law, which qualifies "perpetual". This tension is recorded, not fixed |
 
-Owner decision (2026-12-04, R3-2): 6.1 now says a license granted under it ends only under Section 9. The text does not use the words perpetual or irrevocable. Whether local law limits that effect stays open by country; scenarios 21 and 45 still depend on it.
+Owner decision (2026-12-04, R3-2): 6.1 now says a license granted under it ends only under Section 9. The text does not use the words perpetual or irrevocable. Whether local law limits that effect is unknown and varies by country; scenarios 21 and 45 still depend on it.
 
 ## 4. D6 and the acceptance process
 

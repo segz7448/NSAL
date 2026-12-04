@@ -32,17 +32,61 @@ def parse_time(s):
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
 
+STRING_FIELDS = [k for k in REQUIRED if k != "scope"]
+OPTIONAL_STRINGS = ("principal_name", "authority_evidence_ref")
+
+
+def type_name(v):
+    return "null" if v is None else type(v).__name__
+
+
+def check_types(rec):
+    """Named errors for wrong types. Runs before any value is used, so no TypeError can escape."""
+    errs = []
+    for k in REQUIRED:
+        if k not in rec:
+            errs.append("missing field: " + k)
+            continue
+        v = rec[k]
+        if v is None:
+            errs.append("field %s is null (a value is required)" % k)
+        elif k == "scope":
+            if not isinstance(v, list):
+                errs.append("scope must be an array of strings (got %s)" % type_name(v))
+            elif v == []:
+                errs.append("missing field: scope")
+            else:
+                for n, e in enumerate(v):
+                    if not isinstance(e, str):
+                        errs.append("scope entry %d must be a string (got %s)" % (n, type_name(e)))
+                    elif e == "":
+                        errs.append("scope entry %d is empty" % n)
+        elif not isinstance(v, str):
+            errs.append("field %s must be a string (got %s)" % (k, type_name(v)))
+        elif v == "":
+            errs.append("missing field: " + k)
+    for k in OPTIONAL_STRINGS:
+        if k in rec and not isinstance(rec[k], str):
+            errs.append("field %s must be a string when present (got %s)" % (k, type_name(rec[k])))
+    for k in rec:
+        if k not in REQUIRED and k not in OPTIONAL_STRINGS:
+            errs.append("unknown field: " + str(k))
+    return errs
+
+
+def read_cla(cla):
+    try:
+        with open(cla, "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest(), None
+    except Exception as e:
+        return None, "cannot read the --cla file %s: %s" % (cla, e)
+
+
 def check(rec, cla=None, merge_time=None):
     errs = []
     if not isinstance(rec, dict):
         return ["record is not a JSON object"]
-    for k in REQUIRED:
-        v = rec.get(k)
-        if v is None or v == "" or v == []:
-            errs.append("missing field: " + k)
-    for k in rec:
-        if k not in REQUIRED and k not in ("principal_name", "authority_evidence_ref"):
-            errs.append("unknown field: " + k)
+    errs = check_types(rec)
     if errs:
         return errs
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", rec["repository"]):
@@ -53,7 +97,7 @@ def check(rec, cla=None, merge_time=None):
         errs.append("method is not an allowed value")
     if rec["capacity"] not in CAPS:
         errs.append("capacity must be personal, employer or client")
-    if not isinstance(rec["scope"], list) or not rec["scope"] or any(s not in SCOPES for s in rec["scope"]):
+    if any(s not in SCOPES for s in rec["scope"]):
         errs.append("scope must list allowed values and not be empty")
     if rec["capacity"] != "personal":
         for k in ("principal_name", "authority_evidence_ref"):
@@ -65,16 +109,20 @@ def check(rec, cla=None, merge_time=None):
         errs.append("accepted_at_utc: " + str(e))
         at = None
     if cla is not None:
-        got = hashlib.sha256(open(cla, "rb").read()).hexdigest()
-        if got != rec["cla_sha256"]:
+        got, rerr = read_cla(cla)
+        if rerr:
+            errs.append(rerr)
+        elif got != rec["cla_sha256"]:
             errs.append("cla_sha256 does not match the supplied CLA file (got %s)" % got)
-    if merge_time is not None and at is not None:
+    if merge_time is not None and not isinstance(merge_time, str):
+        errs.append("merge time must be a string")
+    elif merge_time is not None and at is not None:
         try:
             if at > parse_time(merge_time):
                 errs.append("acceptance is later than the merge time")
         except Exception as e:
             errs.append("merge time: " + str(e))
-    if "commercial-relicensing-as-part-of-project" in rec.get("scope", []) and "maintainer-license" not in rec.get("scope", []):
+    if "commercial-relicensing-as-part-of-project" in rec["scope"] and "maintainer-license" not in rec["scope"]:
         errs.append("relicensing scope requires maintainer-license scope")
     return errs
 
@@ -97,7 +145,8 @@ def main(argv):
         else:
             print(__doc__); return 2
     try:
-        rec = json.load(open(path))
+        with open(path, encoding="utf-8") as fh:
+            rec = json.load(fh)
     except Exception as e:
         print("FAIL: cannot read record: %s" % e)
         return 1

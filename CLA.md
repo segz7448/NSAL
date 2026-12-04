@@ -47,4 +47,4 @@ Suitable methods (D6, owner decision 2026-12-04: this process is the adopted mec
 
 ## 6. Survival and withdrawal
 
-Licenses already granted for Contributions that the project has used survive. You may stop contributing at any time. Whether a past grant can be withdrawn under local law stays open by country (finding R3-2, closed by owner decision 2026-12-04: a license granted under rc3/LICENSE 6.1 ends only under Section 9).
+Licenses already granted for Contributions that the project has used survive. You may stop contributing at any time. Whether a past grant can be withdrawn under local law is unknown and varies by country (finding R3-2, closed by owner decision 2026-12-04: a license granted under rc3/LICENSE 6.1 ends only under Section 9).

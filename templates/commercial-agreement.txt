@@ -1,0 +1,72 @@
+DRAFT TEMPLATE. NOT LEGALLY REVIEWED. NOT LEGAL ADVICE.
+This is a starting point for a Commercial Agreement under Section 3 of the Nova Source Available License (NSAL) version 1.0 RC3. No lawyer has reviewed it. Both parties should have it reviewed before signing. Fill every bracket. A bracket left empty means that term is not agreed. An unsigned draft is not a Commercial Agreement (NSAL 3.2). Delete this notice only after review.
+
+COMMERCIAL AGREEMENT
+
+Agreement date: [DATE]
+Software and version: [SOFTWARE NAME AND VERSION, FOR EXAMPLE A TAG OR COMMIT]
+
+1. PARTIES AND AUTHORITY (NSAL 1.15, 3.2)
+Licensor: [LEGAL NAME OF THE COPYRIGHT HOLDER]
+Licensor's Authorized Representative: [NAME AND TITLE]
+Documented authority of that person (describe the document, keep it privately): [DESCRIPTION]
+Licensee: [LEGAL NAME OF THE RECIPIENT]
+Licensee's Authorized Representative: [NAME AND TITLE]
+Documented authority of that person (describe the document, keep it privately): [DESCRIPTION]
+A person who merely works for a party is not an Authorized Representative without documented authority.
+
+2. COVERED SOFTWARE AND PORTIONS (NSAL 3.3)
+Covered software: [REPOSITORY, VERSION AND PATHS]
+Portions the Licensor owns or has authority to license: [LIST]
+Portions owned by other Copyright Holders or Contributors: [LIST, OR "NONE KNOWN"]
+This agreement covers only the portions in the first list. Unless the Licensor states here that it has authority for the second list, the Licensee needs a separate Commercial Agreement from each other Copyright Holder: [STATE ANY AUTHORITY, OR "NONE STATED"]
+
+3. AUTHORIZED ACTIVITIES AND SCOPE (NSAL 3.1, 3.2)
+Authorized Commercial Use (for example sale, SaaS, internal production, distribution): [ACTIVITIES]
+Scope (products, organizations, users, deployments, territory): [SCOPE]
+Anything not listed above is not authorized by this agreement.
+
+4. TERM
+Start date: [DATE]
+End date or duration: [DATE OR DURATION]
+Renewal: [NONE, OR TERMS]
+
+5. FEES
+Fees, if any, and payment terms: [AMOUNTS AND DATES, OR "NONE"]
+
+6. DISTRIBUTION PERMISSIONS AND RESTRICTIONS (NSAL 4)
+Distribution of the covered software to third parties: [ALLOWED / NOT ALLOWED / ALLOWED ON THESE TERMS]
+Notices that must travel with every copy (NSAL 4.1, 4.2): [LIST]
+Other restrictions: [LIST, OR "NONE"]
+
+7. PATENT PERMISSION (NSAL 7.1, 7.2)
+The Licensor grants the Licensee a worldwide, non-exclusive, non-transferable patent license under patent claims that the Licensor owns or controls and that are necessarily infringed by the Licensor's own portion of the covered software, for the Authorized Commercial Use in section 3 only. [ROYALTY-FREE OR AS PRICED IN SECTION 5: CHOOSE]
+No other patent right is granted. No patent license comes from any Contributor or other Copyright Holder unless a Commercial Agreement with that party says so. No right is granted under claims infringed only by combining the covered software with other software.
+Section 7.2 of the NSAL applies to the patent license in this section: if the Licensee starts patent litigation against the Licensor alleging that its portion of the covered software infringes a patent, the patent license in this section ends on the date of filing. Unrelated claims end nothing.
+Additional patent terms agreed by the parties: [TERMS, OR "NONE"]
+
+8. TRADEMARKS (NSAL 8)
+No trademark license is granted unless stated here: [STATEMENT, OR "NONE"]
+
+9. NO TRANSFER (NSAL 3.4)
+This agreement is personal to the Licensee. It does not pass to a successor, affiliate or assignee unless this section says so: [NONE, OR NAMED PARTIES AND CONDITIONS]
+
+10. TERMINATION (NSAL 9.8)
+This agreement ends only under its own terms: [CONDITIONS, NOTICE AND CURE PERIOD, OR "ENDS AT THE END OF THE TERM ONLY"]
+The NSAL continues to govern all use outside this agreement. Commercial Use outside this agreement is not permitted.
+
+11. WARRANTY AND LIABILITY
+Section 10 of the NSAL (disclaimer and limitation of liability) applies unless changed here: [CHANGES, OR "NONE"]
+
+12. GOVERNING LAW, COURTS AND DISPUTES (NSAL 12.1)
+Governing law: [LAW]
+Courts or dispute resolution: [COURTS OR ARBITRATION]
+(For Nova-owned projects the Licensor's notice states the laws of the State of Delaware and applicable United States federal law, and the state and federal courts located in Delaware. That is the owner's decision recorded in the repository NOTICE. It is not legally reviewed.)
+
+13. ENTIRE AGREEMENT (NSAL 12.3)
+This agreement, the NSAL and the Licensor's notice are the entire agreement about the covered software. This agreement prevails over the NSAL where they differ.
+
+14. SIGNATURES (NSAL 3.2)
+Signed, or accepted electronically in a way that identifies the signer and the date, by each Authorized Representative.
+For the Licensor: [NAME] [TITLE] [DATE] [SIGNATURE OR ELECTRONIC ACCEPTANCE RECORD]
+For the Licensee: [NAME] [TITLE] [DATE] [SIGNATURE OR ELECTRONIC ACCEPTANCE RECORD]

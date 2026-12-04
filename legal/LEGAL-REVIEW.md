@@ -27,7 +27,7 @@ No lawyer has reviewed this text. Drafting here is by the project's tooling and 
 - Patent license and termination trigger (Section 7)
 - Termination, cure window and downstream recipients (Section 9)
 - Statutory carve-outs in the disclaimer (Section 10)
-- Enforceability of terms without a decided governing law (Section 12)
+- Enforceability of Section 12 and of the owner's Delaware law and courts decision (D3 to D5) in each jurisdiction
 - CLA: license vs assignment, relicensing disclosure, acceptance records
 - Trademark claims and name clearance
 - Whether public text copying (Section 11) is sufficiently protected
@@ -43,9 +43,9 @@ Only MIT and Apache 2.0 were re-read for RC3 (see COMPARATIVE-ANALYSIS.md). Othe
 - Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0
 - GitHub licensing guidance: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-license-to-a-repository
 
-Additional counsel questions for RC3: ownership split in Section 5, the narrow patent trigger (7.2), acceptance by use (12.7), the D8 and D9 alternatives, and the thirteen R3 findings (R3-1 to R3-13) in [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md).
+Questions for counsel if counsel is engaged. The owner closed D8, D9 and R3-1 to R3-13 by decision on 2026-12-04 and waived counsel review, so none of these is an open owner decision; they stay useful as the list a lawyer would check. Topics: ownership split in Section 5, the narrow patent trigger (7.2), acceptance by use (12.7), the D8 and D9 alternatives, and the thirteen R3 findings (R3-1 to R3-13) in [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md).
 
-Three further license questions (R3-11 to R3-13). The owner closed them on 2026-12-04 and waived counsel review; R3-11 led to a text edit (9.1), R3-12 to a template field, R3-13 to no change. Questions as originally recorded:
+Three further license questions (R3-11 to R3-13), kept as the original counsel questions. They are historical as questions: the owner closed them on 2026-12-04 and waived counsel review; R3-11 led to a text edit (9.1), R3-12 to a template field, R3-13 to no change. Questions as originally recorded:
 
 1. **Section 5.4 and Section 9.1 (R3-11).** 5.4 makes licensing Original Modifications a condition of Distribution. 9.1 defines material breach by Sections 2, 4 and 8 only and does not name Section 5. Is that intended, and if not, what is the remedy? The owner decides the policy.
 2. **Section 12.1 and the notice template (R3-12).** 12.1 refers to governing law, venue and dispute resolution in the Licensor's notice. templates/copyright-notice.txt has an optional governing law and venue line and no dispute resolution field. Should the template gain a field or 12.1 be narrowed? This ties to D3, D4 and D5.

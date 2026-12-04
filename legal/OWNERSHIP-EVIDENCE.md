@@ -21,21 +21,21 @@ Not evidence: a GitHub account, a README statement, a NOTICE line, a Git author 
 
 | Evidence | Purpose | Required record | Current status | Verification |
 |---|---|---|---|---|
-| Exact registered legal entity name | Name the publisher and any party to the CLA and commercial agreements | Registry extract, kept privately | OPEN (D1) | Not verified |
-| Entity type | Know what kind of entity may sign and own | Registry extract | OPEN (D1) | Not verified |
-| Jurisdiction of formation | Governing law, capacity | Registry extract | OPEN (D1) | Not verified |
-| Registered address, where needed | Notices and agreements | Registry extract | OPEN (D1) | Not verified |
-| Author identities | Establish who wrote the NSAL text | Statement of authors with dates | OPEN (D2) | Not verified |
-| Employment or contractor relationships | Whether an employer or client owns the work | Contracts, kept privately | OPEN (D2) | Not verified |
-| Work-made-for-hire documentation, where applicable | Ownership by the entity | Signed documents, kept privately | OPEN (D2) | Not verified |
-| Written copyright assignments, where required | Transfer from author to the entity | Signed assignment, kept privately | OPEN (D2) | Not verified |
+| Exact registered legal entity name | Name the publisher and any party to the CLA and commercial agreements | Registry extract, kept privately | NOT SUPPLIED (D1) | Not verified |
+| Entity type | Know what kind of entity may sign and own | Registry extract | NOT SUPPLIED (D1) | Not verified |
+| Jurisdiction of formation | Governing law, capacity | Registry extract | NOT SUPPLIED (D1) | Not verified |
+| Registered address, where needed | Notices and agreements | Registry extract | NOT SUPPLIED (D1) | Not verified |
+| Author identities | Establish who wrote the NSAL text | Statement of authors with dates | NOT SUPPLIED (D2) | Not verified |
+| Employment or contractor relationships | Whether an employer or client owns the work | Contracts, kept privately | NOT SUPPLIED (D2) | Not verified |
+| Work-made-for-hire documentation, where applicable | Ownership by the entity | Signed documents, kept privately | NOT SUPPLIED (D2) | Not verified |
+| Written copyright assignments, where required | Transfer from author to the entity | Signed assignment, kept privately | NOT SUPPLIED (D2) | Not verified |
 | Third-party contribution permissions | Rights in any outside contributions | Contribution list; CLA or other records. No outside contribution has been merged | No outside contribution recorded. Git shows one contributor | Git contributor list (GitHub API, 2026-12-04) shows one contributor. Not a legal verification |
 | Third-party material in the text | Confirm nothing is copied beyond structural ideas | Comparison notes | The drafting agent states no MIT or Apache text is reproduced (COMPARATIVE-ANALYSIS.md). Not independently verified | Not verified by counsel |
-| Ownership of Nova and NSAL marks | Right to claim marks | Registration or evidence of use | OPEN (D12). Preliminary search only: [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md), not clearance | Not verified |
-| Authority of the publisher and maintainer | Right to publish and maintain on behalf of the entity | Officer or board evidence, kept privately | OPEN (D13) | Not verified |
-| Authority to execute commercial agreements | Who may bind the Licensor (LICENSE 1.15, 3.2) | Documented authority, kept privately | OPEN | Not verified |
+| Ownership of Nova and NSAL marks | Right to claim marks | Registration or evidence of use | NOT SUPPLIED (D12). Preliminary search only: [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md), not clearance | Not verified |
+| Authority of the publisher and maintainer | Right to publish and maintain on behalf of the entity | Officer or board evidence, kept privately | NOT SUPPLIED (D13) | Not verified |
+| Authority to execute commercial agreements | Who may bind the Licensor (LICENSE 1.15, 3.2) | Documented authority, kept privately | NOT SUPPLIED | Not verified |
 | Ownership of repository files and the year 2026 | Basis for the copyright notice | Creation history in Git | Git history exists; legal ownership unverified | Git history only |
-| Copyright notice year basis | First publication evidence | Publication record | OPEN | Not verified |
+| Copyright notice year basis | First publication evidence | Publication record | NOT SUPPLIED | Not verified |
 
 ## Consistency of the entity name in the repository
 

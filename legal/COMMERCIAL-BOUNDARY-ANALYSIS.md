@@ -1,6 +1,6 @@
 # Commercial Use boundary analysis (RC3)
 
-Internal drafting analysis of [LICENSE](../LICENSE) Sections 1.10 to 1.13. Not legal advice and not independent legal review. It records what the current text says and where it is unclear. **It decides no policy itself.** The owner decided the open choices on 2026-12-04, recorded in [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md): D8 Alternative A, D9 Alternative A (1.10 last paragraph added), R3-1 text stands, R3-6 funding alone does not change the character of a use, R3-8 same activity test for government, R3-10 "affiliated organizations" defined by control in 1.13. The tables below record the analysis and alternatives; the selected alternative is stated in each section. Findings: R3-1, R3-4, R3-6, R3-8, R3-10, and decisions D8, D9 in [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md).
+Internal drafting analysis of [LICENSE](../LICENSE) Sections 1.10 to 1.13. Not legal advice and not independent legal review. It records what the current text says and where it is unclear. **It decides no policy itself.** The owner decided the open choices on 2026-12-04, recorded in [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md): D8 Alternative A, D9 Alternative A (1.10 last paragraph added), R3-1 text stands, R3-6 funding alone does not change the character of a use, R3-8 same activity test for government, R3-10 "affiliated organizations" defined by control in 1.13. Historical analysis: the tables below were written before the decisions and their "Open point", "Unclear" and "Not decided" wording describes that pre-decision state; the decided outcome is stated at the end of each section and above. The tables below record the analysis and alternatives; the selected alternative is stated in each section. Findings: R3-1, R3-4, R3-6, R3-8, R3-10, and decisions D8, D9 in [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md).
 
 The central question: can an ordinary person predict when their activity becomes Commercial Use? Short answer on the current text: for sale, paid hosting, client work and for-profit production use, yes. For free services that benefit the host indirectly, donations, funded research and government bodies that sell services, no.
 
@@ -18,12 +18,12 @@ Gaps: "commercial advantage" has no limit besides the four examples; "traffic be
 | 2 | A person gives a friend free hosting of the software, no ads, nothing in return | Not Commercial Use | 1.10(b) last sentence | Low to medium: "no commercial advantage" must be true | Add one example line |
 | 3 | A blogger runs ads on a site that contains NSAL software | Depends on what the software does. If the site runs the software as a service to readers, advertising revenue is named as an advantage: Commercial Use. If the blog only writes about the code, the code is not run for others (scenario 40) | 1.10(b) | High: "contains" and "runs for others" are different facts | Say expressly whether ad revenue from a page that merely sits near the software counts |
 | 4 | A developer receives traffic or customer leads from a free service that runs the software | "Traffic benefit" and "customer acquisition" are named: likely Commercial Use | 1.10(b) | High: any free service that builds an audience could qualify | Limit to benefit that is a direct, intended business purpose, or list examples both ways |
-| 5 | A nonprofit offers a free service running the software | Not clearly covered either way. Nonprofit status does not decide; the activity does. Donor or grant benefit is an "advantage" only if read widely | 1.10(b), 1.11 | High | Owner decides whether non-revenue organisational benefit counts |
+| 5 | A nonprofit offers a free service running the software | Not clearly covered either way. Nonprofit status does not decide; the activity does. Donor or grant benefit is an "advantage" only if read widely | 1.10(b), 1.11 | High | R3-1 closed by owner decision: 1.10(b) stands, so whether non-revenue organisational benefit counts stays a fact question (not legally reviewed) |
 | 6 | A company offers a free service to acquire customers | Commercial Use: "customer acquisition" is named; also 1.10(c) if run in its business | 1.10(b), 1.10(c) | Low | None needed |
-| 7 | A person hosts a free community project (volunteers, no revenue) | Not Commercial Use if no advantage arises | 1.10(b) last sentence, 1.11 | Medium: donations (D9), volunteer recognition | Resolve with D9 |
-| 8 | A company deploys NSAL software internally | Commercial Use unless inside Evaluation (D8 position A) | 1.10(c), 1.13 | Medium: policy open (D8) | Owner decision D8 |
+| 7 | A person hosts a free community project (volunteers, no revenue) | Not Commercial Use if no advantage arises | 1.10(b) last sentence, 1.11 | Medium: volunteer recognition (donations decided, D9) | D9 decided: Alternative A |
+| 8 | A company deploys NSAL software internally | Commercial Use unless inside Evaluation (D8 position A) | 1.10(c), 1.13 | Medium: policy decided, wording not legally reviewed | D8 decided: Alternative A |
 | 9 | A contractor uses NSAL software for a paying client | Commercial Use | 1.10(d) | Low. Unpaid client work is not named in (d) | Consider "for or with a client or employer, paid or not" if intended |
-| 10 | A user receives a donation unrelated to software access or support | Not decided. 1.10(a) needs charging "for Covered Software ... or for access"; (b) needs consideration or advantage | 1.10(a), 1.10(b) | High (D9) | Resolve with D9 |
+| 10 | A user receives a donation unrelated to software access or support | Not Commercial Use under the 1.10 last paragraph (D9 Alternative A, owner decision 2026-12-04); before that paragraph the text was silent | 1.10(a), 1.10(b), 1.10 last paragraph | Medium: owner policy, not legally reviewed | D9 decided: Alternative A |
 
 ## 2. D8: internal corporate production use
 
@@ -43,7 +43,7 @@ Gap seen in position A: "for-profit organization" and "business or professional 
 
 ## 3. D9: donations and sponsorship
 
-Text is silent. Alternatives (from [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md)):
+Text was silent before the 1.10 last paragraph was added. Alternatives (from [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md)):
 
 | Case | A: donations unrelated to access, features or support are not Commercial Use; perks and support are | B: money related to the software is Commercial Use unless the Licensor clears it | C: donations only under conditions (platform, maintenance of the fork only) |
 |---|---|---|---|
@@ -90,7 +90,7 @@ Current text: 1.11 includes use "by a charitable, educational, public-interest o
 
 | Option | Test | Effect | Risk |
 |---|---|---|---|
-| Control | One entity controls, is controlled by, or is under common control with another (control = power to direct management or a stated share of voting rights) | Familiar and tight | Needs the share percentage chosen by the owner; "control" varies by country |
+| Control | One entity controls, is controlled by, or is under common control with another (control = power to direct management or a stated share of voting rights) | Familiar and tight | 1.13 uses no share percentage ("control" is not further defined), and its meaning varies by country |
 | Common ownership | Entities with a shared majority owner | Simple | Misses non-equity control, franchise and contractor webs |
 | Operational test | Entities acting together on the same deployment | Catches evasion | Vague and fact-heavy |
 | No definition, rely on 1.13's last sentence ("a new affiliate does not start a new evaluation period") | Previous text | Flexible | Predictability gap, which was the finding |
