@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-# Deterministic fixtures for tools/nsal-check.sh. Builds each fixture in a temp dir.
+# Deterministic fixtures for tools/nsal-check.sh and tools/cla-record-check.py.
+# Every failing fixture must fail with the intended message, not just a nonzero status.
+# Each fixture is built in a throwaway copy; the repository itself is never modified.
 # Usage: bash tests/run-tests.sh [repo-dir]    (default: the repository containing this script)
 set -u
 repo=${1:-$(cd "$(dirname "$0")/.." && pwd)}
 chk="bash $repo/tools/nsal-check.sh"
+clachk="python3 $repo/tools/cla-record-check.py"
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 pass=0; failn=0
 expect() { # name expected-status command...
@@ -11,47 +14,120 @@ expect() { # name expected-status command...
   out=$("$@" 2>&1); got=$?
   if [ "$got" = "$want" ]; then pass=$((pass+1)); echo "PASS: $name"; else failn=$((failn+1)); echo "TESTFAIL: $name (want $want got $got)"; echo "$out" | sed 's/^/    /'; fi
 }
+expect_msg() { # name regex command...: must exit 1 AND print the regex
+  name=$1; pat=$2; shift 2
+  out=$("$@" 2>&1); got=$?
+  if [ "$got" = 1 ] && echo "$out" | grep -qE -- "$pat"; then pass=$((pass+1)); echo "PASS: $name"
+  else failn=$((failn+1)); echo "TESTFAIL: $name (want exit 1 and message /$pat/, got exit $got)"; echo "$out" | sed 's/^/    /'; fi
+}
 mk() { # name: a fresh good adopter project
   d="$tmp/$1"; mkdir -p "$d"; cp "$repo/rc3/LICENSE" "$d/LICENSE"
   printf 'Copyright (c) 2026 Alex Rivera\nLicensed under the Nova Source Available License (NSAL) version 1.0.\nCommercial licensing contact: alex@example.com\n' > "$d/NOTICE"
   printf '# Demo\nLicensed under NSAL version 1.0. Not OSI approved.\n' > "$d/README.md"
   echo "$d"
 }
-# ---- passing fixtures
+rc() { # name: a fresh copy of the real repository
+  d="$tmp/repo-$1"; mkdir -p "$d"; cp -r "$repo/." "$d/"; rm -rf "$d/.git"; echo "$d"
+}
+# ---- passing adopter fixtures
 g=$(mk good);                                       expect "good adopter notice" 0 $chk notice "$g"
 g2=$(mk good-nova); printf 'Copyright (c) 2026 Nova Inc.\nCommercial licensing contact: osh@novamail.store\n' > "$g2/NOTICE"; expect "Nova-owned project may use Nova contact" 0 $chk notice "$g2"
 g3=$(mk range-year); sed -i 's/2026/2024-2026/' "$g3/NOTICE"; expect "year range accepted" 0 $chk notice "$g3"
 expect "spdx custom reference" 0 $chk spdx LicenseRef-NSAL-1.0
 expect "checksum matches" 0 $chk checksum "$g/LICENSE" "$(sha256sum "$g/LICENSE" | cut -d' ' -f1)"
 printf '[a](b.md)\n' > "$g/README.md"; touch "$g/b.md"; expect "relative link resolves" 0 $chk links "$g"
-# ---- failing fixtures
-d=$(mk no-license); rm "$d/LICENSE";                expect "missing LICENSE" 1 $chk notice "$d"
-d=$(mk no-holder); printf 'Copyright (c) 2026\nCommercial licensing contact: a@example.com\n' > "$d/NOTICE"; expect "missing copyright holder" 1 $chk notice "$d"
-d=$(mk bad-year); sed -i 's/2026/26/' "$d/NOTICE";  expect "invalid year" 1 $chk notice "$d"
-d=$(mk year-1066); sed -i 's/2026/1066/' "$d/NOTICE"; expect "year out of range" 1 $chk notice "$d"
-d=$(mk placeholder-contact); sed -i 's/alex@example.com/[CONTACT]/' "$d/NOTICE"; expect "placeholder contact" 1 $chk notice "$d"
-d=$(mk placeholder-holder); printf 'Copyright (c) [YEAR] [COPYRIGHT HOLDER]\nCommercial licensing contact: a@example.com\n' > "$d/NOTICE"; rm "$d/README.md"; sed -i '/^  Copyright (c) \[YEAR\]/!b' "$d/LICENSE"; expect "placeholder holder in NOTICE" 1 $chk notice "$d"
-d=$(mk template-only); rm "$d/NOTICE" "$d/README.md"; expect "only the LICENSE template placeholder (no real notice)" 1 $chk notice "$d"
-d=$(mk wrong-version); sed -i 's/version 1.0/version 2.0/' "$d/NOTICE"; expect "wrong version in notice" 1 $chk notice "$d"
-d=$(mk contradict); printf '# Demo\nLicensed under NSAL version 1.5.\n' > "$d/README.md"; expect "contradictory version references" 1 $chk version "$d"
-d=$(mk nova-contact-adopter); sed -i 's/alex@example.com/osh@novamail.store/' "$d/NOTICE"; expect "Nova contact on independent adopter" 1 $chk notice "$d"
-d=$(mk dupes); cp "$d/LICENSE" "$d/LICENSE.md";     expect "duplicate license files" 1 $chk dupes "$d"
-d=$(mk broken-link); printf '[x](missing.md)\n' > "$d/README.md"; expect "broken relative link" 1 $chk links "$d"
-expect "incorrect checksum" 1 $chk checksum "$g/LICENSE" 0000000000000000000000000000000000000000000000000000000000000000
-expect "invalid custom license reference" 1 $chk spdx "NSAL-1.0"
-expect "official-looking SPDX id rejected" 1 $chk spdx "NSAL-1.0-only"
-d=$(mk missing-notice); rm "$d/NOTICE"; printf '# Demo\n' > "$d/README.md"; sed -i '/Copyright (c) \[YEAR\]/d' "$d/LICENSE"; expect "missing required notice" 1 $chk notice "$d"
-# ---- repository-level fixtures
-r="$tmp/repo"; mkdir -p "$r"; cp -r "$repo/." "$r/"; rm -rf "$r/.git"
+# ---- failing adopter fixtures
+d=$(mk no-license); rm "$d/LICENSE";                expect_msg "missing LICENSE in adopter project" 'no LICENSE in' $chk notice "$d"
+d=$(mk no-holder); printf 'Copyright (c) 2026\nCommercial licensing contact: a@example.com\n' > "$d/NOTICE"; expect_msg "missing copyright holder" 'holder missing' $chk notice "$d"
+d=$(mk bad-year); sed -i 's/2026/26/' "$d/NOTICE";  expect_msg "invalid year" 'year missing or not four digits' $chk notice "$d"
+d=$(mk year-1066); sed -i 's/2026/1066/' "$d/NOTICE"; expect_msg "year out of range" 'year out of range' $chk notice "$d"
+d=$(mk placeholder-contact); sed -i 's/alex@example.com/[CONTACT]/' "$d/NOTICE"; expect_msg "placeholder contact" 'contact is a placeholder' $chk notice "$d"
+d=$(mk placeholder-holder); printf 'Copyright (c) [YEAR] [COPYRIGHT HOLDER]\nCommercial licensing contact: a@example.com\n' > "$d/NOTICE"; rm "$d/README.md"; expect_msg "placeholder holder in NOTICE" 'placeholders and no concrete notice' $chk notice "$d"
+d=$(mk template-only); rm "$d/NOTICE" "$d/README.md"; expect_msg "only the LICENSE template placeholder (no real notice)" 'placeholders and no concrete notice' $chk notice "$d"
+d=$(mk wrong-version); sed -i 's/version 1.0/version 2.0/' "$d/NOTICE"; expect_msg "wrong version in notice" 'says version 2.0 but LICENSE says 1.0' $chk notice "$d"
+d=$(mk contradict); printf '# Demo\nLicensed under NSAL version 1.5.\n' > "$d/README.md"; expect_msg "contradictory version references" 'says version 1.5 but LICENSE says 1.0' $chk version "$d"
+d=$(mk nova-contact-adopter); sed -i 's/alex@example.com/osh@novamail.store/' "$d/NOTICE"; expect_msg "Nova contact on independent adopter" "Nova's contact is used" $chk notice "$d"
+d=$(mk dupes); cp "$d/LICENSE" "$d/LICENSE.md";     expect_msg "duplicate license files" 'multiple license files' $chk dupes "$d"
+d=$(mk broken-link); printf '[x](missing.md)\n' > "$d/README.md"; expect_msg "broken relative link" 'broken link missing.md' $chk links "$d"
+expect_msg "incorrect checksum" 'checksum mismatch' $chk checksum "$g/LICENSE" 0000000000000000000000000000000000000000000000000000000000000000
+expect_msg "invalid custom license reference" 'not a valid NSAL custom reference' $chk spdx "NSAL-1.0"
+expect_msg "official-looking SPDX id rejected" 'not a valid NSAL custom reference' $chk spdx "NSAL-1.0-only"
+d=$(mk missing-notice); rm "$d/NOTICE"; printf '# Demo\n' > "$d/README.md"; sed -i '/Copyright (c) \[YEAR\]/d' "$d/LICENSE"; expect_msg "missing required notice" 'no copyright notice|required notice missing' $chk notice "$d"
+# ---- repository-level
+r=$(rc base)
 expect "real repository: all checks" 0 $chk all "$r"
-r1="$tmp/repo-missing-doc"; cp -r "$r" "$r1"; rm "$r1/legal/RC2-TO-RC3.md"; expect "missing required legal document" 1 $chk required "$r1"
-r2="$tmp/repo-stale"; cp -r "$r" "$r2"; printf '\nThe current candidate is RC2.\n' >> "$r2/README.md"; expect "stale RC2 reference where RC3 required" 1 $chk stale "$r2"
-r3="$tmp/repo-nova-in-license"; cp -r "$r" "$r3"; printf '\nContact osh@novamail.store\n' >> "$r3/rc3/LICENSE"; expect "Nova contact inside universal license text" 1 $chk contact-scope "$r3"
-r4="$tmp/repo-rc3-changed"; cp -r "$r" "$r4"; printf '\nextra\n' >> "$r4/rc3/LICENSE"; expect "RC3 checksum record mismatch" 1 $chk records "$r4"
-r5="$tmp/repo-rc2-changed"; cp -r "$r" "$r5"; printf '\nextra\n' >> "$r5/LICENSE"; expect "root LICENSE altered from recorded RC3 checksum" 1 $chk records "$r5"
-r5b="$tmp/repo-rc2-archive-changed"; cp -r "$r" "$r5b"; printf '\nextra\n' >> "$r5b/versions/rc2/LICENSE"; expect "RC2 baseline archive altered" 1 $chk records "$r5b"
-r5c="$tmp/repo-root-differs"; cp -r "$r" "$r5c"; printf '\nextra\n' >> "$r5c/LICENSE"; expect "root LICENSE differs from rc3 copy" 1 $chk all "$r5c"
-r6="$tmp/repo-mit-words"; cp -r "$r" "$r6"; printf '\nPermission is granted, free of charge, to any person to sublicense, and/or sell copies.\n' >> "$r6/rc3/LICENSE"; expect "broad MIT-style grant words in NSAL text" 1 $chk grants "$r6/rc3/LICENSE"
-r7="$tmp/repo-nova-in-template"; cp -r "$r" "$r7"; echo 'Commercial licensing contact: osh@novamail.store' >> "$r7/templates/copyright-notice.txt"; expect "Nova contact in adopter template" 1 $chk contact-scope "$r7"
+r=$(rc nolicense); rm "$r/LICENSE";                                  expect_msg "remove LICENSE" 'missing required file LICENSE' $chk required "$r"
+r=$(rc duplicate); cp "$r/LICENSE" "$r/LICENSE.md";                   expect_msg "duplicate root LICENSE" 'multiple license files at root' $chk dupes "$r"
+r=$(rc missing-doc); rm "$r/legal/RC2-TO-RC3.md";                     expect_msg "remove a required legal document" 'missing required file legal/RC2-TO-RC3.md' $chk required "$r"
+r=$(rc nocheck); rm "$r/legal/CHECKSUMS.txt";                         expect_msg "remove pinned checksum file" 'legal/CHECKSUMS.txt missing|missing required file legal/CHECKSUMS.txt' $chk pinned "$r"
+r=$(rc rc3-text); printf '\nextra\n' >> "$r/LICENSE"; printf '\nextra\n' >> "$r/rc3/LICENSE"; expect_msg "change RC3 text in both copies without updating checksums" 'checksum mismatch for .*/LICENSE' $chk records "$r"
+r=$(rc rc3-text-pinned); printf '\nextra\n' >> "$r/LICENSE"; printf '\nextra\n' >> "$r/rc3/LICENSE"; expect_msg "changed RC3 text fails the pinned record" 'pinned checksum mismatch for LICENSE' $chk pinned "$r"
+r=$(rc rc2); printf '\nextra\n' >> "$r/versions/rc2/LICENSE";       expect_msg "modify the historical RC2 baseline" 'checksum mismatch for .*versions/rc2/LICENSE' $chk records "$r"
+r=$(rc rc2-pinned); printf '\nextra\n' >> "$r/versions/rc2/LICENSE"; expect_msg "modified RC2 also fails the pinned record" 'pinned checksum mismatch for versions/rc2/LICENSE' $chk pinned "$r"
+r=$(rc root-differs); printf '\nextra\n' >> "$r/LICENSE";             expect_msg "root LICENSE differs from rc3 copy" 'root LICENSE differs from rc3/LICENSE' $chk all "$r"
+r=$(rc changelog-sum); sed -i '0,/602cc2ecf25ad1d9/s//0000000000000000/' "$r/CHANGELOG.md"; expect_msg "change the recorded RC3 checksum" 'no recorded RC3 checksum|checksum mismatch' $chk records "$r"
+r=$(rc changelog-pinned); sed -i '0,/811b9ccb6712e09d/s//0000000000000000/' "$r/CHANGELOG.md"; expect_msg "CHANGELOG RC2 record differs from pinned record" 'no recorded RC2 checksum|CHANGELOG RC2 checksum differs' $chk pinned "$r"
+r=$(rc pin-edit); sed -i 's/^811b9ccb/0000000b/' "$r/legal/CHECKSUMS.txt"; expect_msg "edit the pinned RC2 checksum" 'pinned checksum mismatch for versions/rc2/LICENSE' $chk pinned "$r"
+r=$(rc nova-license); printf '\nContact osh@novamail.store\n' >> "$r/rc3/LICENSE"; expect_msg "Nova contact inside universal license text" 'Nova contact in rc3/LICENSE' $chk contact-scope "$r"
+r=$(rc nova-template); echo 'Commercial licensing contact: osh@novamail.store' >> "$r/templates/copyright-notice.txt"; expect_msg "Nova contact in adopter template" 'Nova contact in templates/copyright-notice.txt' $chk contact-scope "$r"
+r=$(rc mit-words); printf '\nPermission is granted, free of charge, to any person to sublicense, and/or sell copies.\n' >> "$r/rc3/LICENSE"; expect_msg "broad MIT-style grant words in NSAL text" 'broad third-party grant' $chk grants "$r/rc3/LICENSE"
+r=$(rc no-agreement); sed -i 's/Commercial Agreement/Arrangement/g; s/no right to Commercial Use is granted/nothing is stated/' "$r/rc3/LICENSE"; expect_msg "remove the commercial agreement requirement" 'no commercial agreement requirement' $chk grants "$r/rc3/LICENSE"
+r=$(rc osi); printf '\nNSAL is an OSI approved license.\n' >> "$r/README.md"; expect_msg "false OSI approval claim" 'possible OSI approval claim' $chk claims "$r"
+r=$(rc spdx); printf '\nThe SPDX identifier is NSAL-1.0-only.\n' >> "$r/FAQ.md"; expect_msg "official-looking SPDX identifier" 'SPDX' $chk claims "$r"
+r=$(rc final); printf '\nRC3 is the official final release.\n' >> "$r/README.md"; expect_msg "RC3 described as an official final release" 'RC3 described as official or final' $chk claims "$r"
+r=$(rc approved); printf '\nThe text is legally approved.\n' >> "$r/FAQ.md"; expect_msg "claim of legal approval" 'claim of legal approval or review' $chk claims "$r"
+r=$(rc nasl); sed -i '1s/.*/Nova All-purpose Software License (NASL)/' "$r/LICENSE"; expect_msg "NASL identity in the license" 'exact official name|NASL identity' $chk identity "$r"
+r=$(rc dual); printf '\nYou may choose MIT OR Apache terms.\n' >> "$r/rc3/LICENSE"; expect_msg "dual MIT or Apache option in the license" 'dual MIT or Apache option' $chk identity "$r"
+r=$(rc nostatus); sed -i '2s/RC3/1.0/' "$r/LICENSE"; expect_msg "license no longer states RC3" 'does not state Version 1.0 RC3' $chk identity "$r"
+r=$(rc stale); printf '\nThe current candidate is RC2.\n' >> "$r/README.md"; expect_msg "stale RC2 reference where RC3 required" 'stale RC2 reference' $chk stale "$r"
+r=$(rc link); printf '\n[x](nope.md)\n' >> "$r/README.md";            expect_msg "broken relative link in the repository" 'broken link nope.md' $chk links "$r"
+r=$(rc anchor); printf '\n[x](README.md#no-such-heading)\n' >> "$r/FAQ.md"; expect_msg "broken anchor" 'anchor #no-such-heading not found' $chk anchors "$r"
+r=$(rc version); printf '\nLicensed under NSAL version 1.5.\n' >> "$r/README.md"; expect_msg "contradictory version in README" 'says version 1.5 but LICENSE says' $chk version "$r"
+r=$(rc cla-warning); sed -i 's/not in force/in force/g' "$r/CLA.md"; expect_msg "remove the CLA not-in-force warning" 'does not say it is not in force' $chk cla "$r"
+r=$(rc cla-draft); sed -i 's/(draft for NSAL/(version of NSAL/; s/draft/text/g' "$r/CLA.md"; expect_msg "remove the CLA draft marking" 'not marked draft' $chk cla "$r"
+r=$(rc cla-active); printf '\nThe acceptance process is now implemented.\n' >> "$r/CONTRIBUTING.md"; expect_msg "claim the CLA process is implemented" 'claim that the CLA process is implemented' $chk cla "$r"
+r=$(rc cla-assign); printf '\nNova Inc. owns the Contribution.\n' >> "$r/CLA.md"; expect_msg "CLA implies assignment" 'implies assignment' $chk cla "$r"
+r=$(rc cla-reloc); sed -i 's/commercial agreements/other arrangements/g' "$r/CLA.md"; expect_msg "CLA relicensing grant not disclosed" 'does not disclose the commercial relicensing grant' $chk cla "$r"
+r=$(rc cla-schema); sed -i 's/"scope"/"scopes"/g' "$r/templates/cla-acceptance-record.schema.json"; expect_msg "CLA record schema loses a required field" 'schema lacks field scope' $chk cla "$r"
+r=$(rc r310); sed -i '/^| R3-10 |/d' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "remove R3-10 from the defect register" 'R3-10 appears 0 times' $chk registers "$r"
+r=$(rc r310-head); sed -i '1s/R3-10/R3-9/' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "defect heading omits R3-10" 'heading does not cover R3-10' $chk registers "$r"
+r=$(rc dd-dup); sed -i 's/^| DD-3 |/| DD-2 |/' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "duplicate defect id" 'DD-2 appears 2 times' $chk registers "$r"
+r=$(rc sum); sed -i 's/Of the 14 RC2 defects, 12 are ADDRESSED/Of the 14 RC2 defects, 11 are ADDRESSED/; s/of the 14 RC2 defects, 12 are ADDRESSED/of the 14 RC2 defects, 11 are ADDRESSED/' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "defect summary count disagrees with table" 'defect summary says 11 addressed' $chk registers "$r"
+r=$(rc d9); sed -i '/^### D9: /d' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "decision record missing" 'no decision record for D9' $chk registers "$r"
+r=$(rc d4); sed -i 's/^| D4 | Venue and jurisdiction | OPEN/| D4 | Venue and jurisdiction | DECIDED/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "a decision marked DECIDED without owner" 'expected exactly D0 and D15 DECIDED' $chk registers "$r"
+r=$(rc scen); sed -i '/^| 52 |/d' "$r/legal/SCENARIOS-RC3.md"; expect_msg "scenario count disagrees" 'scenario file says 52 but has 51 rows' $chk registers "$r"
+r=$(rc gates); sed -i 's/0 PASS, 4 PARTIAL/1 PASS, 4 PARTIAL/' "$r/legal/RELEASE-READINESS.md"; expect_msg "gate summary disagrees with the table" 'gate summary does not match table' $chk registers "$r"
+r=$(rc wf-suppress); sed -i 's/^    steps:/    continue-on-error: true\n    steps:/' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow suppresses failures" 'suppresses failures' $chk workflow "$r"
+r=$(rc wf-pin); sed -i 's/^    steps:/    steps:\n      - uses: actions\/checkout@v4/' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow action not pinned to a SHA" 'not pinned to a full commit SHA' $chk workflow "$r"
+r=$(rc wf-perm); sed -i '/^permissions:/,/^  contents: read/d' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow loses read-only permissions" 'read-only contents permission' $chk workflow "$r"
+r=$(rc wf-step); sed -i '/run-tests.sh/d' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow stops running the fixtures" 'does not run tests/run-tests.sh' $chk workflow "$r"
+r=$(rc wf-yaml); printf '  bad: [unclosed\n' >> "$r/.github/workflows/documentation-check.yml"; if python3 -c 'import yaml' 2>/dev/null; then expect_msg "workflow YAML does not parse" 'YAML does not parse' $chk workflow "$r"; else echo "SKIP: workflow YAML parse (PyYAML not installed)"; fi
+r=$(rc hist); sed -i '1d' "$r/legal/GAP-ANALYSIS.md"; expect_msg "historical label removed" 'legal/GAP-ANALYSIS.md is not labelled historical' $chk historical "$r"
+r=$(rc sec); echo extra >> "$r/SECURITY.md"; expect_msg "duplicate SECURITY files differ" 'SECURITY.md and .github/SECURITY.md differ' $chk historical "$r"
+# ---- CLA record validator
+cla="$repo/CLA.md"; sum=$(sha256sum "$cla" | cut -d' ' -f1)
+rec="$tmp/rec.json"
+cat > "$rec" <<JSON
+{"record_id":"TEST-0001","contributor_legal_name":"Test Person (fictional)","github_account":"test-person","contact_private_ref":"private-store/ref-1","repository":"example/demo","cla_version":"draft-RC3","cla_sha256":"$sum","accepted_at_utc":"2026-01-01T10:00:00Z","method":"signing-service","contribution_ref":"https://example.invalid/pull/1","capacity":"personal","scope":["project-license","maintainer-license"],"recorded_by":"test"}
+JSON
+expect "CLA record: complete record accepted" 0 $clachk "$rec"
+expect "CLA record: checksum matches CLA file and merge time later" 0 $clachk "$rec" --cla "$cla" --merge-time 2026-02-01T00:00:00Z
+mkrec() { python3 - "$rec" "$tmp/$1.json" "$2" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1])); exec(sys.argv[3]); json.dump(r, open(sys.argv[2], "w"))
+PY
+}
+mkrec missing "del r['scope']";                     expect_msg "CLA record: missing scope" 'missing field: scope' $clachk "$tmp/missing.json"
+mkrec empty "r['scope']=[]";                        expect_msg "CLA record: empty scope" 'missing field: scope' $clachk "$tmp/empty.json"
+mkrec badscope "r['scope']=['assignment']";         expect_msg "CLA record: scope outside the allowed values" 'scope must list allowed values' $clachk "$tmp/badscope.json"
+mkrec badhash "r['cla_sha256']='abc'";              expect_msg "CLA record: malformed checksum" 'cla_sha256 must be 64' $clachk "$tmp/badhash.json"
+mkrec wronghash "r['cla_sha256']='0'*64";           expect_msg "CLA record: checksum does not match the CLA file" 'does not match the supplied CLA file' $clachk "$tmp/wronghash.json" --cla "$cla"
+mkrec employer "r['capacity']='employer'";          expect_msg "CLA record: employer without authority evidence" 'principal_name is required' $clachk "$tmp/employer.json"
+mkrec late "r['accepted_at_utc']='2026-03-01T00:00:00Z'"; expect_msg "CLA record: accepted after the merge time" 'later than the merge time' $clachk "$tmp/late.json" --merge-time 2026-02-01T00:00:00Z
+mkrec badtime "r['accepted_at_utc']='yesterday'";   expect_msg "CLA record: bad time" 'accepted_at_utc' $clachk "$tmp/badtime.json"
+mkrec badmethod "r['method']='pull-request-comment'"; expect_msg "CLA record: a pull request comment is not an allowed method" 'method is not an allowed value' $clachk "$tmp/badmethod.json"
+mkrec extra "r['password']='x'";                    expect_msg "CLA record: unknown field rejected" 'unknown field: password' $clachk "$tmp/extra.json"
+mkrec reloc "r['scope']=['commercial-relicensing-as-part-of-project']"; expect_msg "CLA record: relicensing scope without the maintainer license" 'requires maintainer-license' $clachk "$tmp/reloc.json"
+echo '{}' > "$tmp/emptyobj.json";                   expect_msg "CLA record: empty object (no record implies no consent)" 'missing field: record_id' $clachk "$tmp/emptyobj.json"
 echo "passed=$pass failed=$failn"
 [ "$failn" = 0 ]
