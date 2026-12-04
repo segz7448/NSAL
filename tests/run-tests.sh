@@ -94,7 +94,7 @@ r=$(rc cla-assign); printf '\nNova Inc. owns the Contribution.\n' >> "$r/CLA.md"
 r=$(rc cla-reloc); sed -i 's/commercial agreements/other arrangements/g' "$r/CLA.md"; expect_msg "CLA relicensing grant not disclosed" 'does not disclose the commercial relicensing grant' $chk cla "$r"
 r=$(rc cla-schema); sed -i 's/"scope"/"scopes"/g' "$r/templates/cla-acceptance-record.schema.json"; expect_msg "CLA record schema loses a required field" 'schema lacks field scope' $chk cla "$r"
 r=$(rc r310); sed -i '/^| R3-10 |/d' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "remove R3-10 from the defect register" 'R3-10 appears 0 times' $chk registers "$r"
-r=$(rc r310-head); sed -i '1s/R3-10/R3-9/' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "defect heading omits R3-10" 'heading does not cover R3-10' $chk registers "$r"
+r=$(rc r310-head); sed -i '1s/R3-13/R3-9/' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "defect heading omits R3-13" 'heading does not cover R3-13' $chk registers "$r"
 r=$(rc dd-dup); sed -i 's/^| DD-3 |/| DD-2 |/' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "duplicate defect id" 'DD-2 appears 2 times' $chk registers "$r"
 r=$(rc sum); sed -i 's/Of the 14 RC2 defects, 12 are ADDRESSED/Of the 14 RC2 defects, 11 are ADDRESSED/; s/of the 14 RC2 defects, 12 are ADDRESSED/of the 14 RC2 defects, 11 are ADDRESSED/' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "defect summary count disagrees with table" 'defect summary says 11 addressed' $chk registers "$r"
 r=$(rc d9); sed -i '/^### D9: /d' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "decision record missing" 'no decision record for D9' $chk registers "$r"
@@ -133,5 +133,50 @@ mkrec badmethod "r['method']='pull-request-comment'"; expect_msg "CLA record: a 
 mkrec extra "r['password']='x'";                    expect_msg "CLA record: unknown field rejected" 'unknown field: password' $clachk "$tmp/extra.json"
 mkrec reloc "r['scope']=['commercial-relicensing-as-part-of-project']"; expect_msg "CLA record: relicensing scope without the maintainer license" 'requires maintainer-license' $clachk "$tmp/reloc.json"
 echo '{}' > "$tmp/emptyobj.json";                   expect_msg "CLA record: empty object (no record implies no consent)" 'missing field: record_id' $clachk "$tmp/emptyobj.json"
+# ---- canonical license reference (README must name the root LICENSE)
+r=$(rc canon-rc3); sed -i 's|^Controlling text for the RC3 candidate: \[LICENSE\](LICENSE)\.|Controlling text for the candidate: [rc3/LICENSE](rc3/LICENSE).|' "$r/README.md"; expect_msg "README names rc3/LICENSE as controlling" 'does not name the root LICENSE as the controlling' $chk canonical "$r"
+r=$(rc canon-doc); printf '\nThe canonical RC3 text is rc3/LICENSE.\n' >> "$r/FAQ.md"; expect_msg "another document calls rc3/LICENSE canonical" 'rc3/LICENSE is described as the controlling or canonical' $chk canonical "$r"
+r=$(rc canon-nosrc); sed -i 's/The root LICENSE is the canonical RC3 source\.//' "$r/README.md"; expect_msg "README drops the canonical statement" 'does not say the root LICENSE is the canonical' $chk canonical "$r"
+r=$(rc canon-ok); printf '\nrc3/LICENSE is a preserved byte-identical copy and is not the canonical text.\n' >> "$r/FAQ.md"; expect "copy wording about rc3/LICENSE is accepted" 0 $chk canonical "$r"
+# ---- stale commit, push and CI wording
+r=$(rc ci-stale); printf '\nStatus: local working draft. Not committed, not pushed.\n' >> "$r/legal/FINAL-AUDIT-REPORT.md"; expect_msg "stale 'not committed, not pushed' wording" 'stale publication or CI wording' $chk staleci "$r"
+r=$(rc ci-stale2); printf '\nThe strict pass below has not run in CI.\n' >> "$r/legal/RELEASE-READINESS.md"; expect_msg "stale 'has not run in CI' wording" 'stale publication or CI wording' $chk staleci "$r"
+r=$(rc ci-nosection); sed -i 's/^## Audit publication and current verification/## Publication/' "$r/legal/FINAL-AUDIT-REPORT.md"; expect_msg "audit report lacks the publication section" 'lacks the section Audit publication' $chk staleci "$r"
+r=$(rc ci-nourl); sed -i 's|actions/runs/|actions/|g' "$r/legal/FINAL-AUDIT-REPORT.md"; expect_msg "audit report records no workflow run URL" 'records no workflow run URL' $chk staleci "$r"
+# ---- audit inventory against the actual file list
+r=$(rc inv-extra); echo x > "$r/docs/new-file.md"; expect_msg "file missing from the audit inventory" 'file missing from the audit inventory: docs/new-file.md' $chk inventory "$r"
+r=$(rc inv-ghost); printf '| `docs/invented.md` | x | x | x | x | x | x | VERIFIED |\n' >> "$r/legal/FULL-REPOSITORY-AUDIT.md"; expect_msg "inventory lists a path that does not exist" 'does not exist: docs/invented.md' $chk inventory "$r"
+r=$(rc inv-dup); grep -m1 '^| `README.md` |' "$r/legal/FULL-REPOSITORY-AUDIT.md" >> "$r/legal/FULL-REPOSITORY-AUDIT.md"; expect_msg "inventory lists a path twice" 'lists a path twice: README.md' $chk inventory "$r"
+r=$(rc inv-count); sed -i 's/at the commit this inventory describes: \*\*[0-9]*\*\*/at the commit this inventory describes: **75**/' "$r/legal/FULL-REPOSITORY-AUDIT.md"; expect_msg "inventory current count is wrong" 'current file count is 75' $chk inventory "$r"
+r=$(rc inv-head); sed -i 's/^## Files created by this pass ([0-9]*)/## Files created by this pass (99)/' "$r/legal/FULL-REPOSITORY-AUDIT.md"; expect_msg "inventory heading count is wrong" 'heading says 99 created files' $chk inventory "$r"
+r=$(rc inv-removed); rm "$r/docs/security-standard.md"; expect_msg "tracked file removed but still listed" 'does not exist: docs/security-standard.md' $chk inventory "$r"
+# ---- trademark status wording and decision records
+r=$(rc d12-old); sed -i 's/(preliminary web searches recorded; official trademark register searches and professional clearance not completed)/(no trademark search performed)/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "D12 says no trademark search was performed" 'D12 row does not say preliminary searches' $chk statusclaims "$r"
+r=$(rc d12-decided); sed -i '/^| D12 |/s/| OPEN |/| DECIDED |/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "D12 marked decided" 'D12 is not OPEN' $chk statusclaims "$r"
+r=$(rc d-noevid); sed -i '/^### D5: /,/^### D6: /{/Evidence required to close it/d}' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "decision record lacks closing evidence" "D5 has no 'Evidence required to close it'" $chk statusclaims "$r"
+r=$(rc tm-nojur); sed -i 's/^## Jurisdictions and databases: searched and not searched/## Other/' "$r/legal/TRADEMARK-RESEARCH.md"; expect_msg "trademark record lacks the jurisdiction table" 'lacks the searched and not searched jurisdiction table' $chk statusclaims "$r"
+# ---- workflow fetches the exact commit
+r=$(rc wf-ref); sed -i 's/github\.sha/github.ref/' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow fetches the mutable ref" 'mutable github.ref|exact commit' $chk workflow "$r"
+r=$(rc wf-noverify); sed -i '/rev-parse HEAD/d' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow does not verify HEAD equals the SHA" 'does not verify that HEAD equals' $chk workflow "$r"
+# ---- register counts include R3-11 to R3-13
+r=$(rc r3-missing); sed -i '/^| R3-13 |/d' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "R3-13 removed from the defect register" 'R3-13 appears 0 times' $chk registers "$r"
+# ---- CLA checker: modes, output honesty, malformed and missing input, duplicates
+mkrec badrepo "r['repository']='not a repo'";       expect_msg "CLA record: invalid repository name" 'repository must look like owner/name' $clachk "$tmp/badrepo.json"
+mkrec badstamp "r['accepted_at_utc']='2026-13-45T99:00:00Z'"; expect_msg "CLA record: impossible timestamp" 'accepted_at_utc' $clachk "$tmp/badstamp.json"
+mkrec nozone "r['accepted_at_utc']='2026-01-01T10:00:00'"; expect_msg "CLA record: timestamp without Z" 'accepted_at_utc: time must be ISO 8601 UTC' $clachk "$tmp/nozone.json"
+mkrec badcap "r['capacity']='robot'";                expect_msg "CLA record: unknown capacity" 'capacity must be' $clachk "$tmp/badcap.json"
+mkrec empl2 "r['capacity']='employer'; r['principal_name']='Acme'"; expect_msg "CLA record: employer without authority evidence reference" 'authority_evidence_ref is required' $clachk "$tmp/empl2.json"
+printf '{not json' > "$tmp/malformed.json";          expect_msg "CLA record: malformed JSON" 'cannot read record' $clachk "$tmp/malformed.json"
+expect_msg "CLA record: missing record file" 'cannot read record' $clachk "$tmp/does-not-exist.json"
+printf '[1,2]' > "$tmp/list.json";                   expect_msg "CLA record: JSON that is not an object" 'record is not a JSON object' $clachk "$tmp/list.json"
+expect_msg "CLA record: enforce mode without the CLA file and merge time" 'enforce mode requires --cla' $clachk "$rec" --mode enforce
+expect_msg "CLA record: enforce mode without the merge time" 'enforce mode requires --merge-time' $clachk "$rec" --mode enforce --cla "$cla"
+expect "CLA record: enforce mode with CLA file and merge time" 0 $clachk "$rec" --mode enforce --cla "$cla" --merge-time 2026-02-01T00:00:00Z
+out=$($clachk "$rec" 2>&1); if echo "$out" | grep -q 'NOT verified: identity, consent, CLA checksum match, acceptance before merge time' && ! echo "$out" | grep -qiE 'verified identity|proves identity[^,]*accepted'; then pass=$((pass+1)); echo "PASS: CLA record: completeness-only output says what was not verified"; else failn=$((failn+1)); echo "TESTFAIL: completeness-only output does not list what was not verified"; echo "$out" | sed 's/^/    /'; fi
+out=$($clachk "$rec" --cla "$cla" --merge-time 2026-02-01T00:00:00Z 2>&1); if echo "$out" | grep -q 'checked: completeness, CLA checksum match, acceptance before merge time' && echo "$out" | grep -q 'NOT verified: identity, consent'; then pass=$((pass+1)); echo "PASS: CLA record: full run still says identity and consent are not verified"; else failn=$((failn+1)); echo "TESTFAIL: full run output wrong"; echo "$out" | sed 's/^/    /'; fi
+cp "$rec" "$tmp/dup.json";                           expect_msg "CLA record: duplicate record id" 'duplicate record_id TEST-0001' $clachk "$rec" --compare "$tmp/dup.json"
+mkrec conflict "r['record_id']='TEST-0002'; r['cla_sha256']='1'*64"; expect_msg "CLA record: conflicting records for one contribution" 'conflicting records for the same account and contribution' $clachk "$rec" --compare "$tmp/conflict.json"
+mkrec same2 "r['record_id']='TEST-0003'";            expect_msg "CLA record: second acceptance for the same contribution" 'duplicate acceptance for the same account and contribution' $clachk "$rec" --compare "$tmp/same2.json"
+mkrec other2 "r['record_id']='TEST-0004'; r['contribution_ref']='https://example.invalid/pull/2'"; expect "CLA record: different contribution is not a duplicate" 0 $clachk "$rec" --compare "$tmp/other2.json"
 echo "passed=$pass failed=$failn"
 [ "$failn" = 0 ]
