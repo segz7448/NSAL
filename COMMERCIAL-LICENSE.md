@@ -25,9 +25,13 @@ Email the contact. Do not put confidential details in a public issue. Template: 
 
 **Requesting a commercial license is not receiving one.** Example: [examples/commercial-request](examples/commercial-request/README.md).
 
+## Patent permission in a Commercial Agreement (R3-13)
+
+The patent license in [LICENSE](LICENSE) 7.1 covers only uses the license permits, and Commercial Use is not one of them without a Commercial Agreement (3.1). So 7.1 does not give patent permission for Commercial Use. A Commercial Agreement should state whether it includes patent permission and for which claims. Silence is not permission. Whether the license text itself should say this is a counsel question (R3-13, OPEN LEGAL REVIEW). This paragraph explains the text and does not change it.
+
 ## Changing the Licensor contact (R3-9)
 
-The license text has no process for a changed contact. Practice for a Licensor: update the notice in the repository and in the README, record the date in the changelog, and send the new contact to people with open requests. Until a requester sees the new contact, treat the older address as possibly stale. This is a documented practice, not part of the license (OPEN, low).
+The license text has no process for a changed contact. Practice for a Licensor: update the notice in the repository and in the README, record the date in the changelog, and send the new contact to people with open requests. Until a requester sees the new contact, treat the older address as possibly stale. What an adopter or requester must do: (1) confirm the current contact through the README of the project named in the notice, not through an old email; (2) for anything involving money or signatures, confirm through a second channel the holder has used before (see "Verify before you trust" below); (3) keep the date they last confirmed the contact. Notice under 9.2 goes to the address You provided to the Licensor, so a Licensor who changes address must tell people who gave one. This process does not contradict 1.1 or 9.2, which say who the Licensor is and how termination notice is given and are silent on changes. It is a documented practice, not part of the license (OPEN, low). The license text is not changed unless counsel finds it needs a provision.
 
 ## Not authorization
 

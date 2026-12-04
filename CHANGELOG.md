@@ -2,6 +2,19 @@
 
 All NSAL versions are Release Candidates until legal review and Nova Inc. approval are recorded. No release has been published and no tag exists.
 
+## [Unreleased] - NSAL RC3 correction pass after the strict pass (2026-12-04, not a release, not approved)
+
+Based on main at `eca7f90` (strict pass, CI run https://github.com/segz7448/NSAL/actions/runs/47372452062, success). **The operative RC3 license text was not changed.** `LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` keep their recorded checksums. The SHA and CI run of the commit that carries this entry are recorded after it lands.
+
+- README: the legal documents section now names the root `LICENSE` as the controlling RC3 text; `rc3/LICENSE` is a preserved byte-identical copy; RC2 stays historical. Validator check `canonical`.
+- legal/LEGAL-DECISIONS.md: the D12 row now says preliminary web searches are recorded and official register searches and professional clearance are not completed (status OPEN). Each of D1 to D14 has an "Evidence required to close it" line. D14 has an inventory of repository materials. No decision was made. Validator check `statusclaims`.
+- legal/TRADEMARK-RESEARCH.md: jurisdictions and databases searched and not searched, with dates; copyright and trademark ownership separated.
+- legal/FINAL-AUDIT-REPORT.md: new section "Audit publication and current verification"; stale "local until push" and "has not run in CI" wording replaced with the recorded state. legal/FULL-REPOSITORY-AUDIT.md: current file count recorded separately from the historical heading counts; rulesets, runs and branches re-read. Validator checks `staleci` and `inventory`.
+- legal/DRAFTING-DEFECTS.md: new findings R3-11 (5.4 against 9.1), R3-12 (12.1 against the notice template), R3-13 (7.1 patent grant and Commercial Agreements). Counts updated to 13 R3 findings in the validator and every document. legal/LEGAL-REVIEW.md lists the three questions for counsel.
+- COMMERCIAL-LICENSE.md: patent permission paragraph (R3-13) and adopter steps for a changed Licensor contact (R3-9). Documentation only.
+- .github/workflows/documentation-check.yml: fetches the exact `github.sha` and checks `HEAD` equals it; the validator `workflow` check enforces this.
+- tools/cla-record-check.py: output names the checks that ran and what was not verified; `--mode enforce` requires `--cla` and `--merge-time`; `--compare` reports duplicate and conflicting records. The CLA process is still a proposal and is not active.
+
 ## [Unreleased] - NSAL RC3 full audit and correction pass 2026-12-04 (local, not a release, not approved)
 
 Starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58` (main). **The operative RC3 license text was not changed.** Root `LICENSE` and `rc3/LICENSE` remain byte-identical (RC3 checksum unchanged, recorded below). `versions/rc2/LICENSE` is unchanged. No tag, no release, no repository setting changed.
