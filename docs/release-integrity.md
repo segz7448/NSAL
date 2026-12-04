@@ -24,7 +24,7 @@ Choice is open. Do not claim any of these is in place.
 ## Release procedure
 
 1. Every gate in [legal/RELEASE-READINESS.md](../legal/RELEASE-READINESS.md) passed or formally waived by the owner in writing.
-2. Freeze text. Record the commit SHA and the `sha256sum LICENSE` value.
+2. Freeze text. Record the commit SHA and the `sha256sum` value of the license file.
 3. Create the tag only on the owner's explicit instruction.
 4. Sign, if a key exists. Attach `SHA256SUMS` and verify from a fresh clone.
 5. Corrections ship as a new version. A published version is never edited.
@@ -34,7 +34,7 @@ Verification of a copy:
 ```text
 git clone https://github.com/segz7448/NSAL && cd NSAL
 git checkout nsal-1.0     # tag does not exist yet
-sha256sum LICENSE
+sha256sum LICENSE     # or the versioned file for that tag
 git tag -v nsal-1.0       # only after a signed tag exists
 ```
 
