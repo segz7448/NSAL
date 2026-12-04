@@ -12,11 +12,11 @@ Checked on 2026-12-04 through the GitHub settings pages while signed in as the o
 
 | Control | Status | Evidence and limits |
 |---|---|---|
-| Branch ruleset `protect-main` (default branch) | Enabled and verified | Ruleset list shows Active. Rules: pull request required, linear history, block force pushes, restrict deletions (4 rules). Pull request sub-options such as approval count were not individually checked. Bypass list empty. |
+| Branch ruleset `protect-main` (default branch) | Enabled and verified (re-read 2026-12-04 through the public GitHub rulesets API, no sign-in) | Enforcement active, targets the default branch. Rules: linear history, pull request required (required approving reviews 0, code owner review off, last-push approval off, review thread resolution required), no force push, no deletion. No required status checks rule. The bypass list is not visible without sign-in: **unverified in this pass**. |
 | Required approvals | Not enabled | Only one maintainer exists. Requiring an approval would block the owner. A second reviewer is open item D13. |
 | Code owner review | Not enabled | `.github/CODEOWNERS` exists and names the owner for legal files, but code owner review is not required by the ruleset. |
 | Required status checks | Not enabled | The `documentation-check` workflow exists but is not marked required. |
-| Tag ruleset `protect-release-tags` | Enabled and verified | Active on all tags. Restricts updates, deletions and force pushes. Tag creation is not restricted. No tags exist yet. |
+| Tag ruleset `protect-release-tags` | Enabled and verified (public rulesets API, 2026-12-04) | Active on all tags (`~ALL`). Rules: update, deletion, non-fast-forward. Tag creation is not restricted, so anyone with write access can create a tag. No tags exist (API: 0 tags, 0 releases). |
 | Code scanning (CodeQL) | Not enabled | Settings page shows CodeQL as "Set up" (not configured). No code scanning ruleset rule. |
 | Signed commits or tags | Not enabled | No signing key exists. No signed release has been made. |
 | Private vulnerability reporting | Enabled and verified | Settings page offers "Disable" for it after enabling. |
@@ -33,7 +33,22 @@ Checked on 2026-12-04 through the GitHub settings pages while signed in as the o
 | Backup mirror and offline archive | Not enabled | None created. Nothing may be called a backup until it exists and is verified. |
 | Release signing and checksums | Not enabled | Candidate checksum is recorded in CHANGELOG.md. No release exists. |
 
-## Maintainer rules
+Items other than the two rulesets are as recorded on 2026-12-04 from the signed-in settings pages by an earlier pass. They were not re-checked in this pass because repository settings can only be read with an owner session. The audit pass changed no repository setting. Stale remote branches `directive-v2` and `phase6-governance` still exist, unprotected and not deleted.
+
+## Review controls (proposal, owner approval needed, D13)
+
+Roles are placeholders until the owner names people: `[LEGAL MAINTAINER]`, `[SECOND REVIEWER]`, `[RELEASE APPROVER]`. No reviewer identity is invented. With one maintainer, the second reviewer cannot be enforced technically; requiring approvals would lock the owner out.
+
+| Change | Minimum review | Enforced today? |
+|---|---|---|
+| Operative LICENSE (and rc3/LICENSE) | Pull request; written statement whether legal meaning changes; second reviewer when one exists; counsel before any release; update checksums in CHANGELOG and `legal/CHECKSUMS.txt` in the same pull request | No. Only the pull-request rule applies; the owner can merge their own |
+| CLA.md | Same, plus owner confirmation that the rights granted are unchanged or the change is disclosed | No |
+| COMMERCIAL-LICENSE.md and commercial policy | Owner review and a note of what changed for requesters | No |
+| NOTICE, COPYRIGHT-AND-ATTRIBUTION, ownership files | Owner review; no claim without evidence recorded in OWNERSHIP-EVIDENCE.md | No |
+| Release configuration (tags, releases, release workflow) | `[RELEASE APPROVER]` written approval; never on a workflow's own initiative | Partly: tag ruleset blocks edits and deletes |
+| Workflows and `.github/` | Owner review; least-privilege token; no third-party action unless pinned to a full commit SHA | Partly: read-only token |
+
+Technical options when a second person exists: require one approving review, require code owner review, add `documentation-check` as a required status check. None is enabled. CODEOWNERS routes review but enforces nothing by itself.
 
 Use two-factor authentication with unique passwords, keep recovery methods current, give collaborators least privilege, review access periodically, and never store passwords, tokens, recovery codes or signing keys in this repository. If a secret is exposed, treat it as compromised, revoke it, check exposure and remove it from history.
 

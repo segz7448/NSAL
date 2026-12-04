@@ -24,7 +24,9 @@ Answers follow the RC3 candidate, which is the root [LICENSE](LICENSE) (identica
 
 **Can I fork it?** Yes, for permitted purposes, keeping notices.
 
-**Can I submit improvements?** Yes. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CLA.md](CLA.md).
+**Can I submit improvements?** Yes. A contribution is licensed under NSAL alone by default (rc3/LICENSE 6.1); the maintainer may accept or decline it. See [CONTRIBUTING.md](CONTRIBUTING.md). The [CLA](CLA.md) is a draft, not in force, and nobody has accepted it.
+
+**Does the CLA make Nova the owner of my contribution?** No. It is a license, not an assignment (CLA.md 3(e)). It would add disclosed rights, including inclusion of your contribution in commercial agreements as part of the project, and only after a valid acceptance record exists.
 
 **Who owns modifications and contributions?** The person who wrote them. A contribution is licensed, not assigned, unless a separate signed assignment exists.
 
@@ -39,6 +41,8 @@ Answers follow the RC3 candidate, which is the root [LICENSE](LICENSE) (identica
 **Does NSAL give patent permissions?** A limited one for each owner's own portion and permitted uses (Section 7). It ends only for a party you sue over a patent in that party's portion. Unrelated patent claims end nothing.
 
 **Does NSAL give trademark rights?** No.
+
+**What does "affiliated organizations" mean for the 30 day Evaluation?** The text does not define it (open finding R3-10).
 
 **Is NSAL legally reviewed?** No. Review is pending.
 

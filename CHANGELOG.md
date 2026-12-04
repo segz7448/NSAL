@@ -2,6 +2,16 @@
 
 All NSAL versions are Release Candidates until legal review and Nova Inc. approval are recorded. No release has been published and no tag exists.
 
+## [Unreleased] - NSAL RC3 full audit and correction pass 2026-12-04 (local, not a release, not approved)
+
+Starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58` (main). **The operative RC3 license text was not changed.** Root `LICENSE` and `rc3/LICENSE` remain byte-identical (RC3 checksum unchanged, recorded below). `versions/rc2/LICENSE` is unchanged. No tag, no release, no repository setting changed.
+
+- Added: legal/FULL-REPOSITORY-AUDIT.md (file inventory), legal/COMMERCIAL-BOUNDARY-ANALYSIS.md, legal/INTEROPERABILITY-AND-REDISTRIBUTION.md, legal/CONTRIBUTION-ANALYSIS.md, legal/TRADEMARK-RESEARCH.md (preliminary, not clearance), legal/CHECKSUMS.txt (pinned checksums), legal/FINAL-AUDIT-REPORT.md, docs/cla-acceptance-process.md (proposal, NOT ACTIVE), templates/cla-acceptance-record.schema.json, templates/maintainer-merge-checklist.md, tools/cla-record-check.py, examples/use-cases.md.
+- Reconciled: legal/DRAFTING-DEFECTS.md (heading now covers R3-10; statuses with evidence), legal/LEGAL-DECISIONS.md (full records for D1 to D15; no status changed), legal/RELEASE-READINESS.md (evidence, remaining action, role, dependency; no gate passed), legal/OWNERSHIP-EVIDENCE.md, legal/LICENSE-COMPATIBILITY.md (pair template, all NOT ASSESSED), legal/THIRD-PARTY-LICENSES.md.
+- Corrected: README (contribution row, qualified publisher, new sections), CONTRIBUTING (no longer says no outside contribution is ever merged), CLA.md (flags unverified grantee, acceptance process described as proposal; grant not weakened), NOTICE, FAQ, COMMERCIAL-LICENSE (process, contact change), GOVERNANCE (rulesets re-read through the public API, review controls proposal), docs/release-integrity.md, docs/contributor-rights.md ("five" things), docs/commercial-use-matrix.md (row 34b), CODEOWNERS, historical banners on legal/SCENARIOS.md and SCENARIOS-v1.md, workflow timeout.
+- Validator: new checks for identity, claims, CLA status, registers, pinned checksums, workflow safety, anchors, historical labels. tests/run-tests.sh now checks the reason for each failure (85 fixtures).
+- Not done: CLA process activation, signing key, backup mirror, ownership evidence, trademark clearance, legal review. Nothing was invented.
+
 ## [1.0-rc3 root swap] - 2026-12-04 (still not a release, not approved)
 
 Owner decision: RC3 becomes the root `LICENSE` (ADR 0003 outcome). The root `LICENSE` is now byte-identical to `rc3/LICENSE` (same SHA-256 as the RC3 candidate entry below). RC2 stays at `versions/rc2/LICENSE`, unedited, and its checksum guard moved there. `tools/nsal-check.sh` and `tests/run-tests.sh` were updated. No tag, no release.
