@@ -10,6 +10,6 @@ Nova Inc. is the owner-declared entity (D1, 2026-12-04; recorded, not independen
 | Commercial licensing across borders | Agreements should state territory, tax, export and currency. | Yes |
 | Choice of law and venue | Decided for Nova by the owner (D3 to D5, 2026-12-04): Delaware law and courts, stated in NOTICE. A choice does not make terms enforceable everywhere. The notice template gained an optional dispute resolution field (R3-12). | Yes |
 | Arbitration alternative | Not selected by the owner (D5, 2026-12-04: courts). Not drafted. | Yes |
-| Severability, entire agreement, waiver, assignment | Drafted as a proposal in 12.2 to 12.6. | Yes |
+| Severability, entire agreement, waiver, assignment | Kept as drafted in 12.2 to 12.6 (D11, owner decision; not legally reviewed). | Yes |
 | Disclaimer enforceability | May not hold in every country (10.3). | Yes |
 | Export and sanctions | Each party is responsible for its own compliance (12.8). | Yes |
