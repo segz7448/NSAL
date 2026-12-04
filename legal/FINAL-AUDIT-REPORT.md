@@ -7,7 +7,7 @@ Status: prepared as a local working draft during the audit and correction passes
 - Starting commit: `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58` (main). Historical baseline, kept as recorded.
 - Audit pass: `ec9a790`, merged to main as PR #5 (squash).
 - Strict compliance pass: `eca7f90`, merged to main as PR #6 (squash).
-- Correction pass that carries this version of the report: its SHA is not written here. A file cannot record the CI result of the commit that contains it. The SHA and CI run for that commit are recorded in CHANGELOG.md after it lands.
+- Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
 ## Audit publication and current verification
 
@@ -96,16 +96,17 @@ ok: inventory: every file listed once, none missing or invented, heading and cur
 ok: statusclaims: D12 states preliminary research only and stays OPEN; D1 to D14 each have closing evidence
 ok: license text version: 1.0
 ok: version references agree
-passed=127 failed=0
+passed=128 failed=0
 ```
 
 Also run: root and RC3 `cmp`, `sha256sum` of both and of RC2, PyYAML parse of the workflow, and a run from a clean copy of the tree.
 
 ## Files
 
-### Changed (28)
+### Changed (33)
 - `.github/CODEOWNERS`
 - `.github/workflows/documentation-check.yml`
+- `ADOPTION.md`
 - `CHANGELOG.md`
 - `CLA.md`
 - `COMMERCIAL-LICENSE.md`
@@ -114,9 +115,13 @@ Also run: root and RC3 `cmp`, `sha256sum` of both and of RC2, PyYAML parse of th
 - `FAQ.md`
 - `GOVERNANCE.md`
 - `NOTICE`
+- `PATENT-POLICY.md`
 - `README.md`
+- `docs/adoption-standard.md`
 - `docs/commercial-use-matrix.md`
 - `docs/contributor-rights.md`
+- `docs/enforcement-model.md`
+- `docs/international-considerations.md`
 - `docs/legal-architecture.md`
 - `docs/release-integrity.md`
 - `legal/AUDIT-PACKAGE.md`
@@ -147,16 +152,14 @@ Also run: root and RC3 `cmp`, `sha256sum` of both and of RC2, PyYAML parse of th
 - `templates/maintainer-merge-checklist.md`
 - `tools/cla-record-check.py`
 
-### Left unchanged (36)
+### Left unchanged (31)
 - `.github/ISSUE_TEMPLATE/bug_report.md`
 - `.github/ISSUE_TEMPLATE/documentation_issue.md`
 - `.github/ISSUE_TEMPLATE/license_question.md`
 - `.github/SECURITY.md`
-- `ADOPTION.md`
 - `CODE_OF_CONDUCT.md`
 - `COPYRIGHT-AND-ATTRIBUTION.md`
 - `LICENSE`
-- `PATENT-POLICY.md`
 - `REDISTRIBUTION-GUIDE.md`
 - `SECURITY.md`
 - `TRADEMARK-POLICY.md`
@@ -164,10 +167,7 @@ Also run: root and RC3 `cmp`, `sha256sum` of both and of RC2, PyYAML parse of th
 - `decisions/0001-keep-rc2-license-text.md`
 - `decisions/0002-mit-and-apache-drafting-foundations.md`
 - `decisions/0003-rc3-draft-location.md`
-- `docs/adoption-standard.md`
 - `docs/copyright-ownership.md`
-- `docs/enforcement-model.md`
-- `docs/international-considerations.md`
 - `docs/security-standard.md`
 - `examples/basic-project/LICENSE`
 - `examples/commercial-request/README.md`

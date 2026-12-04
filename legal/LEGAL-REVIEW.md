@@ -8,7 +8,7 @@ No lawyer has reviewed this text. Drafting here is by the project's tooling and 
 
 | Gate | Status |
 |---|---|
-| 1 Legal text completed | Drafted (RC3 candidate at rc3/LICENSE), not final |
+| 1 Legal text completed | Drafted (RC3 candidate at the root LICENSE, copy at rc3/LICENSE), not final |
 | 2 Ownership verified | Open (D2) |
 | 3 Commercial terms verified | Open |
 | 4 Contributor framework reviewed | Drafted, no acceptance mechanism (D6, D7) |

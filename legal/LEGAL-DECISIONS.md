@@ -157,7 +157,7 @@ Format for each: question; current operative wording; why it matters; alternativ
   - Documentation: root `*.md` files, `docs/`, `legal/`, `decisions/`, `examples/use-cases.md`.
   - Scripts and validation tools: `tools/nsal-check.sh`, `tools/cla-record-check.py`, `tests/run-tests.sh`, `.github/workflows/documentation-check.yml`.
   - Templates intended for copying by adopters: `templates/`.
-  - Examples: `examples/basic-project` (contains a copy of the license text), `examples/commercial-request`, `examples/commercial-request`, `examples/independent-adoption`.
+  - Examples: `examples/basic-project` (an 8 line example notice that is named LICENSE but is not the license text), `examples/commercial-request`, `examples/independent-adoption`.
   - Governance and configuration: `.github/CODEOWNERS`, `.github/SECURITY.md`, `.github/ISSUE_TEMPLATE/`.
   - Copied third party material: none identified. `legal/THIRD-PARTY-LICENSES.md` records what was checked; the license text drafting foundations are decision D15.
 - **Consequence for people copying files, today:** no file says which terms apply to documentation, scripts, templates or examples. A copier cannot tell whether NSAL (with its Commercial Use limit) applies to a copied template or script. The repository is not dual licensed and no second license is added.
