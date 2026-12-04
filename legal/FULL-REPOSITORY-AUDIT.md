@@ -4,6 +4,10 @@ Audit pass of 2026-12-04. Starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737
 
 The operative RC3 license text was not changed. The root `LICENSE` and `rc3/LICENSE` are byte-identical. `versions/rc2/LICENSE` is unchanged.
 
+## Current repository file count
+
+Files tracked in the repository at the commit this inventory describes: **76** (64 at the starting commit plus 12 created by the audit pass). The count in each heading below is historical and stays as recorded. `tools/nsal-check.sh inventory` compares this inventory with the actual file list and fails on a missing, duplicate or fictional path.
+
 ## Tracked files at the starting commit (64)
 
 | Path | Purpose | Fully inspected | Current correctness | Correction made or required | Related finding or decision | Evidence or test | Final status |
@@ -95,8 +99,8 @@ The operative RC3 license text was not changed. The root `LICENSE` and `rc3/LICE
 | Item | Result |
 |---|---|
 | Git history (5 commits on main: 794f27b, 1285a7a, e2ad93b, 69e4cf4, e9c18cb) | LICENSE history: d9d2eed, 18175a9, e9c18cb. Explains the RC2 baseline and the RC3 swap. VERIFIED |
-| GitHub rulesets (public API) | `protect-main` and `protect-release-tags` active as recorded; no required reviews or status checks. Bypass list not visible without sign-in |
-| GitHub Actions runs (public API) | 9 runs, all succeeded; run 9 on e9c18cb: https://github.com/segz7448/NSAL/actions/runs/47336051728 |
+| GitHub rulesets (public API, re-read) | `protect-main` (id 28741180) active on the default branch: linear history, pull request required, 0 required approvals, code owner review off, thread resolution required, no force push, no deletion; no required status checks rule. `protect-release-tags` (id 28741226) active on all tags: no update, no deletion, no force push. The API shows no bypass actors without sign-in; whether any bypass exists cannot be verified here |
+| GitHub Actions runs (public API) | Run on the starting commit e9c18cb: https://github.com/segz7448/NSAL/actions/runs/47336051728 (success). Run on the audit commit ec9a790: https://github.com/segz7448/NSAL/actions/runs/47367816185 (success). Run on the strict-pass commit eca7f90: https://github.com/segz7448/NSAL/actions/runs/47372452062 (success). Each run was checked for the head SHA it ran on and for step conclusions; test counts inside CI logs were not read |
 | Tags and releases | 0 tags, 0 releases |
-| Branches | `main` (protected), `directive-v2`, `phase6-governance` (stale, unprotected, left alone) |
+| Branches | `main` (protected). Unprotected and left alone: `directive-v2`, `phase6-governance`, `rc3-mit-apache`, `rc3-root-license`, and the audit working branches `nsal-rc3-audit` (junk, number-prefixed file names), `nsal-rc3-audit-v2`, `nsal-strict-pass`. Deletion needs the owner |
 | `references/` folder named in the audit brief | Does not exist in the repository. See THIRD-PARTY-LICENSES.md. OPEN OWNER DECISION |

@@ -1,7 +1,16 @@
 #!/usr/bin/env python3
-"""Validate an NSAL CLA acceptance record (JSON). Completeness only; it does not prove identity.
+"""Validate an NSAL CLA acceptance record (JSON). It never proves identity, consent or legal effect.
 
 Usage: cla-record-check.py RECORD.json [--cla CLA.md] [--merge-time 2026-01-31T12:00:00Z]
+                           [--mode completeness|enforce] [--compare OTHER.json ...]
+Three different checks exist and the output names which ones ran:
+  1. completeness   the record has every field with allowed values (always runs)
+  2. checksum match cla_sha256 equals the SHA-256 of the CLA file given with --cla
+  3. timing         accepted_at_utc is not later than --merge-time
+Default mode "completeness" runs check 1 and, if given, 2 and 3. It must never be described as proof of 2 or 3
+when --cla or --merge-time was omitted. Mode "enforce" fails unless --cla and --merge-time are both given.
+Enforce mode is a design for a future owner-approved process. The process is NOT active (see CLA.md, D6).
+--compare reports a duplicate record_id or a conflicting record for the same account and contribution.
 Exit 0 when valid, 1 when invalid, 2 on bad usage.
 """
 import hashlib, json, re, sys
@@ -74,9 +83,13 @@ def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 2
-    path, cla, mt = argv[0], None, None
+    path, cla, mt, mode, others = argv[0], None, None, "completeness", []
     i = 1
     while i < len(argv):
+        if argv[i] == "--mode" and i + 1 < len(argv) and argv[i + 1] in ("completeness", "enforce"):
+            mode = argv[i + 1]; i += 2; continue
+        if argv[i] == "--compare" and i + 1 < len(argv):
+            others.append(argv[i + 1]); i += 2; continue
         if argv[i] == "--cla" and i + 1 < len(argv):
             cla = argv[i + 1]; i += 2
         elif argv[i] == "--merge-time" and i + 1 < len(argv):
@@ -89,11 +102,33 @@ def main(argv):
         print("FAIL: cannot read record: %s" % e)
         return 1
     errs = check(rec, cla, mt)
+    if mode == "enforce":
+        if cla is None:
+            errs.append("enforce mode requires --cla (the CLA version file)")
+        if mt is None:
+            errs.append("enforce mode requires --merge-time")
+    for o in others:
+        try:
+            other = json.load(open(o))
+        except Exception as e:
+            errs.append("cannot read compared record %s: %s" % (o, e)); continue
+        if not isinstance(other, dict) or not isinstance(rec, dict):
+            continue
+        if other.get("record_id") == rec.get("record_id"):
+            errs.append("duplicate record_id %s in %s" % (rec.get("record_id"), o))
+        elif (other.get("github_account"), other.get("contribution_ref")) == (rec.get("github_account"), rec.get("contribution_ref")):
+            if any(other.get(k) != rec.get(k) for k in ("cla_sha256", "cla_version", "scope", "accepted_at_utc")):
+                errs.append("conflicting records for the same account and contribution: %s" % o)
+            else:
+                errs.append("duplicate acceptance for the same account and contribution: %s" % o)
     for e in errs:
         print("FAIL: " + e)
     if errs:
         return 1
-    print("ok: record is complete (this does not prove identity or legal effect)")
+    print("ok: record is complete (this does not prove identity, consent or legal effect)")
+    print("checked: completeness" + (", CLA checksum match" if cla else "") + (", acceptance before merge time" if mt else ""))
+    nv = [n for n, v in (("CLA checksum match", cla), ("acceptance before merge time", mt)) if not v]
+    print("NOT verified: identity, consent" + "".join(", " + n for n in nv) + " (mode: " + mode + "; no CLA process is active)")
     return 0
 
 

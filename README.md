@@ -105,7 +105,7 @@ Versions are `MAJOR.MINOR` and published as protected tags. See [VERSIONING.md](
 
 ## Legal and technical documents
 
-Controlling text for the candidate: [rc3/LICENSE](rc3/LICENSE). Everything else explains it and grants nothing.
+Controlling text for the RC3 candidate: [LICENSE](LICENSE). The file [rc3/LICENSE](rc3/LICENSE) is a preserved byte-identical compatibility copy. The historical RC2 text is preserved at [versions/rc2/LICENSE](versions/rc2/LICENSE). The root LICENSE is the canonical RC3 source. Supporting documents explain the candidate and do not independently change its legal terms.
 [Commercial use matrix](docs/commercial-use-matrix.md) | [Adoption standard](docs/adoption-standard.md) | [Contributor rights](docs/contributor-rights.md) | [Patent policy](PATENT-POLICY.md) | [Trademark policy](TRADEMARK-POLICY.md) | [Redistribution guide](REDISTRIBUTION-GUIDE.md) | [Copyright and attribution](COPYRIGHT-AND-ATTRIBUTION.md) | [Compliance guide](COMPLIANCE-GUIDE.md) | [Enforcement model](docs/enforcement-model.md) | [International notes](docs/international-considerations.md) | [Release integrity](docs/release-integrity.md) | [Security standard](docs/security-standard.md) | [Legal architecture](docs/legal-architecture.md)
 
 Analysis notes: [commercial boundary](legal/COMMERCIAL-BOUNDARY-ANALYSIS.md) | [interoperability and redistribution](legal/INTEROPERABILITY-AND-REDISTRIBUTION.md) | [contributions](legal/CONTRIBUTION-ANALYSIS.md) | [ownership evidence](legal/OWNERSHIP-EVIDENCE.md) | [trademark research](legal/TRADEMARK-RESEARCH.md) | [third-party materials](legal/THIRD-PARTY-LICENSES.md).

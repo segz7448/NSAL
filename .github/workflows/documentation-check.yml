@@ -13,11 +13,12 @@ jobs:
       - name: Fetch repository (no third-party actions)
         env:
           REPO: ${{ github.repository }}
-          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
         run: |
           git init -q .
-          git fetch -q --depth 1 "https://github.com/$REPO" "$REF"
+          git fetch -q --depth 1 "https://github.com/$REPO" "$SHA"
           git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$SHA"
       - name: Contact and version consistency
         run: |
           grep -q "osh@novamail.store" README.md

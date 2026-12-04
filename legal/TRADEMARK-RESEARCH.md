@@ -26,3 +26,23 @@ No registered mark for "Nova Source Available License" was found by the searches
 ## Claims in the repository
 
 The repository does not claim registration or clearance (LICENSE 8.3, TRADEMARK-POLICY.md). NOTICE says the names are "claimed by Nova Inc." That claim of ownership is unverified (D2, D12).
+
+## Jurisdictions and databases: searched and not searched
+
+Date of every search below: 2026-12-04. Method for all rows marked "searched": general web search and third-party aggregator pages only. No official register was queried.
+
+| Jurisdiction or database | Searched? | Date | Method | Limit |
+|---|---|---|---|---|
+| General web (names "NSAL", "Nova Source Available License", "NOVA") | Yes, preliminary | 2026-12-04 | Web search | Results are not a register and can be stale or wrong |
+| United States, aggregator pages for NSAL.COM and NOVA records | Yes, pages seen only | 2026-12-04 | markinton.com, trademarkia.com | Owners, classes and status of the NOVA records were not read |
+| United States, USPTO official search (tmsearch.uspto.gov) | **No** | n/a | n/a | Interactive application, not queried |
+| European Union (EUIPO) | **No** | n/a | n/a | |
+| WIPO Global Brand Database (Madrid) | **No** | n/a | n/a | |
+| United Kingdom (UKIPO) | **No** | n/a | n/a | |
+| Canada (CIPO) | **No** | n/a | n/a | |
+| Any other national register | **No** | n/a | n/a | |
+| Common-law use, domain names, app stores, company registries | **No** | n/a | n/a | |
+
+## Copyright ownership and trademark ownership are separate questions
+
+Copyright ownership of the NSAL text is a question about who wrote it and who holds the rights (D1, D2, [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md)). Trademark ownership of "NSAL" and "Nova" is a question about use in commerce and registrations. Evidence for one does not establish the other. This file records neither. Evidence needed for trademark ownership: dated proof of the owner's use of each name for the relevant goods or services, any registration certificates, and counsel's clearance opinion.
