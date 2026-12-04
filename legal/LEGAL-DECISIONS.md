@@ -18,5 +18,6 @@ Nothing here is decided unless marked DECIDED. Do not publish invented legal det
 | D11 | Severability, entire agreement, waiver, assignment, interpretation, electronic agreements, international enforcement | OPEN, only a minimal fallback sentence drafted | counsel |
 | D12 | Name clearance for "NSAL" and "Nova" (no trademark search was performed) | OPEN | counsel |
 | D13 | Authorized legal document maintainer and a second reviewer (only the repository owner exists as a reviewer today) | OPEN | Nova Inc. |
+| D14 | License of this repository's own files (the NOTICE claims Nova copyright but attaches no NSAL notice) versus Section 12, which lets anyone copy the license text | OPEN | Nova Inc., counsel |
 
 Flag: these items block GATE 6 and GATE 10 in [templates/release-checklist.md](../templates/release-checklist.md).
