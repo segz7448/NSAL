@@ -2,6 +2,19 @@
 
 All NSAL versions are Release Candidates until legal review and Nova Inc. approval are recorded. No release has been published and no tag exists.
 
+## [Unreleased] - NSAL RC3 owner decision pass (2026-12-04, not a release, not approved)
+
+Based on main at `29a073f` (PR #9, CI run https://github.com/segz7448/NSAL/actions/runs/47380989429, success). Owner instructions: ownership belongs to Nova Inc.; complete the license decisions; no lawyer; governing law is Delaware law plus United States federal law with exclusive Delaware courts, and no additional forum. This pass cannot record its own CI result; it is recorded after it lands.
+
+- **The operative RC3 license text changed.** 1.10: donations and sponsorship without consideration in return are not Commercial Use (D9). 1.13: "affiliated organizations" defined by control (R3-10). 6.1: a license granted under it ends only under Section 9 (R3-2). 9.1: names Section 5.4 (R3-11). 7.3 and 12.7: open-decision notes removed. templates/copyright-notice.txt: optional dispute resolution field (R3-12). RC2 is unchanged.
+- RC3 candidate LICENSE SHA-256 (amended 2026-12-04, not a release, not approved): `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f`. Root `LICENSE` and `rc3/LICENSE` are byte-identical. The earlier entry below keeps the previous hash as history.
+- legal/LEGAL-DECISIONS.md: D1 and D2 are owner declarations (not independently verified, no entity details invented); D3 to D14 decided (D3, D4: Delaware law and exclusive Delaware courts, stated in NOTICE; D5 courts; D6 process adopted, not active; D7 as drafted; D8 and D9 Alternative A; D10 narrow trigger; D11 as drafted; D12 proceed at the owner's risk, nothing claimed; D13 repository owner is legal maintainer and release approver, no second reviewer; D14 every file under NSAL). Counsel review waived by the owner.
+- legal/DRAFTING-DEFECTS.md: R3-1 to R3-13 and DD-8 closed by owner decision; DD-10 decided. Not "resolved with evidence".
+- NOTICE, README, FAQ, CLA, COMMERCIAL-LICENSE, GOVERNANCE, CODEOWNERS and the explanation and analysis documents updated to the decided readings.
+- tools/nsal-check.sh and tests/run-tests.sh: the registers check now expects all 16 decisions DECIDED and each R3 row closed; the D12 check expects DECIDED by owner instruction with the preliminary-searches wording.
+- Later owner declaration the same day: Nova Inc. is the only owner and the only party claiming the Nova and NSAL names and marks; recorded as an owner declaration in NOTICE, the decision register (D1, D2), OWNERSHIP-EVIDENCE, TRADEMARK-RESEARCH, TRADEMARK-POLICY, COPYRIGHT-AND-ATTRIBUTION and GOVERNANCE; not independently verified, no registration or clearance claimed; the dead NSAL.COM application finding (serial 75875933) stays recorded.
+- Not done, nothing claimed: legal review, independent ownership verification, trademark clearance, CLA activation, signing, release.
+
 ## [Unreleased] - NSAL RC3 correction pass after the strict pass (2026-12-04, not a release, not approved)
 
 Based on main at `eca7f90` (strict pass, CI run https://github.com/segz7448/NSAL/actions/runs/47372452062, success). **The operative RC3 license text was not changed.** `LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` keep their recorded checksums. Landed as PR #7, squash commit `02ef886b345ca9228d965ef917053e0fbe65ca77`, CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47375912555 (success).
