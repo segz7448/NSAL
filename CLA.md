@@ -2,9 +2,9 @@
 
 Applies to Contributions to repositories owned by Nova Inc. that reference this CLA, including this one. It is a **license**, not a copyright assignment. **You keep ownership of your Contribution.**
 
-**Nova Inc. is named as grantee. Its legal entity and ownership basis are unverified (D1, D2).** An unverified grantee is an open problem for counsel.
+**Nova Inc. is named as grantee, by the owner's declaration of 2026-12-04 (D1, D2); the declaration is recorded, not independently verified.** Entity type, jurisdiction of formation and address were not supplied and are not stated.
 
-**Status: not in force.** The acceptance process (below, and [docs/cla-acceptance-process.md](docs/cla-acceptance-process.md)) is a proposal, not active (D6). Until the owner approves a method and a valid acceptance record exists for a contributor, that contributor has not accepted this CLA, and no external Contribution may be treated as made under it. A Contribution without a record is a default NSAL-only Contribution (rc3/LICENSE 6.1); the maintainer may still accept it, but the extra rights below are not claimed. The text may change after legal review. Section numbers outside this file refer to [rc3/LICENSE](rc3/LICENSE).
+**Status: not in force.** The acceptance process (below, and [docs/cla-acceptance-process.md](docs/cla-acceptance-process.md)) is adopted as the mechanism by owner decision (D6, 2026-12-04), and it stays not active until a first valid record exists. Until the owner approves a method and a valid acceptance record exists for a contributor, that contributor has not accepted this CLA, and no external Contribution may be treated as made under it. A Contribution without a record is a default NSAL-only Contribution (rc3/LICENSE 6.1); the maintainer may still accept it, but the extra rights below are not claimed. The text may change after legal review. Section numbers outside this file refer to [rc3/LICENSE](rc3/LICENSE).
 
 ## Options for a project (they are not interchangeable)
 
@@ -24,7 +24,7 @@ You wrote the Contribution or have the right to submit it. You identify third-pa
 
 (a) **Project license:** you license the Contribution to everyone under the project's license (NSAL for this repository), as rc3/LICENSE 6.1 provides.
 (b) **Maintainer license:** you grant Nova Inc. a perpetual, worldwide, non-exclusive, royalty-free license to use, modify and distribute the Contribution as part of the project.
-(c) **Commercial relicensing (disclosed):** (b) includes the right for Nova Inc. to include the Contribution as part of the project in commercial agreements with others, including sublicensing the Contribution as part of the project. It does not include the right to license your Contribution on its own, apart from the project, or to assign it. If you do not agree, do not contribute under this CLA. [Open decision D7, pending legal review.]
+(c) **Commercial relicensing (disclosed):** (b) includes the right for Nova Inc. to include the Contribution as part of the project in commercial agreements with others, including sublicensing the Contribution as part of the project. It does not include the right to license your Contribution on its own, apart from the project, or to assign it. If you do not agree, do not contribute under this CLA. [Decided by the owner, D7, 2026-12-04: kept as drafted, counsel review waived.]
 (d) **Patents:** you grant patent licenses as rc3/LICENSE 7.1 provides, and, to Nova Inc., the same for the maintainer license. The retaliation rule in 7.2 applies.
 (e) **No assignment:** no ownership transfers. An assignment needs a separate signed document.
 
@@ -43,8 +43,8 @@ An acceptance must be provable later. Required record, kept outside the public r
 - the pull request or commit it relates to;
 - employer or client authority, where applicable.
 
-Suitable methods (owner chooses, D6): an electronic signing process, or signed commits plus a recorded sign-off line that names the CLA version and checksum. A pull request comment alone is not treated as proof. See [templates/cla-acceptance-record.md](templates/cla-acceptance-record.md), [templates/cla-acceptance-record.schema.json](templates/cla-acceptance-record.schema.json) and [docs/cla-acceptance-process.md](docs/cla-acceptance-process.md). A missing record never implies consent.
+Suitable methods (D6, owner decision 2026-12-04: this process is the adopted mechanism; the method for a record is chosen when that record is made): an electronic signing process, or signed commits plus a recorded sign-off line that names the CLA version and checksum. A pull request comment alone is not treated as proof. See [templates/cla-acceptance-record.md](templates/cla-acceptance-record.md), [templates/cla-acceptance-record.schema.json](templates/cla-acceptance-record.schema.json) and [docs/cla-acceptance-process.md](docs/cla-acceptance-process.md). A missing record never implies consent.
 
 ## 6. Survival and withdrawal
 
-Licenses already granted for Contributions that the project has used survive. You may stop contributing at any time. Whether a past grant can be withdrawn depends on the law that applies (defect R3-2, counsel).
+Licenses already granted for Contributions that the project has used survive. You may stop contributing at any time. Whether a past grant can be withdrawn under local law stays open by country (finding R3-2, closed by owner decision 2026-12-04: a license granted under rc3/LICENSE 6.1 ends only under Section 9).
