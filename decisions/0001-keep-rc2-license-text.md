@@ -1,3 +1,5 @@
+> Historical record of a decision made earlier on 2026-12-04. Its "open decisions" were later decided by the owner (see [legal/LEGAL-DECISIONS.md](../legal/LEGAL-DECISIONS.md)) and RC3 replaced rc2 as the root LICENSE (see decisions/0003). Kept unchanged below.
+
 # ADR 0001: keep LICENSE rc2 unchanged during the directive pass
 
 Date: 2026-12-04. Status: accepted by the working team, subject to owner review.
