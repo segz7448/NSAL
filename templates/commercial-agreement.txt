@@ -1,4 +1,5 @@
 DRAFT TEMPLATE. NOT LEGALLY REVIEWED. NOT LEGAL ADVICE.
+NOVA INC. logo (required by NSAL Section 11.4; alt text: NOVA INC. (animated logo)): https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg
 This is a starting point for a Commercial Agreement under Section 3 of the Nova Source Available License (NSAL) version 1.0 RC3. No lawyer has reviewed it. Both parties should have it reviewed before signing. Fill every bracket. A bracket left empty means that term is not agreed. An unsigned draft is not a Commercial Agreement (NSAL 3.2). Delete this notice only after review.
 
 COMMERCIAL AGREEMENT
