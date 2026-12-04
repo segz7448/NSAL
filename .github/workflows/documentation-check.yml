@@ -22,8 +22,9 @@ jobs:
           grep -q "osh@novamail.store" README.md
           grep -q "osh@novamail.store" COMMERCIAL-LICENSE.md
           grep -q "Release Candidate" LICENSE
+          grep -q "RC3" LICENSE
           grep -q "RC3" rc3/LICENSE
-      - name: Repository checks (required files, links, duplicates, stale RC2, Nova contact scope, grant words, recorded RC2 and RC3 checksums)
+      - name: Repository checks (required files, links, duplicates, stale RC2, Nova contact scope, grant words, recorded RC3 and RC2 checksums, root equals rc3 copy)
         run: bash tools/nsal-check.sh all .
       - name: Validator fixtures (passing and failing cases)
         run: bash tests/run-tests.sh .
