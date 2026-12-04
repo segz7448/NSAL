@@ -138,6 +138,7 @@ r=$(rc canon-rc3); sed -i 's|^Controlling text for the RC3 candidate: \[LICENSE\
 r=$(rc canon-doc); printf '\nThe canonical RC3 text is rc3/LICENSE.\n' >> "$r/FAQ.md"; expect_msg "another document calls rc3/LICENSE canonical" 'rc3/LICENSE is described as the controlling or canonical' $chk canonical "$r"
 r=$(rc canon-nosrc); sed -i 's/The root LICENSE is the canonical RC3 source\.//' "$r/README.md"; expect_msg "README drops the canonical statement" 'does not say the root LICENSE is the canonical' $chk canonical "$r"
 r=$(rc canon-ok); printf '\nrc3/LICENSE is a preserved byte-identical copy and is not the canonical text.\n' >> "$r/FAQ.md"; expect "copy wording about rc3/LICENSE is accepted" 0 $chk canonical "$r"
+r=$(rc canon-adopt); sed -i 's|Take the text from the root `LICENSE` of this repository, the canonical RC3 source|Take the text from `rc3/LICENSE`|' "$r/ADOPTION.md"; expect_msg "ADOPTION points adopters at rc3/LICENSE" 'ADOPTION.md tells adopters to take the text from rc3/LICENSE' $chk canonical "$r"
 # ---- stale commit, push and CI wording
 r=$(rc ci-stale); printf '\nStatus: local working draft. Not committed, not pushed.\n' >> "$r/legal/FINAL-AUDIT-REPORT.md"; expect_msg "stale 'not committed, not pushed' wording" 'stale publication or CI wording' $chk staleci "$r"
 r=$(rc ci-stale2); printf '\nThe strict pass below has not run in CI.\n' >> "$r/legal/RELEASE-READINESS.md"; expect_msg "stale 'has not run in CI' wording" 'stale publication or CI wording' $chk staleci "$r"
