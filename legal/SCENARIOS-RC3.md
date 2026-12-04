@@ -60,10 +60,10 @@ Facts are stated in each row. Assumption for every row: the software carries an 
 | 50 | Adversarial: Charity with a paid service arm uses the software in the service arm | 1.10(a),(c), 1.11 | No | L | none | none | Yes (activity decides, not status) | Yes |
 | 51 | Adversarial: Government agency runs it in production for its own mission | 1.11 | Yes if not Commercial Use under the same test (R3-8 owner decision 2026-12-04) | none | none | none | Yes | No |
 | 52 | Adversarial: Licensor changes notice commercial contact later; user relied on old address | 1.1, 3.2, 9.2 | Notice effect: new contact for new requests; notices already sent stay valid | L | none | none | No (R3-9) | No |
-| 53 | Adopter omits the logo from the README License section | 11.4, 11.6, 9.1 to 9.3 | Condition not met. Material breach; the steward may give notice, and restoring the logo within 30 days cures it | L | none | none | Yes | No |
-| 54 | Adopter shows the logo but shrinks it below 168 by 36, hides it in a collapsed section, stops its animation or swaps it | 11.4, 11.6 | Not compliant: the logo may not be altered, hidden or replaced | L | none | none | Yes | No |
-| 55 | End user runs an adopter's software and never copies the NSAL text or applies NSAL to software | 11.4, 11.6 | Not bound by the logo condition on this reading ("every user" read as every adopter); owner to confirm | L | none | none | Partly (D16) | No |
-| 56 | Adopter ships a library with no README, only a registry page and a docs site | 11.4 | Shows the logo in the main documentation page that carries the NSAL notice | L | none | none | Yes | No |
+| 53 | A person copies the NSAL text or applies NSAL to their software and omits the logo from the README License section | 11.4(a), 11.6, 9.1 to 9.3 | Condition not met. Material breach; notice, and restoring the logo within 30 days cures it | L | none | none | Yes | No |
+| 54 | A Logo Party shows the logo but shrinks it below 168 by 36, hides it in a collapsed section, stops its animation, swaps it or deletes NSAL-CREDITS.md | 11.4(a), (b), 11.6 | Not compliant: the logo and the credits file may not be removed, altered, hidden or replaced | L | none | none | Yes | No |
+| 55 | A person only runs software they received and presents it to nobody | 11.4(b), 12.7 | Nothing to show. May not remove or hide the logo where the software already shows it. Whether that duty binds a mere end user is unreviewed | L | none | none | Partly (D16) | No |
+| 56 | A company hosts the software as a service, ships it in an app or adds it to a bundle, package or container image | 11.4(a) to (c) | Shows the logo on its website and about or credits screen, and carries the logo and NSAL-CREDITS.md into the bundle | L | none | none | Yes | No |
 
 ## Result (internal judgment, not independent legal review)
 

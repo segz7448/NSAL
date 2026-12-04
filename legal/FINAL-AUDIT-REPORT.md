@@ -22,8 +22,8 @@ Read from the GitHub API and the repository on 2026-12-04, after PR #13 (the bra
 |---|---|
 | Main head verified | `76ced11970668dd78f3c86146a5d35cda97b9e9b` ("Add animated NOVA INC. logo as visual identity (#13)"), squash merge of PR #13 (https://github.com/segz7448/NSAL/pull/13) |
 | CI on main | https://github.com/segz7448/NSAL/actions/runs/47416183362 (push, `76ced11`), conclusion **success** |
-| Tests | **238 of 238** validator fixtures passed (`tests/run-tests.sh`), run locally on the RC4 tree on top of `76ced11` |
-| License checksum | SHA-256 `55a331e1083d7d8fa2e0989b868267d1c413f25211cdbf16058de4b1182ca40e` for root `LICENSE` and `rc4/LICENSE` (RC4, byte-identical). `rc3/LICENSE` is `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` and unchanged. `versions/rc2/LICENSE` is `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` and unchanged |
+| Tests | **250 of 250** validator fixtures passed (`tests/run-tests.sh`), run locally on the RC4 tree on top of `76ced11` |
+| License checksum | SHA-256 `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` for root `LICENSE` and `rc4/LICENSE` (RC4, byte-identical). `rc3/LICENSE` is `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` and unchanged. `versions/rc2/LICENSE` is `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` and unchanged |
 | Repository state | 82 files with the RC4 pass; no tag, no release |
 | Ruleset `protect-main` | Required status check `check` (GitHub Actions) enabled 2026-12-04 and read back through the rules API |
 | This commit | The RC4 required-logo pass (LICENSE changed to RC4, D16) is recorded in CHANGELOG.md once merged and CI has run. This report cannot record the CI result of the commit that carries it |
