@@ -1,6 +1,6 @@
 # Preliminary trademark research record (not clearance)
 
-Prepared 2026-12-04 by the audit pass. **This is not a trademark clearance, search report or legal opinion.** It records what was searched, what came back and what could not be checked. Decision D12 stays open and needs counsel.
+Prepared 2026-12-04 by the audit pass. **This is not a trademark clearance, search report or legal opinion.** It records what was searched, what came back and what could not be checked. Decision D12 was decided by the owner on 2026-12-04: proceed without professional clearance at the owner's risk. Nothing is claimed.
 
 ## Searches run (web search, 2026-12-04)
 
@@ -25,7 +25,7 @@ No registered mark for "Nova Source Available License" was found by the searches
 
 ## Claims in the repository
 
-The repository does not claim registration or clearance (LICENSE 8.3, TRADEMARK-POLICY.md). NOTICE says the names are "claimed by Nova Inc." That claim of ownership is unverified (D2, D12).
+The repository does not claim registration or clearance (LICENSE 8.3, TRADEMARK-POLICY.md). NOTICE says the names are "claimed by Nova Inc." That claim of ownership is the owner's declaration of 2026-12-04, not independently verified (D2, D12). The owner further declared the same day that Nova Inc. is the only owner and the only party claiming the Nova and NSAL names and marks; that declaration is recorded as the owner's word, not independently verified, and it is not a claim of registration or clearance. The dead NSAL.COM application recorded above (serial 75875933, owner shown as North Shore Animal League, Inc.) remains a recorded fact from the preliminary searches.
 
 ## Jurisdictions and databases: searched and not searched
 
