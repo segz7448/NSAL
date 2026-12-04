@@ -17,7 +17,8 @@ Canonical text, version, publication date, commit SHA, tag, SHA-256 checksum, ch
 
 
 ```text
-sha256sum rc3/LICENSE   # candidate
+sha256sum LICENSE   # candidate (root)
+sha256sum rc3/LICENSE   # candidate (identical preserved copy)
 sha256sum versions/rc2/LICENSE   # historical baseline
 ```
 
@@ -29,4 +30,4 @@ No official SPDX identifier exists for NSAL. Use `LicenseRef-NSAL-1.0` only as a
 
 ## Current status
 
-No release exists. NSAL 1.0 RC3 (`rc3/LICENSE`) is the current candidate; RC2 (root `LICENSE`, also `versions/rc2/LICENSE`) is the historical baseline and is never edited. No tag has been created. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md) for release gates.
+No release exists. NSAL 1.0 RC3 (root `LICENSE`, identical copy at `rc3/LICENSE`) is the current candidate; RC2 (`versions/rc2/LICENSE`) is the historical baseline and is never edited. No tag has been created. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md) for release gates.

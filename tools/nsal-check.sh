@@ -11,7 +11,7 @@
 #   nsal-check.sh stale <repo-dir>          RC2 referenced as current where RC3 is required
 #   nsal-check.sh contact-scope <repo-dir>  Nova contact appears only where Nova is the holder
 #   nsal-check.sh grants <license-file>     no unintended MIT/Apache/GPL style commercial grant words
-#   nsal-check.sh records <repo-dir>        recorded RC2 and RC3 checksums match the files
+#   nsal-check.sh records <repo-dir>        recorded RC3 (root LICENSE, rc3/LICENSE) and RC2 (versions/rc2/LICENSE) checksums match
 #   nsal-check.sh all <repo-dir>            every repository check above
 # Exit status is 0 when every check passed, 1 when any failed, 2 on bad usage.
 set -u
@@ -174,9 +174,9 @@ cmd_records() {
   d=${1:?dir}
   r2=$(grep -E '\(rc2, not a release' "$d/CHANGELOG.md" | grep -oE '[0-9a-f]{64}' | head -1)
   r3=$(grep -E 'RC3 candidate LICENSE SHA-256' "$d/CHANGELOG.md" | grep -oE '[0-9a-f]{64}' | head -1)
-  [ -n "$r2" ] && cmd_checksum "$d/LICENSE" "$r2" || err "no recorded RC2 checksum in CHANGELOG.md"
-  [ -n "$r2" ] && cmd_checksum "$d/versions/rc2/LICENSE" "$r2"
-  [ -n "$r3" ] && cmd_checksum "$d/rc3/LICENSE" "$r3" || err "no recorded RC3 checksum in CHANGELOG.md"
+  [ -n "$r2" ] && cmd_checksum "$d/versions/rc2/LICENSE" "$r2" || err "no recorded RC2 checksum in CHANGELOG.md"
+  [ -n "$r3" ] && cmd_checksum "$d/LICENSE" "$r3" || err "no recorded RC3 checksum in CHANGELOG.md"
+  [ -n "$r3" ] && cmd_checksum "$d/rc3/LICENSE" "$r3"
 }
 
 cmd_all() {
@@ -185,6 +185,8 @@ cmd_all() {
   cmd_grants "$d/rc3/LICENSE"; cmd_records "$d"
   cmd_version "$d"
   head -3 "$d/rc3/LICENSE" | grep -q 'RC3' || err "rc3/LICENSE does not say RC3"
+  head -3 "$d/LICENSE" | grep -q 'RC3' || err "root LICENSE does not say RC3"
+  cmp -s "$d/LICENSE" "$d/rc3/LICENSE" || err "root LICENSE differs from rc3/LICENSE"
 }
 
 case "${1:-}" in

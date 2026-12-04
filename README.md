@@ -4,7 +4,7 @@
 
 Nova Source Available License. A reusable software licensing framework for community development, copyright protection and controlled commercial authorization.
 
-> **Which file is which.** The candidate text is [rc3/LICENSE](rc3/LICENSE) (RC3). The root [LICENSE](LICENSE) is the RC2 baseline, kept unchanged as history (also at [versions/rc2/LICENSE](versions/rc2/LICENSE)); see [decisions/0003](decisions/0003-rc3-draft-location.md) and [legal/RC2-TO-RC3.md](legal/RC2-TO-RC3.md). No release or tag exists.
+> **Which file is which.** The root [LICENSE](LICENSE) is the RC3 candidate text. [rc3/LICENSE](rc3/LICENSE) is a preserved byte-identical copy of it. The RC2 baseline is kept unchanged as history at [versions/rc2/LICENSE](versions/rc2/LICENSE); see [decisions/0003](decisions/0003-rc3-draft-location.md) and [legal/RC2-TO-RC3.md](legal/RC2-TO-RC3.md). No release or tag exists.
 
 > NSAL is a **source-available** license. It is **not** an OSI-approved open source license, has **no official SPDX identifier**, and has **not been legally reviewed**. Do not rely on it as a validated legal instrument yet. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md).
 

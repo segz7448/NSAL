@@ -1,10 +1,10 @@
 # Legal architecture
 
-**The license text is the only controlling text.** For RC3 that text is `rc3/LICENSE`. The root `LICENSE` is the RC2 baseline and is kept unchanged (ADR 0003). Every other file explains, guides or records. If an explanatory file conflicts with LICENSE, LICENSE controls and the other file has a defect.
+**The license text is the only controlling text.** For RC3 that text is the root `LICENSE`, with an identical preserved copy at `rc3/LICENSE`. The RC2 baseline is historical, kept unchanged at `versions/rc2/LICENSE` (ADR 0003). Every other file explains, guides or records. If an explanatory file conflicts with LICENSE, LICENSE controls and the other file has a defect.
 
 | Layer | Files | Role |
 |---|---|---|
-| Controlling | rc3/LICENSE (candidate); LICENSE and versions/rc2/LICENSE (RC2 baseline) | The grant, limits and terms. |
+| Controlling | LICENSE and rc3/LICENSE (RC3 candidate, identical); versions/rc2/LICENSE (RC2 baseline) | The grant, limits and terms. |
 | Agreements that need a separate act | CLA.md, written commercial agreements | Contributor rights; commercial rights. Not part of LICENSE. |
 | Explanation | README, FAQ, ADOPTION, docs/*, PATENT-POLICY, TRADEMARK-POLICY, REDISTRIBUTION-GUIDE, COPYRIGHT-AND-ATTRIBUTION, COMPLIANCE-GUIDE, COMMERCIAL-LICENSE | Plain-language help. Grant nothing. |
 | Governance and record | GOVERNANCE, VERSIONING, CHANGELOG, decisions/, legal/* | Process, history, open questions. |

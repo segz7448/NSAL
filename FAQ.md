@@ -1,6 +1,6 @@
 # FAQ
 
-Answers follow the RC3 candidate [rc3/LICENSE](rc3/LICENSE). The license text controls. The root `LICENSE` is the RC2 baseline.
+Answers follow the RC3 candidate, which is the root [LICENSE](LICENSE) (identical copy at [rc3/LICENSE](rc3/LICENSE)). The license text controls. The RC2 baseline is historical, at `versions/rc2/LICENSE`.
 
 **What is NSAL?** A source-available license any developer can adopt. It allows noncommercial use and reserves commercial use for the copyright holder.
 
