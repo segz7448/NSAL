@@ -1,21 +1,38 @@
 # Release readiness assessment (gates A to L)
 
-Reassessed 2026-12-04 by the audit pass against the RC3 candidate (starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58`). A failed gate stays failed. **NSAL 1.0 is not ready for release.** No tag or release exists and none may be created without the owner's explicit authorization. No gate is marked passed, because every gate needs evidence that does not exist yet (counsel review, owner decisions, ownership evidence, signing).
+Reassessed 2026-12-04 by the audit pass against the RC3 candidate (starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58`). A failed gate stays failed. **NSAL 1.0 is not ready for release.** No tag or release exists and none may be created without the owner's explicit authorization. No gate is marked passed, because every gate still needs evidence that does not exist (independent legal review, ownership evidence, trademark clearance, signing, a tested website and publication step). The owner decisions D0 to D15 are all recorded as decided or declared on 2026-12-04, DD-8 and DD-10 are decided by the owner, and R3-1 to R3-13 are closed by owner decision with counsel review waived. Those are owner decisions, not legal findings, and they do not open any gate by themselves.
 
 | Gate | Requirement | Result | Evidence | Remaining action | Responsible role | Blocking dependency | Verified |
 |---|---|---|---|---|---|---|---|
-| A | Legal architecture coherent and documented | FAIL | RC3 text and docs/legal-architecture.md exist; registers reconciled and checked by script (14 DD, 13 R3). 2 RC2 defects open (DD-8, DD-10), 13 R3 findings open, none confirmed by counsel | Close defects with owner or counsel evidence | Counsel, owner | Gate L; decisions D1 to D14 | 2026-12-04 internal |
+| A | Legal architecture coherent and documented | FAIL | RC3 text and docs/legal-architecture.md exist; registers reconciled and checked by script (14 DD, 13 R3). DD-8 and DD-10 are decided by the owner; 12 RC2 defects are addressed in draft; all 13 R3 findings are closed by owner decision (counsel review waived). None is confirmed by counsel | Independent legal review of the decided text; no owner decision is outstanding | Counsel | Gate L | 2026-12-04 internal |
 | B | Commercial and noncommercial boundaries precise | PARTIAL | Matrix (36 rows incl. 34b); boundary analysis written. Rows 11, 29, 32, 33, 34b decided by the owner 2026-12-04 (R3-4, R3-6, R3-8, R3-10, D8, D9); counsel has not reviewed the wording | Counsel review of the decided wording (waived by the owner, not done) | Counsel | none from the owner | 2026-12-04 internal |
-| C | Copyright ownership for adopters and contributors | PARTIAL | Section 5 split by owner (docs/copyright-ownership.md); OWNERSHIP-EVIDENCE register built; R3-5 closed by owner decision; Nova's own title is the owner's declaration, not independently verified (D2) | Supply ownership evidence if independent verification is wanted | Owner, counsel | D1, D2 evidence | 2026-12-04 internal |
-| D | Redistribution rights and restrictions consistent | FAIL | DD-5 addressed in draft (2.2, 4); analysis in INTEROPERABILITY-AND-REDISTRIBUTION.md; compatibility pairs all NOT ASSESSED (R3-3); R3-7 open | Counsel pair analysis and R3-7 advice | Counsel | Gate L | 2026-12-04 internal |
-| E | Contributor protection transparent and auditable | FAIL | CLA draft, not in force. Acceptance process, schema, validator and checklist are drafted and tested but not active. No method or storage chosen. R3-2 open | Owner approves a method and private storage; counsel reviews CLA | Owner, counsel | D6, D7, D1 | 2026-12-04 internal |
-| F | Patent and trademark boundaries defined and reviewed | FAIL | Defined in writing, not reviewed. Marks not cleared. Preliminary web search only (TRADEMARK-RESEARCH.md) | Counsel review of D10; formal trademark clearance | Counsel | D10, D12 | 2026-12-04 internal |
+| C | Copyright ownership for adopters and contributors | PARTIAL | Section 5 split by owner (docs/copyright-ownership.md); OWNERSHIP-EVIDENCE register built; R3-5 closed by owner decision; Nova Inc. is the owner-declared owner and only name claimant (D1, D2), not independently verified; no address, registration number or ownership evidence is established | Supply ownership evidence if independent verification is wanted | Owner, counsel | Ownership evidence (OWNERSHIP-EVIDENCE.md) | 2026-12-04 internal |
+| D | Redistribution rights and restrictions consistent | FAIL | DD-5 addressed in draft (2.2, 4); analysis in INTEROPERABILITY-AND-REDISTRIBUTION.md; compatibility pairs all NOT ASSESSED by owner decision (R3-3 closed); R3-7 closed by owner decision (2.2 stands) | Independent legal review of the redistribution text and any compatibility claim an adopter wants | Counsel | Gate L | 2026-12-04 internal |
+| E | Contributor protection transparent and auditable | FAIL | CLA draft, not in force. Acceptance process, schema, validator and checklist are drafted and tested but not active. D6 and D7 decided by the owner (process adopted, private storage, grant kept as drafted); the process is not active and no acceptance record exists. R3-2 closed by owner decision (6.1 amended) | Run the process for the first contribution; counsel review of the CLA (waived, not done) | Owner, counsel | First valid record; legal review | 2026-12-04 internal |
+| F | Patent and trademark boundaries defined and reviewed | FAIL | Defined in writing, not reviewed. Marks not cleared. Preliminary web search only (TRADEMARK-RESEARCH.md) | Formal trademark clearance and counsel review of D10 (D10 and D12 decided by the owner; review and clearance not done) | Counsel | Trademark clearance; legal review | 2026-12-04 internal |
 | G | Termination and liability consistent and reviewed | FAIL | Drafted; not reviewed (DD-12 addressed in draft) | Counsel review | Counsel | Gate L | 2026-12-04 internal |
-| H | Repository security controls implemented and verified | PARTIAL | Rulesets protect-main and protect-release-tags verified through the public rulesets API; no required reviews, status checks or code owner review; no signing; no backup; bypass list unverified | Owner decisions on reviewers, required checks, signing key, backup mirror | Owner | D13 | 2026-12-04 rulesets via public API; other items from earlier signed-in check |
+| H | Repository security controls implemented and verified | PARTIAL | Rulesets protect-main and protect-release-tags verified through the public rulesets API; no required reviews, status checks or code owner review; no signing; no backup; bypass list unverified | Owner chooses to enforce reviewers and required checks, supplies a signing key and a backup mirror (D13 names the owner as maintainer; no second reviewer) | Owner | Repository settings; signing key | 2026-12-04 rulesets via public API; other items from earlier signed-in check |
 | I | Release can be independently authenticated | FAIL | No tag, no signature, no release. Checksums pinned in legal/CHECKSUMS.txt and CHANGELOG for integrity only | Choose signing method, create key, sign, test verification | Owner, release approver | Owner key supply | 2026-12-04 internal |
-| J | Independent developers can adopt without Nova taking ownership | PARTIAL | Universal text names no Licensor; fixtures test adoption without Nova's contact; D14 (repository's own file license) open | Owner decides D14; outside reader test | Owner, counsel | D14 | 2026-12-04 internal |
+| J | Independent developers can adopt without Nova taking ownership | PARTIAL | Universal text names no Licensor; fixtures test adoption without Nova's contact; D14 decided by the owner (every repository file is covered by NSAL 1.0 RC3) | Outside reader test | Owner | none from the owner | 2026-12-04 internal |
 | K | Documentation understandable and consistent | PARTIAL | Cross-checked by tools/nsal-check.sh and tests/run-tests.sh (links, anchors, versions, registers, claims); not read by an outside reader | Outside reader review | Owner | none technical | 2026-12-04 internal |
 | L | Qualified external legal review obtained | FAIL | Not obtained | Commission independent review | Owner | Budget and counsel selection | 2026-12-04 internal |
+
+## Current position by gate
+
+| Gate | Current position |
+|---|---|
+| A: Legal architecture | Owner decisions recorded; legal review not performed |
+| B: Commercial boundary | Owner policy decisions recorded; not independently legally reviewed |
+| C: Ownership | Owner declaration exists; independent evidence absent |
+| D: Redistribution | R3-7 decided; compatibility pairs remain NOT ASSESSED |
+| E: Contributors | D6 and D7 decided; CLA process still inactive |
+| F: Patent and trademark | Owner decisions recorded; trademark clearance not performed |
+| G: Termination and liability | Drafted; not legally reviewed |
+| H: Security | Rulesets exist, but required CI checks, approvals and signing are incomplete |
+| I: Authentication | No signing key or signed release |
+| J: Adoption and repository licensing | D14 decided; independent reader verification remains outstanding |
+| K: Documentation | Checked by script; no outside reader review |
+| L: Legal review | Waived by owner, not performed |
 
 ## Review levels (separate; a lower level never stands in for a higher one)
 
@@ -24,7 +41,7 @@ Reassessed 2026-12-04 by the audit pass against the RC3 candidate (starting comm
 | 1. Internal drafting review | Done in this pass and earlier passes (AI-assisted, not legal advice) |
 | 2. Technical repository review | Done by script and public API reads. A passing script is not legal review |
 | 3. Operational process implementation | CLA process drafted, not active; release signing and backup not implemented |
-| 4. Owner decisions | D0 to D15 decided or declared by the owner on 2026-12-04 (D1 and D2 are declarations, not independently verified) |
+| 4. Owner decisions | Done: D0 to D15 decided or declared by the owner on 2026-12-04 (D1 and D2 are declarations, not independently verified); DD-8 and DD-10 decided; R3-1 to R3-13 closed by owner decision |
 | 5. Ownership evidence | Not supplied |
 | 6. Trademark clearance | Not done; preliminary search only |
 | 7. Independent legal review | Not done |
@@ -35,3 +52,16 @@ Reassessed 2026-12-04 by the audit pass against the RC3 candidate (starting comm
 A checksum does not establish authenticity. A written CLA is not an operational acceptance process. A complete legal document does not establish ownership. A successful workflow does not authorize a release.
 
 Gate summary for RC3: 0 PASS, 5 PARTIAL (B, C, H, J, K), 7 FAIL (A, D, E, F, G, I, L). NSAL 1.0 is not ready for release. No tag or release exists.
+
+## Why release is still blocked
+
+Owner decisions are no longer the blocker. The blockers are:
+
+1. Ownership evidence is not supplied. Nova Inc. is owner-declared and not independently verified; no address, registration number or ownership evidence exists.
+2. Trademark clearance is not done (preliminary search only).
+3. No independent legal review exists. Counsel review was waived by the owner, which does not make it done.
+4. No signing key, signature or authenticated release exists.
+5. The CLA process is adopted but not active, and no record exists.
+6. Repository controls are not enforced (no required reviews or status checks, no second reviewer, no backup mirror).
+7. No outside reader review, and the website and publication step are not done.
+8. Owner approval of publication (release checklist gate 10) is not given.
