@@ -6,6 +6,7 @@ Section numbers refer to [rc3/LICENSE](../rc3/LICENSE) Section 9 and related sec
 |---|---|
 | Commercial use without agreement | No right to it was ever granted (2.3, 9.1). The Licensor can ask the user to stop and may use the remedies the law allows. |
 | Unauthorized redistribution, false ownership claim, notice removal | Material breach (9.1). The Licensor may end the user's rights by written notice (9.2). |
+| Not licensing Your Original Modifications to recipients when You Distribute (5.4) | 5.4 makes this a condition of Distribution, but 9.1 names only Sections 2, 4 and 8. Whether it is a material breach is open (R3-11, counsel). |
 | Notice delivery | Email to the address the user gave, or posted in the project channel plus any public address (9.2). |
 | Cure | If the user cures within 30 days of the notice, the notice lapses and rights continue without a gap (9.3). |
 | No cure | Rights end when the 30 days end. |

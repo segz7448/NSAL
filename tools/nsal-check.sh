@@ -407,6 +407,8 @@ cmd_canonical() {
       echo "FAIL: $f: rc3/LICENSE is described as the controlling or canonical text: $l"; bad=1
     done < <(grep -hiE '(controlling|canonical|authoritative|operative)[^.|]{0,60}rc3/LICENSE|rc3/LICENSE[^.|]{0,40}(is|as) the (controlling|canonical|authoritative|operative)' "$f" 2>/dev/null)
   done < <(find "$d" -type f \( -name '*.md' -o -name '*.txt' -o -name NOTICE \) -not -path '*/.git/*')
+  grep -qE 'Take the text from `rc3/LICENSE`' "$d/ADOPTION.md" && { echo "FAIL: ADOPTION.md tells adopters to take the text from rc3/LICENSE instead of the root LICENSE"; bad=1; }
+  grep -qE 'Take the text from the root `LICENSE`' "$d/ADOPTION.md" || { echo "FAIL: ADOPTION.md does not point adopters to the root LICENSE"; bad=1; }
   [ $bad = 0 ] && ok "canonical: README names root LICENSE as canonical; rc3/LICENSE is only a copy" || fail=1
 }
 

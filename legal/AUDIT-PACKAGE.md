@@ -4,7 +4,7 @@ For an external lawyer. Everything below is in this repository at the commit nam
 
 | Need | Where |
 |---|---|
-| Candidate license | [rc3/LICENSE](../rc3/LICENSE) (RC3) |
+| Candidate license | [LICENSE](../LICENSE) (canonical RC3 source; [rc3/LICENSE](../rc3/LICENSE) is a preserved byte-identical copy) |
 | RC2 baseline and comparison | [versions/rc2/LICENSE](../versions/rc2/LICENSE), [RC2-TO-RC3.md](RC2-TO-RC3.md) |
 | Copyright and modification ownership analysis | [docs/copyright-ownership.md](../docs/copyright-ownership.md) |
 | Redistribution model | [REDISTRIBUTION-GUIDE.md](../REDISTRIBUTION-GUIDE.md) |
@@ -33,6 +33,6 @@ For an external lawyer. Everything below is in this repository at the commit nam
 
 ## Questions for counsel (priority)
 
-1. Is Commercial Use (1.10) enforceable and clear as drafted? 2. Patent clause scope (7). 3. Acceptance by use and governing law for an independent-adopter license. 4. Whether the CLA relicensing grant is adequate. 5. Mark clearance for NSAL and Nova. 6. Whether the text can be safely copied by third parties (11, DD-9).
+1. Is Commercial Use (1.10) enforceable and clear as drafted? 2. Patent clause scope (7). 3. Acceptance by use and governing law for an independent-adopter license. 4. Whether the CLA relicensing grant is adequate. 5. Mark clearance for NSAL and Nova. 6. Whether the text can be safely copied by third parties (11, DD-9). 7. The three license questions R3-11 (5.4 against 9.1), R3-12 (12.1 against the notice template) and R3-13 (7.1 and Commercial Agreements), listed in [LEGAL-REVIEW.md](LEGAL-REVIEW.md) and [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md).
 
 This package is prepared by internal drafting review, not independent legal review. No lawyer has reviewed it. Commit SHA: see CHANGELOG.

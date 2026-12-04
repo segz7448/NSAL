@@ -33,7 +33,7 @@ Checked on 2026-12-04 through the GitHub settings pages while signed in as the o
 | Backup mirror and offline archive | Not enabled | None created. Nothing may be called a backup until it exists and is verified. |
 | Release signing and checksums | Not enabled | Candidate checksum is recorded in CHANGELOG.md. No release exists. |
 
-Items other than the two rulesets are as recorded on 2026-12-04 from the signed-in settings pages by an earlier pass. They were not re-checked in this pass because repository settings can only be read with an owner session. The audit pass changed no repository setting. Stale remote branches `directive-v2` and `phase6-governance` still exist, unprotected and not deleted.
+Items other than the two rulesets are as recorded on 2026-12-04 from the signed-in settings pages by an earlier pass. They were not re-checked in this pass because repository settings can only be read with an owner session. The audit pass changed no repository setting. Other remote branches exist, unprotected and not deleted (API, 2026-12-04): `directive-v2`, `phase6-governance`, `rc3-mit-apache`, `rc3-root-license`, and the audit working branches `nsal-rc3-audit` (junk, number-prefixed file names), `nsal-rc3-audit-v2`, `nsal-strict-pass`. Deleting them needs the owner.
 
 ## Review controls (proposal, owner approval needed, D13)
 
