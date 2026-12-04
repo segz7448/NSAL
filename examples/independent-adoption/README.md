@@ -1,0 +1,8 @@
+# Example: independent adoption
+
+Two unrelated developers adopt NSAL 1.0 for separate projects.
+
+- Project A: `Copyright (c) 2026 Alex Rivera`, contact `alex@example.com`.
+- Project B: `Copyright (c) 2026 Example Studio Ltd`, contact `licensing@example.org`.
+
+Each is the Licensor of their own project and decides their own commercial permissions. Neither is a Nova representative. Nova owns neither. Addresses above are fictional.
