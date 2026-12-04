@@ -8,7 +8,7 @@
 | R4 | No governing law, venue or acceptance clause (D3 to D5, D11). | High / Medium | Counsel decision. | Open |
 | R5 | Ambiguous Commercial Use definition (DD-1 to DD-3). | Medium / High | RC3 draft addresses it; counsel review still needed. | Open |
 | R6 | Binary redistribution and sublicensing unclear (DD-5). | Medium / Medium | RC3 draft addresses it; counsel review still needed. | Open |
-| R7 | No CLA acceptance mechanism; contributions cannot be relicensed (DD-6, D6). | High if external PRs arrive / Medium | Do not merge external PRs until decided. | Open |
+| R7 | No CLA acceptance mechanism; contributions cannot be relicensed (DD-6, D6). | High if external PRs arrive / Medium | Proposal and validator drafted, not active. Without a valid record a contribution is NSAL only and the CLA rights are not claimed. | Open |
 | R8 | Wide patent termination trigger (DD-7, D10). | Medium / Medium | Counsel review. | Open |
 | R9 | Single maintainer: no second reviewer, account compromise risk. | Medium / High | Second maintainer; 2FA audit; backup mirror. | Open |
 | R10 | No signing key; release authenticity cannot be shown. | Certain until fixed / Medium | Choose signing method (docs/release-integrity.md). | Open |
