@@ -22,4 +22,4 @@
 
 ## Known weak points
 
-See [legal/DRAFTING-DEFECTS.md](../legal/DRAFTING-DEFECTS.md) (DD-1 to DD-14, R3-1 to R3-10) and [legal/RISK-REGISTER.md](../legal/RISK-REGISTER.md).
+See [legal/DRAFTING-DEFECTS.md](../legal/DRAFTING-DEFECTS.md) (DD-1 to DD-14, R3-1 to R3-13) and [legal/RISK-REGISTER.md](../legal/RISK-REGISTER.md).
