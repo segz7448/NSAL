@@ -1,12 +1,35 @@
 # NSAL RC3 final audit report
 
-Status: working report of the audit and correction passes of 2026-12-04. Internal drafting and technical review. Not legal advice, not legal review, not a release.
+Status: prepared as a local working draft during the audit and correction passes of 2026-12-04 and subsequently committed (see "Audit publication and current verification"). Internal drafting and technical review. Not legal advice, not legal review, not legal approval, not a release.
 
 ## Commits
 
-- Starting commit: `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58` (main).
-- Audit pass merged to main as `ec9a790` (PR #5, squash).
-- Ending commit of this report: the strict compliance pass below is local until the owner approves a push. No commit has been made for it. If it is pushed, its SHA is recorded in CHANGELOG.md and the push record, not here.
+- Starting commit: `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58` (main). Historical baseline, kept as recorded.
+- Audit pass: `ec9a790`, merged to main as PR #5 (squash).
+- Strict compliance pass: `eca7f90`, merged to main as PR #6 (squash).
+- Correction pass that carries this version of the report: its SHA is not written here. A file cannot record the CI result of the commit that contains it. The SHA and CI run for that commit are recorded in CHANGELOG.md after it lands.
+
+## Audit publication and current verification
+
+Facts below were read from the GitHub public API and the repository on 2026-12-04, before the correction pass that carries this report was committed.
+
+| Item | Record |
+|---|---|
+| Starting commit | `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58` |
+| Audit commit | `ec9a7900317844f64e06ca9bf8e4d3d3eb450c31` (PR #5) |
+| Strict-pass commit | `eca7f901137042e2673769fb38cadc28077b29a0` (PR #6) |
+| Branch | `main` |
+| Report committed? | Yes. `legal/FINAL-AUDIT-REPORT.md` is tracked on main (created in the audit commit, rewritten in the strict-pass commit). |
+| Pushed? | Yes. The remote `main` head was `eca7f90` when checked through the API. |
+| Latest workflow run on main | https://github.com/segz7448/NSAL/actions/runs/47372452062 on `eca7f90`, event push, conclusion **success**. |
+| Earlier runs | Audit commit `ec9a790`: https://github.com/segz7448/NSAL/actions/runs/47367816185 (success). Starting commit: https://github.com/segz7448/NSAL/actions/runs/47336051728 (success). |
+| CI steps on the latest run | Set up job, fetch repository, contact and version consistency, repository checks (`nsal-check.sh all`), validator fixtures (`tests/run-tests.sh`) and complete job all concluded success. |
+| Tests executed locally | See "Tests actually run" below. These are local results of this working tree. |
+| Tests executed by CI | The CI steps above succeeded. The number of fixtures that passed inside the CI log was not read, so **no count of tests run by CI is claimed**. Local counts are not CI counts. |
+| Operative license changed? | No. `LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` are unchanged from the starting commit. |
+| Tag or release? | None. The API listed 0 tags and 0 releases. |
+
+This report does not constitute legal approval or a release.
 
 ## Answers required by the audit prompt (Part 17)
 
@@ -17,11 +40,11 @@ Status: working report of the audit and correction passes of 2026-12-04. Interna
 | RC2 unchanged? | **Yes.** SHA-256 `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6`. |
 | CLA acceptance process implemented? | **No.** A proposal (docs/cla-acceptance-process.md), a record schema, a validator and a maintainer checklist exist and are tested. No method or private storage is chosen, the CLA is a draft and not in force, and counsel has not reviewed it. A contribution without a valid record is an NSAL-only contribution. |
 | Release gates blocked? | All twelve (A to L): none passes. See legal/RELEASE-READINESS.md. |
-| CI | Run on the audit commit `ec9a790`: https://github.com/segz7448/NSAL/actions/runs/47367816185 (success). Run on the starting commit: https://github.com/segz7448/NSAL/actions/runs/47336051728 (success). The strict pass below has not run in CI. |
+| CI | See "Audit publication and current verification" above. |
 
 ## RC3 findings
 
-All 10 R3 findings (R3-1 to R3-10) and the 2 open RC2 defects (DD-8, DD-10) remain **open**. None is marked resolved. 12 of the 14 RC2 defects are ADDRESSED IN DRAFT, which does not mean legally resolved. Analyses were written for R3-1 (boundary), R3-2 (withdrawal), R3-3 (compatibility template, all pairs NOT ASSESSED), R3-5, R3-6, R3-7, R3-8 and R3-10 (definition options, none added to the text). R3-4 and R3-9 are covered in the boundary analysis and COMMERCIAL-LICENSE.md. Details: legal/DRAFTING-DEFECTS.md.
+All 13 R3 findings (R3-1 to R3-13) and the 2 open RC2 defects (DD-8, DD-10) remain **open**. None is marked resolved. 12 of the 14 RC2 defects are ADDRESSED IN DRAFT, which does not mean legally resolved. Analyses were written for R3-1 (boundary), R3-2 (withdrawal), R3-3 (compatibility template, all pairs NOT ASSESSED), R3-5, R3-6, R3-7, R3-8 and R3-10 (definition options, none added to the text). R3-4 and R3-9 are covered in the boundary analysis and COMMERCIAL-LICENSE.md. Details: legal/DRAFTING-DEFECTS.md.
 
 ## Owner decisions remaining
 
@@ -35,18 +58,52 @@ Registered legal entity details (D1), ownership and assignment evidence (D2), tr
 
 The owner reported recurring errors. This pass re-read the full prompt (Parts 1 to 18), checked each requirement against the repository, and found: (1) the validator did not check that Evaluation periods, "all company use is free" style claims, or copyright years agree across documents (new check `consistency`, four new fixtures); (2) this report did not carry the Part 17 lists; (3) the file inventory header counted only the starting files and omitted this report. All three are fixed.
 
+## Correction pass after the strict pass (owner findings A to F and tasks 1 to 12)
+
+- README: the legal section now names the root `LICENSE` as the canonical RC3 source, `rc3/LICENSE` as a preserved byte-identical copy and `versions/rc2/LICENSE` as history (check `canonical`).
+- legal/LEGAL-DECISIONS.md: the D12 row now says preliminary web searches were recorded and official register searches and professional clearance are not completed. Status stays OPEN (check `claims-status`). Every D1 to D14 record now has an "Evidence required to close it" line, and D14 has an inventory of repository materials by category. No decision was made.
+- legal/FINAL-AUDIT-REPORT.md and legal/FULL-REPOSITORY-AUDIT.md: stale publication and CI wording replaced with the recorded state. The audit now states the current file count separately from the historical heading counts (checks `inventory` and `staleci`).
+- legal/TRADEMARK-RESEARCH.md: lists the jurisdictions and databases searched and not searched, with dates, and separates copyright ownership from trademark ownership.
+- legal/DRAFTING-DEFECTS.md, legal/LEGAL-REVIEW.md, COMMERCIAL-LICENSE.md: three new license questions recorded as R3-11 (5.4 against 9.1), R3-12 (12.1 against the notice template) and R3-13 (7.1 patent grant and Commercial Agreements). R3 counts updated everywhere. The license text is unchanged. COMMERCIAL-LICENSE.md also gained the adopter steps for a changed contact (R3-9) and a patent permission paragraph.
+- .github/workflows/documentation-check.yml: fetches the exact `github.sha` and verifies `HEAD` equals it (check `workflow`). This can only be proven in a real CI run of the pull request.
+- tools/cla-record-check.py: states which of three checks ran (completeness, CLA checksum match, acceptance before merge) and what was not verified; new `--mode enforce` requires `--cla` and `--merge-time`; new `--compare` reports duplicate and conflicting records. The CLA process stays a proposal and is not active.
+
 ## Tests actually run (this working tree)
 
 ```
-tools/nsal-check.sh all .: 21 checks ok, 0 failures
-tests/run-tests.sh: passed=89 failed=0
+ok: required legal documents present
+ok: links resolve
+ok: license files at root: 1
+ok: no stale RC2 references in current documents
+ok: Nova contact absent from universal text, templates and adopter examples
+ok: no broad commercial permission words in ./rc3/LICENSE (a word check, not a legal review)
+ok: no broad commercial permission words in ./LICENSE (a word check, not a legal review)
+ok: checksum matches for ./versions/rc2/LICENSE (integrity only, not authenticity)
+ok: checksum matches for ./LICENSE (integrity only, not authenticity)
+ok: checksum matches for ./rc3/LICENSE (integrity only, not authenticity)
+ok: pinned checksums match the files and the CHANGELOG
+ok: license identity: official name, RC3 status, OSI and SPDX denials, no NASL or dual option
+ok: no affirmative OSI, SPDX, final-release or legal-approval claims
+ok: CLA: draft, not in force, no assignment, relicensing disclosed, record schema complete
+ok: registers: 14 DD, 13 R3, D0 to D15, scenario and gate counts agree, R3-13 present
+ok: workflow: read-only, no suppressed failures, pinned actions, runs checks and tests
+ok: markdown anchors resolve
+ok: historical documents labelled; duplicate SECURITY files match
+ok: consistency: Evaluation period, no contradictory commercial claims, copyright year and holder
+ok: canonical: README names root LICENSE as canonical; rc3/LICENSE is only a copy
+ok: staleci: no stale commit, push or CI wording; publication section and run URL present
+ok: inventory: every file listed once, none missing or invented, heading and current counts agree (76 files)
+ok: statusclaims: D12 states preliminary research only and stays OPEN; D1 to D14 each have closing evidence
+ok: license text version: 1.0
+ok: version references agree
+passed=127 failed=0
 ```
 
 Also run: root and RC3 `cmp`, `sha256sum` of both and of RC2, PyYAML parse of the workflow, and a run from a clean copy of the tree.
 
 ## Files
 
-### Changed (27)
+### Changed (28)
 - `.github/CODEOWNERS`
 - `.github/workflows/documentation-check.yml`
 - `CHANGELOG.md`
@@ -60,6 +117,7 @@ Also run: root and RC3 `cmp`, `sha256sum` of both and of RC2, PyYAML parse of th
 - `README.md`
 - `docs/commercial-use-matrix.md`
 - `docs/contributor-rights.md`
+- `docs/legal-architecture.md`
 - `docs/release-integrity.md`
 - `legal/AUDIT-PACKAGE.md`
 - `legal/DRAFTING-DEFECTS.md`
@@ -89,7 +147,7 @@ Also run: root and RC3 `cmp`, `sha256sum` of both and of RC2, PyYAML parse of th
 - `templates/maintainer-merge-checklist.md`
 - `tools/cla-record-check.py`
 
-### Left unchanged (37)
+### Left unchanged (36)
 - `.github/ISSUE_TEMPLATE/bug_report.md`
 - `.github/ISSUE_TEMPLATE/documentation_issue.md`
 - `.github/ISSUE_TEMPLATE/license_question.md`
@@ -110,7 +168,6 @@ Also run: root and RC3 `cmp`, `sha256sum` of both and of RC2, PyYAML parse of th
 - `docs/copyright-ownership.md`
 - `docs/enforcement-model.md`
 - `docs/international-considerations.md`
-- `docs/legal-architecture.md`
 - `docs/security-standard.md`
 - `examples/basic-project/LICENSE`
 - `examples/commercial-request/README.md`
