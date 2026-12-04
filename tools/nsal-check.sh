@@ -15,11 +15,15 @@
 #   nsal-check.sh identity <repo-dir>       exact name, version, RC3 status, no NASL identity, no MIT OR Apache, no OSI or SPDX claim in the license text
 #   nsal-check.sh claims <repo-dir>         no affirmative OSI approval, official SPDX id, final release or legal approval claims in documents
 #   nsal-check.sh cla <repo-dir>            CLA is marked draft and not in force, no automatic assignment, relicensing grant disclosed, no claim the process is active
-#   nsal-check.sh registers <repo-dir>      defect and decision register counts, ids, R3-10 everywhere, scenario and gate counts agree
+#   nsal-check.sh registers <repo-dir>      defect and decision register counts, ids, R3-13 everywhere, scenario and gate counts agree
 #   nsal-check.sh pinned <repo-dir>         legal/CHECKSUMS.txt matches the files and the CHANGELOG records
 #   nsal-check.sh workflow <repo-dir>       CI workflow safety: least privilege, no suppressed failures, pinned actions, required steps, YAML parses
 #   nsal-check.sh anchors <repo-dir>        Markdown links with #anchors point to a real heading
 #   nsal-check.sh historical <repo-dir>     historical documents are labelled historical; duplicate SECURITY files match
+#   nsal-check.sh canonical <repo-dir>      README names root LICENSE as canonical RC3; rc3/LICENSE only a copy
+#   nsal-check.sh staleci <repo-dir>        no stale "not committed, not pushed, not run in CI" wording; publication section present
+#   nsal-check.sh inventory <repo-dir>      audit inventory equals the actual file list (no missing, duplicate or invented path; counts agree)
+#   nsal-check.sh statusclaims <repo-dir>   D12 says preliminary research only and stays OPEN; D1 to D14 list closing evidence
 #   nsal-check.sh all <repo-dir>            every repository check above
 # Exit status is 0 when every check passed, 1 when any failed, 2 on bad usage.
 set -u
@@ -257,12 +261,12 @@ cmd_registers() {
   for i in $(seq 1 14); do
     n=$(grep -cE "^\| DD-$i \|" "$df"); [ "$n" = 1 ] || { echo "FAIL: DD-$i appears $n times in the defect register"; bad=1; }
   done
-  for i in $(seq 1 10); do
+  for i in $(seq 1 13); do
     n=$(grep -cE "^\| R3-$i \|" "$df"); [ "$n" = 1 ] || { echo "FAIL: R3-$i appears $n times in the defect register"; bad=1; }
   done
-  head -1 "$df" | grep -q 'R3-10' || { echo "FAIL: defect register heading does not cover R3-10"; bad=1; }
-  for f in legal/DRAFTING-DEFECTS.md docs/legal-architecture.md legal/RISK-REGISTER.md legal/LEGAL-REVIEW.md legal/COMMERCIAL-BOUNDARY-ANALYSIS.md; do
-    grep -q 'R3-10' "$d/$f" || { echo "FAIL: R3-10 missing from $f"; bad=1; }
+  head -1 "$df" | grep -q 'R3-13' || { echo "FAIL: defect register heading does not cover R3-13"; bad=1; }
+  for f in legal/DRAFTING-DEFECTS.md docs/legal-architecture.md legal/RISK-REGISTER.md legal/LEGAL-REVIEW.md; do
+    grep -q 'R3-13' "$d/$f" || { echo "FAIL: R3-13 missing from $f"; bad=1; }
   done
   addr=$(grep -E '^\| DD-[0-9]+ \|' "$df" | grep -cE '\| ADDRESSED IN DRAFT')
   said=$(grep -oiE 'of the 14 RC2 defects, [0-9]+ are ADDRESSED' "$df" | grep -oE '[0-9]+ are' | grep -oE '[0-9]+')
@@ -285,7 +289,7 @@ cmd_registers() {
   done
   p=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| PASS'); pa=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| PARTIAL'); fa=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| FAIL')
   grep -q "$p PASS, $pa PARTIAL" "$rr" && grep -q "$fa FAIL" "$rr" || { echo "FAIL: gate summary does not match table ($p PASS, $pa PARTIAL, $fa FAIL)"; bad=1; }
-  [ $bad = 0 ] && ok "registers: 14 DD, 10 R3, D0 to D15, scenario and gate counts agree, R3-10 present" || fail=1
+  [ $bad = 0 ] && ok "registers: 14 DD, 13 R3, D0 to D15, scenario and gate counts agree, R3-13 present" || fail=1
 }
 
 cmd_pinned() {
@@ -312,6 +316,9 @@ cmd_workflow() {
   while IFS= read -r l; do
     echo "$l" | grep -qE '@[0-9a-f]{40}( |$)' || { echo "FAIL: action not pinned to a full commit SHA: $l"; bad=1; }
   done < <(grep -E '^\s*-?\s*uses:' "$w")
+  grep -q 'github.sha' "$w" || { echo "FAIL: workflow does not fetch the exact commit (github.sha)"; bad=1; }
+  grep -qE 'github\.ref\b' "$w" && { echo "FAIL: workflow uses the mutable github.ref"; bad=1; }
+  grep -qE 'test "\$\(git rev-parse HEAD\)" = "\$SHA"' "$w" || { echo "FAIL: workflow does not verify that HEAD equals the requested SHA"; bad=1; }
   grep -q 'nsal-check.sh all' "$w" || { echo "FAIL: workflow does not run nsal-check.sh all"; bad=1; }
   grep -q 'tests/run-tests.sh' "$w" || { echo "FAIL: workflow does not run tests/run-tests.sh"; bad=1; }
   grep -qE 'pull_request' "$w" || { echo "FAIL: workflow does not run on pull requests"; bad=1; }
@@ -389,11 +396,74 @@ cmd_consistency() {
   [ $bad = 0 ] && ok "consistency: Evaluation period, no contradictory commercial claims, copyright year and holder" || fail=1
 }
 
+cmd_canonical() {
+  d=${1:?dir}; bad=0
+  grep -qF 'Controlling text for the RC3 candidate: [LICENSE](LICENSE).' "$d/README.md" || { echo "FAIL: README does not name the root LICENSE as the controlling RC3 text"; bad=1; }
+  grep -qF 'The root LICENSE is the canonical RC3 source' "$d/README.md" || { echo "FAIL: README does not say the root LICENSE is the canonical RC3 source"; bad=1; }
+  while IFS= read -r f; do
+    case "$f" in */versions/*|*/CHANGELOG.md|*/tests/*|*/tools/*|*/legal/RC2-TO-RC3.md|*/decisions/*|*/.git/*) continue;; esac
+    while IFS= read -r l; do
+      echo "$l" | grep -qiE "$NEG|copy|mirror|preserved|identical|same as|compatib" && continue
+      echo "FAIL: $f: rc3/LICENSE is described as the controlling or canonical text: $l"; bad=1
+    done < <(grep -hiE '(controlling|canonical|authoritative|operative)[^.|]{0,60}rc3/LICENSE|rc3/LICENSE[^.|]{0,40}(is|as) the (controlling|canonical|authoritative|operative)' "$f" 2>/dev/null)
+  done < <(find "$d" -type f \( -name '*.md' -o -name '*.txt' -o -name NOTICE \) -not -path '*/.git/*')
+  [ $bad = 0 ] && ok "canonical: README names root LICENSE as canonical; rc3/LICENSE is only a copy" || fail=1
+}
+
+cmd_staleci() {
+  d=${1:?dir}; bad=0
+  for f in README.md GOVERNANCE.md legal/FINAL-AUDIT-REPORT.md legal/FULL-REPOSITORY-AUDIT.md legal/RELEASE-READINESS.md legal/AUDIT-PACKAGE.md legal/LEGAL-REVIEW.md; do
+    [ -f "$d/$f" ] || continue
+    while IFS= read -r l; do
+      echo "$l" | grep -qiE 'subsequently committed|historical' && continue
+      echo "FAIL: $f: stale publication or CI wording (not committed, not pushed, not run in CI, local draft): $l"; bad=1
+    done < <(grep -hiE 'not committed|not pushed|not been pushed|has not run in CI|have not run in CI|never run in CI|not run in CI|local working draft|is local until|no commit has been made|no CI\b' "$d/$f")
+  done
+  r="$d/legal/FINAL-AUDIT-REPORT.md"
+  grep -q '^## Audit publication and current verification' "$r" || { echo "FAIL: final audit report lacks the section Audit publication and current verification"; bad=1; }
+  grep -qE 'actions/runs/[0-9]{8,}' "$r" || { echo "FAIL: final audit report records no workflow run URL"; bad=1; }
+  [ $bad = 0 ] && ok "staleci: no stale commit, push or CI wording; publication section and run URL present" || fail=1
+}
+
+cmd_inventory() {
+  d=${1:?dir}; bad=0; a="$d/legal/FULL-REPOSITORY-AUDIT.md"
+  [ -f "$a" ] || { echo "FAIL: legal/FULL-REPOSITORY-AUDIT.md missing"; fail=1; return; }
+  ( cd "$d" && find . -type f -not -path './.git/*' | sed 's|^\./||' | sort ) > "${TMPDIR:-/tmp}/nsal-actual.$$"
+  grep -oE '^\| `[^`]+` \|' "$a" | sed -E 's/^\| `//; s/` \|$//' | sort > "${TMPDIR:-/tmp}/nsal-listed.$$"
+  dup=$(uniq -d "${TMPDIR:-/tmp}/nsal-listed.$$"); [ -z "$dup" ] || { echo "FAIL: audit inventory lists a path twice: $dup"; bad=1; }
+  miss=$(comm -23 "${TMPDIR:-/tmp}/nsal-actual.$$" <(sort -u "${TMPDIR:-/tmp}/nsal-listed.$$")); [ -z "$miss" ] || { echo "FAIL: file missing from the audit inventory: $(echo $miss)"; bad=1; }
+  ghost=$(comm -13 "${TMPDIR:-/tmp}/nsal-actual.$$" <(sort -u "${TMPDIR:-/tmp}/nsal-listed.$$")); [ -z "$ghost" ] || { echo "FAIL: audit inventory lists a path that does not exist: $(echo $ghost)"; bad=1; }
+  n=$(wc -l < "${TMPDIR:-/tmp}/nsal-actual.$$" | tr -d ' ')
+  said=$(grep -oE 'tracked in the repository at the commit this inventory describes: \*\*[0-9]+\*\*' "$a" | grep -oE '[0-9]+' | head -1)
+  [ "$said" = "$n" ] || { echo "FAIL: audit says the current file count is ${said:-missing} but the repository has $n files"; bad=1; }
+  rm -f "${TMPDIR:-/tmp}/nsal-actual.$$" "${TMPDIR:-/tmp}/nsal-listed.$$"
+  h1=$(grep -oE '^## Tracked files at the starting commit \([0-9]+\)' "$a" | grep -oE '[0-9]+' | tail -1)
+  h2=$(grep -oE '^## Files created by this pass \([0-9]+\)' "$a" | grep -oE '[0-9]+' | tail -1)
+  r1=$(awk '/^## Tracked files at the starting commit/{s=1;next} /^## /{s=0} s&&/^\| `/' "$a" | wc -l | tr -d ' ')
+  r2=$(awk '/^## Files created by this pass/{s=1;next} /^## /{s=0} s&&/^\| `/' "$a" | wc -l | tr -d ' ')
+  [ "$h1" = "$r1" ] || { echo "FAIL: heading says $h1 starting files but the table has $r1"; bad=1; }
+  [ "$h2" = "$r2" ] || { echo "FAIL: heading says $h2 created files but the table has $r2"; bad=1; }
+  [ $bad = 0 ] && ok "inventory: every file listed once, none missing or invented, heading and current counts agree ($n files)" || fail=1
+}
+
+cmd_statusclaims() {
+  d=${1:?dir}; bad=0; ld="$d/legal/LEGAL-DECISIONS.md"
+  grep -E '^\| D12 \|' "$ld" | grep -q 'preliminary web searches recorded; official trademark register searches and professional clearance not completed' || { echo "FAIL: D12 row does not say preliminary searches were recorded and official searches and clearance are incomplete"; bad=1; }
+  grep -E '^\| D12 \|' "$ld" | grep -qi 'no trademark search performed' && { echo "FAIL: D12 row says no trademark search was performed"; bad=1; }
+  grep -E '^\| D12 \|' "$ld" | grep -q '| OPEN |' || { echo "FAIL: D12 is not OPEN"; bad=1; }
+  for i in $(seq 1 14); do
+    sec=$(awk -v n="### D$i: " 'index($0,n)==1{s=1;next} /^### /{s=0} s' "$ld")
+    echo "$sec" | grep -q 'Evidence required to close it' || { echo "FAIL: D$i has no 'Evidence required to close it' line"; bad=1; }
+  done
+  grep -qE 'official register|register searches' "$d/legal/TRADEMARK-RESEARCH.md" && grep -q 'Jurisdictions and databases' "$d/legal/TRADEMARK-RESEARCH.md" || { echo "FAIL: TRADEMARK-RESEARCH.md lacks the searched and not searched jurisdiction table"; bad=1; }
+  [ $bad = 0 ] && ok "statusclaims: D12 states preliminary research only and stays OPEN; D1 to D14 each have closing evidence" || fail=1
+}
+
 cmd_all() {
   d=${1:?dir}
   cmd_required "$d"; cmd_links "$d"; cmd_dupes "$d"; cmd_stale "$d"; cmd_contact_scope "$d"
   cmd_grants "$d/rc3/LICENSE"; cmd_grants "$d/LICENSE"; cmd_records "$d"; cmd_pinned "$d"
-  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"
+  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"
   cmd_version "$d"
   head -3 "$d/rc3/LICENSE" | grep -q 'RC3' || err "rc3/LICENSE does not say RC3"
   head -3 "$d/LICENSE" | grep -q 'RC3' || err "root LICENSE does not say RC3"
@@ -421,6 +491,10 @@ case "${1:-}" in
   anchors) cmd_anchors "${2:-}";;
   historical) cmd_historical "${2:-}";;
   consistency) cmd_consistency "${2:-}";;
+  canonical) cmd_canonical "${2:-}";;
+  staleci) cmd_staleci "${2:-}";;
+  inventory) cmd_inventory "${2:-}";;
+  statusclaims) cmd_statusclaims "${2:-}";;
   all) cmd_all "${2:-}";;
   *) sed -n '2,27p' "$0"; exit 2;;
 esac
