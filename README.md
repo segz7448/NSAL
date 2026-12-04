@@ -32,7 +32,7 @@ NSAL is a standalone standard. It does not depend on any Nova project, and adopt
 | Marketplace listing, white-label, commercial repackaging | | Yes |
 | Remove notices, relicense, claim ownership | Never allowed | |
 
-Selling or using a modified version commercially still needs permission. Modifying does not make a use noncommercial. Ambiguous cases are listed in [legal/SCENARIOS-RC3.md](legal/SCENARIOS-RC3.md) (52 scenarios; 13 are not clear). Donations and sponsorship without consideration in return are not Commercial Use, and a paid tier, perk or support contract is (owner decision D9, LICENSE 1.10 last paragraph).
+Selling or using a modified version commercially still needs permission. Modifying does not make a use noncommercial. Ambiguous cases are listed in [legal/SCENARIOS-RC3.md](legal/SCENARIOS-RC3.md) (52 scenarios; 43 clear, 9 not clear or partly clear). Donations and sponsorship without consideration in return are not Commercial Use, and a paid tier, perk or support contract is (owner decision D9, LICENSE 1.10 last paragraph).
 
 ## Who it is for
 
@@ -87,7 +87,7 @@ You can use NSAL for your own software. When you do:
 - You decide who gets commercial permission and on what terms.
 - You are not a Nova representative.
 
-Steps: [ADOPTION.md](ADOPTION.md). Templates: [templates/](templates/). Example: [examples/independent-adoption](examples/independent-adoption/README.md).
+Steps: [ADOPTION.md](ADOPTION.md). Templates: [templates/](templates/) (including a draft Commercial Agreement, not legally reviewed). Example: [examples/independent-adoption](examples/independent-adoption/README.md).
 
 To add NSAL to an existing GitHub repository: copy the unmodified license text of your chosen version (the RC3 text names no Licensor), save it as `LICENSE`, fill the notice, add the version label and a commit, and open a pull request for review.
 
