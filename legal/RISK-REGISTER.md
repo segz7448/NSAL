@@ -1,6 +1,6 @@
 # Outstanding risks register
 
-In the Status column, Open means the risk remains. It does not mean an owner decision is missing: D0 to D15 are all decided or declared (2026-12-04).
+In the Status column, Open means the risk remains. It does not mean an owner decision is missing: D0 to D16 are all decided or declared (2026-12-04).
 
 | ID | Risk | Likelihood / impact (internal guess) | Mitigation | Status |
 |---|---|---|---|---|

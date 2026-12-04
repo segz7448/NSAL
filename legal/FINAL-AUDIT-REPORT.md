@@ -14,19 +14,23 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main 0ba142b)
+## Current verification (main 76ced11, RC4 pass local)
 
-Read from the GitHub API and the repository on 2026-12-04, after PR #12 (the review round 3 sync) merged.
+Read from the GitHub API and the repository on 2026-12-04, after PR #13 (the brand identity pass) merged. The RC4 required-logo pass is a local change on top of it.
 
 | Item | Record |
 |---|---|
-| Main head verified | `0ba142b72df2345b81364ea916a14adc72447e9c` ("NSAL review round 3 sync (governance, audit report, D0-D15, template, D14, CLA checker) (#12)"), squash merge of PR #12 (https://github.com/segz7448/NSAL/pull/12) |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47409313942 (push, `0ba142b`), conclusion **success**, job `check` passed |
-| Tests at `0ba142b` | **200 of 200** validator fixtures passed (`tests/run-tests.sh`), run locally on the tree that matches main |
-| License checksum | SHA-256 `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` for root `LICENSE` and `rc3/LICENSE` (byte-identical). `versions/rc2/LICENSE` is `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` and unchanged |
-| Repository state | 77 files at `0ba142b`; no tag, no release; no LICENSE file changed |
+| Main head verified | `76ced11970668dd78f3c86146a5d35cda97b9e9b` ("Add animated NOVA INC. logo as visual identity (#13)"), squash merge of PR #13 (https://github.com/segz7448/NSAL/pull/13) |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47416183362 (push, `76ced11`), conclusion **success** |
+| Tests | **238 of 238** validator fixtures passed (`tests/run-tests.sh`), run locally on the RC4 tree on top of `76ced11` |
+| License checksum | SHA-256 `55a331e1083d7d8fa2e0989b868267d1c413f25211cdbf16058de4b1182ca40e` for root `LICENSE` and `rc4/LICENSE` (RC4, byte-identical). `rc3/LICENSE` is `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` and unchanged. `versions/rc2/LICENSE` is `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` and unchanged |
+| Repository state | 82 files with the RC4 pass; no tag, no release |
 | Ruleset `protect-main` | Required status check `check` (GitHub Actions) enabled 2026-12-04 and read back through the rules API |
-| This commit | Any change after `0ba142b` (this brand identity pass, which adds the animated NOVA INC. logo, its README and adoption placements, and a `brand` validator check) is recorded in CHANGELOG.md once merged and CI has run. This report cannot record the CI result of the commit that carries it |
+| This commit | The RC4 required-logo pass (LICENSE changed to RC4, D16) is recorded in CHANGELOG.md once merged and CI has run. This report cannot record the CI result of the commit that carries it |
+
+### Historical record (main 0ba142b, earlier pass, superseded by the table above)
+
+Main was `0ba142b72df2345b81364ea916a14adc72447e9c` (PR #12), CI run https://github.com/segz7448/NSAL/actions/runs/47409313942 succeeded, and 200 fixtures passed locally at that time. Kept as history only.
 
 ### Historical record (main 7f54fc4, earlier pass, superseded by the table above)
 
@@ -75,7 +79,7 @@ At the time of the earlier passes all 13 R3 findings and DD-8, DD-10 were open. 
 
 ## Owner decisions
 
-D0 to D15 are decided or declared by the owner as of 2026-12-04. Each has a full record in legal/LEGAL-DECISIONS.md with alternatives and the decision taken.
+D0 to D16 are decided or declared by the owner as of 2026-12-04. Each has a full record in legal/LEGAL-DECISIONS.md with alternatives and the decision taken.
 
 ## External evidence missing
 
@@ -114,7 +118,7 @@ ok: pinned checksums match the files and the CHANGELOG
 ok: license identity: official name, RC3 status, OSI and SPDX denials, no NASL or dual option
 ok: no affirmative OSI, SPDX, final-release or legal-approval claims
 ok: CLA: draft, not in force, no assignment, relicensing disclosed, record schema complete
-ok: registers: 14 DD, 13 R3, D0 to D15, scenario and gate counts agree, R3-13 present
+ok: registers: 14 DD, 13 R3, D0 to D16, scenario and gate counts agree, R3-13 present
 ok: workflow: read-only, no suppressed failures, pinned actions, runs checks and tests
 ok: markdown anchors resolve
 ok: historical documents labelled; duplicate SECURITY files match

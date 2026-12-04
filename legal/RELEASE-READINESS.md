@@ -1,6 +1,6 @@
 # Release readiness assessment (gates A to L)
 
-Reassessed 2026-12-04 by the audit pass against the RC3 candidate (starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58`). A failed gate stays failed. **NSAL 1.0 is not ready for release.** No tag or release exists and none may be created without the owner's explicit authorization. No gate is marked passed, because every gate still needs evidence that does not exist (independent legal review, ownership evidence, trademark clearance, signing, a tested website and publication step). The owner decisions D0 to D15 are all recorded as decided or declared on 2026-12-04, DD-8 and DD-10 are decided by the owner, and R3-1 to R3-13 are closed by owner decision with counsel review waived. Those are owner decisions, not legal findings, and they do not open any gate by themselves.
+Reassessed 2026-12-04 by the audit pass against the RC3 candidate (starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58`). A failed gate stays failed. **NSAL 1.0 is not ready for release.** No tag or release exists and none may be created without the owner's explicit authorization. No gate is marked passed, because every gate still needs evidence that does not exist (independent legal review, ownership evidence, trademark clearance, signing, a tested website and publication step). The owner decisions D0 to D16 are all recorded as decided or declared on 2026-12-04, DD-8 and DD-10 are decided by the owner, and R3-1 to R3-13 are closed by owner decision with counsel review waived. Those are owner decisions, not legal findings, and they do not open any gate by themselves.
 
 | Gate | Requirement | Result | Evidence | Remaining action | Responsible role | Blocking dependency | Verified |
 |---|---|---|---|---|---|---|---|
@@ -41,7 +41,7 @@ Reassessed 2026-12-04 by the audit pass against the RC3 candidate (starting comm
 | 1. Internal drafting review | Done in this pass and earlier passes (AI-assisted, not legal advice) |
 | 2. Technical repository review | Done by script and public API reads. A passing script is not legal review |
 | 3. Operational process implementation | CLA process drafted, not active; release signing and backup not implemented |
-| 4. Owner decisions | Done: D0 to D15 decided or declared by the owner on 2026-12-04 (D1 and D2 are declarations, not independently verified); DD-8 and DD-10 decided; R3-1 to R3-13 closed by owner decision |
+| 4. Owner decisions | Done: D0 to D16 decided or declared by the owner on 2026-12-04 (D1 and D2 are declarations, not independently verified); DD-8 and DD-10 decided; R3-1 to R3-13 closed by owner decision |
 | 5. Ownership evidence | Not supplied |
 | 6. Trademark clearance | Not done; preliminary search only |
 | 7. Independent legal review | Not done |
