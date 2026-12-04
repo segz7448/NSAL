@@ -159,6 +159,7 @@ Format for each: question; current operative wording; why it matters; alternativ
   - Templates intended for copying by adopters: `templates/`.
   - Examples: `examples/basic-project` (an 8 line example notice that is named LICENSE but is not the license text), `examples/commercial-request`, `examples/independent-adoption`.
   - Governance and configuration: `.github/CODEOWNERS`, `.github/SECURITY.md`, `.github/ISSUE_TEMPLATE/`.
+  - Images and brand assets: `assets/` (the animated NOVA INC. logo). Covered like every other file; no trademark rights in it are granted (see TRADEMARK-POLICY.md).
   - Copied third party material: none identified. `legal/THIRD-PARTY-LICENSES.md` records what was checked; the license text drafting foundations are decision D15.
 - **Consequence for people copying files:** NSAL 1.0 RC3 applies to documentation, scripts, templates and examples as well (NOTICE, README), including its Commercial Use limit. The repository is not dual licensed and no second license is added. Whether that is the right choice for adopters copying templates is not legally reviewed.
 - **Evidence required to close it:** counsel's written review of Alternative (a) for documentation, scripts, templates and examples (see the inventory in the D14 record). The owner's decision and its record in NOTICE and README are done.
