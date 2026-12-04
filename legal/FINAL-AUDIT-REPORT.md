@@ -1,6 +1,6 @@
 # NSAL RC3 final audit report
 
-Status: prepared as a local working draft during the audit and correction passes of 2026-12-04 and subsequently committed (see "Audit publication and current verification"). Internal drafting and technical review. Not legal advice, not legal review, not legal approval, not a release.
+Status: prepared as a local working draft during the audit and correction passes of 2026-12-04 and subsequently committed (see "Current verification" and the historical record "Earlier verification record"). Internal drafting and technical review. Not legal advice, not legal review, not legal approval, not a release.
 
 ## Owner decision pass (2026-12-04, after PR #9)
 
@@ -14,9 +14,25 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Audit publication and current verification
+## Current verification (main ddd2f02)
 
-Facts below were read from the GitHub public API and the repository on 2026-12-04, after the Task 12 pass (PR #8) landed. The follow-up commit that carries this update cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
+Read from the GitHub public API and the repository on 2026-12-04, after PR #10 (the owner decision pass) merged.
+
+| Item | Record |
+|---|---|
+| Main head verified | `ddd2f02be4b1f4dace48aefb59f3125194074b4d` ("NSAL RC3 owner decision pass ... (#10)"), squash merge of PR #10 (https://github.com/segz7448/NSAL/pull/10) |
+| CI on the PR | https://github.com/segz7448/NSAL/actions/runs/47389465871 (run 20, pull request, head `36f8c11`), conclusion **success** |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47389812342 (run 21, push, `ddd2f02`), conclusion **success**; steps: set up job, fetch repository, contact and version consistency, repository checks, validator fixtures, complete job, all success |
+| Tests at `ddd2f02` | **129 of 129** validator fixtures passed locally on that tree (`tests/run-tests.sh`). The CI log fixture count was not read, so no count of tests run by CI is claimed; CI recorded the fixtures step as success |
+| License checksum | SHA-256 `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` for root `LICENSE` and `rc3/LICENSE` (byte-identical). `versions/rc2/LICENSE` is `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` and unchanged |
+| Current repository state | 76 files at `ddd2f02` (77 with the documentation sync that adds `templates/commercial-agreement.txt`); `nsal-check.sh all` passes; no tag, no release; no LICENSE file changed by the documentation sync that follows |
+| This commit | The documentation and validator sync that carries this section adds 56 fixtures (185 of 185 passed locally on its working tree). **This report cannot record the CI result of the commit that carries it**; that is recorded in CHANGELOG.md after it lands and CI has run |
+
+This report does not constitute legal approval or a release.
+
+## Earlier verification record (historical, main b596bcf)
+
+Historical record, kept unchanged as evidence of the state after PR #8. It is not the current state; see "Current verification" above. Facts below were read from the GitHub public API and the repository on 2026-12-04, after the Task 12 pass (PR #8) landed. The follow-up commit that carries this update cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
 | Item | Record |
 |---|---|
@@ -29,7 +45,7 @@ Facts below were read from the GitHub public API and the repository on 2026-12-0
 | Latest workflow run on main | https://github.com/segz7448/NSAL/actions/runs/47379281825 on `b596bcf`, event push, conclusion **success**. |
 | Earlier runs | Correction pass `02ef886` (PR #7): https://github.com/segz7448/NSAL/actions/runs/47376148302 (success). Strict pass `eca7f90` (PR #6): https://github.com/segz7448/NSAL/actions/runs/47372452062 (success). Audit commit `ec9a790`: https://github.com/segz7448/NSAL/actions/runs/47367816185 (success). Starting commit: https://github.com/segz7448/NSAL/actions/runs/47336051728 (success). |
 | CI steps on the latest run | Set up job, fetch repository, contact and version consistency, repository checks (`nsal-check.sh all`), validator fixtures (`tests/run-tests.sh`) and complete job all concluded success. |
-| Tests executed locally | See "Tests actually run" below. These are local results of this working tree. |
+| Tests executed locally | See "Current verification" above; the older 128 test record is historical. |
 | Tests executed by CI | The CI steps above succeeded. The number of fixtures that passed inside the CI log was not read, so **no count of tests run by CI is claimed**. Local counts are not CI counts. |
 | Operative license changed? | Not at the state this table records (main `b596bcf`). The later owner decision pass changed it; see above. |
 | Tag or release? | None. The API listed 0 tags and 0 releases. |
@@ -45,7 +61,7 @@ This report does not constitute legal approval or a release.
 | RC2 unchanged? | **Yes.** SHA-256 `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6`. |
 | CLA acceptance process implemented? | **No.** A proposal (docs/cla-acceptance-process.md), a record schema, a validator and a maintainer checklist exist and are tested. No method or private storage is chosen, the CLA is a draft and not in force, and counsel has not reviewed it. A contribution without a valid record is an NSAL-only contribution. |
 | Release gates blocked? | All twelve (A to L): none passes. See legal/RELEASE-READINESS.md. |
-| CI | See "Audit publication and current verification" above. |
+| CI | See "Current verification" above. |
 
 ## RC3 findings
 
@@ -66,14 +82,16 @@ The owner reported recurring errors. This pass re-read the full prompt (Parts 1 
 ## Correction pass after the strict pass (owner findings A to F and tasks 1 to 12)
 
 - README: the legal section now names the root `LICENSE` as the canonical RC3 source, `rc3/LICENSE` as a preserved byte-identical copy and `versions/rc2/LICENSE` as history (check `canonical`).
-- legal/LEGAL-DECISIONS.md: the D12 row now says preliminary web searches were recorded and official register searches and professional clearance are not completed. Status stays OPEN (check `claims-status`). Every D1 to D14 record now has an "Evidence required to close it" line, and D14 has an inventory of repository materials by category. No decision was made.
+- legal/LEGAL-DECISIONS.md: the D12 row now says preliminary web searches were recorded and official register searches and professional clearance are not completed. Status was later set to DECIDED by owner instruction (2026-12-04); the row still says clearance is not completed (check `statusclaims`). Every D1 to D14 record now has an "Evidence required to close it" line, and D14 has an inventory of repository materials by category. No decision was made.
 - legal/FINAL-AUDIT-REPORT.md and legal/FULL-REPOSITORY-AUDIT.md: stale publication and CI wording replaced with the recorded state. The audit now states the current file count separately from the historical heading counts (checks `inventory` and `staleci`).
 - legal/TRADEMARK-RESEARCH.md: lists the jurisdictions and databases searched and not searched, with dates, and separates copyright ownership from trademark ownership.
 - legal/DRAFTING-DEFECTS.md, legal/LEGAL-REVIEW.md, COMMERCIAL-LICENSE.md: three new license questions recorded as R3-11 (5.4 against 9.1), R3-12 (12.1 against the notice template) and R3-13 (7.1 patent grant and Commercial Agreements). R3 counts updated everywhere. The license text is unchanged. COMMERCIAL-LICENSE.md also gained the adopter steps for a changed contact (R3-9) and a patent permission paragraph.
 - .github/workflows/documentation-check.yml: fetches the exact `github.sha` and verifies `HEAD` equals it (check `workflow`). This can only be proven in a real CI run of the pull request.
 - tools/cla-record-check.py: states which of three checks ran (completeness, CLA checksum match, acceptance before merge) and what was not verified; new `--mode enforce` requires `--cla` and `--merge-time`; new `--compare` reports duplicate and conflicting records. The CLA process stays a proposal and is not active.
 
-## Tests actually run (this working tree)
+## Tests actually run (historical local record at the Task 12 pass, 128 of 128)
+
+Historical local output kept as evidence. It is not the current result; see "Current verification".
 
 ```
 ok: required legal documents present
@@ -98,7 +116,7 @@ ok: consistency: Evaluation period, no contradictory commercial claims, copyrigh
 ok: canonical: README names root LICENSE as canonical; rc3/LICENSE is only a copy
 ok: staleci: no stale commit, push or CI wording; publication section and run URL present
 ok: inventory: every file listed once, none missing or invented, heading and current counts agree (76 files)
-ok: statusclaims: D12 states preliminary research only and stays OPEN; D1 to D14 each have closing evidence
+ok: statusclaims: D12 states preliminary research only and is DECIDED by owner instruction; D1 to D14 each have closing evidence
 ok: license text version: 1.0
 ok: version references agree
 passed=128 failed=0
