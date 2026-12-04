@@ -1,47 +1,45 @@
-# Commercial use matrix (NSAL 1.0 RC2)
+# Commercial use matrix (NSAL 1.0 RC3)
 
-Explains LICENSE; it does not change it. If this table and LICENSE disagree, LICENSE controls and the table has a defect. Results: **Permitted** (no request needed), **Conditions** (permitted with limits), **Agreement** (needs the Licensor's written commercial license, LICENSE Section 3), **Open** (the text does not settle it, see [DRAFTING-DEFECTS](../legal/DRAFTING-DEFECTS.md)).
+Explains [rc3/LICENSE](../rc3/LICENSE); it does not change it. If this table and the license disagree, the license controls and the table has a defect. Results: **Permitted** (no request needed), **Conditions** (permitted with limits), **Agreement** (needs the relevant Licensor's written Commercial Agreement, Section 3), **Open** (the text does not settle it; see [DRAFTING-DEFECTS](../legal/DRAFTING-DEFECTS.md) and [LEGAL-DECISIONS](../legal/LEGAL-DECISIONS.md)). The test is the activity and who benefits, not the legal status of the actor alone.
 
-| # | Activity | Result | Basis and example |
+| # | Activity | Result | Basis and note |
 |---|---|---|---|
-| 1 | Personal use | Permitted | 1.8, Sec 2. A person runs it at home. |
-| 2 | Educational use | Permitted | 1.8. A student studies it for a course. |
-| 3 | Academic research | Permitted | 1.8. A researcher modifies it for a paper. Publishing the paper is fine. |
-| 4 | Independent experimentation | Permitted | 1.8. A freelancer tries it on a toy project with no client. |
-| 5 | Noncommercial development | Permitted | Sec 2(c). Bug fixes, forks. |
-| 6 | Noncommercial redistribution | Conditions | Sec 2(d), 5. License text and notices kept, changes marked. |
-| 7 | Internal corporate evaluation | Conditions | 1.7. Up to 30 consecutive days, no production use (DD-13). |
-| 8 | Internal enterprise deployment | Agreement | 1.6(e). A bank runs it in production. |
-| 9 | Commercial internal deployment | Agreement | 1.6(e). A startup uses it to run its own business. |
-| 10 | Paid software distribution | Agreement | 1.6(a). |
-| 11 | Commercial redistribution | Agreement | 1.6(a), (d). |
-| 12 | SaaS operations | Agreement | 1.6(b). A cloud provider offers it as a service. |
-| 13 | Paid API services | Agreement | 1.6(b). |
-| 14 | Hosted software services | Agreement if paid or for a business; Open if free for others | 1.6(b), DD-2. |
-| 15 | Commercial integrations | Agreement | 1.6(c), when the Covered Software is inside a revenue product. Separate software that only talks to it is not a Modification (6.5), but running it commercially is still Commercial Use. |
-| 16 | White label distribution | Agreement | 1.6(d). |
-| 17 | OEM licensing | Agreement | 1.6(a), (c). |
-| 18 | Commercial sublicensing | Agreement | Sec 3, 5. Recipients get a direct license; nobody can sublicense without an agreement. |
-| 19 | Enterprise licensing | Agreement | Sec 3. |
-| 20 | Resale and bundling | Agreement | 1.6(a), (c), (d). |
-| 21 | Commercial consulting involving the software | Open | Teaching a client how it works is not listed in 1.6. Running or installing it in the client's business is Commercial Use (DD-3). |
-| 22 | Managed services | Agreement | 1.6(b). |
-| 23 | Commercial use of modified versions | Agreement | Sec 2 last paragraph. Modifying does not change the nature of a use. |
-| 24 | Commercial use of derivatives | Agreement | Same. |
-| 25 | Use by contractors and affiliates | Open | Not addressed (DD-3). Treat as Commercial Use when done for a business. |
-| 26 | An employee learning on their own time | Permitted | 1.8 (see legal/SCENARIOS.md 32). |
-| 27 | An employee using it in the employer's production | Agreement | 1.6(e). Being employed is not itself commercial exploitation; deployment for the employer is. |
-
-## Examples by person
-
-- **Individual or student:** all of rows 1 to 6 need nothing.
-- **Researcher:** rows 3, 5 and 6; a university lab publishing results is Noncommercial. A lab selling a product built on it needs an Agreement.
-- **Freelancer:** experiments are fine (row 4); delivering it inside a client's product is not (row 15, 21).
-- **Company or startup:** evaluate for up to 30 days (row 7), then ask the Licensor (rows 8, 9).
-- **Software publisher:** rows 10, 11, 16, 17, 20 all need an Agreement.
-- **Cloud provider:** rows 12, 14, 22 need an Agreement.
-- **Enterprise customer of a licensee:** gets only what the licensee's Agreement lets it pass on. The Agreement must say so.
+| 1 | Personal experimentation | Permitted | 1.11, 2.1 |
+| 2 | Student coursework | Permitted | 1.11 |
+| 3 | Academic research | Permitted | 1.11. Publishing a paper is fine. |
+| 4 | Noncommercial scientific research | Permitted | 1.11 |
+| 5 | Personal hobby projects | Permitted | 1.11 |
+| 6 | Employee learning at home on personal time | Permitted | 1.12 |
+| 7 | Employee use for employer operations | Agreement | 1.10(c). Learning is not deployment. |
+| 8 | Internal corporate evaluation | Conditions | 1.13: 30 days in total, no production use |
+| 9 | Internal production deployment (for-profit) | Agreement | 1.10(c). Owner decision D8 open, alternatives in LEGAL-DECISIONS |
+| 10 | Enterprise deployment | Agreement | 1.10(c) |
+| 11 | Government use | Open | 1.11 allows a government body's own mission; R3-8 open |
+| 12 | Charitable organizations | Conditions | Mission use is permitted; a paid service arm is Commercial Use (1.10) |
+| 13 | Educational institutions | Conditions | Teaching permitted; sponsored or paid services are Commercial Use or Open (R3-6) |
+| 14 | Contractors and freelancers | Agreement for client work | 1.10(d). Own learning is permitted. |
+| 15 | Consulting | Agreement if using the software in client work | 1.10(d). Advice that does not run or deploy it is not a use of the software. |
+| 16 | Managed services | Agreement | 1.10(b) |
+| 17 | Free hosting for others | Permitted if no consideration and no commercial advantage; otherwise Agreement | 1.10(b); R3-1 open |
+| 18 | Paid hosting | Agreement | 1.10(b) |
+| 19 | SaaS | Agreement | 1.10(b) |
+| 20 | Paid API services | Agreement | 1.10(b) |
+| 21 | Commercial integrations | Agreement if the software is run in a revenue product; otherwise independent software is not covered | 1.5, 1.10, 5.8 |
+| 22 | Paid product distribution | Agreement | 1.10(a) |
+| 23 | Commercial redistribution | Agreement | 1.10(a), (e), 4.4 |
+| 24 | Marketplace listings | Agreement | 1.10(e) |
+| 25 | White label distribution | Agreement | 1.10(e) |
+| 26 | OEM arrangements | Agreement | 1.10(e) |
+| 27 | Resale and bundling | Agreement | 1.10(a), (e) |
+| 28 | Commercial sublicensing | Agreement, and only if the agreement grants it | 2.2, 3 |
+| 29 | Donations | Open | D9, R3-4 |
+| 30 | Sponsorships | Open | D9; paid perks or support are Agreement (1.10(a), (d)) |
+| 31 | Advertising supported services | Agreement | 1.10(b) |
+| 32 | Grants and research funding | Open | R3-6 |
+| 33 | Noncommercial forks accepting financial support | Open | D9 |
+| 34 | Independent developers building unrelated interoperable software | Permitted, not covered | 1.5, 5.8. Running the Covered Software commercially is still Commercial Use. |
+| 35 | Commercial use of modified versions | Agreement from each holder of each portion | 1.10(f), 3.3, 5.5 |
 
 ## What a commercial agreement should state
 
-Software and versions; authorized activities, products and services; territory; duration and renewal; fees and payment; distribution, modification and sublicensing rights; support; security responsibilities; termination; IP ownership; confidentiality; liability; dispute resolution. No universal agreement exists. Each copyright holder issues their own. See [COMMERCIAL-LICENSE.md](../COMMERCIAL-LICENSE.md) and [templates/commercial-request.txt](../templates/commercial-request.txt).
+Software and versions; authorized activities; territory; duration and renewal; fees; distribution, modification and sublicensing rights; support; security responsibilities; termination; IP ownership; confidentiality; liability; dispute resolution; who signs for each side with documented authority (1.15, 3.2). No universal agreement exists. See [COMMERCIAL-LICENSE.md](../COMMERCIAL-LICENSE.md).
