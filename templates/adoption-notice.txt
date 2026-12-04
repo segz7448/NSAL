@@ -3,3 +3,6 @@ It is licensed under the Nova Source Available License (NSAL) version [VERSION].
 You may use, modify and share it for noncommercial purposes under the license.
 Commercial use needs a written agreement with [COPYRIGHT HOLDER]: [YOUR OWN CONTACT EMAIL].
 [COPYRIGHT HOLDER] owns this project. Nova Inc. does not.
+
+Required by NSAL Section 11.4: show the animated NOVA INC. logo, unaltered, first under the License heading of your README and wherever you present the license.
+<p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
