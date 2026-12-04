@@ -1,5 +1,7 @@
 # Nova Source Available License (NSAL)
 
+<p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
+
 **Version:** NSAL 1.0 RC3 (candidate) | **Status:** Release Candidate, pending legal review | **Publisher (owner-declared 2026-12-04, not independently verified, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) D1):** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
 
 Nova Source Available License. A reusable software licensing framework for community development, copyright protection and controlled commercial authorization.
@@ -94,6 +96,14 @@ To add NSAL to an existing GitHub repository: copy the unmodified license text o
 ## Commercial authorization for Nova-owned projects
 
 Official contact for projects whose copyright holder is Nova Inc.: **osh@novamail.store**. For Nova-owned projects the notice states governing law and venue: the laws of the State of Delaware and applicable United States federal law, and exclusive jurisdiction of the state and federal courts located in Delaware ([NOTICE](NOTICE), owner decisions D3 to D5, 2026-12-04). Do not send confidential business details in public issues. Process: [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md). This address is not the contact for software owned by other adopters.
+
+## License
+
+<p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
+
+This repository is published under the **Nova Source Available License (NSAL) version 1.0 RC3**, a release candidate that has not been legally reviewed and is not a final release. The controlling text is the root [LICENSE](LICENSE); [rc3/LICENSE](rc3/LICENSE) is a preserved byte-identical copy and [versions/rc2/LICENSE](versions/rc2/LICENSE) is the historical RC2 text. NSAL is a source-available license: it is not an OSI-approved open source license and it has no official SPDX identifier. Every file in this repository is Covered Software under NSAL 1.0 RC3 (owner decision D14); the license texts are the text itself.
+
+The animated NOVA INC. logo above is the visual identity of the license steward, shown wherever the license is presented. It is an unregistered mark: no trademark registration or clearance is claimed, and its embedded metadata is kept as supplied by the owner. The logo file is Covered Software like every other file in this repository, but no trademark rights in it are granted ([TRADEMARK-POLICY.md](TRADEMARK-POLICY.md)). Adopters may show the same logo under the License heading of their own README to identify the license family; that is optional and not a license condition ([ADOPTION.md](ADOPTION.md)).
 
 ## Copyright
 
