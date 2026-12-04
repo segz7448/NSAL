@@ -366,11 +366,34 @@ cmd_historical() {
   [ $bad = 0 ] && ok "historical documents labelled; duplicate SECURITY files match" || fail=1
 }
 
+cmd_consistency() {
+  d=${1:?dir}; bad=0
+  days=$(grep -E '^1\.13' -A2 "$d/LICENSE" | grep -oE 'up to [0-9]+ days' | grep -oE '[0-9]+' | head -1)
+  [ -n "$days" ] || { echo "FAIL: cannot read the Evaluation period from LICENSE 1.13"; bad=1; days=30; }
+  while IFS= read -r f; do
+    case "$f" in */tests/*|*/.git/*|*/versions/*|*/CHANGELOG.md|*/legal/SCENARIOS-v1.md|*/legal/SCENARIOS.md|*/legal/RC2-TO-RC3.md|*/legal/GAP-ANALYSIS.md|*/legal/BASELINE-REPORT.md|*/tools/*) continue;; esac
+    while IFS= read -r l; do
+      n=$(echo "$l" | grep -oE '[0-9]+[ -]days?' | grep -oE '^[0-9]+' | head -1)
+      echo "$l" | grep -qiE "$NEG|another|cure|notice|terminat|evaluat[a-z]* (period|total)? ?of $days" && continue
+      [ -n "$n" ] && [ "$n" != "$days" ] && { echo "FAIL: $f: Evaluation period is $n days but LICENSE 1.13 says $days: $l"; bad=1; }
+    done < <(grep -hiE '([0-9]+[ -]days?[^.|]{0,25}evaluat|evaluat[a-z]*[^.|]{0,40}[0-9]+[ -]days?)' "$f" 2>/dev/null)
+    while IFS= read -r l; do
+      echo "$l" | grep -qiE "$NEG|\\bif\\b|\\bonly\\b|myth|wrong|false" && continue
+      echo "FAIL: $f: contradicts the commercial model (says all company use or all free activity decides): $l"; bad=1
+    done < <(grep -hiE '(all|any|every) (company|corporate|business|for-profit) (use|deployment)s? (is|are) (free|permitted|allowed)|(every|any) free (activity|use|service) is Commercial Use' "$f" 2>/dev/null)
+  done < <(find "$d" -type f \( -name '*.md' -o -name '*.txt' -o -name NOTICE \) -not -path '*/.git/*')
+  yrs=$(grep -hE '^Copyright \(c\) [0-9]{4}' "$d/NOTICE" "$d/README.md" "$d/COPYRIGHT-AND-ATTRIBUTION.md" 2>/dev/null | grep -oE '[0-9]{4}(-[0-9]{4})?' | sort -u | wc -l)
+  [ "$yrs" -le 1 ] || { echo "FAIL: copyright notices in NOTICE, README and COPYRIGHT-AND-ATTRIBUTION use different years"; bad=1; }
+  holders=$(grep -hE '^Copyright \(c\) [0-9]{4}' "$d/NOTICE" "$d/README.md" "$d/COPYRIGHT-AND-ATTRIBUTION.md" 2>/dev/null | sed -E 's/^Copyright \(c\) [0-9-]+ //; s/ \(.*//' | sort -u | wc -l)
+  [ "$holders" -le 1 ] || { echo "FAIL: copyright notices name different holders"; bad=1; }
+  [ $bad = 0 ] && ok "consistency: Evaluation period, no contradictory commercial claims, copyright year and holder" || fail=1
+}
+
 cmd_all() {
   d=${1:?dir}
   cmd_required "$d"; cmd_links "$d"; cmd_dupes "$d"; cmd_stale "$d"; cmd_contact_scope "$d"
   cmd_grants "$d/rc3/LICENSE"; cmd_grants "$d/LICENSE"; cmd_records "$d"; cmd_pinned "$d"
-  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"
+  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"
   cmd_version "$d"
   head -3 "$d/rc3/LICENSE" | grep -q 'RC3' || err "rc3/LICENSE does not say RC3"
   head -3 "$d/LICENSE" | grep -q 'RC3' || err "root LICENSE does not say RC3"
@@ -397,6 +420,7 @@ case "${1:-}" in
   workflow) cmd_workflow "${2:-}";;
   anchors) cmd_anchors "${2:-}";;
   historical) cmd_historical "${2:-}";;
+  consistency) cmd_consistency "${2:-}";;
   all) cmd_all "${2:-}";;
   *) sed -n '2,27p' "$0"; exit 2;;
 esac
