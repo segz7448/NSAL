@@ -24,6 +24,7 @@
 #   nsal-check.sh staleci <repo-dir>        no stale "not committed, not pushed, not run in CI" wording; publication section present
 #   nsal-check.sh inventory <repo-dir>      audit inventory equals the actual file list (no missing, duplicate or invented path; counts agree)
 #   nsal-check.sh statusclaims <repo-dir>   D12 says preliminary research only and is DECIDED by owner instruction; D1 to D14 list closing evidence
+#   nsal-check.sh review3 <repo-dir>        decision range D0 to D15, D14 RC2 versus RC3, branch inventory, current verification, required check
 #   nsal-check.sh stalestatus <repo-dir>    no live document calls a decided or closed item (DD-8, DD-10, R3-n, D0 to D15, governing law) open or pending
 #   nsal-check.sh currentwording <repo-dir> no pre-decision wording (text silent, no mechanism, no category decided) as current; decided rows agree with LICENSE, NOTICE, D14 and 11.1
 #   nsal-check.sh template <repo-dir>       templates/commercial-agreement.txt is a marked draft and states Sections 3.2 to 3.4, 7.1 patent permission, 9.8, 12.3
@@ -569,16 +570,33 @@ cmd_template() {
   for k in 'Authorized Representative' 'PATENT PERMISSION' 'NSAL 7.1' 'NSAL 3.2' 'NSAL 3.3' 'NSAL 3.4' 'NSAL 9.8' 'NSAL 12.3' 'unsigned draft is not a Commercial Agreement'; do
     grep -q "$k" "$f" || { echo "FAIL: commercial agreement template lacks '$k' (consistency with NSAL Sections 3, 7.1, 9.8 and 12.3)"; bad=1; }
   done
+  grep -q 'Licensor or Contributor (cross-claims and counterclaims included)' "$f" || { echo "FAIL: commercial agreement template patent clause does not match NSAL 7.2 (Licensor or Contributor, cross-claims and counterclaims included)"; bad=1; }
+  grep -q 'no arbitration applies' "$f" || { echo "FAIL: commercial agreement template does not state the Nova-owned courts and no-arbitration decision (D5)"; bad=1; }
+  grep -q 'Delaware' "$f" || { echo "FAIL: commercial agreement template does not state the Nova-owned Delaware decision (D3, D4)"; bad=1; }
   grep -q "$NOVA_CONTACT" "$f" && { echo "FAIL: commercial agreement template names the Nova contact"; bad=1; }
   grep -qiE 'has been (legally )?reviewed|legally approved|approved by counsel' "$f" && { echo "FAIL: commercial agreement template claims legal review or approval"; bad=1; }
   [ $bad = 0 ] && ok "template: commercial agreement template is a marked draft and covers Sections 3.2 to 3.4, 7.1 patent permission, 9.8 and 12.3" || fail=1
+}
+
+cmd_review3() {
+  d=${1:?dir}; bad=0
+  grep -q 'D0 to D15' "$d/README.md" || { echo "FAIL: README.md does not refer to decisions D0 to D15"; bad=1; }
+  grep -q 'D0 to D15' "$d/legal/AUDIT-PACKAGE.md" || { echo "FAIL: legal/AUDIT-PACKAGE.md does not refer to decisions D0 to D15"; bad=1; }
+  grep -q 'versions/rc2/LICENSE' "$d/legal/LEGAL-DECISIONS.md" && grep -q 'RC2 .*Section 12' "$d/legal/LEGAL-DECISIONS.md" || { echo "FAIL: D14 does not distinguish RC3 Section 11.1 from RC2 Section 12"; bad=1; }
+  grep -q 'RC2 Section 12\|its own Section 12' "$d/NOTICE" || { echo "FAIL: NOTICE does not distinguish the RC2 text (its own Section 12) from RC3 Section 11.1"; bad=1; }
+  if command -v git >/dev/null 2>&1 && [ -d "$d/.git" ]; then :; fi
+  grep -q 'nsal-docs-sync' "$d/GOVERNANCE.md" || { echo "FAIL: GOVERNANCE.md branch inventory omits nsal-docs-sync"; bad=1; }
+  grep -q 'Current verification (main 7f54fc4)' "$d/legal/FINAL-AUDIT-REPORT.md" || { echo "FAIL: legal/FINAL-AUDIT-REPORT.md current verification does not record main 7f54fc4"; bad=1; }
+  grep -q '47398317256' "$d/legal/FINAL-AUDIT-REPORT.md" || { echo "FAIL: legal/FINAL-AUDIT-REPORT.md does not record CI run 47398317256"; bad=1; }
+  grep -q 'required check `check`' "$d/GOVERNANCE.md" || { echo "FAIL: GOVERNANCE.md does not record the required status check"; bad=1; }
+  [ $bad = 0 ] && ok "review3: decision range, D14 RC2 versus RC3, branch inventory, current verification and required check recorded" || fail=1
 }
 
 cmd_all() {
   d=${1:?dir}
   cmd_required "$d"; cmd_links "$d"; cmd_dupes "$d"; cmd_stale "$d"; cmd_contact_scope "$d"
   cmd_grants "$d/rc3/LICENSE"; cmd_grants "$d/LICENSE"; cmd_records "$d"; cmd_pinned "$d"
-  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"
+  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"; cmd_review3 "$d"
   cmd_version "$d"
   head -3 "$d/rc3/LICENSE" | grep -q 'RC3' || err "rc3/LICENSE does not say RC3"
   head -3 "$d/LICENSE" | grep -q 'RC3' || err "root LICENSE does not say RC3"
@@ -613,6 +631,7 @@ case "${1:-}" in
   stalestatus) cmd_stalestatus "${2:-}";;
   currentwording) cmd_currentwording "${2:-}";;
   template) cmd_template "${2:-}";;
+  review3) cmd_review3 "${2:-}";;
   all) cmd_all "${2:-}";;
   *) sed -n '2,27p' "$0"; exit 2;;
 esac

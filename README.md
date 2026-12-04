@@ -52,7 +52,7 @@ You may redistribute source or compiled forms for noncommercial purposes with th
 
 ## Current status
 
-RC3 candidate. Not legally reviewed, not approved, not published as a release. No tag, no release, no signing key, no independently verified legal entity and no trademark clearance. Owner decisions D1 to D14 were decided by the owner on 2026-12-04 and are recorded in [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md); they are owner instructions and declarations, not legal review or independent verification. Gate status: [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md). Full file-by-file audit: [legal/FULL-REPOSITORY-AUDIT.md](legal/FULL-REPOSITORY-AUDIT.md).
+RC3 candidate. Not legally reviewed, not approved, not published as a release. No tag, no release, no signing key, no independently verified legal entity and no trademark clearance. Owner decisions D0 to D15 are recorded in [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md); D0 and D15 record the owner's briefs and D1 to D14 were decided by the owner on 2026-12-04; they are owner instructions and declarations, not legal review or independent verification. Gate status: [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md). Full file-by-file audit: [legal/FULL-REPOSITORY-AUDIT.md](legal/FULL-REPOSITORY-AUDIT.md).
 
 ## NSAL vs OSI-approved licenses
 

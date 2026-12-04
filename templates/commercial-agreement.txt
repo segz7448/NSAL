@@ -42,7 +42,7 @@ Other restrictions: [LIST, OR "NONE"]
 7. PATENT PERMISSION (NSAL 7.1, 7.2)
 The Licensor grants the Licensee a worldwide, non-exclusive, non-transferable patent license under patent claims that the Licensor owns or controls and that are necessarily infringed by the Licensor's own portion of the covered software, for the Authorized Commercial Use in section 3 only. [ROYALTY-FREE OR AS PRICED IN SECTION 5: CHOOSE]
 No other patent right is granted. No patent license comes from any Contributor or other Copyright Holder unless a Commercial Agreement with that party says so. No right is granted under claims infringed only by combining the covered software with other software.
-Section 7.2 of the NSAL applies to the patent license in this section: if the Licensee starts patent litigation against the Licensor alleging that its portion of the covered software infringes a patent, the patent license in this section ends on the date of filing. Unrelated claims end nothing.
+Section 7.2 of the NSAL applies to the patent license in this section: if the Licensee starts patent litigation against a Licensor or Contributor (cross-claims and counterclaims included) alleging that its portion of the covered software infringes a patent, the patent licenses that party granted the Licensee under NSAL 7.1, including the patent license in this section where the party is the Licensor, end on the date of filing. A claim that is unrelated to the covered software, or is against someone other than a Licensor or Contributor of the portion at issue, ends nothing.
 Additional patent terms agreed by the parties: [TERMS, OR "NONE"]
 
 8. TRADEMARKS (NSAL 8)
@@ -60,8 +60,8 @@ Section 10 of the NSAL (disclaimer and limitation of liability) applies unless c
 
 12. GOVERNING LAW, COURTS AND DISPUTES (NSAL 12.1)
 Governing law: [LAW]
-Courts or dispute resolution: [COURTS OR ARBITRATION]
-(For Nova-owned projects the Licensor's notice states the laws of the State of Delaware and applicable United States federal law, and the state and federal courts located in Delaware. That is the owner's decision recorded in the repository NOTICE. It is not legally reviewed.)
+Courts or dispute resolution: [FOR AN INDEPENDENT ADOPTER: COURTS OR ARBITRATION, AS THE LICENSOR CHOOSES]
+For a Commercial Agreement under a Nova-owned project this line is not open: governing law is the laws of the State of Delaware and applicable United States federal law, disputes go to the state and federal courts located in Delaware, and no arbitration applies (owner decisions D3, D4 and D5, recorded in the repository NOTICE and legal/LEGAL-DECISIONS.md). Do not replace it with arbitration. These are owner decisions, not legally reviewed.
 
 13. ENTIRE AGREEMENT (NSAL 12.3)
 This agreement, the NSAL and the Licensor's notice are the entire agreement about the covered software. This agreement prevails over the NSAL where they differ.

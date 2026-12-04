@@ -59,15 +59,17 @@ def check_types(rec):
                 for n, e in enumerate(v):
                     if not isinstance(e, str):
                         errs.append("scope entry %d must be a string (got %s)" % (n, type_name(e)))
-                    elif e == "":
+                    elif e.strip() == "":
                         errs.append("scope entry %d is empty" % n)
         elif not isinstance(v, str):
             errs.append("field %s must be a string (got %s)" % (k, type_name(v)))
-        elif v == "":
-            errs.append("missing field: " + k)
+        elif v.strip() == "":
+            errs.append("missing field: " + k + (" (whitespace only)" if v else ""))
     for k in OPTIONAL_STRINGS:
         if k in rec and not isinstance(rec[k], str):
             errs.append("field %s must be a string when present (got %s)" % (k, type_name(rec[k])))
+        elif k in rec and rec[k].strip() == "" and rec[k] != "" and rec.get("capacity") == "personal":
+            errs.append("field %s is whitespace only (omit it or give a value)" % k)
     for k in rec:
         if k not in REQUIRED and k not in OPTIONAL_STRINGS:
             errs.append("unknown field: " + str(k))
@@ -101,7 +103,7 @@ def check(rec, cla=None, merge_time=None):
         errs.append("scope must list allowed values and not be empty")
     if rec["capacity"] != "personal":
         for k in ("principal_name", "authority_evidence_ref"):
-            if not rec.get(k):
+            if not rec.get(k) or not rec[k].strip():
                 errs.append(k + " is required when the contributor acts for an employer or client")
     try:
         at = parse_time(rec["accepted_at_utc"])
