@@ -12,11 +12,12 @@ Checked on 2026-12-04 through the GitHub settings pages while signed in as the o
 
 | Control | Status | Evidence and limits |
 |---|---|---|
-| Branch ruleset `protect-main` (default branch) | Enabled and verified | Ruleset list shows Active. Rules: pull request required (0 approvals), linear history, block force pushes, restrict deletions, conversation resolution. Bypass list empty. |
+| Branch ruleset `protect-main` (default branch) | Enabled and verified | Ruleset list shows Active. Rules: pull request required, linear history, block force pushes, restrict deletions (4 rules). Pull request sub-options such as approval count were not individually checked. Bypass list empty. |
 | Required approvals | Not enabled | Only one maintainer exists. Requiring an approval would block the owner. A second reviewer is open item D13. |
 | Code owner review | Not enabled | `.github/CODEOWNERS` exists and names the owner for legal files, but code owner review is not required by the ruleset. |
 | Required status checks | Not enabled | The `documentation-check` workflow exists but is not marked required. |
 | Tag ruleset `protect-release-tags` | Enabled and verified | Active on all tags. Restricts updates, deletions and force pushes. Tag creation is not restricted. No tags exist yet. |
+| Code scanning (CodeQL) | Not enabled | Settings page shows CodeQL as "Set up" (not configured). No code scanning ruleset rule. |
 | Signed commits or tags | Not enabled | No signing key exists. No signed release has been made. |
 | Private vulnerability reporting | Enabled and verified | Settings page offers "Disable" for it after enabling. |
 | Secret scanning and push protection | Enabled and verified | Settings page shows Secret Protection enabled and push protection on. |
