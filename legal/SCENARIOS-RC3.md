@@ -33,7 +33,7 @@ Facts are stated in each row. Assumption for every row: the software carries an 
 | 23 | Developer adopts NSAL for their own new project, uses their own notice | 1.1, 11.1, templates | Yes | none | Adopter is Licensor; Nova not involved | none | Yes | No |
 | 24 | Downstream distributor passes on a copy noncommercially with all notices | 4.1 | Yes | none | Recipients license from each Licensor, no sublicense | none | Yes | No |
 | 25 | User redistributes a compiled binary noncommercially with license text and notices | 4.1, 4.2 | Yes | none | Recipient gets license directly (2.2) | 9.2 on breach | Yes | No |
-| 26 | Commercial licensee breaches its Commercial Agreement | 3.4, 9.8 | Per agreement | per agreement | NSAL still governs Original Work outside the agreement | agreement's terms | Yes | No, but no agreement is drafted (template pending) |
+| 26 | Commercial licensee breaches its Commercial Agreement | 3.4, 9.8 | Per agreement | per agreement | NSAL still governs Original Work outside the agreement | agreement's terms | Yes | No, but only a draft template exists (templates/commercial-agreement.txt, not legally reviewed) |
 | 27 | User uses it for noncommercial purposes but strips copyright notices | 4.1(b), 9.1 | Rights end only after notice and cure period | n/a | none | 9.2 to 9.3 | Yes | No |
 | 28 | User cures within 30 days after notice | 9.3 | Yes, continues | none | none | Notice lapses | Yes | No |
 | 29 | User fails to cure; later cures and asks | 9.4 | Only with L's written confirmation | none | none | Ended; reinstated only in writing | Yes | No |
