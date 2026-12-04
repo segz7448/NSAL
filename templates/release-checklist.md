@@ -13,7 +13,7 @@ Do not tag or publish until every gate is checked and recorded with date and app
 - [ ] GATE 9: Release integrity verified
 - [ ] GATE 10: Nova Inc. approves publication
 
-Then: freeze text; record approval; record source commit SHA; create protected tag `nsal-X.Y`; sign if signing works; `sha256sum LICENSE`; attach documents; publish notes; archive the exact text; update CHANGELOG and docs; announce.
+Then: freeze text; record approval; record source commit SHA; create protected tag `nsal-X.Y`; sign if signing works; `sha256sum` of the final license file; attach documents; publish notes; archive the exact text; update CHANGELOG and docs; announce.
 Corrections ship as a new version, never an edited tag.
 
 ## Mapping to the directive's gates A to L
