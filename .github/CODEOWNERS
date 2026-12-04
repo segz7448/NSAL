@@ -1,5 +1,11 @@
 # Legal and governance files need review by the code owner.
+# Roles for a second reviewer are placeholders until the owner names people (D13):
+#   [LEGAL MAINTAINER] [SECOND REVIEWER] [RELEASE APPROVER]
+# Code owner review is NOT enforced by the current ruleset (see GOVERNANCE.md).
 /LICENSE @segz7448
+/rc3/ @segz7448
+/versions/ @segz7448
+/decisions/ @segz7448
 /COMMERCIAL-LICENSE.md @segz7448
 /CLA.md @segz7448
 /CONTRIBUTING.md @segz7448
@@ -9,6 +15,14 @@
 /README.md @segz7448
 /CHANGELOG.md @segz7448
 /NOTICE @segz7448
+/COPYRIGHT-AND-ATTRIBUTION.md @segz7448
+/TRADEMARK-POLICY.md @segz7448
+/PATENT-POLICY.md @segz7448
+/REDISTRIBUTION-GUIDE.md @segz7448
+/docs/ @segz7448
 /legal/ @segz7448
 /templates/ @segz7448
+/tools/ @segz7448
+/tests/ @segz7448
+/examples/ @segz7448
 /.github/ @segz7448

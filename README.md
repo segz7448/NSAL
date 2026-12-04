@@ -1,6 +1,6 @@
 # Nova Source Available License (NSAL)
 
-**Version:** NSAL 1.0 RC3 (candidate) | **Status:** Release Candidate, pending legal review | **Publisher:** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
+**Version:** NSAL 1.0 RC3 (candidate) | **Status:** Release Candidate, pending legal review | **Publisher (claimed, legal entity unverified, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) D1):** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
 
 Nova Source Available License. A reusable software licensing framework for community development, copyright protection and controlled commercial authorization.
 
@@ -23,7 +23,7 @@ NSAL is a standalone standard. It does not depend on any Nova project, and adopt
 | Evaluate for up to 30 days in total (no production use) | Yes | |
 | Noncommercial modification and bug fixes | Yes | |
 | Noncommercial redistribution and forks (notices kept) | Yes | |
-| Contribute improvements | Yes (see CLA) | |
+| Contribute improvements | Yes, under NSAL alone (LICENSE 6.1). The CLA is a draft and not in force | |
 | Sell, sublicense or rent | | Yes |
 | Paid SaaS, paid API or commercial hosting | | Yes |
 | Use inside a for-profit company's operations (owner decision D8 open) | | Yes |
@@ -33,6 +33,26 @@ NSAL is a standalone standard. It does not depend on any Nova project, and adopt
 | Remove notices, relicense, claim ownership | Never allowed | |
 
 Selling or using a modified version commercially still needs permission. Modifying does not make a use noncommercial. Ambiguous cases are listed in [legal/SCENARIOS-RC3.md](legal/SCENARIOS-RC3.md) (52 scenarios; 13 are not clear). Donations and sponsorship (D9) are not decided.
+
+## Who it is for
+
+Developers who want to publish source code for others to read, learn from and use noncommercially, while keeping commercial rights for themselves. It is not for people who want an open source license that allows free commercial use.
+
+## What counts as Commercial Use
+
+Commercial Use is defined in [LICENSE](LICENSE) Section 1.10. In short: selling, licensing or charging for the software or access to it; running it for others for payment or commercial advantage; using it in a for-profit organization's operations or in paid client or employer work; and commercial marketplace, resale or bundling distribution. Making a modification never changes the character of a use. Several edges are not settled by the text (free hosting that benefits the host, donations and sponsorship, funded research, government activity, who is an "affiliated organization" for Evaluation). They are listed as open findings in [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md) and analysed in [legal/COMMERCIAL-BOUNDARY-ANALYSIS.md](legal/COMMERCIAL-BOUNDARY-ANALYSIS.md). Worked cases: [examples/use-cases.md](examples/use-cases.md).
+
+## Contributions and the CLA
+
+By default a contribution is licensed under NSAL alone (LICENSE 6.1): no copyright is assigned and the project gets no right to relicense it commercially. The maintainer may accept or decline it. The [CLA](CLA.md) is a draft that would add disclosed extra rights, including inclusion of the contribution in commercial agreements as part of the project. It never assigns ownership. **The CLA is not in force and its acceptance process is not active**, so nobody has accepted it. Process proposal: [docs/cla-acceptance-process.md](docs/cla-acceptance-process.md).
+
+## Redistribution
+
+You may redistribute source or compiled forms for noncommercial purposes with the license text, the notices and change marks (LICENSE 4). Recipients are licensed directly by each Licensor, not by you (2.2). Commercial redistribution needs a Commercial Agreement. Guide: [REDISTRIBUTION-GUIDE.md](REDISTRIBUTION-GUIDE.md).
+
+## Current status
+
+RC3 candidate. Not legally reviewed, not approved, not published as a release. No tag, no release, no signing key, no verified legal entity or trademark clearance, and open owner decisions D1 to D14. Gate status: [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md). Full file-by-file audit: [legal/FULL-REPOSITORY-AUDIT.md](legal/FULL-REPOSITORY-AUDIT.md).
 
 ## NSAL vs OSI-approved licenses
 
@@ -87,6 +107,8 @@ Versions are `MAJOR.MINOR` and published as protected tags. See [VERSIONING.md](
 
 Controlling text for the candidate: [rc3/LICENSE](rc3/LICENSE). Everything else explains it and grants nothing.
 [Commercial use matrix](docs/commercial-use-matrix.md) | [Adoption standard](docs/adoption-standard.md) | [Contributor rights](docs/contributor-rights.md) | [Patent policy](PATENT-POLICY.md) | [Trademark policy](TRADEMARK-POLICY.md) | [Redistribution guide](REDISTRIBUTION-GUIDE.md) | [Copyright and attribution](COPYRIGHT-AND-ATTRIBUTION.md) | [Compliance guide](COMPLIANCE-GUIDE.md) | [Enforcement model](docs/enforcement-model.md) | [International notes](docs/international-considerations.md) | [Release integrity](docs/release-integrity.md) | [Security standard](docs/security-standard.md) | [Legal architecture](docs/legal-architecture.md)
+
+Analysis notes: [commercial boundary](legal/COMMERCIAL-BOUNDARY-ANALYSIS.md) | [interoperability and redistribution](legal/INTEROPERABILITY-AND-REDISTRIBUTION.md) | [contributions](legal/CONTRIBUTION-ANALYSIS.md) | [ownership evidence](legal/OWNERSHIP-EVIDENCE.md) | [trademark research](legal/TRADEMARK-RESEARCH.md) | [third-party materials](legal/THIRD-PARTY-LICENSES.md).
 
 Review package for counsel: [legal/AUDIT-PACKAGE.md](legal/AUDIT-PACKAGE.md). Known defects: [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md). Open owner decisions: [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md). Release readiness (most gates fail today): [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md).
 

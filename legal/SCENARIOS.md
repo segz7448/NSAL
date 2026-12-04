@@ -1,3 +1,5 @@
+> Historical scenario report against RC2 (clause numbers are RC2 numbers). Kept as history. Current RC3 scenarios: legal/SCENARIOS-RC3.md.
+
 # Scenario test report
 
 Internal self-check against LICENSE rc2 (not legal advice, not an independent review). 32 scenarios; the earlier 23-row table is preserved in [SCENARIOS-v1.md](SCENARIOS-v1.md). A scenario that has two plausible readings is a drafting defect and is linked to [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md).

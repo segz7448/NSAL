@@ -4,7 +4,7 @@ This applies to contributions to this repository (NSAL texts and docs), which is
 
 1. Open an issue first for anything beyond a typo.
 2. Fork, branch, keep the change small.
-3. The [CLA](CLA.md) acceptance process is designed but not implemented. Until it exists, no one has accepted it and no external contribution is merged. A contribution is licensed under NSAL only (rc3/LICENSE 6.1).
+3. A contribution is licensed under NSAL only (LICENSE 6.1). The maintainer may accept or decline it (6.3). The [CLA](CLA.md) is a draft and not in force. Its acceptance process ([docs/cla-acceptance-process.md](docs/cla-acceptance-process.md)) is a proposal and not active, so nobody has accepted the CLA. Until the owner approves a process and a valid record exists for a contributor, the project does not use the extra CLA rights (commercial relicensing) for any contribution.
 4. Open a pull request: say what changed, why, and whether it changes legal meaning.
 5. Do not include secrets, private agreements or third-party code without its license.
 6. Changes to `LICENSE`, `COMMERCIAL-LICENSE.md`, `CLA.md`, `VERSIONING.md` or `GOVERNANCE.md` need review by the code owner. A change that alters rights or restrictions is a MAJOR version change and needs legal review.

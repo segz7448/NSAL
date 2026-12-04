@@ -43,4 +43,4 @@ Only MIT and Apache 2.0 were re-read for RC3 (see COMPARATIVE-ANALYSIS.md). Othe
 - Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0
 - GitHub licensing guidance: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-license-to-a-repository
 
-Additional counsel questions for RC3: ownership split in Section 5, the narrow patent trigger (7.2), acceptance by use (12.7), the D8 and D9 alternatives, and the ten R3 findings in [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md).
+Additional counsel questions for RC3: ownership split in Section 5, the narrow patent trigger (7.2), acceptance by use (12.7), the D8 and D9 alternatives, and the ten R3 findings (R3-1 to R3-10) in [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md).

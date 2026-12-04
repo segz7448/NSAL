@@ -12,6 +12,23 @@ Free or paid commercial use, enterprise licensing, partnership, limited commerci
 
 Email the contact. Do not put confidential details in a public issue. Template: [templates/commercial-request.txt](templates/commercial-request.txt).
 
+## Process (step by step)
+
+1. Identify the intended use.
+2. Check whether it is Commercial Use ([LICENSE](LICENSE) 1.10, [matrix](docs/commercial-use-matrix.md)). If unclear, treat it as open (see [legal/COMMERCIAL-BOUNDARY-ANALYSIS.md](legal/COMMERCIAL-BOUNDARY-ANALYSIS.md)) and ask.
+3. If it is not Commercial Use, follow the ordinary NSAL terms. No request is needed (2.4).
+4. If it is Commercial Use, request authorization from the Licensor named in the notice, privately ([template](templates/commercial-request.txt)).
+5. Receive and review the Commercial Agreement. No prices, terms or response times are promised here.
+6. Obtain acceptance by Authorized Representatives on both sides (1.15, 3.2).
+7. Keep the signed agreement and records of what it covers.
+8. Deploy or distribute only within the granted scope, version and term. Payment alone does not create rights unless the agreement says so. Rights are tied to what the agreement says (project, user or entity, version, term). The agreement does not transfer (3.4) unless it says so. A Commercial Agreement prevails over the license where they differ (12.3).
+
+**Requesting a commercial license is not receiving one.** Example: [examples/commercial-request](examples/commercial-request/README.md).
+
+## Changing the Licensor contact (R3-9)
+
+The license text has no process for a changed contact. Practice for a Licensor: update the notice in the repository and in the README, record the date in the changelog, and send the new contact to people with open requests. Until a requester sees the new contact, treat the older address as possibly stale. This is a documented practice, not part of the license (OPEN, low).
+
 ## Not authorization
 
 A request, an acknowledgement, a call, silence, delay, past tolerance or an unsigned draft is not an agreement (3.2).
@@ -22,4 +39,4 @@ Copyright holder and who signs for it (an Authorized Representative with documen
 
 ## Verify before you trust
 
-Only the holder or its Authorized Representative can authorize. Treat messages from other addresses claiming to be Nova as unverified. Confirm through the contact in this repository's README. Nova's address is for Nova-owned projects only.
+Only the holder or its Authorized Representative can authorize. Treat messages from other addresses claiming to be Nova as unverified. Confirm through the contact published in this repository's README and, for anything involving money or signatures, through a second independent channel the holder has used before. The README alone proves nothing about the sender. Nova's address is for Nova-owned projects only.

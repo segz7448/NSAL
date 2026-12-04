@@ -2,7 +2,9 @@
 
 Applies to Contributions to repositories owned by Nova Inc. that reference this CLA, including this one. It is a **license**, not a copyright assignment. **You keep ownership of your Contribution.**
 
-**Status: not in force.** The acceptance process (below) is designed but not implemented (D6). Until it exists, no contributor has accepted this CLA, and no external Contribution may be merged under it. The text may change after legal review. Section numbers outside this file refer to [rc3/LICENSE](rc3/LICENSE).
+**Nova Inc. is named as grantee. Its legal entity and ownership basis are unverified (D1, D2).** An unverified grantee is an open problem for counsel.
+
+**Status: not in force.** The acceptance process (below, and [docs/cla-acceptance-process.md](docs/cla-acceptance-process.md)) is a proposal, not active (D6). Until the owner approves a method and a valid acceptance record exists for a contributor, that contributor has not accepted this CLA, and no external Contribution may be treated as made under it. A Contribution without a record is a default NSAL-only Contribution (rc3/LICENSE 6.1); the maintainer may still accept it, but the extra rights below are not claimed. The text may change after legal review. Section numbers outside this file refer to [rc3/LICENSE](rc3/LICENSE).
 
 ## Options for a project (they are not interchangeable)
 
@@ -30,7 +32,7 @@ You wrote the Contribution or have the right to submit it. You identify third-pa
 
 Contributions are provided "as is", except your promises in Section 2.
 
-## 5. Acceptance record (designed, not implemented)
+## 5. Acceptance record (proposal, not active)
 
 An acceptance must be provable later. Required record, kept outside the public repository where it holds personal details:
 
@@ -41,7 +43,7 @@ An acceptance must be provable later. Required record, kept outside the public r
 - the pull request or commit it relates to;
 - employer or client authority, where applicable.
 
-Suitable methods (owner chooses, D6): an electronic signing process, or signed commits plus a recorded sign-off line that names the CLA version and checksum. A pull request comment alone is not treated as proof. See [templates/cla-acceptance-record.md](templates/cla-acceptance-record.md).
+Suitable methods (owner chooses, D6): an electronic signing process, or signed commits plus a recorded sign-off line that names the CLA version and checksum. A pull request comment alone is not treated as proof. See [templates/cla-acceptance-record.md](templates/cla-acceptance-record.md), [templates/cla-acceptance-record.schema.json](templates/cla-acceptance-record.schema.json) and [docs/cla-acceptance-process.md](docs/cla-acceptance-process.md). A missing record never implies consent.
 
 ## 6. Survival and withdrawal
 

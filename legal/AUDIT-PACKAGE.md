@@ -10,7 +10,13 @@ For an external lawyer. Everything below is in this repository at the commit nam
 | Redistribution model | [REDISTRIBUTION-GUIDE.md](../REDISTRIBUTION-GUIDE.md) |
 | MIT and Apache design analysis | [COMPARATIVE-ANALYSIS.md](COMPARATIVE-ANALYSIS.md) |
 | Drafting defect closure report | [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md) |
-| Ownership evidence checklist | [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md) |
+| Ownership evidence register | [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md) |
+| Full file-by-file audit | [FULL-REPOSITORY-AUDIT.md](FULL-REPOSITORY-AUDIT.md) |
+| Commercial boundary analysis | [COMMERCIAL-BOUNDARY-ANALYSIS.md](COMMERCIAL-BOUNDARY-ANALYSIS.md) |
+| Interoperability and redistribution analysis | [INTEROPERABILITY-AND-REDISTRIBUTION.md](INTEROPERABILITY-AND-REDISTRIBUTION.md) |
+| Contribution and CLA analysis | [CONTRIBUTION-ANALYSIS.md](CONTRIBUTION-ANALYSIS.md) |
+| Trademark research record | [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md) |
+| Third-party materials | [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) |
 | Plain-language explanation by clause | [docs/legal-architecture.md](../docs/legal-architecture.md) and the explanation files in README |
 | Clause map | RC3: Definitions 1; Copyright license 2; Commercial 3; Redistribution 4; Ownership 5; Contributions 6; Patents 7; Trademarks 8; Termination 9; Disclaimer and liability 10; The NSAL text 11; General 12 |
 | Research and comparison | [COMPARATIVE-ANALYSIS.md](COMPARATIVE-ANALYSIS.md), [LICENSE-COMPATIBILITY.md](LICENSE-COMPATIBILITY.md) |

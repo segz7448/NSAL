@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NSAL CLA acceptance record (private; never commit a real record)",
+  "description": "Draft schema. Not active. Real records hold personal data and must be kept outside the public repository.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id", "contributor_legal_name", "github_account", "contact_private_ref",
+    "repository", "cla_version", "cla_sha256", "accepted_at_utc", "method",
+    "contribution_ref", "capacity", "scope", "recorded_by"
+  ],
+  "properties": {
+    "record_id": {"type": "string", "minLength": 4},
+    "contributor_legal_name": {"type": "string", "minLength": 2},
+    "github_account": {"type": "string", "minLength": 1},
+    "contact_private_ref": {"type": "string", "minLength": 1, "description": "Reference to the private contact, not the address itself"},
+    "repository": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "cla_version": {"type": "string", "minLength": 1},
+    "cla_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "accepted_at_utc": {"type": "string", "description": "ISO 8601 UTC, for example 2026-01-31T12:00:00Z"},
+    "method": {"type": "string", "enum": ["signing-service", "signed-agreement-private-storage", "signed-commit-with-recorded-signoff", "other-owner-approved"]},
+    "contribution_ref": {"type": "string", "minLength": 1, "description": "Pull request URL or commit SHA"},
+    "capacity": {"type": "string", "enum": ["personal", "employer", "client"]},
+    "principal_name": {"type": "string", "description": "Employer or client name. Required when capacity is not personal"},
+    "authority_evidence_ref": {"type": "string", "description": "Private reference to evidence of authority. Required when capacity is not personal"},
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "enum": ["project-license", "maintainer-license", "commercial-relicensing-as-part-of-project", "patent-license"]}
+    },
+    "recorded_by": {"type": "string", "minLength": 1}
+  }
+}

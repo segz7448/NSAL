@@ -1,3 +1,5 @@
+> Historical early scenario table against RC2 (clause numbers are RC2 numbers). Kept as history. Current RC3 scenarios: legal/SCENARIOS-RC3.md.
+
 # Scenario validation (self-check, not legal advice)
 
 Classification under LICENSE 1.0 RC. "Depends" means facts or counsel needed.

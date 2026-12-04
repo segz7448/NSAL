@@ -38,6 +38,7 @@ Explains [rc3/LICENSE](../rc3/LICENSE); it does not change it. If this table and
 | 32 | Grants and research funding | Open | R3-6 |
 | 33 | Noncommercial forks accepting financial support | Open | D9 |
 | 34 | Independent developers building unrelated interoperable software | Permitted, not covered | 1.5, 5.8. Running the Covered Software commercially is still Commercial Use. |
+| 34b | Evaluation by several related companies | Open | 1.13 "affiliated organizations" is undefined (R3-10) |
 | 35 | Commercial use of modified versions | Agreement from each holder of each portion | 1.10(f), 3.3, 5.5 |
 
 ## What a commercial agreement should state

@@ -16,5 +16,5 @@ NSAL is a copyright and patent license text. It is not a privacy policy, a data 
 
 ## What `tools/nsal-check.sh` can and cannot do
 
-Can (mechanical checks): notice fields, version consistency, wrong Nova contact, placeholders, duplicate license files, required documents, relative links, checksums, custom license references, stale RC2 references. See `tests/run-tests.sh` for the fixtures.
+Can (mechanical checks): notice fields, version consistency, wrong Nova contact, placeholders, duplicate license files, required documents, relative links, checksums, custom license references, stale RC2 references, license identity and status claims, CLA status wording, defect and decision register counts, pinned checksums, workflow safety rules. See `tests/run-tests.sh` for the fixtures and `tools/cla-record-check.py` for CLA record completeness.
 Cannot: decide whether any use is lawful, validate legal terms, verify ownership, or prove compliance with NSAL or any other law.
