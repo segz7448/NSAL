@@ -65,7 +65,7 @@ r=$(rc rc3-text-pinned); printf '\nextra\n' >> "$r/LICENSE"; printf '\nextra\n' 
 r=$(rc rc2); printf '\nextra\n' >> "$r/versions/rc2/LICENSE";       expect_msg "modify the historical RC2 baseline" 'checksum mismatch for .*versions/rc2/LICENSE' $chk records "$r"
 r=$(rc rc2-pinned); printf '\nextra\n' >> "$r/versions/rc2/LICENSE"; expect_msg "modified RC2 also fails the pinned record" 'pinned checksum mismatch for versions/rc2/LICENSE' $chk pinned "$r"
 r=$(rc root-differs); printf '\nextra\n' >> "$r/LICENSE";             expect_msg "root LICENSE differs from rc3 copy" 'root LICENSE differs from rc3/LICENSE' $chk all "$r"
-r=$(rc changelog-sum); sed -i '0,/602cc2ecf25ad1d9/s//0000000000000000/' "$r/CHANGELOG.md"; expect_msg "change the recorded RC3 checksum" 'no recorded RC3 checksum|checksum mismatch' $chk records "$r"
+r=$(rc changelog-sum); sed -i '0,/a372979b73c14c24/s//0000000000000000/' "$r/CHANGELOG.md"; expect_msg "change the recorded RC3 checksum" 'no recorded RC3 checksum|checksum mismatch' $chk records "$r"
 r=$(rc changelog-pinned); sed -i '0,/811b9ccb6712e09d/s//0000000000000000/' "$r/CHANGELOG.md"; expect_msg "CHANGELOG RC2 record differs from pinned record" 'no recorded RC2 checksum|CHANGELOG RC2 checksum differs' $chk pinned "$r"
 r=$(rc pin-edit); sed -i 's/^811b9ccb/0000000b/' "$r/legal/CHECKSUMS.txt"; expect_msg "edit the pinned RC2 checksum" 'pinned checksum mismatch for versions/rc2/LICENSE' $chk pinned "$r"
 r=$(rc nova-license); printf '\nContact osh@novamail.store\n' >> "$r/rc3/LICENSE"; expect_msg "Nova contact inside universal license text" 'Nova contact in rc3/LICENSE' $chk contact-scope "$r"
@@ -98,9 +98,9 @@ r=$(rc r310-head); sed -i '1s/R3-13/R3-9/' "$r/legal/DRAFTING-DEFECTS.md"; expec
 r=$(rc dd-dup); sed -i 's/^| DD-3 |/| DD-2 |/' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "duplicate defect id" 'DD-2 appears 2 times' $chk registers "$r"
 r=$(rc sum); sed -i 's/Of the 14 RC2 defects, 12 are ADDRESSED/Of the 14 RC2 defects, 11 are ADDRESSED/; s/of the 14 RC2 defects, 12 are ADDRESSED/of the 14 RC2 defects, 11 are ADDRESSED/' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "defect summary count disagrees with table" 'defect summary says 11 addressed' $chk registers "$r"
 r=$(rc d9); sed -i '/^### D9: /d' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "decision record missing" 'no decision record for D9' $chk registers "$r"
-r=$(rc d4); sed -i 's/^| D4 | Venue and jurisdiction | OPEN/| D4 | Venue and jurisdiction | DECIDED/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "a decision marked DECIDED without owner" 'expected exactly D0 and D15 DECIDED' $chk registers "$r"
+r=$(rc d4); sed -i 's/^| D4 | Venue and jurisdiction | DECIDED/| D4 | Venue and jurisdiction | OPEN/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "a decision reopened to OPEN" 'expected exactly 16 DECIDED' $chk registers "$r"
 r=$(rc scen); sed -i '/^| 52 |/d' "$r/legal/SCENARIOS-RC3.md"; expect_msg "scenario count disagrees" 'scenario file says 52 but has 51 rows' $chk registers "$r"
-r=$(rc gates); sed -i 's/0 PASS, 4 PARTIAL/1 PASS, 4 PARTIAL/' "$r/legal/RELEASE-READINESS.md"; expect_msg "gate summary disagrees with the table" 'gate summary does not match table' $chk registers "$r"
+r=$(rc gates); sed -i 's/0 PASS, 5 PARTIAL/1 PASS, 5 PARTIAL/' "$r/legal/RELEASE-READINESS.md"; expect_msg "gate summary disagrees with the table" 'gate summary does not match table' $chk registers "$r"
 r=$(rc wf-suppress); sed -i 's/^    steps:/    continue-on-error: true\n    steps:/' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow suppresses failures" 'suppresses failures' $chk workflow "$r"
 r=$(rc wf-pin); sed -i 's/^    steps:/    steps:\n      - uses: actions\/checkout@v4/' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow action not pinned to a SHA" 'not pinned to a full commit SHA' $chk workflow "$r"
 r=$(rc wf-perm); sed -i '/^permissions:/,/^  contents: read/d' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow loses read-only permissions" 'read-only contents permission' $chk workflow "$r"
@@ -153,12 +153,13 @@ r=$(rc inv-head); sed -i 's/^## Files created by this pass ([0-9]*)/## Files cre
 r=$(rc inv-removed); rm "$r/docs/security-standard.md"; expect_msg "tracked file removed but still listed" 'does not exist: docs/security-standard.md' $chk inventory "$r"
 # ---- trademark status wording and decision records
 r=$(rc d12-old); sed -i 's/(preliminary web searches recorded; official trademark register searches and professional clearance not completed)/(no trademark search performed)/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "D12 says no trademark search was performed" 'D12 row does not say preliminary searches' $chk statusclaims "$r"
-r=$(rc d12-decided); sed -i '/^| D12 |/s/| OPEN |/| DECIDED |/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "D12 marked decided" 'D12 is not OPEN' $chk statusclaims "$r"
+r=$(rc d12-decided); sed -i '/^| D12 |/s/| DECIDED (owner instruction/| OPEN (owner instruction/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "D12 reopened" 'D12 is not DECIDED by owner instruction' $chk statusclaims "$r"
 r=$(rc d-noevid); sed -i '/^### D5: /,/^### D6: /{/Evidence required to close it/d}' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "decision record lacks closing evidence" "D5 has no 'Evidence required to close it'" $chk statusclaims "$r"
 r=$(rc tm-nojur); sed -i 's/^## Jurisdictions and databases: searched and not searched/## Other/' "$r/legal/TRADEMARK-RESEARCH.md"; expect_msg "trademark record lacks the jurisdiction table" 'lacks the searched and not searched jurisdiction table' $chk statusclaims "$r"
 # ---- workflow fetches the exact commit
 r=$(rc wf-ref); sed -i 's/github\.sha/github.ref/' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow fetches the mutable ref" 'mutable github.ref|exact commit' $chk workflow "$r"
 r=$(rc wf-noverify); sed -i '/rev-parse HEAD/d' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow does not verify HEAD equals the SHA" 'does not verify that HEAD equals' $chk workflow "$r"
+r=$(rc r3-reopen); sed -i '/^| R3-7 |/s/CLOSED BY OWNER DECISION/OPEN LEGAL REVIEW/' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "R3-7 reopened" 'R3-7 is not CLOSED BY OWNER DECISION' $chk registers "$r"
 # ---- register counts include R3-11 to R3-13
 r=$(rc r3-missing); sed -i '/^| R3-13 |/d' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "R3-13 removed from the defect register" 'R3-13 appears 0 times' $chk registers "$r"
 # ---- CLA checker: modes, output honesty, malformed and missing input, duplicates
