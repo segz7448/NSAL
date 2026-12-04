@@ -28,6 +28,7 @@
 #   nsal-check.sh stalestatus <repo-dir>    no live document calls a decided or closed item (DD-8, DD-10, R3-n, D0 to D15, governing law) open or pending
 #   nsal-check.sh currentwording <repo-dir> no pre-decision wording (text silent, no mechanism, no category decided) as current; decided rows agree with LICENSE, NOTICE, D14 and 11.1
 #   nsal-check.sh template <repo-dir>       templates/commercial-agreement.txt is a marked draft and states Sections 3.2 to 3.4, 7.1 patent permission, 9.8, 12.3
+#   nsal-check.sh brand <repo-dir>          NOVA INC. logo asset, README placements, adoption snippet, no registration claims
 #   nsal-check.sh all <repo-dir>            every repository check above
 # Exit status is 0 when every check passed, 1 when any failed, 2 on bad usage.
 set -u
@@ -586,17 +587,46 @@ cmd_review3() {
   grep -q 'RC2 Section 12\|its own Section 12' "$d/NOTICE" || { echo "FAIL: NOTICE does not distinguish the RC2 text (its own Section 12) from RC3 Section 11.1"; bad=1; }
   if command -v git >/dev/null 2>&1 && [ -d "$d/.git" ]; then :; fi
   grep -q 'nsal-docs-sync' "$d/GOVERNANCE.md" || { echo "FAIL: GOVERNANCE.md branch inventory omits nsal-docs-sync"; bad=1; }
-  grep -q 'Current verification (main 7f54fc4)' "$d/legal/FINAL-AUDIT-REPORT.md" || { echo "FAIL: legal/FINAL-AUDIT-REPORT.md current verification does not record main 7f54fc4"; bad=1; }
-  grep -q '47398317256' "$d/legal/FINAL-AUDIT-REPORT.md" || { echo "FAIL: legal/FINAL-AUDIT-REPORT.md does not record CI run 47398317256"; bad=1; }
+  grep -q 'Current verification (main 0ba142b)' "$d/legal/FINAL-AUDIT-REPORT.md" || { echo "FAIL: legal/FINAL-AUDIT-REPORT.md current verification does not record main 0ba142b"; bad=1; }
+  grep -q '47409313942' "$d/legal/FINAL-AUDIT-REPORT.md" || { echo "FAIL: legal/FINAL-AUDIT-REPORT.md does not record CI run 47409313942"; bad=1; }
   grep -q 'required check `check`' "$d/GOVERNANCE.md" || { echo "FAIL: GOVERNANCE.md does not record the required status check"; bad=1; }
   [ $bad = 0 ] && ok "review3: decision range, D14 RC2 versus RC3, branch inventory, current verification and required check recorded" || fail=1
 }
 
+cmd_brand() {
+  d=${1:?dir}; bad=0
+  svg="$d/assets/nova-inc-logo.svg"
+  url='https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg'
+  if [ ! -f "$svg" ]; then echo "FAIL: assets/nova-inc-logo.svg missing"; fail=1; return; fi
+  python3 -c 'import xml.etree.ElementTree as ET, sys; ET.parse(sys.argv[1])' "$svg" >/dev/null 2>&1 || { echo "FAIL: assets/nova-inc-logo.svg is not well-formed XML"; bad=1; }
+  grep -q '<svg' "$svg" || { echo "FAIL: assets/nova-inc-logo.svg has no svg root element"; bad=1; }
+  grep -q 'NOVA INC.' "$svg" || { echo "FAIL: the logo does not name NOVA INC."; bad=1; }
+  grep -q '@keyframes' "$svg" || { echo "FAIL: the logo has no animation (@keyframes missing)"; bad=1; }
+  grep -qiE 'registered trademark|®|™' "$svg" && { echo "FAIL: the logo claims trademark registration"; bad=1; }
+  for f in LICENSE rc3/LICENSE versions/rc2/LICENSE; do
+    grep -q '<svg' "$d/$f" && { echo "FAIL: $f contains SVG markup"; bad=1; }
+  done
+  r="$d/README.md"
+  n=$(grep -cF "$url" "$r")
+  [ "$n" -ge 2 ] || { echo "FAIL: README.md references the logo $n times, expected under the main title and under ## License"; bad=1; }
+  uline=$(grep -nF "$url" "$r" | head -1 | cut -d: -f1)
+  hline=$(grep -n '^## ' "$r" | head -1 | cut -d: -f1)
+  if [ -z "$uline" ] || [ -z "$hline" ] || [ "$uline" -ge "$hline" ]; then
+    echo "FAIL: README.md does not show the logo under the main title, before the first section"; bad=1
+  fi
+  grep -q '^## License$' "$r" || { echo "FAIL: README.md has no ## License section"; bad=1; }
+  first=$(awk '/^## License$/{s=1;next} /^## /{s=0} s&&NF{print;exit}' "$r")
+  echo "$first" | grep -qF "$url" || { echo "FAIL: the logo is not the first content under the README ## License heading"; bad=1; }
+  for f in ADOPTION.md docs/adoption-standard.md; do
+    grep -qF "$url" "$d/$f" || { echo "FAIL: $f lacks the copyable branding snippet"; bad=1; }
+  done
+  [ $bad = 0 ] && ok "brand: logo asset well-formed and animated, README placements and adoption snippet present, no registration claims" || fail=1
+}
 cmd_all() {
   d=${1:?dir}
   cmd_required "$d"; cmd_links "$d"; cmd_dupes "$d"; cmd_stale "$d"; cmd_contact_scope "$d"
   cmd_grants "$d/rc3/LICENSE"; cmd_grants "$d/LICENSE"; cmd_records "$d"; cmd_pinned "$d"
-  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"; cmd_review3 "$d"
+  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"; cmd_review3 "$d"; cmd_brand "$d"
   cmd_version "$d"
   head -3 "$d/rc3/LICENSE" | grep -q 'RC3' || err "rc3/LICENSE does not say RC3"
   head -3 "$d/LICENSE" | grep -q 'RC3' || err "root LICENSE does not say RC3"
@@ -632,6 +662,7 @@ case "${1:-}" in
   currentwording) cmd_currentwording "${2:-}";;
   template) cmd_template "${2:-}";;
   review3) cmd_review3 "${2:-}";;
+  brand) cmd_brand "${2:-}";;
   all) cmd_all "${2:-}";;
   *) sed -n '2,27p' "$0"; exit 2;;
 esac
