@@ -1,10 +1,29 @@
-# Versioning
+# Versioning and Verification
 
-NSAL uses `MAJOR.MINOR`.
+Format: `MAJOR.MINOR` (NSAL 1.0, 1.1, 2.0). Tags: `nsal-1.0`, `nsal-1.1`, `nsal-2.0`.
 
-- **MAJOR**: changes to rights or restrictions.
-- **MINOR**: clarifications that do not change rights.
+- **MAJOR:** material change to permissions, restrictions, termination, commercial rights or other substantive terms.
+- **MINOR:** corrections and clarifications that do not materially change rights. If a change affects legal meaning, it is MAJOR.
 
-Each version is published as a Git tag (`nsal-1.0`) and a GitHub release, and recorded in [CHANGELOG.md](CHANGELOG.md). Published versions are never edited. Fixes ship as a new version. Projects stay on the version they adopted until their copyright holder chooses to move.
+## Immutability
 
-A release requires the checklist in [GOVERNANCE.md](GOVERNANCE.md).
+A published version is never edited. A defect is fixed in a new version with a new tag and an explanation in [CHANGELOG.md](CHANGELOG.md). Tags are protected once rulesets are enabled (see [GOVERNANCE.md](GOVERNANCE.md) for current status). A new version never overrides a license already granted. Adopters stay on the version named in their notice until they change it.
+
+## Records kept per version
+
+Canonical text, version, publication date, commit SHA, tag, SHA-256 checksum, changelog entry, legal approval status.
+
+## Verify your copy
+
+```
+sha256sum LICENSE
+```
+Compare the result with the checksum recorded for that tag in CHANGELOG.md, and compare the file against the same tag at https://github.com/segz7448/NSAL. A checksum shows the text matches. It does not prove who owns or wrote it.
+
+## SPDX
+
+No official SPDX identifier exists for NSAL. Use `LicenseRef-NSAL-1.0` only as an internal custom reference. GitHub may show a custom license as "Other".
+
+## Current status
+
+No release exists. NSAL 1.0 is a Release Candidate. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md) for release gates.
