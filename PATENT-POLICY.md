@@ -1,10 +1,10 @@
 # Patent policy (explanation, not part of the license)
 
-LICENSE Section 8 controls. This page explains it.
+Section numbers refer to [rc3/LICENSE](rc3/LICENSE) Section 7. The license text controls.
 
-- **What is granted:** a non-exclusive license under patent claims the Licensor owns or controls that are necessarily infringed by the Original Work as released, only for uses the license permits (8.1). A commercial use still needs a Section 3 agreement, so the patent grant does not widen commercial rights.
-- **What is not granted:** rights under third-party patents, and rights for uses the license does not permit.
-- **Contributors:** a Contribution carries a patent license only through the CLA (CLA.md 3d). Without a CLA there is no contributor patent grant (DD-6).
-- **Retaliation:** if You start a patent claim alleging Covered Software infringes, your patent and copyright licenses end that day (8.2). The trigger is wide. Open item D10, DD-7.
-- **Ownership:** NSAL transfers no patents. Downstream recipients get the Licensor's grant directly, with the same limits.
-- **Review:** the patent text has had no specialist review. Counsel must check that it does not grant more than intended and fits 2 and 10.
+- **What is granted:** each Licensor and each Contributor grants a non-exclusive license under patent claims it owns or controls that are necessarily infringed by its own portion of the Covered Software, only for uses the license permits (7.1). The patent grant does not widen commercial rights; a commercial use still needs a Section 3 agreement.
+- **What is not granted:** rights under other people's patents, claims infringed only by combining the software with other software, and uses the license does not permit.
+- **Contributors:** a Contributor's patent license comes from 7.1. A broader patent license in favor of a Licensor needs a separate agreement (see [CLA.md](CLA.md)).
+- **Retaliation (proposal, owner and counsel decide, D10):** if You start patent litigation against a Licensor or Contributor alleging that its portion infringes a patent, the patent licenses that party gave You end on filing (7.2). A claim unrelated to the software, or against someone else, ends nothing. The copyright license does not end because of a patent claim (7.3).
+- **Ownership:** NSAL transfers no patents.
+- **Review:** the patent text has had no specialist review. Counsel must check it, in particular the interaction with Section 9.

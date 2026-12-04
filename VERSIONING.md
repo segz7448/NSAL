@@ -17,7 +17,8 @@ Canonical text, version, publication date, commit SHA, tag, SHA-256 checksum, ch
 
 
 ```text
-sha256sum LICENSE
+sha256sum rc3/LICENSE   # candidate
+sha256sum versions/rc2/LICENSE   # historical baseline
 ```
 
 Compare the result with the checksum recorded for that tag in CHANGELOG.md, and compare the file against the same tag at https://github.com/segz7448/NSAL. A checksum shows the text matches. It does not prove who owns or wrote it.
@@ -28,4 +29,4 @@ No official SPDX identifier exists for NSAL. Use `LicenseRef-NSAL-1.0` only as a
 
 ## Current status
 
-No release exists. NSAL 1.0 is a Release Candidate. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md) for release gates.
+No release exists. NSAL 1.0 RC3 (`rc3/LICENSE`) is the current candidate; RC2 (root `LICENSE`, also `versions/rc2/LICENSE`) is the historical baseline and is never edited. No tag has been created. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md) for release gates.

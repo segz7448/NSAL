@@ -1,25 +1,24 @@
 # Comparison with other licenses
 
-Summary comparison for orientation. Not legal advice, and based on the public texts at the sources in LEGAL-REVIEW.md, not a full reading by counsel. No text was copied.
+Orientation only. Not legal advice. The two primary references are the MIT License and Apache License 2.0, whose official texts were read on 2026-12-04 (see [COMPARATIVE-ANALYSIS.md](COMPARATIVE-ANALYSIS.md) for sources and provision-level analysis). Other licenses are named only as context. Their official texts were not re-read for RC3 and their terms are not NSAL requirements.
 
-| Topic | NSAL 1.0 RC | MIT / Apache-2.0 | GPL-3.0 / MPL-2.0 | BSL 1.1 | PolyForm Noncommercial |
-|---|---|---|---|---|---|
-| OSI approved | No | Yes | Yes | No | No |
-| Commercial use | Written agreement | Allowed | Allowed (copyleft terms) | Restricted by additional use grant, later converts | Not allowed |
-| Modification | Noncommercial | Allowed | Allowed | Allowed within grant | Noncommercial |
-| Redistribution | Noncommercial, notices kept | Allowed | Allowed, copyleft | Within grant | Noncommercial |
-| Patent terms | Limited grant, ends on patent suit | Apache: grant; MIT: none express | GPLv3 and MPL: grant | Per license | Grant |
-| Attribution | Required | Required | Required | Required | Required |
-| Termination | Notice, cure, reinstatement | Apache: patent suit | GPLv3: cure provisions | Per license | Cure provisions |
-| Contributor terms | Separate CLA (license) | None (MIT); Apache: inbound=outbound | Inbound=outbound by default | Per project | None built in |
-| Trademark | Not granted | MIT silent; Apache: not granted | GPLv3 permits terms; MPL: not granted | Per license | Not granted |
-| SaaS | Needs agreement | Allowed | GPL: allowed; AGPL differs | Usually restricted | Not allowed commercially |
-| Time-based conversion to open | No | n/a | n/a | Yes | No |
+| Topic | NSAL 1.0 RC3 | MIT (read) | Apache 2.0 (read) |
+|---|---|---|---|
+| OSI approved | No | Yes (OSI page) | Yes |
+| Commercial use | Written Commercial Agreement from the holder (Section 3) | Allowed | Allowed |
+| Sublicensing | Not granted (2.2) | Allowed | Allowed |
+| Modification | Noncommercial; modifier owns own part | Allowed | Allowed |
+| Redistribution | Noncommercial, license text, notices, change marks | Notice and permission text kept | License copy, change notices, retained notices, NOTICE file |
+| Patent terms | Licensor and Contributor grant for permitted uses; narrow suit trigger (7) | None express | Contributor grant; ends on patent suit alleging the Work infringes |
+| Contributions | NSAL only inbound; extra rights need a separate agreement (6) | None | Inbound under the license unless stated |
+| Trademarks | Not granted; truthful reference allowed (8) | Silent | Not granted, origin description allowed |
+| Termination | Breach, notice, 30 day cure, written reinstatement (9) | None | None for breach; patent termination |
+| Copyleft | None | None | None |
 
 ## Why NSAL differs
 
-NSAL is built for independent adopters: each adopter is the Licensor, keeps their copyright and sets their own commercial contact. It separates access, use, modification, redistribution and commercial use, and uses commercial agreements instead of automatic conversion to open source.
+NSAL is for independent adopters: each adopter is the Licensor, keeps their copyright and sets their own commercial contact. It separates reading, use, modification, redistribution and commercial use, and uses written agreements instead of automatic conversion to open source. MIT and Apache permit commercial use. NSAL does not.
 
 ## Compatibility
 
-NSAL-covered code cannot be combined into an OSI-licensed or copyleft project without the Licensor's written agreement, because NSAL limits commercial use. OSI-licensed code can be included in NSAL software if its license allows and its notices stay. Counsel should confirm per case.
+NSAL-covered code cannot be combined into an OSI-licensed or copyleft project without the Licensor's written agreement, because NSAL limits commercial use. MIT or Apache code can be included in NSAL software if its notices stay and its terms are met (RC3 4.3). Counsel should confirm per license pair (defect R3-3).

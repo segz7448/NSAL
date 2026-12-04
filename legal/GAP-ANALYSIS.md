@@ -1,3 +1,5 @@
+> Historical gap analysis of RC2. Kept unchanged below. RC3 changes: see legal/RC2-TO-RC3.md and legal/DRAFTING-DEFECTS.md.
+
 # Gap analysis against the master engineering directive
 
 Status words: **Implemented and verified**, **Implemented, not fully verified**, **Partial**, **Not implemented**, **Blocked by missing information**, **Requires legal review**. A document that mentions a requirement is not counted as complete.

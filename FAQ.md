@@ -1,6 +1,6 @@
 # FAQ
 
-Answers follow [LICENSE](LICENSE) (NSAL 1.0 Release Candidate). The license text controls.
+Answers follow the RC3 candidate [rc3/LICENSE](rc3/LICENSE). The license text controls. The root `LICENSE` is the RC2 baseline.
 
 **What is NSAL?** A source-available license any developer can adopt. It allows noncommercial use and reserves commercial use for the copyright holder.
 
@@ -18,7 +18,7 @@ Answers follow [LICENSE](LICENSE) (NSAL 1.0 Release Candidate). The license text
 
 **Can I sell it, or a modified version?** Not without a written commercial license.
 
-**Can I use it at my company?** Evaluation for up to 30 days is allowed. Running it in a for-profit organization's operations needs a commercial license.
+**Can I use it at my company?** Evaluation for up to 30 days in total is allowed. Running it in a for-profit organization's operations needs a commercial license (owner decision D8 still open). An employee studying it at home on their own time is fine (1.12).
 
 **Can I build a commercial product or paid SaaS around it?** Not without a written commercial license.
 
@@ -34,12 +34,16 @@ Answers follow [LICENSE](LICENSE) (NSAL 1.0 Release Candidate). The license text
 
 **What happens when a license version changes?** Existing grants stay on their version. Adopters choose when to move.
 
-**What happens if someone violates the license?** The Licensor may end their rights by notice. They can be reinstated by curing. Recipients who comply keep their license.
+**What happens if someone violates the license?** The Licensor may end their rights by written notice. If you cure within 30 days of the notice, nothing ends. After termination, rights return only by written confirmation. Recipients who comply keep their license.
 
-**Does NSAL give patent permissions?** A limited one for the original work and permitted uses (Section 8), which ends if you sue over a patent in the software.
+**Does NSAL give patent permissions?** A limited one for each owner's own portion and permitted uses (Section 7). It ends only for a party you sue over a patent in that party's portion. Unrelated patent claims end nothing.
 
 **Does NSAL give trademark rights?** No.
 
 **Is NSAL legally reviewed?** No. Review is pending.
 
 **Does NSAL have an official SPDX identifier?** No. `LicenseRef-NSAL-1.0` is a custom local reference only.
+
+**Do donations or sponsorship make my fork commercial?** Not decided (D9). See [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md).
+
+**Is NSAL based on MIT and Apache 2.0?** Their structure guided the drafting. The text is independently written, is not MIT or Apache and is not dual licensed. Unlike them, NSAL does not permit commercial use. See [legal/COMPARATIVE-ANALYSIS.md](legal/COMPARATIVE-ANALYSIS.md).

@@ -21,3 +21,11 @@ The repository is a legal asset: a tampered LICENSE would mislead every adopter.
 | Audit log | Reviewing admin changes | Visible to the owner on GitHub; not reviewed here. |
 
 Never place secrets, private contributor details or confidential agreements in the repository.
+
+## Recommendations (not enabled unless GOVERNANCE.md says so)
+
+- **Independent reviewer for legal changes (D13):** a second person with a GitHub account and 2FA, ideally a software licensing lawyer or a trusted technical reviewer who is not the owner, named in CODEOWNERS for LICENSE, CLA.md and the legal folder. Do not require approvals until that person exists, or the owner is locked out.
+- Mark the `documentation-check` workflow as a required status check once it has run stably.
+- Require code owner review only after the second reviewer exists.
+- Choose a release signing method (docs/release-integrity.md) and keep an offline copy of each approved text.
+- Keep a backup mirror in a second hosting account and verify it.

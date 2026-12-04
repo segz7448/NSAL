@@ -17,32 +17,13 @@ jobs:
           git init -q .
           git fetch -q --depth 1 "https://github.com/$REPO" "$REF"
           git checkout -q FETCH_HEAD
-      - name: Required files
-        run: |
-          for f in LICENSE README.md COMMERCIAL-LICENSE.md CONTRIBUTING.md CLA.md FAQ.md ADOPTION.md VERSIONING.md GOVERNANCE.md SECURITY.md CHANGELOG.md CODE_OF_CONDUCT.md NOTICE legal/LEGAL-REVIEW.md legal/LEGAL-DECISIONS.md legal/DRAFTING-DEFECTS.md legal/RELEASE-READINESS.md .github/CODEOWNERS tools/nsal-check.sh; do
-            test -f "$f" || { echo "missing $f"; exit 1; }
-          done
       - name: Contact and version consistency
         run: |
           grep -q "osh@novamail.store" README.md
           grep -q "osh@novamail.store" COMMERCIAL-LICENSE.md
           grep -q "Release Candidate" LICENSE
-      - name: Relative links resolve
-        run: |
-          fail=0
-          for f in $(git ls-files '*.md'); do
-            d=$(dirname "$f")
-            grep -oE '\]\([^)#:]+\)' "$f" | sed 's/](//;s/)$//' | while read -r l; do
-              [ -e "$d/$l" ] || { echo "$f: broken link $l"; echo x >> /tmp/fail; }
-            done
-          done
-          test ! -f /tmp/fail
-      - name: nsal-check links and duplicate license files
-        run: |
-          bash tools/nsal-check.sh links .
-          bash tools/nsal-check.sh dupes .
-      - name: Recorded rc2 checksum still matches the LICENSE file
-        run: |
-          # Fails on purpose when LICENSE changes, so a change is deliberate and recorded in CHANGELOG.
-          rec=$(grep -oE '[0-9a-f]{64}' CHANGELOG.md | head -1)
-          bash tools/nsal-check.sh checksum LICENSE "$rec"
+          grep -q "RC3" rc3/LICENSE
+      - name: Repository checks (required files, links, duplicates, stale RC2, Nova contact scope, grant words, recorded RC2 and RC3 checksums)
+        run: bash tools/nsal-check.sh all .
+      - name: Validator fixtures (passing and failing cases)
+        run: bash tests/run-tests.sh .

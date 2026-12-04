@@ -1,3 +1,5 @@
+> Historical report on RC2 (pass of 2026-12-04). Kept unchanged below. RC3 status: see legal/RC2-TO-RC3.md.
+
 # Baseline report (before the master engineering directive)
 
 Recorded 2026-12-04. Nothing here is legal advice.

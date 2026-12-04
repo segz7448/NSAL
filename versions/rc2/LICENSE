@@ -1,0 +1,165 @@
+Nova Source Available License (NSAL)
+Version 1.0 (Release Candidate, pending legal review)
+
+STATUS: This text has not been reviewed by a lawyer and has not been approved
+for final publication by Nova Inc. It is not an OSI-approved open source
+license and has no official SPDX identifier. See legal/LEGAL-REVIEW.md.
+
+NSAL is a license text. Whoever adopts it for their own software is the
+Licensor of that software. Nova Inc. is the Licensor only of software that
+carries a notice naming Nova Inc. as copyright holder.
+
+----------------------------------------------------------------------
+NOTICE TO BE PLACED IN COVERED SOFTWARE (see templates/copyright-notice.txt)
+
+  Copyright (c) [YEAR] [COPYRIGHT HOLDER]
+  Licensed under the Nova Source Available License (NSAL) version 1.0.
+  Commercial licensing contact: [CONTACT]
+----------------------------------------------------------------------
+
+1. DEFINITIONS
+
+1.1 "Licensor" means the person or entity named as copyright holder in the
+    notice attached to the Covered Software.
+1.2 "Covered Software" means the software, documentation and assets that carry
+    that notice, in the form received from the Licensor.
+1.3 "Modification" means any change to, or work derived from, Covered Software.
+1.4 "Original Work" means Covered Software as released by the Licensor.
+    "Original Modification" means the part of a Modification that You wrote.
+1.5 "You" means an individual or entity exercising rights under this license.
+1.6 "Commercial Use" means any use of Covered Software or a Modification that
+    is primarily intended for or directed toward commercial advantage or
+    monetary compensation, or that supports the operations of a for-profit
+    organization, other than Evaluation. It includes, without limitation:
+    (a) selling, licensing, sublicensing, renting or otherwise charging for
+        Covered Software or a Modification;
+    (b) offering it as a hosted, managed, software-as-a-service or paid API
+        service, including commercial hosting for others;
+    (c) incorporating it into a product or service that is sold or that
+        generates revenue;
+    (d) distributing it through a commercial marketplace, or repackaging or
+        white-labelling it for commercial distribution;
+    (e) deploying it inside a for-profit organization's production or business
+        operations, including enterprise deployments;
+    (f) commercially exploiting functionality of the Covered Software.
+1.7 "Evaluation" means testing Covered Software for up to 30 consecutive days
+    to decide whether to seek a commercial license, with no production use.
+1.8 "Noncommercial Purpose" means personal use, education, academic and
+    scientific research, experimentation, learning, hobby projects, and use
+    by charitable, educational, public-interest or government institutions,
+    in each case that is not Commercial Use.
+1.9 "Contribution" means work You deliberately submit to the Licensor for
+    inclusion in Covered Software.
+
+2. COPYRIGHT LICENSE
+
+Subject to this license, the Licensor grants You a worldwide, royalty-free,
+non-exclusive license to, for any Noncommercial Purpose and for Evaluation:
+(a) view, download, copy and study the Covered Software;
+(b) run the Covered Software;
+(c) make Modifications; and
+(d) distribute Covered Software and Modifications, if You meet Section 5.
+
+Ordinary noncommercial use under this Section needs no request or approval.
+Making a Modification does not change the nature of a use. A Modification
+used commercially is still Commercial Use.
+
+3. COMMERCIAL USE REQUIRES WRITTEN AGREEMENT
+
+You may not engage in Commercial Use unless You hold a written commercial
+license signed or electronically accepted by both the Licensor and You. A
+request, an acknowledgement, a conversation, past tolerance, or silence is
+not a commercial license. The Licensor may grant commercial licenses free of
+charge or for a fee, with any scope, term, territory or conditions.
+
+4. OTHER RESTRICTIONS
+
+You may not:
+(a) remove or alter copyright, license, attribution or NSAL notices;
+(b) license Covered Software under different terms, or claim it is
+    open source or released under another license;
+(c) claim ownership of the Original Work, or imply the Licensor endorses You;
+(d) distribute modified NSAL license text under the name NSAL (Section 12).
+
+5. REDISTRIBUTION
+
+Each copy You distribute must include this license text and all notices. Files
+You change must state that they were changed and by whom. Recipients receive
+their license directly from the Licensor on these terms; You cannot grant them
+more rights than You hold.
+
+6. OWNERSHIP AND MODIFICATIONS
+
+6.1 The Licensor keeps all rights in the Original Work that this license does
+    not expressly grant.
+6.2 You keep ownership of Your Original Modifications. The Licensor does not
+    own them merely because they modify the Original Work.
+6.3 Your Original Modifications are licensed to everyone under this license.
+    The Original Work stays subject to the Licensor's rights.
+6.4 Third-party components keep their own licenses, listed in their own notices.
+    This license does not relicense them.
+6.5 Independently developed software that merely interoperates with Covered
+    Software, without containing or being derived from it, is not a Modification.
+6.6 Where several people own different parts, each owns their own part.
+
+7. CONTRIBUTIONS
+
+A Contribution is governed by the contributor agreement the Licensor requires.
+Absent a signed agreement, a Contribution is licensed under this license only,
+and no copyright is assigned. The Licensor may decline any Contribution.
+
+8. PATENTS
+
+8.1 The Licensor grants You a non-exclusive license under patent claims the
+    Licensor owns or controls that are necessarily infringed by the Original
+    Work as released, only for the uses this license permits. No other patent
+    rights are granted, and no rights are granted under third-party patents.
+8.2 If You start a patent claim alleging that Covered Software infringes a
+    patent, the patent license in 8.1 and the copyright license in Section 2
+    end for You on the day You file the claim.
+
+9. TRADEMARKS
+
+This license grants no rights in the names, logos or marks of the Licensor, of
+Nova Inc., or of NSAL, except to state truthfully the origin of the software
+and the license name. You may not suggest affiliation or endorsement.
+
+10. TERMINATION
+
+10.1 If You materially breach this license (including unauthorized Commercial
+     Use, unauthorized redistribution, false ownership claims, or removing
+     required notices), the Licensor may end Your rights by written notice.
+     Rights for Commercial Use never existed without Section 3 agreement.
+10.2 Reinstatement: Your rights are reinstated if You stop the breach and the
+     Licensor does not give notice within 30 days of Your cure, or on written
+     confirmation by the Licensor. Reinstatement does not excuse past breach.
+10.3 Termination for You does not end the licenses of recipients who received
+     copies from You in compliance, and who comply themselves.
+10.4 Sections 3, 4, 6, 9, 11, 12 and 13 survive termination. Written commercial
+     licenses end only under their own terms.
+
+11. DISCLAIMER AND LIMITATION OF LIABILITY
+
+COVERED SOFTWARE IS PROVIDED "AS IS". TO THE EXTENT PERMITTED BY LAW, THE
+LICENSOR DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT,
+UNINTERRUPTED OR ERROR-FREE OPERATION, AND SECURITY. TO THE EXTENT PERMITTED
+BY LAW, THE LICENSOR IS NOT LIABLE FOR DAMAGES INCLUDING DATA LOSS AND
+INDIRECT OR CONSEQUENTIAL DAMAGES ARISING FROM THE SOFTWARE OR ITS USE.
+Nothing here limits rights or liability that cannot be excluded by law,
+including mandatory consumer protection rights.
+
+12. THE NSAL TEXT
+
+Anyone may copy this license text, unmodified and with its version label, to
+license their own software. A changed text must not be called NSAL. Official
+texts are published only at https://github.com/segz7448/NSAL with release tag,
+commit and checksum (see VERSIONING.md).
+
+13. GENERAL TERMS (PENDING LEGAL DECISION)
+
+Governing law, venue, dispute resolution, assignment, waiver, entire
+agreement and electronic acceptance terms are NOT yet decided. They are
+tracked as open items in legal/LEGAL-DECISIONS.md. Until decided: if a
+provision is held unenforceable, the rest stays in effect, and this license
+is interpreted according to the plain meaning of its words.

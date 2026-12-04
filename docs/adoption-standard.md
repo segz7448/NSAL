@@ -8,7 +8,7 @@ How a developer adopts NSAL without giving Nova Inc. anything. Practical steps a
 2. The adopter provides their own commercial contact. `osh@novamail.store` is the contact for Nova-owned software only and must not be used for another adopter's project.
 3. Nova Inc. gets no ownership, revenue, approval right or endorsement from an adopter's use. Nova is not a party to the adopter's agreements with their customers.
 4. The adopter must not say Nova owns, approved or endorses their software.
-5. The adopter copies the unmodified LICENSE of one chosen version and names that version. A changed text must not be called NSAL (LICENSE Section 12).
+5. The adopter copies the unmodified LICENSE of one chosen version and names that version. A changed text must not be called NSAL (rc3/LICENSE 11.1).
 6. Adopters may say "licensed under NSAL version X" as a factual statement. This is not a claim of Nova affiliation.
 7. Contributors keep their copyright unless they sign a separate written assignment. A project that wants commercial relicensing of contributions needs its own reviewed contributor agreement (see [contributor-rights.md](contributor-rights.md)).
 8. Adopters stay on the version named in their notice until they change it by an express, recorded act.
@@ -19,12 +19,14 @@ How a developer adopts NSAL without giving Nova Inc. anything. Practical steps a
 Copyright (c) [YEAR] [COPYRIGHT HOLDER]
 Licensed under the Nova Source Available License (NSAL) version 1.0.
 Commercial licensing contact: [PROJECT OWNER'S CONTACT]
+Governing law and venue (optional): [IF CHOSEN]
 ```
 
-This matches [templates/copyright-notice.txt](../templates/copyright-notice.txt) and the notice block in LICENSE.
+This matches [templates/copyright-notice.txt](../templates/copyright-notice.txt) and the notice block in rc3/LICENSE. The RC3 license text names no Licensor, so copying it unchanged never copies Nova's name as holder (DD-9).
 
 ## Conformance checklist
 
+- [ ] Section references in this standard are to rc3/LICENSE.
 - [ ] LICENSE is an unmodified copy of one NSAL version, and the version is stated in the README.
 - [ ] Notice names the real copyright holder and year.
 - [ ] Notice names the adopter's own commercial contact, not Nova's (unless Nova owns the project).

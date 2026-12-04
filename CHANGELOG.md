@@ -2,9 +2,22 @@
 
 All NSAL versions are Release Candidates until legal review and Nova Inc. approval are recorded. No release has been published and no tag exists.
 
-## [Unreleased] - directive pass 2026-12-04 (not a release, LICENSE unchanged)
+## [1.0-rc3] - 2026-12-04 (candidate draft, not a release, not approved)
 
-Starting commit `1285a7aca1f3ab32c1263527c34086246fb9152f`. LICENSE rc2 was **not** edited, so its recorded checksum is still valid.
+Starting commit `e2ad93bb08a69751f5f3ea7adce49b12fd47a186` (main). RC2 is the historical baseline: root `LICENSE` is **not edited** and is also preserved at `versions/rc2/LICENSE`. RC3 is added at `rc3/LICENSE` (ADR 0003).
+
+- Owner decision recorded (D15, ADR 0002): MIT License and Apache License 2.0 are the two principal drafting foundations. GPL 3.0, PolyForm and Business Source License are not. NSAL is independently written, not dual licensed, and does not import MIT or Apache commercial permission.
+- RC3 license text: universal (no Licensor named), 15 definitions, per-holder copyright grant, activity-based Commercial Use, Permitted Personal Learning, Evaluation limits, Commercial Agreement rules, redistribution with Object Form, ownership split by Copyright Holder, contributions, Apache-style patent grant with a narrow trigger, trademarks, termination with cure and written reinstatement, MIT and Apache style warranty and liability, general terms (adopter-specific governing law, proposal for counsel).
+- RC3 candidate LICENSE SHA-256 (not a release, not approved): `602cc2ecf25ad1d9c3f36752b030515b04c9f2f3483453a1c6cf63dab1d394bc`.
+- Added: legal/RC2-TO-RC3.md, legal/SCENARIOS-RC3.md (52 scenarios), legal/OWNERSHIP-EVIDENCE.md, docs/copyright-ownership.md, decisions/0002 and 0003, templates/cla-acceptance-record.md, tests/run-tests.sh.
+- Rewritten: legal/DRAFTING-DEFECTS.md (DD-1 to DD-14 closure table plus R3-1 to R3-10), legal/LEGAL-DECISIONS.md (D15 added, D8 to D10 alternatives), legal/COMPARATIVE-ANALYSIS.md (MIT and Apache primary, official texts read 2026-12-04), legal/LICENSE-COMPATIBILITY.md, CLA.md, docs/commercial-use-matrix.md (35 rows), tools/nsal-check.sh (new checks), documentation-check workflow.
+- Updated for consistency: README, FAQ, ADOPTION, COMMERCIAL-LICENSE, CONTRIBUTING, VERSIONING, NOTICE, COPYRIGHT-AND-ATTRIBUTION, REDISTRIBUTION-GUIDE, PATENT-POLICY, TRADEMARK-POLICY, COMPLIANCE-GUIDE, GOVERNANCE, docs/*, legal/* and templates.
+- Validator fix: the notice check no longer reads the template placeholder in LICENSE as the holder before reading NOTICE.
+- No defect is marked resolved. No decision D1 to D14 was changed.
+
+## [Unreleased] - directive pass 2026-12-04 (merged as PR #2, not a release)
+
+Starting commit `1285a7aca1f3ab32c1263527c34086246fb9152f`. LICENSE rc2 was **not** edited.
 
 - Added: legal/BASELINE-REPORT, GAP-ANALYSIS, DRAFTING-DEFECTS (DD-1 to DD-14), COMPARATIVE-ANALYSIS, RISK-REGISTER, RELEASE-READINESS (gates A to L), AUDIT-PACKAGE; docs/ (commercial-use-matrix, adoption-standard, contributor-rights, legal-architecture, enforcement-model, international-considerations, release-integrity, security-standard); PATENT-POLICY, TRADEMARK-POLICY, REDISTRIBUTION-GUIDE, COPYRIGHT-AND-ATTRIBUTION, COMPLIANCE-GUIDE; decisions/0001; tools/nsal-check.sh.
 - Changed: legal/SCENARIOS.md now has 32 scenarios (old 23-row table kept as SCENARIOS-v1.md); CLA.md pointed to D4 for relicensing, corrected to D7; README links; workflow runs nsal-check.

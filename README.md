@@ -1,8 +1,10 @@
 # Nova Source Available License (NSAL)
 
-**Version:** NSAL 1.0 | **Status:** Release Candidate, pending legal review | **Publisher:** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
+**Version:** NSAL 1.0 RC3 (candidate) | **Status:** Release Candidate, pending legal review | **Publisher:** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
 
 Nova Source Available License. A reusable software licensing framework for community development, copyright protection and controlled commercial authorization.
+
+> **Which file is which.** The candidate text is [rc3/LICENSE](rc3/LICENSE) (RC3). The root [LICENSE](LICENSE) is the RC2 baseline, kept unchanged as history (also at [versions/rc2/LICENSE](versions/rc2/LICENSE)); see [decisions/0003](decisions/0003-rc3-draft-location.md) and [legal/RC2-TO-RC3.md](legal/RC2-TO-RC3.md). No release or tag exists.
 
 > NSAL is a **source-available** license. It is **not** an OSI-approved open source license, has **no official SPDX identifier**, and has **not been legally reviewed**. Do not rely on it as a validated legal instrument yet. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md).
 
@@ -18,18 +20,19 @@ NSAL is a standalone standard. It does not depend on any Nova project, and adopt
 |---|---|---|
 | View, download, study | Yes | |
 | Personal, educational, research use | Yes | |
-| Evaluate for up to 30 days | Yes | |
+| Evaluate for up to 30 days in total (no production use) | Yes | |
 | Noncommercial modification and bug fixes | Yes | |
 | Noncommercial redistribution and forks (notices kept) | Yes | |
 | Contribute improvements | Yes (see CLA) | |
 | Sell, sublicense or rent | | Yes |
 | Paid SaaS, paid API or commercial hosting | | Yes |
-| Use inside a for-profit company's operations | | Yes |
+| Use inside a for-profit company's operations (owner decision D8 open) | | Yes |
+| Work for a client or employer for compensation | | Yes |
 | Build into a paid or revenue-generating product | | Yes |
 | Marketplace listing, white-label, commercial repackaging | | Yes |
 | Remove notices, relicense, claim ownership | Never allowed | |
 
-Selling or using a modified version commercially still needs permission. Modifying does not make a use noncommercial. Ambiguous cases are listed in [legal/SCENARIOS.md](legal/SCENARIOS.md).
+Selling or using a modified version commercially still needs permission. Modifying does not make a use noncommercial. Ambiguous cases are listed in [legal/SCENARIOS-RC3.md](legal/SCENARIOS-RC3.md) (52 scenarios; 13 are not clear). Donations and sponsorship (D9) are not decided.
 
 ## NSAL vs OSI-approved licenses
 
@@ -40,7 +43,7 @@ Selling or using a modified version commercially still needs permission. Modifyi
 | Meets the Open Source Definition | No | Yes |
 | Approved by OSI | No | Yes |
 
-NSAL is closest in spirit to noncommercial source-available licenses such as PolyForm Noncommercial and Business Source License. Comparison: [legal/LICENSE-COMPATIBILITY.md](legal/LICENSE-COMPATIBILITY.md).
+NSAL's drafting references are the MIT License and the Apache License 2.0 (owner decision D15). The text is independently written, is not MIT or Apache, is not dual licensed, and unlike them reserves commercial use for written agreement. Comparison: [legal/COMPARATIVE-ANALYSIS.md](legal/COMPARATIVE-ANALYSIS.md) and [legal/LICENSE-COMPATIBILITY.md](legal/LICENSE-COMPATIBILITY.md).
 
 ## How it works
 
@@ -66,7 +69,7 @@ You can use NSAL for your own software. When you do:
 
 Steps: [ADOPTION.md](ADOPTION.md). Templates: [templates/](templates/). Example: [examples/independent-adoption](examples/independent-adoption/README.md).
 
-To add NSAL to an existing GitHub repository: copy the unmodified `LICENSE` of your chosen version, fill the notice, add the version label and a commit, and open a pull request for review.
+To add NSAL to an existing GitHub repository: copy the unmodified license text of your chosen version (the RC3 text names no Licensor), save it as `LICENSE`, fill the notice, add the version label and a commit, and open a pull request for review.
 
 ## Commercial authorization for Nova-owned projects
 
@@ -74,7 +77,7 @@ Official contact for projects whose copyright holder is Nova Inc.: **osh@novamai
 
 ## Copyright
 
-Each copyright holder owns their own work. Contributors keep ownership of their contributions unless they sign a separate written assignment. Details: LICENSE Section 6 and [CLA.md](CLA.md).
+Each copyright holder owns their own work. Contributors keep ownership of their contributions unless they sign a separate written assignment. Details: rc3/LICENSE Sections 5 and 6, [docs/copyright-ownership.md](docs/copyright-ownership.md) and [CLA.md](CLA.md).
 
 ## Versions and verification
 
@@ -82,14 +85,14 @@ Versions are `MAJOR.MINOR` and published as protected tags. See [VERSIONING.md](
 
 ## Legal and technical documents
 
-Controlling text: [LICENSE](LICENSE). Everything else explains it and grants nothing.
+Controlling text for the candidate: [rc3/LICENSE](rc3/LICENSE). Everything else explains it and grants nothing.
 [Commercial use matrix](docs/commercial-use-matrix.md) | [Adoption standard](docs/adoption-standard.md) | [Contributor rights](docs/contributor-rights.md) | [Patent policy](PATENT-POLICY.md) | [Trademark policy](TRADEMARK-POLICY.md) | [Redistribution guide](REDISTRIBUTION-GUIDE.md) | [Copyright and attribution](COPYRIGHT-AND-ATTRIBUTION.md) | [Compliance guide](COMPLIANCE-GUIDE.md) | [Enforcement model](docs/enforcement-model.md) | [International notes](docs/international-considerations.md) | [Release integrity](docs/release-integrity.md) | [Security standard](docs/security-standard.md) | [Legal architecture](docs/legal-architecture.md)
 
-Review package for counsel: [legal/AUDIT-PACKAGE.md](legal/AUDIT-PACKAGE.md). Known defects: [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md). Release readiness (most gates fail today): [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md).
+Review package for counsel: [legal/AUDIT-PACKAGE.md](legal/AUDIT-PACKAGE.md). Known defects: [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md). Open owner decisions: [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md). Release readiness (most gates fail today): [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md).
 
 ## What NSAL does not claim
 
-No OSI approval, no official SPDX identifier, no legal review yet, no guarantee of enforcement in any country, and no compliance with any privacy or security law by adoption alone.
+No OSI approval, no official SPDX identifier, no lawyer review yet (internal AI-assisted review is not independent legal review), no guarantee of enforcement in any country, and no compliance with any privacy or security law by adoption alone.
 
 ## Project files
 
