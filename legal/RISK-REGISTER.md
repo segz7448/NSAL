@@ -18,4 +18,4 @@
 | R14 | Fake "official" repositories or emails impersonating Nova. | Medium / Medium | Publish verification steps; one official repository. | Partly mitigated by docs only |
 | R15 | New RC3 text is untested in court and unreviewed; new open findings R3-1 to R3-10. | High / High | Counsel review of DRAFTING-DEFECTS.md. | Open |
 | R16 | Commercial advantage and donation boundaries (R3-1, R3-4, D9) may chill legitimate noncommercial use or let commercial use through. | Medium / Medium | Owner decision on D9; counsel review. | Open |
-| R17 | RC2 root LICENSE and RC3 candidate coexist; a reader may pick the wrong file. | Medium / Medium | ADR 0003, README and VERSIONING state which is which; tool flags stale references. | Mitigated by documentation |
+| R17 | RC3 root LICENSE, its identical copy at rc3/LICENSE and the RC2 baseline at versions/rc2/LICENSE coexist; a reader may pick the wrong file. | Medium / Medium | ADR 0003, README and VERSIONING state which is which; tool flags stale references. | Mitigated by documentation |
