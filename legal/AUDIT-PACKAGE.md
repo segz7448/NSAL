@@ -4,16 +4,22 @@ For an external lawyer. Everything below is in this repository at the commit nam
 
 | Need | Where |
 |---|---|
-| Final candidate license | [LICENSE](../LICENSE) (rc2) |
+| Candidate license | [rc3/LICENSE](../rc3/LICENSE) (RC3) |
+| RC2 baseline and comparison | [versions/rc2/LICENSE](../versions/rc2/LICENSE), [RC2-TO-RC3.md](RC2-TO-RC3.md) |
+| Copyright and modification ownership analysis | [docs/copyright-ownership.md](../docs/copyright-ownership.md) |
+| Redistribution model | [REDISTRIBUTION-GUIDE.md](../REDISTRIBUTION-GUIDE.md) |
+| MIT and Apache design analysis | [COMPARATIVE-ANALYSIS.md](COMPARATIVE-ANALYSIS.md) |
+| Drafting defect closure report | [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md) |
+| Ownership evidence checklist | [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md) |
 | Plain-language explanation by clause | [docs/legal-architecture.md](../docs/legal-architecture.md) and the explanation files in README |
-| Clause map | Definitions 1; Copyright license 2; Commercial 3; Restrictions 4; Redistribution 5; Ownership 6; Contributions 7; Patents 8; Trademarks 9; Termination 10; Disclaimer 11; Text control 12; General 13 |
+| Clause map | RC3: Definitions 1; Copyright license 2; Commercial 3; Redistribution 4; Ownership 5; Contributions 6; Patents 7; Trademarks 8; Termination 9; Disclaimer and liability 10; The NSAL text 11; General 12 |
 | Research and comparison | [COMPARATIVE-ANALYSIS.md](COMPARATIVE-ANALYSIS.md), [LICENSE-COMPATIBILITY.md](LICENSE-COMPATIBILITY.md) |
 | Commercial use matrix | [docs/commercial-use-matrix.md](../docs/commercial-use-matrix.md) |
 | Contributor rights | [docs/contributor-rights.md](../docs/contributor-rights.md), [CLA.md](../CLA.md) |
 | Patent, trademark | [PATENT-POLICY.md](../PATENT-POLICY.md), [TRADEMARK-POLICY.md](../TRADEMARK-POLICY.md) |
 | Termination | [docs/enforcement-model.md](../docs/enforcement-model.md) |
 | International | [docs/international-considerations.md](../docs/international-considerations.md) |
-| Scenarios | [SCENARIOS.md](SCENARIOS.md) |
+| Scenario results | [SCENARIOS-RC3.md](SCENARIOS-RC3.md) (52), earlier [SCENARIOS.md](SCENARIOS.md), [SCENARIOS-v1.md](SCENARIOS-v1.md) |
 | Unresolved decisions | [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md) |
 | Known defects and risks | [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md), [RISK-REGISTER.md](RISK-REGISTER.md) |
 | Readiness | [RELEASE-READINESS.md](RELEASE-READINESS.md) |
@@ -21,4 +27,6 @@ For an external lawyer. Everything below is in this repository at the commit nam
 
 ## Questions for counsel (priority)
 
-1. Is Commercial Use (1.6) enforceable and clear as drafted? 2. Patent clause scope (8). 3. Acceptance by use and governing law for an independent-adopter license. 4. Whether the CLA relicensing grant is adequate. 5. Mark clearance for NSAL and Nova. 6. Whether the text can be safely copied by third parties (12, DD-9).
+1. Is Commercial Use (1.10) enforceable and clear as drafted? 2. Patent clause scope (7). 3. Acceptance by use and governing law for an independent-adopter license. 4. Whether the CLA relicensing grant is adequate. 5. Mark clearance for NSAL and Nova. 6. Whether the text can be safely copied by third parties (11, DD-9).
+
+This package is prepared by internal drafting review, not independent legal review. No lawyer has reviewed it. Commit SHA: see CHANGELOG.
