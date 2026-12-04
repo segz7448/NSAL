@@ -1,6 +1,6 @@
 # Nova Source Available License (NSAL)
 
-**Version:** NSAL 1.0 RC3 (candidate) | **Status:** Release Candidate, pending legal review | **Publisher (claimed, legal entity unverified, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) D1):** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
+**Version:** NSAL 1.0 RC3 (candidate) | **Status:** Release Candidate, pending legal review | **Publisher (owner-declared 2026-12-04, not independently verified, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) D1):** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
 
 Nova Source Available License. A reusable software licensing framework for community development, copyright protection and controlled commercial authorization.
 
@@ -26,13 +26,13 @@ NSAL is a standalone standard. It does not depend on any Nova project, and adopt
 | Contribute improvements | Yes, under NSAL alone (LICENSE 6.1). The CLA is a draft and not in force | |
 | Sell, sublicense or rent | | Yes |
 | Paid SaaS, paid API or commercial hosting | | Yes |
-| Use inside a for-profit company's operations (owner decision D8 open) | | Yes |
+| Use inside a for-profit company's operations (owner decision D8) | | Yes |
 | Work for a client or employer for compensation | | Yes |
 | Build into a paid or revenue-generating product | | Yes |
 | Marketplace listing, white-label, commercial repackaging | | Yes |
 | Remove notices, relicense, claim ownership | Never allowed | |
 
-Selling or using a modified version commercially still needs permission. Modifying does not make a use noncommercial. Ambiguous cases are listed in [legal/SCENARIOS-RC3.md](legal/SCENARIOS-RC3.md) (52 scenarios; 13 are not clear). Donations and sponsorship (D9) are not decided.
+Selling or using a modified version commercially still needs permission. Modifying does not make a use noncommercial. Ambiguous cases are listed in [legal/SCENARIOS-RC3.md](legal/SCENARIOS-RC3.md) (52 scenarios; 13 are not clear). Donations and sponsorship without consideration in return are not Commercial Use, and a paid tier, perk or support contract is (owner decision D9, LICENSE 1.10 last paragraph).
 
 ## Who it is for
 
@@ -40,7 +40,7 @@ Developers who want to publish source code for others to read, learn from and us
 
 ## What counts as Commercial Use
 
-Commercial Use is defined in [LICENSE](LICENSE) Section 1.10. In short: selling, licensing or charging for the software or access to it; running it for others for payment or commercial advantage; using it in a for-profit organization's operations or in paid client or employer work; and commercial marketplace, resale or bundling distribution. Making a modification never changes the character of a use. Several edges are not settled by the text (free hosting that benefits the host, donations and sponsorship, funded research, government activity, who is an "affiliated organization" for Evaluation). They are listed as open findings in [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md) and analysed in [legal/COMMERCIAL-BOUNDARY-ANALYSIS.md](legal/COMMERCIAL-BOUNDARY-ANALYSIS.md). Worked cases: [examples/use-cases.md](examples/use-cases.md).
+Commercial Use is defined in [LICENSE](LICENSE) Section 1.10. In short: selling, licensing or charging for the software or access to it; running it for others for payment or commercial advantage; using it in a for-profit organization's operations or in paid client or employer work; and commercial marketplace, resale or bundling distribution. Making a modification never changes the character of a use. The owner decided the main edges on 2026-12-04 (D8, D9 and findings R3-1, R3-4, R3-6, R3-8, R3-10): the 1.10 activity test stands, donations and sponsorship without consideration in return are not Commercial Use, funding alone does not change the character of a use, government use is judged by the same test, and "affiliated organizations" is defined by control in 1.13. The readings are recorded in [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md) and analysed in [legal/COMMERCIAL-BOUNDARY-ANALYSIS.md](legal/COMMERCIAL-BOUNDARY-ANALYSIS.md). They are owner decisions, not legal review. Worked cases: [examples/use-cases.md](examples/use-cases.md).
 
 ## Contributions and the CLA
 
@@ -52,7 +52,7 @@ You may redistribute source or compiled forms for noncommercial purposes with th
 
 ## Current status
 
-RC3 candidate. Not legally reviewed, not approved, not published as a release. No tag, no release, no signing key, no verified legal entity or trademark clearance, and open owner decisions D1 to D14. Gate status: [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md). Full file-by-file audit: [legal/FULL-REPOSITORY-AUDIT.md](legal/FULL-REPOSITORY-AUDIT.md).
+RC3 candidate. Not legally reviewed, not approved, not published as a release. No tag, no release, no signing key, no independently verified legal entity and no trademark clearance. Owner decisions D1 to D14 were decided by the owner on 2026-12-04 and are recorded in [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md); they are owner instructions and declarations, not legal review or independent verification. Gate status: [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md). Full file-by-file audit: [legal/FULL-REPOSITORY-AUDIT.md](legal/FULL-REPOSITORY-AUDIT.md).
 
 ## NSAL vs OSI-approved licenses
 
@@ -93,7 +93,7 @@ To add NSAL to an existing GitHub repository: copy the unmodified license text o
 
 ## Commercial authorization for Nova-owned projects
 
-Official contact for projects whose copyright holder is Nova Inc.: **osh@novamail.store**. Do not send confidential business details in public issues. Process: [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md). This address is not the contact for software owned by other adopters.
+Official contact for projects whose copyright holder is Nova Inc.: **osh@novamail.store**. For Nova-owned projects the notice states governing law and venue: the laws of the State of Delaware and applicable United States federal law, and exclusive jurisdiction of the state and federal courts located in Delaware ([NOTICE](NOTICE), owner decisions D3 to D5, 2026-12-04). Do not send confidential business details in public issues. Process: [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md). This address is not the contact for software owned by other adopters.
 
 ## Copyright
 
@@ -110,7 +110,7 @@ Controlling text for the RC3 candidate: [LICENSE](LICENSE). The file [rc3/LICENS
 
 Analysis notes: [commercial boundary](legal/COMMERCIAL-BOUNDARY-ANALYSIS.md) | [interoperability and redistribution](legal/INTEROPERABILITY-AND-REDISTRIBUTION.md) | [contributions](legal/CONTRIBUTION-ANALYSIS.md) | [ownership evidence](legal/OWNERSHIP-EVIDENCE.md) | [trademark research](legal/TRADEMARK-RESEARCH.md) | [third-party materials](legal/THIRD-PARTY-LICENSES.md).
 
-Review package for counsel: [legal/AUDIT-PACKAGE.md](legal/AUDIT-PACKAGE.md). Known defects: [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md). Open owner decisions: [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md). Release readiness (most gates fail today): [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md).
+Review package for counsel: [legal/AUDIT-PACKAGE.md](legal/AUDIT-PACKAGE.md). Known defects: [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md). Owner decisions: [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) (all of D0 to D15 decided or declared by the owner on 2026-12-04; D1 and D2 are owner declarations, not independently verified). Release readiness (most gates fail today): [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md).
 
 ## What NSAL does not claim
 
