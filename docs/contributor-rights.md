@@ -1,6 +1,6 @@
 # Contributor rights model
 
-Four separate things. They are never interchangeable.
+Five separate things. They are never interchangeable.
 
 | Concept | What it is | Moves ownership? |
 |---|---|---|
@@ -33,7 +33,7 @@ Without a signed agreement a Contribution is licensed under NSAL only and no cop
 | Commercial relicensing? | Yes, only as part of the project, stated expressly (3c). Not alone and not by assignment. Open decision D7. |
 | Patents? | Limited grant, ends on a patent suit (3d). |
 | Third-party code? | Must be identified with its license (Sec 2). |
-| How is acceptance recorded? | Not decided (D6). Until it is, no one has accepted and external contributions should not be merged. |
+| How is acceptance recorded? | Proposal in [cla-acceptance-process.md](cla-acceptance-process.md), not active (D6). Until a valid record exists, no one has accepted the CLA and the extra CLA rights are not claimed. |
 | Withdrawn or rejected contributions? | A rejected one is never used. Licenses already granted for used contributions survive (Sec 6). Withdrawal cannot undo them where the law does not allow it. |
 
 ## Models, side by side
@@ -46,8 +46,12 @@ Without a signed agreement a Contribution is licensed under NSAL only and no cop
 
 Independent adopters pick their own model. Nova's CLA applies only to repositories that reference it.
 
-## Auditable acceptance process (designed, not built)
+## Auditable acceptance process (proposal, not active)
 
-A casual pull-request comment is not enough proof for relicensing. Options for D6: a CLA signing service, or signed commits plus a recorded `Signed-off-by` linked to a CLA version hash. Records needed: contributor identity, GitHub handle, repository, CLA version and checksum, acceptance date, the commit or PR, and employer authority where relevant ([template](../templates/cla-acceptance-record.md)). Records with personal details must stay outside the public repository.
+A casual pull-request comment is not enough proof for relicensing. The proposal, the record schema, the validator and the maintainer checklist are in [cla-acceptance-process.md](cla-acceptance-process.md). The owner has not approved a method and counsel has not reviewed the CLA, so nothing is active.
 
-Until the process exists, do not claim contributors accepted the CLA and do not merge external contributions under it.
+Until a valid record exists, do not claim a contributor accepted the CLA and do not use the extra CLA rights. A default NSAL-only contribution may still be accepted by the maintainer (rc3/LICENSE 6.1, 6.3).
+
+## Example: NSAL only versus the CLA (D7)
+
+A contributor submits a bug fix. Under NSAL alone the project and recipients get the rights in rc3/LICENSE 6.1 and the project has no commercial relicensing right. If the contributor has also accepted the CLA on record, the project (Nova Inc.) may include the fix, as part of the project, in commercial agreements with others (CLA 3(c)). It may not license the fix apart from the project and it does not own it. See [legal/CONTRIBUTION-ANALYSIS.md](../legal/CONTRIBUTION-ANALYSIS.md).

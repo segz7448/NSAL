@@ -39,3 +39,13 @@ git tag -v nsal-1.0       # only after a signed tag exists
 ```
 
 `tools/nsal-check.sh checksum <file> <expected>` compares a file to a recorded SHA-256.
+
+## Canonical checksums, retention, backup and recovery (proposal)
+
+- **Canonical license checksum:** recorded in [CHANGELOG.md](../CHANGELOG.md) and pinned in [legal/CHECKSUMS.txt](../legal/CHECKSUMS.txt). `tools/nsal-check.sh` compares the files against both and also checks that the two records agree. An attacker who edits a file and both records defeats this; only a signature or an out-of-band copy defends against that.
+- **Release archives:** when a release exists, attach `SHA256SUMS` for every archive and the license file. Never edit a published archive.
+- **Artifact retention:** keep the exact released text, `SHA256SUMS` and release notes offline, outside GitHub. Location and responsible person: OPEN OWNER DECISION.
+- **Independent backup:** a mirror in a second hosting account plus an offline archive. None exists. Nothing may be called a backup until it exists and a restore has been tested.
+- **Recovery after repository compromise:** (1) lock the account and rotate credentials; (2) compare every tag and the license text with the offline copy and the published checksums; (3) restore from the verified mirror; (4) publish a notice with the verified checksum; (5) issue a new version rather than editing a published one. Not rehearsed.
+- **Signing keys:** this pass generated no key and created no signature. The owner must choose a method (see table above), generate and protect the key themselves (hardware key or offline storage, with a recovery plan), and publish the public key through a second channel. No key material may be committed to the repository or pasted into a chat.
+- **Adopter verification:** clone the official repository, check the tag, run `sha256sum` and compare it with CHANGELOG and `legal/CHECKSUMS.txt`, then run `git tag -v` once a signed tag exists. Until a signed release exists, authenticity cannot be shown, only integrity against the repository's own records.
