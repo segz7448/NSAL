@@ -1,15 +1,3 @@
-# Commercial request template
+# Example: commercial request
 
-```
-Subject: Commercial license request for [PROJECT]
-
-Company:
-Contact name and email:
-Project and NSAL version:
-Intended use:
-Deployment (internal / distributed / hosted):
-Expected users or scale:
-Desired term:
-```
-
-Send it as described in [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md). Do not use the software commercially before a signed agreement.
+Use [templates/commercial-request.txt](../../templates/commercial-request.txt). Send it privately by email to the copyright holder (for Nova-owned projects: osh@novamail.store). Do not post it in a public issue. No request is a license. See [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md).
