@@ -10,8 +10,8 @@ Section numbers refer to [rc3/LICENSE](rc3/LICENSE) Section 8. No trademark regi
 | Endorsement | Not allowed: suggesting sponsorship, approval or affiliation (8.2). |
 | Modified products | Should say they are modified and not imply they are the original. |
 | Forks | May say "forked from X". |
-| Logos | No logo license is granted. |
-| The NOVA INC. logo | The animated logo at `assets/nova-inc-logo.svg` is an unregistered mark of Nova Inc. (owner-declared, not independently verified). The file is Covered Software under NSAL like every repository file (D14), but no trademark rights in the logo are granted to anyone. Showing it identifies the license family; it never implies registration, endorsement or affiliation. |
+| Logos | No logo license is granted, except that Section 11.4 requires adopters to show the NOVA INC. logo as described below. |
+| The NOVA INC. logo | The animated logo at `assets/nova-inc-logo.svg` is an unregistered mark of Nova Inc. (owner-declared, not independently verified). The file is Covered Software under NSAL like every repository file (D14), but no trademark rights in the logo are granted to anyone. Adopters of NSAL RC4 MUST show it, unaltered, under the License heading of their README and wherever they present the license (LICENSE Sections 11.4 to 11.6, D16); Section 8.1 permits that use and nothing else. Showing it identifies the license family; it never implies registration, endorsement or affiliation, and gives Nova no right in the adopter's software. Not removable by adopters: removing, altering or hiding it is a material breach. |
 | The name NSAL | A changed license text must not be called NSAL (11.1). |
 | Claims | No claim of registration or clearance is made (8.3). |
 | Misuse | Report to the mark holder. Enforcement is for the holder and counsel. |

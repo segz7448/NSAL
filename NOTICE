@@ -3,10 +3,10 @@ Copyright (c) 2026 Nova Inc. (owner-declared copyright owner, 2026-12-04; record
 
 Ownership (owner declaration of 2026-12-04, legal/LEGAL-DECISIONS.md D1 and D2): copyright in the NSAL text and this repository belongs to Nova Inc., which the owner declares is the only owner. Entity type, jurisdiction of formation and address were not supplied and are not stated; nothing is invented.
 
-License of this repository's files (owner decision D14, 2026-12-04): every file in this repository is Covered Software under NSAL 1.0 RC3 as published in the root LICENSE. The RC3 license texts (LICENSE and rc3/LICENSE) are the text itself under RC3 Section 11.1; the historical RC2 text (versions/rc2/LICENSE) is governed by its own Section 12, not by RC3 Section 11.1.
+License of this repository's files (owner decision D14, 2026-12-04): every file in this repository is Covered Software under NSAL 1.0 RC4 as published in the root LICENSE. The RC4 license texts (LICENSE and rc4/LICENSE) are the text itself under RC4 Section 11.1 (the RC3 text at rc3/LICENSE is preserved history); the historical RC2 text (versions/rc2/LICENSE) is governed by its own Section 12, not by RC4 Section 11.1.
 
 Governing law and venue for Nova-owned projects (owner decisions D3, D4 and D5, 2026-12-04): this License and any dispute arising out of or relating to it are governed by the laws of the State of Delaware and applicable United States federal law, without regard to conflict-of-laws rules. The state and federal courts located in Delaware have exclusive jurisdiction over any such dispute, and each party consents to personal jurisdiction and venue there. Nothing in this License limits any mandatory law that cannot be waived. Disputes go to courts; no arbitration mechanism is selected.
 
 NSAL, Nova and Nova logos are names or marks claimed by Nova Inc. (owner declaration of 2026-12-04, legal/LEGAL-DECISIONS.md D2: the owner declares Nova Inc. is the only owner and the only party claiming these names and marks; D12: proceed at the owner's risk, preliminary web searches only). No trademark registration is claimed or has been verified, and no clearance exists (legal/TRADEMARK-RESEARCH.md).
-The NSAL license text may be copied unmodified as described in rc3/LICENSE Section 11.1.
+The NSAL license text may be copied unmodified as described in LICENSE Section 11.1, on the condition in Section 11.4 (the required NOVA INC. logo).
 Third-party material: none included. See legal/THIRD-PARTY-LICENSES.md.

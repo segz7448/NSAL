@@ -1,6 +1,6 @@
 # FAQ
 
-Answers follow the RC3 candidate, which is the root [LICENSE](LICENSE) (identical copy at [rc3/LICENSE](rc3/LICENSE)). The license text controls. The RC2 baseline is historical, at `versions/rc2/LICENSE`.
+Answers follow the RC4 candidate, which is the root [LICENSE](LICENSE) (identical copy at [rc4/LICENSE](rc4/LICENSE); the RC3 text is kept unchanged at [rc3/LICENSE](rc3/LICENSE)). The license text controls. The RC2 baseline is historical, at `versions/rc2/LICENSE`.
 
 **What is NSAL?** A source-available license any developer can adopt. It allows noncommercial use and reserves commercial use for the copyright holder.
 
@@ -51,3 +51,9 @@ Answers follow the RC3 candidate, which is the root [LICENSE](LICENSE) (identica
 **Do donations or sponsorship make my fork commercial?** Not by themselves. Donations and sponsorship without consideration in return are not Commercial Use; a paid tier, perk or support contract is (owner decision D9, 2026-12-04, LICENSE 1.10 last paragraph).
 
 **Is NSAL based on MIT and Apache 2.0?** Their structure guided the drafting. The text is independently written, is not MIT or Apache and is not dual licensed. Unlike them, NSAL does not permit commercial use. See [legal/COMPARATIVE-ANALYSIS.md](legal/COMPARATIVE-ANALYSIS.md).
+
+**Do I have to show the NOVA INC. logo if I use NSAL?** Yes. LICENSE Section 11.4 makes it a condition of copying the text and applying NSAL to your software. Show the animated logo, unaltered, as the first item under the License heading of your README and next to every place you present the license or notice. Do not remove, alter, hide or replace it. `tools/nsal-logo.sh insert README.md` adds it and `tools/nsal-logo.sh check .` verifies it. Not showing it is a material breach (Section 11.6); you get notice and 30 days to restore it.
+
+**Does the logo mean Nova owns or endorses my project?** No. It shows only that your project uses NSAL, and it gives Nova no right in your software (Section 11.5). The logo is an owner-declared, unregistered mark of Nova Inc.
+
+**Do people who only use my software have to show the logo?** No, on the reading the owner chose: the condition binds adopters, meaning everyone who copies the text or applies NSAL to software. Whether that is the right scope, and whether the condition is enforceable, has not been reviewed by a lawyer.

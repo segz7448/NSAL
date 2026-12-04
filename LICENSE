@@ -1,5 +1,5 @@
 Nova Source Available License (NSAL)
-Version 1.0 RC3 (Release Candidate 3, pending legal review)
+Version 1.0 RC4 (Release Candidate 4, pending legal review)
 
 DRAFT STATUS: This candidate text has not been reviewed by a lawyer and has
 not been approved for final publication. It is a source available license. It
@@ -267,9 +267,10 @@ THE NOTICE (supplied by each Licensor, outside this text)
 
 9. TERMINATION
 
-9.1  A "material breach" is a breach of Section 2, 4, 5.4 or 8 that is not
+9.1  A "material breach" is a breach of Section 2, 4, 5.4, 8 or 11.4 that is not
      trivial,
-     including unauthorized Commercial Use, removing required notices, false
+     including unauthorized Commercial Use, removing required notices, not showing
+     the logo required by Section 11.4, false
      claims of ownership or of another license, or Distribution without this
      license text. Commercial Use without a Commercial Agreement is not a
      license that can end, because none was ever granted (Section 2.3).
@@ -319,15 +320,62 @@ THE NOTICE (supplied by each Licensor, outside this text)
 11. THE NSAL TEXT
 
 11.1 Anyone may copy this license text, unmodified and with its version label,
-     to license their own software. A changed text must not be called NSAL or
-     Nova Source Available License, and must not be presented as an official
-     version.
+     to license their own software, on the condition stated in Section 11.4.
+     A changed text must not be called NSAL or Nova Source Available License,
+     and must not be presented as an official version.
 11.2 This text borrows structure and design ideas from the MIT License and the
      Apache License, Version 2.0 but is independently written. It is neither
      of those licenses, is not offered under either, and must not be described
      as the Apache License or as the MIT License.
 11.3 A copy of this text is official only if it matches the text published by
      the steward of NSAL for its version, and its SHA-256 checksum matches the checksum the steward publishes for that version.
+11.4 REQUIRED LOGO (a condition). The animated NOVA INC. logo is part of the
+     identity and notice of this license. Anyone who copies this license text,
+     or applies NSAL to software, for that software (an "Adopter") MUST show
+     the logo, and MUST keep showing it, for as long as the Adopter makes the
+     software available under NSAL. This is mandatory. It is a condition of
+     the permission in Section 11.1, not an optional courtesy. The Adopter
+     must show it:
+     (a) in the software's README, under its License section (the heading
+         "License"), as the first item under that heading; and
+     (b) wherever the Adopter presents the NSAL license or notice to readers,
+         such as a documentation page, project website or package page that
+         names NSAL, next to that mention. Where the software has no README,
+         the Adopter must show it in the main documentation page that carries
+         the NSAL notice.
+     The Adopter must show exactly this image:
+         file name: nova-inc-logo.svg
+         source: https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg
+         alt text: NOVA INC. (animated logo)
+     The image must be unaltered and in its animated form, at least 168 by 36
+     pixels, loaded from that source or from a byte-identical copy that the
+     Adopter hosts. The Adopter may not remove, alter, crop, recolor, hide,
+     obscure, shrink below that size, stop the animation of, or replace the
+     logo, and may not hide it behind a collapsed section or in a place a
+     reader does not normally see. The steward publishes a copyable snippet in
+     ADOPTION.md and a tool, tools/nsal-logo.sh, that inserts it and checks
+     for it. If the Adopter's README cannot display images, the Adopter must
+     show the name "NOVA INC." with a link to the source above.
+11.5 The logo shows only that the software uses NSAL. Showing it does not make
+     Nova Inc. a Licensor, owner, partner, sponsor, endorser or representative
+     of the Adopter or of the Adopter's software. It gives Nova Inc. no right in
+     the Adopter's software, code, data, customers or revenue, and gives the
+     Adopter no right in any mark. Section 8.1 permits showing the logo as
+     Section 11.4 requires. Nova Inc. declares the logo to be its mark and
+     part of the identity of this license. Nothing here claims that the mark
+     is registered or cleared (Section 8.3).
+11.6 Failing to show and keep the logo as Section 11.4 requires, including
+     removing, altering or hiding it, is a material breach under Section 9.1.
+     The steward of this text (Nova Inc.) may give notice of it as Section 9.2
+     describes, and Section 9.3 applies: restoring the logo as required within
+     the cure period cures the breach. If it is not cured, the permission in
+     Section 11.1 to copy and apply this text ends for that Adopter. That does
+     not end licenses the Adopter already granted to recipients who comply
+     with them (Section 9.6), and it does not create any right in the
+     Adopter's software. Section 11.4 binds an Adopter as to the Adopter's
+     own software. It does not bind a person who only receives or uses that
+     software under the Adopter's NSAL notice, unless that person also copies
+     this text or applies NSAL to software.
 
 12. GENERAL TERMS
 
