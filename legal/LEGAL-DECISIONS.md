@@ -21,7 +21,7 @@ Nothing here is decided unless marked DECIDED. Do not publish invented legal det
 | D14 | License of this repository's own files versus the universal license text | DECIDED (owner decision, 2026-12-04): every file in this repository is covered by NSAL 1.0 RC3 (root LICENSE); the license texts are the text itself (11.1) | n/a |
 | D15 | Principal drafting foundations of NSAL RC3 are the MIT License and the Apache License, Version 2.0. This supersedes use of several unrelated licenses as foundations. GPL 3.0, PolyForm and Business Source License are not drafting foundations. NSAL is not a dual license and not "MIT OR Apache". | DECIDED (owner instruction, 2026-12-04 3:54 AM PST) | n/a |
 
-## Alternatives for open decisions that RC3 touches
+## Alternatives considered for the decisions that RC3 touches (all decided; kept as the record)
 
 ### D8: internal corporate production use (DECIDED 2026-12-04: A)
 
@@ -35,14 +35,14 @@ Nothing here is decided unless marked DECIDED. Do not publish invented legal det
 - A: donations not tied to access, features or support are not Commercial Use; any paid tier, perk or support contract is.
 - B: any money received by the project that touches the software is Commercial Use unless the Licensor clears it.
 - C: donations allowed only through a platform and only for the fork's maintenance, never for Original Work features.
-- RC3 provisional effect: the text is silent; scenarios 33 and 34 are marked not clear.
+- Effect: decided (Alternative A) and now in the text (1.10 last paragraph); scenarios 33 and 34 are marked clear on that basis, as owner policy and not legal review.
 
 ### D10: patent termination (DECIDED 2026-12-04: A, the RC3 proposal stands)
 
 - A (RC3 proposal): claim against a Licensor or Contributor over its portion ends that party's patent license only.
 - B: Apache-like, any patent litigation alleging the Work infringes ends all patent licenses from all Contributors.
 - C: B plus copyright termination for the claimant.
-- Counsel advice is needed before any choice.
+- Counsel advice was recommended before any choice; the owner decided and waived it.
 
 ### Jurisdiction model (D3 to D5) (DECIDED 2026-12-04: per-adopter model stands; Nova's notice states Delaware law and courts)
 
@@ -62,7 +62,7 @@ Format for each: question; current operative wording; why it matters; alternativ
 - **Why it matters:** the CLA grants rights to "Nova Inc."; commercial agreements name the Licensor; ownership claims depend on it.
 - **Alternatives:** (a) owner supplies registry evidence; (b) name the project owner personally; (c) use the GitHub account name until an entity exists.
 - **Consequences:** (a) clean; (b) and (c) change who the CLA grantee is and need counsel.
-- **Recommendation:** (a). Nothing is invented meanwhile.
+- **Recommendation before the decision (not a decision):** (a). Nothing is invented meanwhile.
 - **Owner approval:** yes (supply evidence). **Counsel:** yes. **Files:** README, NOTICE, GOVERNANCE, CLA, COMMERCIAL-LICENSE, OWNERSHIP-EVIDENCE.
 - **Status:** DECIDED (owner declaration, 2026-12-04). The owner declared Nova Inc. the copyright owner and Licensor for Nova-owned projects, and declared further the same day that Nova Inc. is the only owner. Entity type, jurisdiction of formation and address were not supplied and are not stated; nothing is invented. The declarations are recorded, not independently verified.
 - **Evidence required to close it:** a company registry extract or equivalent official record showing exact legal name, type, jurisdiction and address, plus the owner's written confirmation of which entity is the Licensor.
@@ -73,7 +73,7 @@ Format for each: question; current operative wording; why it matters; alternativ
 - **Why it matters:** a licensor must own or control what it licenses (LICENSE 1.1, 5.7).
 - **Alternatives:** supply evidence as listed in [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md); or reword notices to state only what is evidenced.
 - **Consequences:** unverified claims may be false statements; verified ones strengthen the grant.
-- **Recommendation:** collect evidence privately; do not infer from Git history.
+- **Recommendation before the decision (not a decision):** collect evidence privately; do not infer from Git history.
 - **Owner approval:** yes. **Counsel:** yes. **Files:** NOTICE, OWNERSHIP-EVIDENCE, COPYRIGHT-AND-ATTRIBUTION, TRADEMARK-POLICY.
 - **Status:** DECIDED (owner declaration, 2026-12-04). The owner declared that ownership of the NSAL text and the Nova marks belongs to Nova Inc., and declared further the same day that Nova Inc. is the only owner and the only party claiming the Nova and NSAL names and marks. Recorded as the owner's declarations, not independently verified; no trademark registration or clearance is claimed. The preliminary-search finding of an unrelated earlier US application ([TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md): NSAL.COM, serial 75875933, shown dead, owner shown as North Shore Animal League, Inc.) remains a recorded fact. Marks stay claimed, with no registration (see D12).
 - **Evidence required to close it:** authorship and assignment records, employment or contractor terms covering the work, and for the marks, an owner statement of use plus any registrations; see OWNERSHIP-EVIDENCE.md. A GitHub account, a notice line or a company name in a document is not evidence.
@@ -82,7 +82,7 @@ Format for each: question; current operative wording; why it matters; alternativ
 - **Question:** which law governs.
 - **Current wording:** 12.1: as stated in the Licensor's notice; otherwise ordinary private international law.
 - **Why it matters:** interpretation and enforcement. **Alternatives:** per-adopter law in the notice (current); fixed law in the text; no clause. **Consequences:** see "Jurisdiction model" above. Fixed law forces Nova's choice on all adopters.
-- **Recommendation:** none was made by the audit. The owner chose Delaware law for Nova (2026-12-04); the per-adopter model stands and no jurisdiction is forced on adopters.
+- **Recommendation before the decision (not a decision):** none was made by the audit. The owner chose Delaware law for Nova (2026-12-04); the per-adopter model stands and no jurisdiction is forced on adopters.
 - **Owner approval:** yes. **Counsel:** yes. **Files:** LICENSE 12.1, ADOPTION, templates/copyright-notice.txt, docs/international-considerations.md.
 - **Status:** DECIDED (owner decision, 2026-12-04). The laws of the State of Delaware and applicable United States federal law govern, without regard to conflict-of-laws rules. The adopter-specific model stands (12.1 unchanged); Nova's notice states it.
 - **Evidence required to close it:** the owner's written choice of the model (adopter-specific or fixed) and, if fixed, the named law, with counsel's written review.
@@ -94,16 +94,16 @@ Format for each: question; current operative wording; why it matters; alternativ
 - **Evidence required to close it:** the owner's written choice of venue model and counsel's written review of it for the chosen law.
 
 ### D5: dispute resolution
-- **Question:** courts or arbitration. **Current wording:** none beyond 12.1.
+- **Question:** courts or arbitration. **Wording now:** 12.1 is unchanged (dispute resolution as stated in the Licensor's notice); Nova's notice states courts; the notice template has an optional dispute resolution field (R3-12).
 - **Alternatives:** courts; arbitration; tiered (negotiation then court or arbitration). **Consequences:** arbitration adds cost and has its own enforcement rules; courts are public. No automatic choice.
 - **Owner approval:** yes. **Counsel:** yes. **Files:** LICENSE 12, docs/international-considerations.md. **Status:** DECIDED (owner decision, 2026-12-04). Courts; no arbitration mechanism is selected. 12.1 is unchanged and the notice template gained an optional dispute resolution field (R3-12).
-- **Evidence required to close it:** the owner's written choice of mechanism (court, arbitration, other) and counsel's written review; no mechanism is selected today.
+- **Evidence required to close it:** counsel's written review of the choice of courts and of the absence of an arbitration mechanism. The owner's choice is recorded above: courts, no arbitration mechanism.
 
 ### D6: CLA acceptance mechanism
-- **Question:** how acceptance is made and recorded. **Current wording:** CLA.md 5 designs a record; nothing implemented.
+- **Question:** how acceptance is made and recorded. **Wording now:** CLA.md 5 designs a record; the process in docs/cla-acceptance-process.md is adopted as the mechanism (this decision) and is not active; no record exists.
 - **Alternatives and process:** see [docs/cla-acceptance-process.md](../docs/cla-acceptance-process.md): signing provider, signed agreement in private storage, signed commit with recorded sign-off, GitHub plus external record. A pull request comment alone is not treated as proof.
 - **Consequences:** the weaker the method, the weaker the proof of relicensing rights.
-- **Recommendation:** a signed record kept privately, method chosen by the owner after counsel advice. The audit pass built a proposal and a validator; they are not active.
+- **Recommendation before the decision (not a decision):** a signed record kept privately, method chosen after counsel advice. The owner decided instead to adopt the process as written and waived counsel review; the method for each record is chosen when that record is made. The proposal and validator exist and are not active.
 - **Owner approval:** yes (method and storage). **Counsel:** yes. **Files:** CLA.md, CONTRIBUTING.md, docs/cla-acceptance-process.md, docs/contributor-rights.md, templates/cla-acceptance-record*, tools/cla-record-check.py.
 - **Status:** DECIDED (owner decision, 2026-12-04). The process in docs/cla-acceptance-process.md is adopted as the acceptance mechanism, with signed records kept privately by the legal maintainer. It is not active and no record exists, so the CLA is still not in force.
 - **Evidence required to close it:** the owner's written selection of an acceptance method and private storage, counsel review of CLA.md and the process, and a first valid record that passes enforcement mode of tools/cla-record-check.py.
@@ -116,22 +116,22 @@ Format for each: question; current operative wording; why it matters; alternativ
 
 ### D8: internal corporate production use
 - Question, wording ("A", LICENSE 1.10(c), 1.13), alternatives A, B, C: see above and the detailed comparison in [COMMERCIAL-BOUNDARY-ANALYSIS.md](COMMERCIAL-BOUNDARY-ANALYSIS.md) Section 2.
-- **Recommendation:** none made; the trade-off is a policy choice. **Owner approval:** yes. **Counsel:** yes for drafting. **Files:** LICENSE 1.10(c), 1.13; docs/commercial-use-matrix.md; FAQ; README. **Status:** DECIDED (owner decision, 2026-12-04). Alternative A stands; the text (1.10(c), 1.13) is unchanged.
+- **Recommendation before the decision (not a decision):** none made; the trade-off is a policy choice. **Owner approval:** yes. **Counsel:** yes for drafting. **Files:** LICENSE 1.10(c), 1.13; docs/commercial-use-matrix.md; FAQ; README. **Status:** DECIDED (owner decision, 2026-12-04). Alternative A stands; the text (1.10(c), 1.13) is unchanged.
 - **Evidence required to close it:** the owner's written choice of Alternative A, B or C and counsel's drafting review; any text change is a new RC and a new checksum.
 
 ### D9: donations and sponsorship
-- Alternatives A, B, C with examples: [COMMERCIAL-BOUNDARY-ANALYSIS.md](COMMERCIAL-BOUNDARY-ANALYSIS.md) Section 3. Text silent. **Recommendation:** none. **Owner approval:** yes. **Counsel:** yes. **Files:** LICENSE 1.10; matrix rows 29, 30, 33; scenarios 33, 34; FAQ. **Status:** DECIDED (owner decision, 2026-12-04). Alternative A: donations and sponsorship without consideration in return are not Commercial Use; a paid tier, perk or support contract is. 1.10 gained a closing paragraph.
+- Alternatives A, B, C with examples: [COMMERCIAL-BOUNDARY-ANALYSIS.md](COMMERCIAL-BOUNDARY-ANALYSIS.md) Section 3. The text was silent before this decision; it now has the 1.10 last paragraph. **Recommendation before the decision (not a decision):** none. **Owner approval:** yes. **Counsel:** yes. **Files:** LICENSE 1.10; matrix rows 29, 30, 33; scenarios 33, 34; FAQ. **Status:** DECIDED (owner decision, 2026-12-04). Alternative A: donations and sponsorship without consideration in return are not Commercial Use; a paid tier, perk or support contract is. 1.10 gained a closing paragraph.
 - **Evidence required to close it:** the owner's written choice of Alternative A, B or C for donations, sponsorship and paid support, and counsel's drafting review.
 
 ### D10: patent termination
-- **Current wording:** 7.2, 7.3 (narrow trigger, patent licenses only). Alternatives A, B, C above. **Consequences:** B and C deter patent suits more; they also risk users losing rights over unrelated claims. **Recommendation:** none; counsel first.
+- **Current wording:** 7.2, 7.3 (narrow trigger, patent licenses only). Alternatives A, B, C above. **Consequences:** B and C deter patent suits more; they also risk users losing rights over unrelated claims. **Recommendation before the decision (not a decision):** none; counsel advice was recommended first. The owner decided and waived counsel review.
 - **Owner approval:** yes. **Counsel:** yes. **Files:** LICENSE 7, PATENT-POLICY, CLA 3(d). **Status:** DECIDED (owner decision, 2026-12-04). Alternative A (the narrow trigger) stands; the open-decision note in 7.3 was removed.
 - **Evidence required to close it:** counsel's written advice on the patent termination model and the owner's written choice.
 
 ### D11: general legal provisions
-- **Current wording:** 12.2 to 12.8: severability, entire agreement, waiver, assignment, interpretation, acceptance by use and electronic acceptance, export. Drafted as a proposal.
-- **Open points for counsel:** whether acceptance by use is effective in the relevant places; whether the entire agreement clause (12.3) conflicts with the CLA or notice; enforcement in other countries; assignment (12.5) of a Licensor's copyright against Section 3.4.
-- **Owner approval:** yes after counsel. **Files:** LICENSE 12, docs/international-considerations.md. **Status:** DECIDED (owner decision, 2026-12-04). 12.2 to 12.8 are kept as drafted; the counsel note in 12.7 was removed. Enforceability in any country stays unknown (RISK-REGISTER R13); counsel review waived by the owner.
+- **Current wording:** 12.2 to 12.8: severability, entire agreement, waiver, assignment, interpretation, acceptance by use and electronic acceptance, export. Kept as drafted by the owner's decision; not legally reviewed.
+- **Points counsel has not reviewed (review waived by the owner):** whether acceptance by use is effective in the relevant places; whether the entire agreement clause (12.3) conflicts with the CLA or notice; enforcement in other countries; assignment (12.5) of a Licensor's copyright against Section 3.4.
+- **Owner approval:** yes; counsel review waived. **Files:** LICENSE 12, docs/international-considerations.md. **Status:** DECIDED (owner decision, 2026-12-04). 12.2 to 12.8 are kept as drafted; the counsel note in 12.7 was removed. Enforceability in any country stays unknown (RISK-REGISTER R13); counsel review waived by the owner.
 - **Evidence required to close it:** counsel's written review of LICENSE Section 12 for severability, entire agreement, waiver, assignment, acceptance by use and international enforcement, and the owner's written approval of any change.
 
 ### D12: trademark clearance
@@ -147,21 +147,21 @@ Format for each: question; current operative wording; why it matters; alternativ
 
 ### D14: license of this repository's own files
 - **Question:** which license governs the repository's documentation, scripts, examples and other material.
-- **Current wording:** the root `LICENSE` is the NSAL RC3 text, which the repository also publishes as a candidate. LICENSE 1.2 says Covered Software is "material that carries the notice". The repository's NOTICE carries a notice, but no file says which files are covered. The universal text does not decide it.
-- **Why it matters:** documentation, the validator and examples may be copied; their terms are unstated. GitHub also reads the root LICENSE as the project's license.
+- **Current wording:** the root `LICENSE` is the NSAL RC3 text, which the repository also publishes as a candidate. LICENSE 1.2 says Covered Software is "material that carries the notice". The universal text does not decide which repository files are covered; the owner decision below does, and NOTICE and README record it.
+- **Why it matters:** documentation, the validator and examples may be copied, and a copier needs to know the terms. GitHub also reads the root LICENSE as the project's license.
 - **Alternatives:** (a) NSAL covers every file; (b) NSAL covers only the license texts, a permissive license covers docs, scripts and examples (this adds a second license and needs care with D15's "not dual license" scope: D15 concerns the NSAL text, not the repository files); (c) separate licenses by folder, stated in NOTICE.
-- **Consequences:** (a) restricts adopters copying templates and scripts commercially; (b) and (c) need another license choice and clear file scoping.
-- **Recommendation:** none; owner choice. **Counsel:** yes. **Files:** NOTICE, README, LICENSE usage, templates, examples. **Status:** DECIDED (owner decision, 2026-12-04). Alternative (a): every file in this repository is Covered Software under NSAL 1.0 RC3 as published in the root LICENSE; the license texts are the text itself (11.1). Recorded in NOTICE and README.
-- **Inventory of repository materials by category (for the owner's decision; no category has a decided status):**
-  - License texts: `LICENSE`, `rc3/LICENSE`, `versions/rc2/LICENSE`. These are the NSAL text itself, not covered by a separate repository license question. Never edited without a new version.
+- **Consequences of the alternatives:** (a) restricts adopters copying templates and scripts commercially; (b) and (c) need another license choice and clear file scoping. The owner chose (a), so the (a) consequences apply.
+- **Recommendation:** none was made; the owner chose. **Counsel:** review waived by the owner, not done. **Files:** NOTICE, README, LICENSE usage, templates, examples. **Status:** DECIDED (owner decision, 2026-12-04). Alternative (a): every file in this repository is Covered Software under NSAL 1.0 RC3 as published in the root LICENSE; the license texts are the text itself (11.1). Recorded in NOTICE and README.
+- **Inventory of repository materials by category (all covered by the decision above; Alternative (a) applies to every category):**
+  - License texts: `LICENSE`, `rc3/LICENSE`, `versions/rc2/LICENSE`. These files are the NSAL text itself. Under Section 11.1 anyone may copy the text unmodified, with its version label, to license their own software, and a changed text must not be called NSAL; that 11.1 permission is how the license text is treated, in addition to the decision above, and it is the reading of the text, not a legal opinion. The files are never edited without a new version.
   - Documentation: root `*.md` files, `docs/`, `legal/`, `decisions/`, `examples/use-cases.md`.
   - Scripts and validation tools: `tools/nsal-check.sh`, `tools/cla-record-check.py`, `tests/run-tests.sh`, `.github/workflows/documentation-check.yml`.
   - Templates intended for copying by adopters: `templates/`.
   - Examples: `examples/basic-project` (an 8 line example notice that is named LICENSE but is not the license text), `examples/commercial-request`, `examples/independent-adoption`.
   - Governance and configuration: `.github/CODEOWNERS`, `.github/SECURITY.md`, `.github/ISSUE_TEMPLATE/`.
   - Copied third party material: none identified. `legal/THIRD-PARTY-LICENSES.md` records what was checked; the license text drafting foundations are decision D15.
-- **Consequence for people copying files, today:** no file says which terms apply to documentation, scripts, templates or examples. A copier cannot tell whether NSAL (with its Commercial Use limit) applies to a copied template or script. The repository is not dual licensed and no second license is added.
-- **Evidence required to close it:** the owner's written decision on which terms govern documentation, scripts, templates and examples (see the inventory in the D14 record), reviewed by counsel, then recorded in NOTICE and README.
+- **Consequence for people copying files:** NSAL 1.0 RC3 applies to documentation, scripts, templates and examples as well (NOTICE, README), including its Commercial Use limit. The repository is not dual licensed and no second license is added. Whether that is the right choice for adopters copying templates is not legally reviewed.
+- **Evidence required to close it:** counsel's written review of Alternative (a) for documentation, scripts, templates and examples (see the inventory in the D14 record). The owner's decision and its record in NOTICE and README are done.
 
 ### D15: drafting foundations
 - Recorded owner decision, user message of 2026-12-04 3:54 AM PST (phonemsg-01M90EFBPXYZZV3NJ77DDJNTAE) and repeated in the current audit brief. Preserved unchanged. NSAL is not a dual license and not "MIT OR Apache". **Status:** DECIDED.
