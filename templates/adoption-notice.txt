@@ -1,0 +1,6 @@
+[PROJECT NAME] is source-available software, not open source.
+It is licensed under the Nova Source Available License (NSAL) version [VERSION],
+published at https://github.com/segz7448/NSAL (verify the text against the tag and checksum).
+You may use, modify and share it for noncommercial purposes under the license.
+Commercial use needs a written agreement with [COPYRIGHT HOLDER]: [YOUR CONTACT EMAIL].
+[COPYRIGHT HOLDER] owns this project. Nova Inc. does not.
