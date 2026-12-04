@@ -1,31 +1,48 @@
-# Contributor License Agreement (draft, not legally reviewed)
+# Contributor License Agreement (draft for NSAL 1.0 RC3, not legally reviewed)
 
 Applies to Contributions to repositories owned by Nova Inc. that reference this CLA, including this one. It is a **license**, not a copyright assignment. **You keep ownership of your Contribution.**
 
+**Status: not in force.** The acceptance process (below) is designed but not implemented (D6). Until it exists, no contributor has accepted this CLA, and no external Contribution may be merged under it. The text may change after legal review. Section numbers outside this file refer to [rc3/LICENSE](rc3/LICENSE).
+
+## Options for a project (they are not interchangeable)
+
+1. **NSAL only (default, rc3/LICENSE 6.1).** The Contribution is licensed under NSAL. No assignment. The project has no right to relicense it commercially.
+2. **This CLA.** Adds clearly defined extra rights, disclosed below.
+3. **Copyright assignment.** Separate written agreement only. Not part of this CLA. Never automatic.
+
 ## 1. Identity and authority
 
-You are the person accepting, using your real name and GitHub handle. If you contribute for an employer or other party, you confirm you are authorized to bind them or have their written permission.
+You accept as the real person (name, GitHub handle). If you contribute for an employer or client, you confirm you are authorized to bind them, or have their written permission, and you name them in the acceptance record.
 
 ## 2. Your promises
 
-You wrote the Contribution or have the right to submit it. You identify any third-party code and its license in the pull request. Nothing in it knowingly violates another person's rights.
+You wrote the Contribution or have the right to submit it. You identify third-party code and its license. Nothing in it knowingly violates another person's rights.
 
 ## 3. What you grant
 
-(a) **Project license:** you license the Contribution to everyone under the same license as the project (NSAL for this repository).
-(b) **Maintainer license:** you grant Nova Inc. a perpetual, worldwide, non-exclusive, royalty-free, irrevocable license to use, modify, sublicense and distribute the Contribution.
-(c) **Commercial relicensing:** (b) includes the right for Nova Inc. to offer the Contribution as part of the project under separate commercial agreements. This is intended and is explained here so you do not grant it unknowingly. If you do not agree, do not contribute. [Open decision D7, pending legal review.]
-(d) **Patents:** you grant Nova Inc. and recipients a license under patent claims you own that are necessarily infringed by your Contribution alone or with the project, for those uses. Your patent license ends for a recipient who sues alleging the project infringes a patent.
-(e) **No assignment:** no ownership transfers. Any assignment needs a separate signed document.
+(a) **Project license:** you license the Contribution to everyone under the project's license (NSAL for this repository), as rc3/LICENSE 6.1 provides.
+(b) **Maintainer license:** you grant Nova Inc. a perpetual, worldwide, non-exclusive, royalty-free license to use, modify and distribute the Contribution as part of the project.
+(c) **Commercial relicensing (disclosed):** (b) includes the right for Nova Inc. to include the Contribution as part of the project in commercial agreements with others, including sublicensing the Contribution as part of the project. It does not include the right to license your Contribution on its own, apart from the project, or to assign it. If you do not agree, do not contribute under this CLA. [Open decision D7, pending legal review.]
+(d) **Patents:** you grant patent licenses as rc3/LICENSE 7.1 provides, and, to Nova Inc., the same for the maintainer license. The retaliation rule in 7.2 applies.
+(e) **No assignment:** no ownership transfers. An assignment needs a separate signed document.
 
 ## 4. Warranty
 
-Contributions are provided "as is" without warranty, except your promises in Section 2.
+Contributions are provided "as is", except your promises in Section 2.
 
-## 5. Acceptance record
+## 5. Acceptance record (designed, not implemented)
 
-Acceptance must be recorded in a way that can be shown later: [mechanism pending decision D6]. A plain pull request comment alone is not treated as sufficient proof. Until a mechanism exists, **no contributor has accepted this CLA** and external Contributions should not be merged.
+An acceptance must be provable later. Required record, kept outside the public repository where it holds personal details:
 
-## 6. Survival
+- contributor identity (name, GitHub handle, contact);
+- repository;
+- CLA version and its SHA-256 checksum;
+- acceptance date and time;
+- the pull request or commit it relates to;
+- employer or client authority, where applicable.
 
-Licenses already granted for Contributions the project has used survive. You may stop contributing at any time.
+Suitable methods (owner chooses, D6): an electronic signing process, or signed commits plus a recorded sign-off line that names the CLA version and checksum. A pull request comment alone is not treated as proof. See [templates/cla-acceptance-record.md](templates/cla-acceptance-record.md).
+
+## 6. Survival and withdrawal
+
+Licenses already granted for Contributions that the project has used survive. You may stop contributing at any time. Whether a past grant can be withdrawn depends on the law that applies (defect R3-2, counsel).
