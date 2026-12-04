@@ -1,0 +1,12 @@
+Subject: Commercial license request for [PROJECT] [VERSION]
+
+Organization:
+Contact person and email:
+Software and version:
+Intended use and activities (sale, SaaS, internal deployment, distribution, other):
+Deployment type and expected scale:
+Desired term and territory:
+Preferred terms (free, paid, other):
+
+Send privately by email to the copyright holder. Do not post this publicly.
+No request is a license. Commercial use starts only after a signed agreement.
