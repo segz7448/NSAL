@@ -2,6 +2,18 @@
 
 All NSAL versions are Release Candidates until legal review and Nova Inc. approval are recorded. No release has been published and no tag exists.
 
+## [Unreleased] - NSAL brand identity pass (2026-12-04, not a release, not approved)
+
+Based on main at `0ba142b` (PR #12, CI run https://github.com/segz7448/NSAL/actions/runs/47409313942, success). This entry records the review round 3 CI result, which the previous pass could not record for its own commit. **The operative RC3 license text was not changed.** `LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` keep their recorded checksums.
+
+- Visual identity: `assets/nova-inc-logo.svg`, the animated NOVA INC. logo supplied by the owner on 2026-12-04 over iMessage as the recognizable visual identity of the license. The embedded c2pa metadata block is kept as supplied. One repair was needed: the message used non-breaking spaces for indentation, including inside a tag, which made the SVG ill-formed XML that no XML-conformant renderer would display; they were normalized to ASCII spaces. No other change to the artwork. No trademark registration or legal clearance is claimed for the logo.
+- README: the logo appears immediately under the main title, before the introduction, and immediately under a new `## License` section, before the license name and explanation (the README had no License section; one was added to carry the requested placement). No SVG or logo markup was added to `LICENSE`, `rc3/LICENSE` or `versions/rc2/LICENSE`, so GitHub license detection is unaffected.
+- Adoption instructions: ADOPTION.md step 9 and docs/adoption-standard.md "Brand identity (optional)" carry a copyable snippet that references the logo by its raw URL on the main branch, for adopters to place under their own README `## License` heading. Optional, not a license condition; it does not make Nova a party to an adopter's project or imply endorsement.
+- TRADEMARK-POLICY.md records the logo as an unregistered mark (owner-declared, not independently verified) and states that no trademark rights in it are granted. legal/LEGAL-DECISIONS.md D14 inventory gains the assets category. GOVERNANCE.md records the owner's deletion of the transient `nsal-review3` and `nsal-review3-sync` branches.
+- Validator: new `brand` check (asset present, well-formed SVG without registration claims, animation present, README placements under the title and the License heading, adoption snippet present, no SVG in any LICENSE file). `review3` now expects the current verification to record main 0ba142b and CI run 47409313942. 7 new fixtures (207 of 207 passed locally).
+- legal/FINAL-AUDIT-REPORT.md: Current verification records main 0ba142b, CI run 47409313942 and 200 of 200 fixtures; the 7f54fc4 record moved to a historical subsection. legal/FULL-REPOSITORY-AUDIT.md: 78 files, logo row added.
+- CI result of this commit is recorded after it lands.
+
 ## [Unreleased] - NSAL RC3 owner decision pass (2026-12-04, not a release, not approved)
 
 Based on main at `29a073f` (PR #9, CI run https://github.com/segz7448/NSAL/actions/runs/47380989429, success). Owner instructions: ownership belongs to Nova Inc.; complete the license decisions; no lawyer; governing law is Delaware law plus United States federal law with exclusive Delaware courts, and no additional forum. This pass cannot record its own CI result; it is recorded after it lands.
