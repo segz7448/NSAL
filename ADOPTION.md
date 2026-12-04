@@ -10,6 +10,11 @@ You can use NSAL for software you own. Nova gets no rights in your software by t
 6. **Explain it to users.** Use [templates/adoption-notice.txt](templates/adoption-notice.txt). Add your commercial request instructions ([templates/commercial-request.txt](templates/commercial-request.txt)).
 7. **Contributors.** Under rc3/LICENSE 6.1 a Contribution is licensed to you under NSAL only, with no assignment and no right to relicense commercially. If you want more, write your own contributor agreement and record acceptances (see [docs/contributor-rights.md](docs/contributor-rights.md)). Do not claim ownership of others' code.
 8. **Get your own legal review.** NSAL 1.0 RC3 has not been reviewed by a lawyer; the steward's owner waived counsel review for the steward's own decisions (2026-12-04), which says nothing about your adoption.
+9. **Optional: show the license identity.** You may place the animated NOVA INC. logo under the `## License` heading of your own README to show that your project uses the NSAL license family. This is optional, not a condition of the license, and it does not mean Nova owns, approves or endorses your project. The logo is an unregistered mark of Nova Inc. (owner-declared, not independently verified); no trademark rights are granted by showing it. Copy this snippet:
+
+````html
+<p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
+````
 
 Your version stays fixed until you choose to change it. New NSAL versions never override an earlier grant.
 
