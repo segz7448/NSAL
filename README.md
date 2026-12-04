@@ -2,11 +2,11 @@
 
 <p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
 
-**Version:** NSAL 1.0 RC3 (candidate) | **Status:** Release Candidate, pending legal review | **Publisher (owner-declared 2026-12-04, not independently verified, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) D1):** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
+**Version:** NSAL 1.0 RC4 (candidate) | **Status:** Release Candidate, pending legal review | **Publisher (owner-declared 2026-12-04, not independently verified, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) D1):** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
 
 Nova Source Available License. A reusable software licensing framework for community development, copyright protection and controlled commercial authorization.
 
-> **Which file is which.** The root [LICENSE](LICENSE) is the RC3 candidate text. [rc3/LICENSE](rc3/LICENSE) is a preserved byte-identical copy of it. The RC2 baseline is kept unchanged as history at [versions/rc2/LICENSE](versions/rc2/LICENSE); see [decisions/0003](decisions/0003-rc3-draft-location.md) and [legal/RC2-TO-RC3.md](legal/RC2-TO-RC3.md). No release or tag exists.
+> **Which file is which.** The root [LICENSE](LICENSE) is the RC4 candidate text. [rc4/LICENSE](rc4/LICENSE) is a preserved byte-identical copy of it. [rc3/LICENSE](rc3/LICENSE) is the RC3 text, preserved unchanged as history (RC4 differs from RC3 only by the required-logo condition, Sections 11.4 to 11.6; see [legal/RC3-TO-RC4.md](legal/RC3-TO-RC4.md)). The RC2 baseline is kept unchanged as history at [versions/rc2/LICENSE](versions/rc2/LICENSE); see [decisions/0003](decisions/0003-rc3-draft-location.md) and [legal/RC2-TO-RC3.md](legal/RC2-TO-RC3.md). No release or tag exists.
 
 > NSAL is a **source-available** license. It is **not** an OSI-approved open source license, has **no official SPDX identifier**, and has **not been legally reviewed**. Do not rely on it as a validated legal instrument yet. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md).
 
@@ -34,7 +34,7 @@ NSAL is a standalone standard. It does not depend on any Nova project, and adopt
 | Marketplace listing, white-label, commercial repackaging | | Yes |
 | Remove notices, relicense, claim ownership | Never allowed | |
 
-Selling or using a modified version commercially still needs permission. Modifying does not make a use noncommercial. Ambiguous cases are listed in [legal/SCENARIOS-RC3.md](legal/SCENARIOS-RC3.md) (52 scenarios; 43 clear, 9 not clear or partly clear). Donations and sponsorship without consideration in return are not Commercial Use, and a paid tier, perk or support contract is (owner decision D9, LICENSE 1.10 last paragraph).
+Selling or using a modified version commercially still needs permission. Modifying does not make a use noncommercial. Ambiguous cases are listed in [legal/SCENARIOS-RC3.md](legal/SCENARIOS-RC3.md) (56 scenarios; 46 clear, 10 not clear or partly clear). Donations and sponsorship without consideration in return are not Commercial Use, and a paid tier, perk or support contract is (owner decision D9, LICENSE 1.10 last paragraph).
 
 ## Who it is for
 
@@ -54,7 +54,7 @@ You may redistribute source or compiled forms for noncommercial purposes with th
 
 ## Current status
 
-RC3 candidate. Not legally reviewed, not approved, not published as a release. No tag, no release, no signing key, no independently verified legal entity and no trademark clearance. Owner decisions D0 to D15 are recorded in [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md); D0 and D15 record the owner's briefs and D1 to D14 were decided by the owner on 2026-12-04; they are owner instructions and declarations, not legal review or independent verification. Gate status: [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md). Full file-by-file audit: [legal/FULL-REPOSITORY-AUDIT.md](legal/FULL-REPOSITORY-AUDIT.md).
+RC4 candidate. Not legally reviewed, not approved, not published as a release. No tag, no release, no signing key, no independently verified legal entity and no trademark clearance. Owner decisions D0 to D16 are recorded in [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md); D0 and D15 record the owner's briefs and D1 to D14 and D16 were decided by the owner on 2026-12-04; they are owner instructions and declarations, not legal review or independent verification. Gate status: [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md). Full file-by-file audit: [legal/FULL-REPOSITORY-AUDIT.md](legal/FULL-REPOSITORY-AUDIT.md).
 
 ## NSAL vs OSI-approved licenses
 
@@ -91,7 +91,7 @@ You can use NSAL for your own software. When you do:
 
 Steps: [ADOPTION.md](ADOPTION.md). Templates: [templates/](templates/) (including a draft Commercial Agreement, not legally reviewed). Example: [examples/independent-adoption](examples/independent-adoption/README.md).
 
-To add NSAL to an existing GitHub repository: copy the unmodified license text of your chosen version (the RC3 text names no Licensor), save it as `LICENSE`, fill the notice, add the version label and a commit, and open a pull request for review.
+To add NSAL to an existing GitHub repository: copy the unmodified license text of your chosen version (the RC4 text names no Licensor), save it as `LICENSE`, fill the notice, add the version label and a commit, and open a pull request for review.
 
 ## Commercial authorization for Nova-owned projects
 
@@ -101,13 +101,13 @@ Official contact for projects whose copyright holder is Nova Inc.: **osh@novamai
 
 <p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
 
-This repository is published under the **Nova Source Available License (NSAL) version 1.0 RC3**, a release candidate that has not been legally reviewed and is not a final release. The controlling text is the root [LICENSE](LICENSE); [rc3/LICENSE](rc3/LICENSE) is a preserved byte-identical copy and [versions/rc2/LICENSE](versions/rc2/LICENSE) is the historical RC2 text. NSAL is a source-available license: it is not an OSI-approved open source license and it has no official SPDX identifier. Every file in this repository is Covered Software under NSAL 1.0 RC3 (owner decision D14); the license texts are the text itself.
+This repository is published under the **Nova Source Available License (NSAL) version 1.0 RC4**, a release candidate that has not been legally reviewed and is not a final release. The controlling text is the root [LICENSE](LICENSE); [rc4/LICENSE](rc4/LICENSE) is a preserved byte-identical copy, [rc3/LICENSE](rc3/LICENSE) is the unchanged RC3 text and [versions/rc2/LICENSE](versions/rc2/LICENSE) is the historical RC2 text. NSAL is a source-available license: it is not an OSI-approved open source license and it has no official SPDX identifier. Every file in this repository is Covered Software under NSAL 1.0 RC4 (owner decision D14); the license texts are the text itself.
 
-The animated NOVA INC. logo above is the visual identity of the license steward, shown wherever the license is presented. It is an unregistered mark: no trademark registration or clearance is claimed, and its embedded metadata is kept as supplied by the owner. The logo file is Covered Software like every other file in this repository, but no trademark rights in it are granted ([TRADEMARK-POLICY.md](TRADEMARK-POLICY.md)). Adopters may show the same logo under the License heading of their own README to identify the license family; that is optional and not a license condition ([ADOPTION.md](ADOPTION.md)).
+The animated NOVA INC. logo above is the visual identity of the license steward, shown wherever the license is presented. It is an unregistered mark: no trademark registration or clearance is claimed, and its embedded metadata is kept as supplied by the owner. The logo file is Covered Software like every other file in this repository, but no trademark rights in it are granted ([TRADEMARK-POLICY.md](TRADEMARK-POLICY.md)). Anyone who uses, copies, modifies, distributes, hosts or ships the software, or copies the license text, MUST show the same logo wherever they present the software, its license or its documentation (README License section, website, package page, about or credits screen) and keep it and [NSAL-CREDITS.md](NSAL-CREDITS.md) with every copy: it is a condition of the license (LICENSE Sections 11.4 to 11.6, owner decision D16) ([ADOPTION.md](ADOPTION.md)).
 
 ## Copyright
 
-Each copyright holder owns their own work. Contributors keep ownership of their contributions unless they sign a separate written assignment. Details: rc3/LICENSE Sections 5 and 6, [docs/copyright-ownership.md](docs/copyright-ownership.md) and [CLA.md](CLA.md).
+Each copyright holder owns their own work. Contributors keep ownership of their contributions unless they sign a separate written assignment. Details: LICENSE Sections 5 and 6, [docs/copyright-ownership.md](docs/copyright-ownership.md) and [CLA.md](CLA.md).
 
 ## Versions and verification
 
@@ -115,12 +115,12 @@ Versions are `MAJOR.MINOR` and published as protected tags. See [VERSIONING.md](
 
 ## Legal and technical documents
 
-Controlling text for the RC3 candidate: [LICENSE](LICENSE). The file [rc3/LICENSE](rc3/LICENSE) is a preserved byte-identical compatibility copy. The historical RC2 text is preserved at [versions/rc2/LICENSE](versions/rc2/LICENSE). The root LICENSE is the canonical RC3 source. Supporting documents explain the candidate and do not independently change its legal terms.
+Controlling text for the RC4 candidate: [LICENSE](LICENSE). The file [rc4/LICENSE](rc4/LICENSE) is a preserved byte-identical compatibility copy. The RC3 text is preserved unchanged at [rc3/LICENSE](rc3/LICENSE). The historical RC2 text is preserved at [versions/rc2/LICENSE](versions/rc2/LICENSE). The root LICENSE is the canonical RC4 source. Supporting documents explain the candidate and do not independently change its legal terms.
 [Commercial use matrix](docs/commercial-use-matrix.md) | [Adoption standard](docs/adoption-standard.md) | [Contributor rights](docs/contributor-rights.md) | [Patent policy](PATENT-POLICY.md) | [Trademark policy](TRADEMARK-POLICY.md) | [Redistribution guide](REDISTRIBUTION-GUIDE.md) | [Copyright and attribution](COPYRIGHT-AND-ATTRIBUTION.md) | [Compliance guide](COMPLIANCE-GUIDE.md) | [Enforcement model](docs/enforcement-model.md) | [International notes](docs/international-considerations.md) | [Release integrity](docs/release-integrity.md) | [Security standard](docs/security-standard.md) | [Legal architecture](docs/legal-architecture.md)
 
 Analysis notes: [commercial boundary](legal/COMMERCIAL-BOUNDARY-ANALYSIS.md) | [interoperability and redistribution](legal/INTEROPERABILITY-AND-REDISTRIBUTION.md) | [contributions](legal/CONTRIBUTION-ANALYSIS.md) | [ownership evidence](legal/OWNERSHIP-EVIDENCE.md) | [trademark research](legal/TRADEMARK-RESEARCH.md) | [third-party materials](legal/THIRD-PARTY-LICENSES.md).
 
-Review package for counsel: [legal/AUDIT-PACKAGE.md](legal/AUDIT-PACKAGE.md). Known defects: [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md). Owner decisions: [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) (all of D0 to D15 decided or declared by the owner on 2026-12-04; D1 and D2 are owner declarations, not independently verified). Release readiness (most gates fail today): [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md).
+Review package for counsel: [legal/AUDIT-PACKAGE.md](legal/AUDIT-PACKAGE.md). Known defects: [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md). Owner decisions: [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) (all of D0 to D16 decided or declared by the owner on 2026-12-04; D1 and D2 are owner declarations, not independently verified). Release readiness (most gates fail today): [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md).
 
 ## What NSAL does not claim
 

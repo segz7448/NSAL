@@ -8,7 +8,7 @@ How a developer adopts NSAL without giving Nova Inc. anything. Practical steps a
 2. The adopter provides their own commercial contact. `osh@novamail.store` is the contact for Nova-owned software only and must not be used for another adopter's project.
 3. Nova Inc. gets no ownership, revenue, approval right or endorsement from an adopter's use. Nova is not a party to the adopter's agreements with their customers.
 4. The adopter must not say Nova owns, approved or endorses their software.
-5. The adopter copies the unmodified LICENSE of one chosen version and names that version. A changed text must not be called NSAL (rc3/LICENSE 11.1).
+5. The adopter copies the unmodified LICENSE of one chosen version and names that version. A changed text must not be called NSAL (LICENSE 11.1).
 6. Adopters may say "licensed under NSAL version X" as a factual statement. This is not a claim of Nova affiliation.
 7. Contributors keep their copyright unless they sign a separate written assignment. A project that wants commercial relicensing of contributions needs its own reviewed contributor agreement (see [contributor-rights.md](contributor-rights.md)).
 8. Adopters stay on the version named in their notice until they change it by an express, recorded act.
@@ -39,9 +39,9 @@ License 12.1 also mentions dispute resolution in the notice; the template has an
 
 Run `tools/nsal-check.sh notice <path>` and `tools/nsal-check.sh version <path>` for the mechanical parts. It cannot judge legal compliance. See [COMPLIANCE-GUIDE.md](../COMPLIANCE-GUIDE.md).
 
-## Brand identity (optional)
+## Brand identity (required)
 
-An adopter may show the animated NOVA INC. logo under the `## License` heading of their own README to identify the NSAL license family. This is optional. It is not a condition of the license, it does not make Nova a party to the adopter's project, and it is not an endorsement or affiliation claim (rule 4). The logo is an unregistered mark of Nova Inc. (owner-declared, not independently verified); no trademark registration or clearance is claimed, and no trademark rights are granted by showing it.
+Anyone who uses, copies, modifies, distributes, hosts or ships NSAL-covered software, or copies the license text, MUST show the animated NOVA INC. logo wherever they present the software, its license or its documentation: the first item under the `## License` heading of the README, every website or package page that names NSAL, and any about, credits or licenses screen of an application. They MUST keep the logo and `NSAL-CREDITS.md` with every copy, modification and distribution and carry them into any bundle, package, image or hosted service. This is a condition of the license (LICENSE Sections 11.4 to 11.6, owner decision D16), not a courtesy, and nobody may remove, alter, hide or replace the logo. It does not make Nova a party to the adopter's project, gives Nova no right in the adopter's software, and is not an endorsement or affiliation claim (rule 4). This reconciles with rule 4: the condition requires showing an identity only, and nothing else about the adopter's software or rights changes. The logo is an unregistered mark of Nova Inc. (owner-declared, not independently verified); no trademark registration or clearance is claimed, and no trademark rights are granted by showing it. `tools/nsal-logo.sh insert` adds the logo and creates `NSAL-CREDITS.md`, and `tools/nsal-logo.sh check` verifies them. A person who only runs the software as received presents it nowhere and so has nothing to show, but may not remove or hide the logo where the software already shows it.
 
 Copyable snippet:
 

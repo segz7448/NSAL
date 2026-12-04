@@ -1,6 +1,6 @@
 # RC3 scenario suite
 
-Internal self-check of [rc3/LICENSE](../rc3/LICENSE) against 52 scenarios. This is an AI-assisted drafting review. It is not legal advice and not an independent legal review. The earlier suites are kept: [SCENARIOS.md](SCENARIOS.md) (32 scenarios against RC2) and [SCENARIOS-v1.md](SCENARIOS-v1.md). Scenarios 1 to 32 below are the RC2 scenarios, re-run against RC3 with the same numbers. Scenarios 33 to 52 are new, and 45 to 52 are adversarial.
+Internal self-check of the NSAL text (rows 1 to 52 against [rc3/LICENSE](../rc3/LICENSE), rows 53 to 56 against the RC4 required-logo condition in [LICENSE](../LICENSE) Sections 11.4 to 11.6; RC4 otherwise equals RC3) against 56 scenarios. This is an AI-assisted drafting review. It is not legal advice and not an independent legal review. The earlier suites are kept: [SCENARIOS.md](SCENARIOS.md) (32 scenarios against RC2) and [SCENARIOS-v1.md](SCENARIOS-v1.md). Scenarios 1 to 32 below are the RC2 scenarios, re-run against RC3 with the same numbers. Scenarios 33 to 52 are new, and 45 to 52 are adversarial.
 
 Rules used: a scenario with two plausible readings is marked "No" in the Clear column and links to a defect in [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md) (DD-n from RC2, R3-n new in RC3). Nothing marked "No" is called resolved. "Holder" means the Copyright Holder who can authorize the use. "Effects" covers ownership, redistribution and downstream recipients.
 
@@ -60,9 +60,13 @@ Facts are stated in each row. Assumption for every row: the software carries an 
 | 50 | Adversarial: Charity with a paid service arm uses the software in the service arm | 1.10(a),(c), 1.11 | No | L | none | none | Yes (activity decides, not status) | Yes |
 | 51 | Adversarial: Government agency runs it in production for its own mission | 1.11 | Yes if not Commercial Use under the same test (R3-8 owner decision 2026-12-04) | none | none | none | Yes | No |
 | 52 | Adversarial: Licensor changes notice commercial contact later; user relied on old address | 1.1, 3.2, 9.2 | Notice effect: new contact for new requests; notices already sent stay valid | L | none | none | No (R3-9) | No |
+| 53 | A person copies the NSAL text or applies NSAL to their software and omits the logo from the README License section | 11.4(a), 11.6, 9.1 to 9.3 | Condition not met. Material breach; notice, and restoring the logo within 30 days cures it | L | none | none | Yes | No |
+| 54 | A Logo Party shows the logo but shrinks it below 168 by 36, hides it in a collapsed section, stops its animation, swaps it or deletes NSAL-CREDITS.md | 11.4(a), (b), 11.6 | Not compliant: the logo and the credits file may not be removed, altered, hidden or replaced | L | none | none | Yes | No |
+| 55 | A person only runs software they received and presents it to nobody | 11.4(b), 12.7 | Nothing to show. May not remove or hide the logo where the software already shows it. Whether that duty binds a mere end user is unreviewed | L | none | none | Partly (D16) | No |
+| 56 | A company hosts the software as a service, ships it in an app or adds it to a bundle, package or container image | 11.4(a) to (c) | Shows the logo on its website and about or credits screen, and carries the logo and NSAL-CREDITS.md into the bundle | L | none | none | Yes | No |
 
 ## Result (internal judgment, not independent legal review)
 
-- 52 scenarios. Marked clear: 43. Marked not clear or partly clear: 9 (rows 17, 21, 31, 36, 37, 40, 43, 45, 52). Rows 12, 33, 34, 38 and 51 were settled by owner decisions of 2026-12-04 (D8, D9, R3-6, R3-8); these are owner policy, not legal review.
+- 56 scenarios. Marked clear: 46. Marked not clear or partly clear: 10 (rows 17, 21, 31, 36, 37, 40, 43, 45, 52, 55). Rows 53 to 56 were added for RC4 (D16). Rows 12, 33, 34, 38 and 51 were settled by owner decisions of 2026-12-04 (D8, D9, R3-6, R3-8); these are owner policy, not legal review.
 - Every row marked not clear maps to a defect (R3-n) in [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md) or an owner decision in [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md). None is hidden.
 - "Clear" here means one plausible reading to this reviewer. A court may differ.

@@ -4,3 +4,4 @@ See the LICENSE file. Commercial use requires a written agreement.
 Commercial licensing contact: [YOUR OWN CONTACT EMAIL]
 Governing law and venue (optional): [IF YOU CHOOSE ONE]
 Dispute resolution (optional): [COURTS OR ARBITRATION, IF YOU CHOOSE ONE]
+Required by NSAL Section 11.4: show the animated NOVA INC. logo (https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg) first under the License heading of your README, unaltered, and keep it there.
