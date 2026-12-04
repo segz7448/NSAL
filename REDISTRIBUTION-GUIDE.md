@@ -18,4 +18,4 @@ A recipient gets a license directly from each Licensor of the portions they rece
 
 A commercial agreement does not pass to recipients unless it says so (3.4).
 
-Open: a recipient who receives a copy from a distributor who stripped notices (R3-7).
+A recipient who receives a copy from a distributor who stripped notices: the recipient is licensed directly by each Licensor (2.2); no cure mechanism is added (R3-7, closed by owner decision 2026-12-04).

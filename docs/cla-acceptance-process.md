@@ -1,6 +1,6 @@
 # CLA acceptance process (proposal, NOT ACTIVE)
 
-**Status: drafted for owner approval (D6). Not active. The CLA is not in force.** Nobody has accepted the CLA. This file describes how acceptance could be recorded and checked. It does not choose a legal method for the owner and does not name any signing service. Counsel has not reviewed it.
+**Status: adopted as the acceptance mechanism by owner decision (D6, 2026-12-04). Not active. The CLA is not in force.** Nobody has accepted the CLA. This file describes how acceptance could be recorded and checked. It does not choose a legal method for the owner and does not name any signing service. Counsel has not reviewed it.
 
 Related: [CLA.md](../CLA.md), [contributor-rights.md](contributor-rights.md), [templates/cla-acceptance-record.md](../templates/cla-acceptance-record.md), [templates/cla-acceptance-record.schema.json](../templates/cla-acceptance-record.schema.json), [templates/maintainer-merge-checklist.md](../templates/maintainer-merge-checklist.md), [legal/CONTRIBUTION-ANALYSIS.md](../legal/CONTRIBUTION-ANALYSIS.md).
 
@@ -16,7 +16,7 @@ Under [LICENSE](../LICENSE) 6.1, a Contribution is licensed under NSAL alone wit
 
 If no valid record exists, the contributor must not be treated as having accepted the CLA.
 
-## 2. Methods evaluated (owner chooses; none is selected)
+## 2. Methods evaluated (the process is the adopted mechanism, owner decision D6, 2026-12-04; the method for a record is chosen when that record is made)
 
 | Method | What it gives | Limits |
 |---|---|---|
@@ -32,7 +32,7 @@ Machine-readable schema: [templates/cla-acceptance-record.schema.json](../templa
 
 ## 4. Private storage
 
-Records contain personal data. Keep them outside the public repository, in access-controlled storage chosen by the owner. The owner must choose and supply the location. Only a record ID (not the personal details) may be mentioned in a pull request. The storage location, access list and retention period are OPEN OWNER DECISIONS. Nothing in this repository claims such storage exists.
+Records contain personal data. Keep them outside the public repository, in access-controlled storage chosen by the owner. The owner must choose and supply the location. Only a record ID (not the personal details) may be mentioned in a pull request. The storage location, access list and retention period are chosen by the legal maintainer when the first record is made (D6, 2026-12-04). Nothing in this repository claims such storage exists.
 
 ## 5. Matching an accepted CLA version to a contribution
 

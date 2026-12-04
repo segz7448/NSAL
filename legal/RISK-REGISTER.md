@@ -3,9 +3,9 @@
 | ID | Risk | Likelihood / impact (internal guess) | Mitigation | Status |
 |---|---|---|---|---|
 | R1 | No lawyer has reviewed the text. | High / High | Commission review before 1.0. | Open |
-| R2 | Ownership of the NSAL text and Nova marks unverified (D2, D12). | Medium / High | Document authorship; name search by counsel. | Open |
-| R3 | Nova Inc. legal entity unknown (D1). | High / High | Owner supplies registration details. | Open |
-| R4 | No governing law, venue or acceptance clause (D3 to D5, D11). | High / Medium | Counsel decision. | Open |
+| R2 | Ownership of the NSAL text and Nova marks is the owner's declaration, not independently verified (D2, D12). | Medium / High | Document authorship; name search by counsel. | Open (owner declaration 2026-12-04) |
+| R3 | Nova Inc. entity details not supplied (D1, owner declaration). | High / High | Owner supplies registration details if wanted. | Open (declared, not verified) |
+| R4 | Governing law and venue are the owner's choice (Delaware, D3 to D5) and enforceability is untested (D11). | Medium / Medium | Counsel review (waived by the owner). | Decided, unreviewed |
 | R5 | Ambiguous Commercial Use definition (DD-1 to DD-3). | Medium / High | RC3 draft addresses it; counsel review still needed. | Open |
 | R6 | Binary redistribution and sublicensing unclear (DD-5). | Medium / Medium | RC3 draft addresses it; counsel review still needed. | Open |
 | R7 | No CLA acceptance mechanism; contributions cannot be relicensed (DD-6, D6). | High if external PRs arrive / Medium | Proposal and validator drafted, not active. Without a valid record a contribution is NSAL only and the CLA rights are not claimed. | Open |
@@ -16,6 +16,6 @@
 | R12 | Adopters copy Nova-specific wording into their own license (DD-9). | Medium / Medium | Split clean adopter text. | Open |
 | R13 | Enforceability in any given country is unknown. | Certain / Unknown | Counsel by jurisdiction. | Open |
 | R14 | Fake "official" repositories or emails impersonating Nova. | Medium / Medium | Publish verification steps; one official repository. | Partly mitigated by docs only |
-| R15 | New RC3 text is untested in court and unreviewed; new open findings R3-1 to R3-13. | High / High | Counsel review of DRAFTING-DEFECTS.md. | Open |
+| R15 | New RC3 text is untested in court and unreviewed; RC3 findings R3-1 to R3-13 closed by owner decision, not by counsel. | High / High | Counsel review of DRAFTING-DEFECTS.md. | Open |
 | R16 | Commercial advantage and donation boundaries (R3-1, R3-4, D9) may chill legitimate noncommercial use or let commercial use through. | Medium / Medium | Owner decision on D9; counsel review. | Open |
 | R17 | RC3 root LICENSE, its identical copy at rc3/LICENSE and the RC2 baseline at versions/rc2/LICENSE coexist; a reader may pick the wrong file. | Medium / Medium | ADR 0003, README and VERSIONING state which is which; tool flags stale references. | Mitigated by documentation |

@@ -22,4 +22,4 @@
 
 ## Known weak points
 
-See [legal/DRAFTING-DEFECTS.md](../legal/DRAFTING-DEFECTS.md) (DD-1 to DD-14, R3-1 to R3-13) and [legal/RISK-REGISTER.md](../legal/RISK-REGISTER.md).
+See [legal/DRAFTING-DEFECTS.md](../legal/DRAFTING-DEFECTS.md) (DD-1 to DD-14, R3-1 to R3-13; every RC3 finding closed by owner decision on 2026-12-04) and [legal/RISK-REGISTER.md](../legal/RISK-REGISTER.md). The owner waived counsel review; the decisions are owner policy, not legal review.

@@ -1,6 +1,6 @@
 # Trademark policy (explanation, not part of the license)
 
-Section numbers refer to [rc3/LICENSE](rc3/LICENSE) Section 8. No trademark registration or clearance for "NSAL" or "Nova" exists or has been verified (D12). This policy applies only to marks that a named holder actually holds.
+Section numbers refer to [rc3/LICENSE](rc3/LICENSE) Section 8. No trademark registration or clearance for "NSAL" or "Nova" exists or has been verified. The owner decided on 2026-12-04 to proceed without professional clearance at the owner's risk (D12); nothing is claimed. The owner declared the same day that Nova Inc. is the only party claiming the "Nova" and "NSAL" names and marks (D2); that is the owner's declaration, recorded, not independently verified, and no registration or clearance is claimed. This policy applies only to marks that a named holder actually holds.
 
 | Topic | Rule |
 |---|---|

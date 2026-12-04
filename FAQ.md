@@ -18,7 +18,7 @@ Answers follow the RC3 candidate, which is the root [LICENSE](LICENSE) (identica
 
 **Can I sell it, or a modified version?** Not without a written commercial license.
 
-**Can I use it at my company?** Evaluation for up to 30 days in total is allowed. Running it in a for-profit organization's operations needs a commercial license (owner decision D8 still open). An employee studying it at home on their own time is fine (1.12).
+**Can I use it at my company?** Evaluation for up to 30 days in total is allowed. Running it in a for-profit organization's operations needs a commercial license (owner decision D8, 2026-12-04). An employee studying it at home on their own time is fine (1.12).
 
 **Can I build a commercial product or paid SaaS around it?** Not without a written commercial license.
 
@@ -38,16 +38,16 @@ Answers follow the RC3 candidate, which is the root [LICENSE](LICENSE) (identica
 
 **What happens if someone violates the license?** The Licensor may end their rights by written notice. If you cure within 30 days of the notice, nothing ends. After termination, rights return only by written confirmation. Recipients who comply keep their license.
 
-**Does NSAL give patent permissions?** A limited one for each owner's own portion and permitted uses (Section 7). It ends only for a party you sue over a patent in that party's portion. Unrelated patent claims end nothing. The grant covers only permitted uses, so a Commercial Agreement should state whether it includes patent permission (open finding R3-13).
+**Does NSAL give patent permissions?** A limited one for each owner's own portion and permitted uses (Section 7). It ends only for a party you sue over a patent in that party's portion. Unrelated patent claims end nothing. The grant covers only permitted uses, so a Commercial Agreement should state whether it includes patent permission (finding R3-13, closed by owner decision 2026-12-04: the documentation rule in COMMERCIAL-LICENSE.md stands).
 
 **Does NSAL give trademark rights?** No.
 
-**What does "affiliated organizations" mean for the 30 day Evaluation?** The text does not define it (open finding R3-10).
+**What does "affiliated organizations" mean for the 30 day Evaluation?** Organizations that control, are controlled by, or are under common control with you (1.13, owner decision closing R3-10, 2026-12-04).
 
 **Is NSAL legally reviewed?** No. Review is pending.
 
 **Does NSAL have an official SPDX identifier?** No. `LicenseRef-NSAL-1.0` is a custom local reference only.
 
-**Do donations or sponsorship make my fork commercial?** Not decided (D9). See [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md).
+**Do donations or sponsorship make my fork commercial?** Not by themselves. Donations and sponsorship without consideration in return are not Commercial Use; a paid tier, perk or support contract is (owner decision D9, 2026-12-04, LICENSE 1.10 last paragraph).
 
 **Is NSAL based on MIT and Apache 2.0?** Their structure guided the drafting. The text is independently written, is not MIT or Apache and is not dual licensed. Unlike them, NSAL does not permit commercial use. See [legal/COMPARATIVE-ANALYSIS.md](legal/COMPARATIVE-ANALYSIS.md).

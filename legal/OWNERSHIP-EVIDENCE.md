@@ -1,6 +1,6 @@
 # Ownership evidence register
 
-For counsel and the owner. **Nothing here is verified.** Every row stays open until evidence exists and its outcome is recorded here. Do not upload confidential agreements, registry extracts with personal data or identity documents to this public repository. Record only the outcome and a private evidence reference (a storage location and a document ID kept outside Git).
+For counsel and the owner. On 2026-12-04 the owner declared that ownership belongs to Nova Inc. (D1, D2), and declared further that Nova Inc. is the only owner and the only party claiming the Nova and NSAL names and marks. **Those declarations are recorded as the owner's word and are not independently verified; no evidence below has been supplied.** Rows stay open until evidence exists and its outcome is recorded here. Do not upload confidential agreements, registry extracts with personal data or identity documents to this public repository. Record only the outcome and a private evidence reference (a storage location and a document ID kept outside Git).
 
 Not evidence: a GitHub account, a README statement, a NOTICE line, a Git author name, or a commit date does not prove corporate ownership or authorship.
 
@@ -9,12 +9,12 @@ Not evidence: a GitHub account, a README statement, a NOTICE line, a Git author 
 | Role | Meaning | Who holds it for NSAL today |
 |---|---|---|
 | Author | The person who wrote the text | Unverified (D2) |
-| Copyright owner | Who owns the copyright, by authorship, employment, work-made-for-hire or written assignment | Unverified. NOTICE claims "Nova Inc." with the ownership basis marked unverified |
-| Publisher | Who publishes the repository | Claimed in README as Nova Inc. Entity unverified (D1) |
+| Copyright owner | Who owns the copyright, by authorship, employment, work-made-for-hire or written assignment | Nova Inc., by owner declaration (D2, 2026-12-04) as the only owner; not independently verified |
+| Publisher | Who publishes the repository | Nova Inc., by owner declaration (D1, 2026-12-04); entity details not supplied |
 | License steward | Who publishes the official text and its checksums (LICENSE 11.3) | Not named by the text. Unverified |
 | Commercial contact | An address for commercial requests on Nova-owned projects | `osh@novamail.store` (D0, owner instruction). Contact only, proves nothing about ownership |
 | Authorized legal representative | A person with documented authority to sign for the entity | Unverified |
-| Trademark owner | Who owns marks for "Nova" or "NSAL" | Unverified. No registration claimed (D12) |
+| Trademark owner | Who owns marks for "Nova" or "NSAL" | Nova Inc., by owner declaration (D2) as the only party claiming the names; not independently verified, no registration claimed, no clearance (D12) |
 | Repository owner and sole maintainer | GitHub user `segz7448` | Verified as the repository owner on GitHub. Says nothing about corporate ownership |
 
 ## Evidence register

@@ -23,7 +23,7 @@
 #   nsal-check.sh canonical <repo-dir>      README names root LICENSE as canonical RC3; rc3/LICENSE only a copy
 #   nsal-check.sh staleci <repo-dir>        no stale "not committed, not pushed, not run in CI" wording; publication section present
 #   nsal-check.sh inventory <repo-dir>      audit inventory equals the actual file list (no missing, duplicate or invented path; counts agree)
-#   nsal-check.sh statusclaims <repo-dir>   D12 says preliminary research only and stays OPEN; D1 to D14 list closing evidence
+#   nsal-check.sh statusclaims <repo-dir>   D12 says preliminary research only and is DECIDED by owner instruction; D1 to D14 list closing evidence
 #   nsal-check.sh all <repo-dir>            every repository check above
 # Exit status is 0 when every check passed, 1 when any failed, 2 on bad usage.
 set -u
@@ -279,7 +279,10 @@ cmd_registers() {
     grep -qE "^### D$i: " "$ld" || { echo "FAIL: no decision record for D$i"; bad=1; }
   done
   dec=$(grep -E '^\| D[0-9]+ \|' "$ld" | grep -c '| DECIDED')
-  [ "$dec" = 2 ] || { echo "FAIL: expected exactly D0 and D15 DECIDED, found $dec"; bad=1; }
+  [ "$dec" = 16 ] || { echo "FAIL: expected exactly 16 DECIDED (D0 to D15), found $dec"; bad=1; }
+  for i in $(seq 1 13); do
+    grep -E "^\| R3-$i \|" "$df" | grep -q 'CLOSED BY OWNER DECISION' || { echo "FAIL: R3-$i is not CLOSED BY OWNER DECISION"; bad=1; }
+  done
   sc=$(grep -cE '^\| [0-9]+ \|' "$d/legal/SCENARIOS-RC3.md"); sn=$(grep -oE 'against [0-9]+ scenarios' "$d/legal/SCENARIOS-RC3.md" | grep -oE '[0-9]+')
   [ "$sc" = "$sn" ] || { echo "FAIL: scenario file says $sn but has $sc rows"; bad=1; }
   grep -q "($sc scenarios" "$d/README.md" || { echo "FAIL: README does not state $sc scenarios"; bad=1; }
@@ -289,7 +292,7 @@ cmd_registers() {
   done
   p=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| PASS'); pa=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| PARTIAL'); fa=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| FAIL')
   grep -q "$p PASS, $pa PARTIAL" "$rr" && grep -q "$fa FAIL" "$rr" || { echo "FAIL: gate summary does not match table ($p PASS, $pa PARTIAL, $fa FAIL)"; bad=1; }
-  [ $bad = 0 ] && ok "registers: 14 DD, 13 R3, D0 to D15, scenario and gate counts agree, R3-13 present" || fail=1
+  [ $bad = 0 ] && ok "registers: 14 DD, 13 R3 closed, D0 to D15 decided, scenario and gate counts agree, R3-13 present" || fail=1
 }
 
 cmd_pinned() {
@@ -452,13 +455,13 @@ cmd_statusclaims() {
   d=${1:?dir}; bad=0; ld="$d/legal/LEGAL-DECISIONS.md"
   grep -E '^\| D12 \|' "$ld" | grep -q 'preliminary web searches recorded; official trademark register searches and professional clearance not completed' || { echo "FAIL: D12 row does not say preliminary searches were recorded and official searches and clearance are incomplete"; bad=1; }
   grep -E '^\| D12 \|' "$ld" | grep -qi 'no trademark search performed' && { echo "FAIL: D12 row says no trademark search was performed"; bad=1; }
-  grep -E '^\| D12 \|' "$ld" | grep -q '| OPEN |' || { echo "FAIL: D12 is not OPEN"; bad=1; }
+  grep -E '^\| D12 \|' "$ld" | grep -q '| DECIDED (owner instruction' || { echo "FAIL: D12 is not DECIDED by owner instruction"; bad=1; }
   for i in $(seq 1 14); do
     sec=$(awk -v n="### D$i: " 'index($0,n)==1{s=1;next} /^### /{s=0} s' "$ld")
     echo "$sec" | grep -q 'Evidence required to close it' || { echo "FAIL: D$i has no 'Evidence required to close it' line"; bad=1; }
   done
   grep -qE 'official register|register searches' "$d/legal/TRADEMARK-RESEARCH.md" && grep -q 'Jurisdictions and databases' "$d/legal/TRADEMARK-RESEARCH.md" || { echo "FAIL: TRADEMARK-RESEARCH.md lacks the searched and not searched jurisdiction table"; bad=1; }
-  [ $bad = 0 ] && ok "statusclaims: D12 states preliminary research only and stays OPEN; D1 to D14 each have closing evidence" || fail=1
+  [ $bad = 0 ] && ok "statusclaims: D12 states preliminary research only and is DECIDED by owner instruction; D1 to D14 each have closing evidence" || fail=1
 }
 
 cmd_all() {

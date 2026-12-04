@@ -9,11 +9,11 @@ No lawyer has reviewed this text. Drafting here is by the project's tooling and 
 | Gate | Status |
 |---|---|
 | 1 Legal text completed | Drafted (RC3 candidate at the root LICENSE, copy at rc3/LICENSE), not final |
-| 2 Ownership verified | Open (D2) |
-| 3 Commercial terms verified | Open |
-| 4 Contributor framework reviewed | Drafted, no acceptance mechanism (D6, D7) |
+| 2 Ownership verified | Owner-declared (D1, D2), not independently verified |
+| 3 Commercial terms verified | Decided by the owner (D8, D9), not reviewed |
+| 4 Contributor framework reviewed | Drafted; D6 and D7 decided by the owner, process not active |
 | 5 Legal audit completed | Not done. Only a self-check exists (legal/SCENARIOS.md, repository checks) |
-| 6 Governing law and venue decided | Open (D3 to D5) |
+| 6 Governing law and venue decided | Decided by the owner for Nova (D3 to D5, 2026-12-04): Delaware law and courts; not reviewed |
 | 7 Documentation consistency passed | See GOVERNANCE.md and the final report for checks run |
 | 8 Repository security configured | See GOVERNANCE.md for verified state |
 | 9 Release integrity verified | Not done. No tag, no signing, no release |
@@ -45,7 +45,7 @@ Only MIT and Apache 2.0 were re-read for RC3 (see COMPARATIVE-ANALYSIS.md). Othe
 
 Additional counsel questions for RC3: ownership split in Section 5, the narrow patent trigger (7.2), acceptance by use (12.7), the D8 and D9 alternatives, and the thirteen R3 findings (R3-1 to R3-13) in [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md).
 
-Three further license questions for counsel (R3-11 to R3-13), recorded without any text change:
+Three further license questions (R3-11 to R3-13). The owner closed them on 2026-12-04 and waived counsel review; R3-11 led to a text edit (9.1), R3-12 to a template field, R3-13 to no change. Questions as originally recorded:
 
 1. **Section 5.4 and Section 9.1 (R3-11).** 5.4 makes licensing Original Modifications a condition of Distribution. 9.1 defines material breach by Sections 2, 4 and 8 only and does not name Section 5. Is that intended, and if not, what is the remedy? The owner decides the policy.
 2. **Section 12.1 and the notice template (R3-12).** 12.1 refers to governing law, venue and dispute resolution in the Licensor's notice. templates/copyright-notice.txt has an optional governing law and venue line and no dispute resolution field. Should the template gain a field or 12.1 be narrowed? This ties to D3, D4 and D5.

@@ -3,3 +3,4 @@ Licensed under the Nova Source Available License (NSAL) version 1.0.
 See the LICENSE file. Commercial use requires a written agreement.
 Commercial licensing contact: [YOUR OWN CONTACT EMAIL]
 Governing law and venue (optional): [IF YOU CHOOSE ONE]
+Dispute resolution (optional): [COURTS OR ARBITRATION, IF YOU CHOOSE ONE]

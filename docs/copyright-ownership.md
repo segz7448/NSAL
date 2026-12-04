@@ -23,7 +23,7 @@ Each Copyright Holder licenses only what they own. The Licensor of the Original 
 1. A developer modifies L's software and posts it. L's code stays L's; the developer's lines are theirs. Recipients get noncommercial licenses from both. Commercial use needs both L and the developer.
 2. A developer's module only calls L's program through a public interface and contains none of L's code. It is not a Modification. NSAL does not apply to it.
 3. A developer copies L's functions into their program. That program contains the Original Work and is a Modification; L's part stays L's.
-4. Fact-specific cases (where a work is "derived" from L's code) remain open for counsel (R3-5).
+4. Fact-specific cases (where a work is "derived" from L's code) stay fact-specific; the owner decided on 2026-12-04 that 1.4 and 1.5 stand as drafted (R3-5).
 
 ## Adopters
 

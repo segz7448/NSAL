@@ -19,7 +19,7 @@ Facts are stated in each row. Assumption for every row: the software carries an 
 | 9 | Same employee deploys it for the employer's internal production tools (employer is for-profit) | 1.10(c), 3.1 | No | L | Employer is the user of record | none; unlicensed | Yes | No (but see D8) |
 | 10 | Company runs a 20 day evaluation in a sandbox, no customers | 1.13 | Yes | none | none | none | Yes | No |
 | 11 | Company's second team, new account, evaluates for another 30 days | 1.13 | No, still same evaluation total | L | none | none | Yes | No |
-| 12 | Company deploys internally in production and distributes nothing | 1.10(c), 3.1 | No | L | none | unlicensed | Yes (D8 owner decision pending) | Yes, D8 |
+| 12 | Company deploys internally in production and distributes nothing | 1.10(c), 3.1 | No | L | none | unlicensed | Yes (D8 decided by the owner 2026-12-04) | No |
 | 13 | Enterprise integrates it in a paid product | 1.10(a), 3.1 | No | L | Product keeps company's own code; Covered Software part stays L's | unlicensed | Yes | No |
 | 14 | Developer offers a paid API running the software | 1.10(b), 3.1 | No | L | none | unlicensed | Yes | No |
 | 15 | Hosting provider runs it for customers for a fee | 1.10(b), 3.1 | No | L | none | unlicensed | Yes | No |
@@ -39,13 +39,13 @@ Facts are stated in each row. Assumption for every row: the software carries an 
 | 29 | User fails to cure; later cures and asks | 9.4 | Only with L's written confirmation | none | none | Ended; reinstated only in writing | Yes | No |
 | 30 | A dependency has a different license | 4.3 | Per that license | per that license | Not relicensed | per that license | Yes | No |
 | 31 | Project combines two license regimes | 4.3, 5.5, 5.8 | Each part per its license | each owner | Combined noncommercial distribution is allowed only if every license allows it | per license | Partly: pair compatibility is not analyzed (R3-3) | Yes |
-| 32 | Third party uses L's name to market their fork | 8.1, 8.2 | No | none | none | 9.2 | Yes | Marks unverified (D12) |
-| 33 | Donations button on a noncommercial fork, no perks | 1.10, 1.11 | Not decided | L for clarity | none | none | No (D9, R3-4) | Yes |
-| 34 | Sponsor pays a maintainer for support or priority features of the fork | 1.10(a),(d) | No | L | none | none | Partly (R3-4) | Yes |
+| 32 | Third party uses L's name to market their fork | 8.1, 8.2 | No | none | none | 9.2 | Yes | Marks are owner-declared, no clearance (D12) |
+| 33 | Donations button on a noncommercial fork, no perks | 1.10 last paragraph, 1.11 | Yes (owner decision D9, 2026-12-04) | none | none | none | Yes | No |
+| 34 | Sponsor pays a maintainer for support or priority features of the fork | 1.10(a),(b), last paragraph | No | L | none | none | Yes (a perk or support contract is Commercial Use, D9) | No |
 | 35 | Developer owns a modification but does not own the original, and sells the modified product | 1.10(a),(f), 5.5 | No | L for the original, developer for own part | Developer's part is theirs; the original stays L's | unlicensed | Yes | No |
 | 36 | Developer owns a modification and wants to license it commercially to a customer, without the original | 5.4, 5.8 | Yes, for the modification only if it works without the original | developer | Modification that contains no Original Work is the developer's alone | none | No (derivative boundary, R3-5) | Yes |
 | 37 | Distributor ships a binary containing three separately licensed components, one is NSAL | 4.2, 4.3 | Noncommercially, if all three licenses allow | per component holder | NSAL part only noncommercial | 9.2 per license | Partly (R3-3) | Yes |
-| 38 | Company funds a university research project that uses the code | 1.11, 1.10(c) | Unresolved | possibly L | none | none | No (R3-6) | Yes |
+| 38 | Company funds a university research project that uses the code | 1.11, 1.10(c) | Yes if the university's use is noncommercial (funding alone does not change it, R3-6 owner decision 2026-12-04) | none | none | none | Yes | No |
 | 39 | Freelancer modifies software for a client and hands over the modified code | 1.10(d), 3.1 | No | L | Client gets only what L's agreement gives | unlicensed | Yes | No |
 | 40 | Noncommercial blog earns ad revenue from posts that discuss the code | 1.10(b) | Yes, if the service is not running the code for readers | none | none | none | No (R3-1 boundary) | Yes |
 | 41 | Free service funded by advertising runs the software for users | 1.10(b) | No | L | none | unlicensed | Yes | No |
@@ -58,11 +58,11 @@ Facts are stated in each row. Assumption for every row: the software carries an 
 | 48 | Adversarial: User says a one-line edit makes the whole product "their original", so use is noncommercial | 1.10(f), 5.2, 5.5 | No | L | Edit is the user's; the rest is L's | unlicensed | Yes | No |
 | 49 | Adversarial: Employee at for-profit studies at home, then tells employer which code to deploy | 1.12, 1.10(c) | Learning yes; deployment no | L | none | none | Yes | No |
 | 50 | Adversarial: Charity with a paid service arm uses the software in the service arm | 1.10(a),(c), 1.11 | No | L | none | none | Yes (activity decides, not status) | Yes |
-| 51 | Adversarial: Government agency runs it in production for its own mission | 1.11 | Yes | none | none | none | No (R3-8) | Yes |
+| 51 | Adversarial: Government agency runs it in production for its own mission | 1.11 | Yes if not Commercial Use under the same test (R3-8 owner decision 2026-12-04) | none | none | none | Yes | No |
 | 52 | Adversarial: Licensor changes notice commercial contact later; user relied on old address | 1.1, 3.2, 9.2 | Notice effect: new contact for new requests; notices already sent stay valid | L | none | none | No (R3-9) | No |
 
 ## Result (internal judgment, not independent legal review)
 
-- 52 scenarios. Marked clear: 39. Marked not clear or partly clear: 13 (rows 17, 21, 31, 33, 34, 36, 37, 38, 40, 43, 45, 51, 52). Row 12 is clear in reading but tied to owner decision D8.
+- 52 scenarios. Marked clear: 43. Marked not clear or partly clear: 9 (rows 17, 21, 31, 36, 37, 40, 43, 45, 52). Rows 12, 33, 34, 38 and 51 were settled by owner decisions of 2026-12-04 (D8, D9, R3-6, R3-8); these are owner policy, not legal review.
 - Every row marked not clear maps to a defect (R3-n) in [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md) or an owner decision in [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md). None is hidden.
 - "Clear" here means one plausible reading to this reviewer. A court may differ.

@@ -1,6 +1,6 @@
 # Governance
 
-Publisher and copyright holder claimed: Nova Inc. (entity details and ownership basis not yet verified, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md)). Repository owner and only maintainer: GitHub user `segz7448`. Legal status: **Release Candidate, drafted, not legally reviewed, not approved, not published.**
+Publisher and copyright holder: Nova Inc. (owner declaration of 2026-12-04, which also declares Nova Inc. the only owner and the only party claiming the Nova and NSAL names and marks; recorded, not independently verified; entity details were not supplied and are not stated, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) D1, D2). Repository owner and only maintainer: GitHub user `segz7448`, named legal maintainer and release approver by owner decision (D13, 2026-12-04). Legal status: **Release Candidate, drafted, not legally reviewed, not approved, not published.**
 
 ## Release gates
 
@@ -13,7 +13,7 @@ Checked on 2026-12-04 through the GitHub settings pages while signed in as the o
 | Control | Status | Evidence and limits |
 |---|---|---|
 | Branch ruleset `protect-main` (default branch) | Enabled and verified (re-read 2026-12-04 through the public GitHub rulesets API, no sign-in) | Enforcement active, targets the default branch. Rules: linear history, pull request required (required approving reviews 0, code owner review off, last-push approval off, review thread resolution required), no force push, no deletion. No required status checks rule. The bypass list is not visible without sign-in: **unverified in this pass**. |
-| Required approvals | Not enabled | Only one maintainer exists. Requiring an approval would block the owner. A second reviewer is open item D13. |
+| Required approvals | Not enabled | Only one maintainer exists. Requiring an approval would block the owner. The owner decided no second reviewer is named (D13, 2026-12-04). |
 | Code owner review | Not enabled | `.github/CODEOWNERS` exists and names the owner for legal files, but code owner review is not required by the ruleset. |
 | Required status checks | Not enabled | The `documentation-check` workflow exists but is not marked required. |
 | Tag ruleset `protect-release-tags` | Enabled and verified (public rulesets API, 2026-12-04) | Active on all tags (`~ALL`). Rules: update, deletion, non-fast-forward. Tag creation is not restricted, so anyone with write access can create a tag. No tags exist (API: 0 tags, 0 releases). |
@@ -35,9 +35,9 @@ Checked on 2026-12-04 through the GitHub settings pages while signed in as the o
 
 Items other than the two rulesets are as recorded on 2026-12-04 from the signed-in settings pages by an earlier pass. They were not re-checked in this pass because repository settings can only be read with an owner session. The audit pass changed no repository setting. Other remote branches exist, unprotected and not deleted (API, 2026-12-04): `directive-v2`, `phase6-governance`, `rc3-mit-apache`, `rc3-root-license`, and the audit working branches `nsal-rc3-audit-v2` and `nsal-strict-pass`, plus `segz7448-patch-1` (the PR #8 head branch, kept). The junk branch `nsal-rc3-audit` (number-prefixed file names) was deleted by the owner on 2026-12-04. Deleting the rest needs the owner.
 
-## Review controls (proposal, owner approval needed, D13)
+## Review controls (D13 decided by the owner, 2026-12-04)
 
-Roles are placeholders until the owner names people: `[LEGAL MAINTAINER]`, `[SECOND REVIEWER]`, `[RELEASE APPROVER]`. No reviewer identity is invented. With one maintainer, the second reviewer cannot be enforced technically; requiring approvals would lock the owner out.
+The owner named the repository owner, GitHub user `segz7448`, as legal maintainer and release approver, and named no second reviewer. With one maintainer, a second reviewer cannot be enforced technically; requiring approvals would lock the owner out. The minimum-review table below stays advisory until a second reviewer exists.
 
 | Change | Minimum review | Enforced today? |
 |---|---|---|
@@ -62,4 +62,4 @@ Record the approved text, version, commit SHA, tag, SHA-256 of `LICENSE`, date a
 
 ## Remaining gaps
 
-Second reviewer, code owner review enforcement, required checks, signing, backup mirror, 2FA audit, restricted Actions list.
+Code owner review enforcement, required checks, signing, backup mirror, 2FA audit, restricted Actions list. The owner decided on 2026-12-04 that no second reviewer is named (D13).

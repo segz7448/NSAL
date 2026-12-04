@@ -52,7 +52,7 @@ Facts: Distributor D received NSAL software from L, removed required notices, an
 - Is R's position clear? Not entirely. R knows nothing of the license if the text was stripped, so R cannot comply with 4.1(a) without finding the license text.
 - Can R cure? The text has no cure right for R's position. 9.3 gives a cure window after notice of a breach. R can probably restore the notices from the official source and then comply going forward. Whether that is enough is a legal question. **No automatic cure right is invented.**
 - Does D violate the license? Yes: 4.1 and 9.1 (removal of required notices is a material breach, ending D's rights by 9.2 after notice and cure window).
-- Is a new clause needed? Possibly; counsel to advise. A clause might state that a recipient who learns of missing notices must restore them within a stated time. That is a drafting option for counsel, not a decision.
+- Is a new clause needed? The owner decided on 2026-12-04 (R3-7) that 2.2 stands and no cure mechanism is added. A clause requiring a recipient to restore missing notices within a stated time remains a drafting option if counsel is ever engaged.
 
 ## 5. Scenarios from SCENARIOS-RC3 that depend on this note
 

@@ -89,6 +89,10 @@ THE NOTICE (supplied by each Licensor, outside this text)
          character of a use.
      Whether a use is Commercial Use depends on what is done and for whose
      benefit, not on the legal status of the person doing it alone.
+     Receiving donations or sponsorship is not by itself Commercial Use, as
+     long as the giver receives no access, feature, upgrade, support or other
+     consideration in return; a paid tier, perk or support contract is
+     Commercial Use under (a) or (b).
 1.11 "Noncommercial Purpose" means personal use, education and coursework,
      academic and scientific research, experimentation, learning, hobby
      projects, and use by a charitable, educational, public-interest or
@@ -107,7 +111,9 @@ THE NOTICE (supplied by each Licensor, outside this text)
      of the Original Work, to decide whether to ask for a Commercial
      Agreement, without production use and without serving real customers or
      operations. A new copy, new account, new team or new affiliate does not
-     start a new evaluation period.
+     start a new evaluation period. In this Section, "affiliated
+     organizations" means organizations that control, are controlled by, or
+     are under common control with You.
 1.14 "Commercial Agreement" means a written agreement that meets Section 3.2.
 1.15 "Authorized Representative" means a person who holds documented
      authority to bind the Licensor or You, as the case may be, in a
@@ -218,7 +224,8 @@ THE NOTICE (supplied by each Licensor, outside this text)
      Contribution You intentionally submit is licensed to the Licensor and to
      all recipients under this license only, as to the copyright You own. No
      copyright is assigned. The Licensor gets no right to Commercial Use or
-     commercial sublicensing of Your Contribution from this license alone.
+     commercial sublicensing of Your Contribution from this license alone. A
+     license granted under this Section ends only under Section 9.
 6.2  A Licensor that wants rights in Contributions beyond this license (for
      example commercial relicensing) must obtain them through a separate
      written agreement that discloses the rights and their scope. A copyright
@@ -244,8 +251,7 @@ THE NOTICE (supplied by each Licensor, outside this text)
      unrelated to the Covered Software, or is against someone other than a
      Licensor or Contributor of the portion at issue, ends nothing.
 7.3  Section 7.2 affects patent licenses only. It does not end copyright
-     licenses by itself. (Alternative treatments are an open owner and counsel
-     decision, D10.)
+     licenses by itself.
 
 8. TRADEMARKS
 
@@ -261,7 +267,8 @@ THE NOTICE (supplied by each Licensor, outside this text)
 
 9. TERMINATION
 
-9.1  A "material breach" is a breach of Section 2, 4 or 8 that is not trivial,
+9.1  A "material breach" is a breach of Section 2, 4, 5.4 or 8 that is not
+     trivial,
      including unauthorized Commercial Use, removing required notices, false
      claims of ownership or of another license, or Distribution without this
      license text. Commercial Use without a Commercial Agreement is not a
@@ -341,8 +348,7 @@ THE NOTICE (supplied by each Licensor, outside this text)
      limitation". A reference to writing includes email.
 12.7 Acceptance: You accept this license by exercising a right it grants, and
      in no other way unless the parties agree otherwise. You may also accept by
-     electronic means. (Counsel must confirm that acceptance by use is
-     effective in the relevant places, see D11.)
+     electronic means.
 12.8 Use of the Covered Software may be subject to export, sanctions and other
      laws, and each party is responsible for its own compliance.
 

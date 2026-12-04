@@ -20,9 +20,10 @@ Copyright (c) [YEAR] [COPYRIGHT HOLDER]
 Licensed under the Nova Source Available License (NSAL) version 1.0.
 Commercial licensing contact: [PROJECT OWNER'S CONTACT]
 Governing law and venue (optional): [IF CHOSEN]
+Dispute resolution (optional): [COURTS OR ARBITRATION, IF YOU CHOOSE ONE]
 ```
 
-License 12.1 also mentions dispute resolution in the notice, but the template has no field for it (open finding R3-12). This matches [templates/copyright-notice.txt](../templates/copyright-notice.txt) and the notice block in rc3/LICENSE. The RC3 license text names no Licensor, so copying it unchanged never copies Nova's name as holder (DD-9).
+License 12.1 also mentions dispute resolution in the notice; the template has an optional field for it (R3-12, closed by owner decision 2026-12-04). This matches [templates/copyright-notice.txt](../templates/copyright-notice.txt) and the notice block in rc3/LICENSE. The RC3 license text names no Licensor, so copying it unchanged never copies Nova's name as holder (DD-9).
 
 ## Conformance checklist
 

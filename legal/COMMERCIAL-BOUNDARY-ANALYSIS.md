@@ -1,6 +1,6 @@
 # Commercial Use boundary analysis (RC3)
 
-Internal drafting analysis of [LICENSE](../LICENSE) Sections 1.10 to 1.13. Not legal advice and not independent legal review. It records what the current text says and where it is unclear. **It decides no policy.** Choices belong to the owner (and counsel). Findings: R3-1, R3-4, R3-6, R3-8, R3-10, and decisions D8, D9 in [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md).
+Internal drafting analysis of [LICENSE](../LICENSE) Sections 1.10 to 1.13. Not legal advice and not independent legal review. It records what the current text says and where it is unclear. **It decides no policy itself.** The owner decided the open choices on 2026-12-04, recorded in [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md): D8 Alternative A, D9 Alternative A (1.10 last paragraph added), R3-1 text stands, R3-6 funding alone does not change the character of a use, R3-8 same activity test for government, R3-10 "affiliated organizations" defined by control in 1.13. The tables below record the analysis and alternatives; the selected alternative is stated in each section. Findings: R3-1, R3-4, R3-6, R3-8, R3-10, and decisions D8, D9 in [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md).
 
 The central question: can an ordinary person predict when their activity becomes Commercial Use? Short answer on the current text: for sale, paid hosting, client work and for-profit production use, yes. For free services that benefit the host indirectly, donations, funded research and government bodies that sell services, no.
 
@@ -39,7 +39,7 @@ Current text: position A. A for-profit organisation running the software in its 
 | Verification and audit burden | Low on the text, high on proof of use | Medium: dependency tracing | High: audit of financial facts and affiliate groups |
 | Drafting consequences | No change | Rewrite 1.10(c); check 1.10(a), (b), (f) and 1.13 | New definitions, update 1.13 and 3.x; the threshold must be chosen by the owner |
 
-Gap seen in position A: "for-profit organization" and "business or professional capacity" are undefined. No threshold is proposed here. **Not decided.**
+Gap seen in position A: "for-profit organization" and "business or professional capacity" are undefined. No threshold is proposed here. **Decided by the owner 2026-12-04: Alternative A stands.**
 
 ## 3. D9: donations and sponsorship
 
@@ -54,7 +54,7 @@ Text is silent. Alternatives (from [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md)):
 | Paid support contract for the software | Commercial Use (1.10(a)) | Commercial Use | Not allowed |
 | Grant to a nonprofit for running the software as a public service | Unclear: "unrelated to access" is arguable | Commercial Use unless cleared | Allowed only if conditions met |
 
-Consequences: A is predictable for fork maintainers and weakest for the Licensor. B protects the Licensor and chills community funding. C needs a drafted conditions list and a way to check it. **No alternative is selected.**
+Consequences: A is predictable for fork maintainers and weakest for the Licensor. B protects the Licensor and chills community funding. C needs a drafted conditions list and a way to check it. **Decided by the owner 2026-12-04: Alternative A; 1.10 last paragraph added.**
 
 ## 4. R3-6: sponsored academic research
 
@@ -69,7 +69,7 @@ Current text: Noncommercial Purpose includes "academic and scientific research" 
 | University lab uses it for teaching | Noncommercial Purpose (education) | None |
 | Results later commercialised | The research use stays noncommercial when done. Selling a product that runs the software later is Commercial Use | Whether the research output (code) can be taken into the product |
 
-Owner decision needed: does funding alone change the character of research? Not decided here.
+Decided by the owner 2026-12-04: funding alone does not change the character of a use; the 1.10 activity test governs.
 
 ## 5. R3-8: government activity
 
@@ -86,14 +86,14 @@ Current text: 1.11 includes use "by a charitable, educational, public-interest o
 
 ## 6. R3-10: "affiliated organizations" in 1.13
 
-1.13 counts Evaluation "in total for You and Your affiliated organizations". Not defined. Options for a definition (**none added to the text; owner and counsel must choose scope**):
+1.13 counts Evaluation "in total for You and Your affiliated organizations". Not defined. Options for a definition (**the owner chose the control test on 2026-12-04 and 1.13 now carries it**):
 
 | Option | Test | Effect | Risk |
 |---|---|---|---|
 | Control | One entity controls, is controlled by, or is under common control with another (control = power to direct management or a stated share of voting rights) | Familiar and tight | Needs the share percentage chosen by the owner; "control" varies by country |
 | Common ownership | Entities with a shared majority owner | Simple | Misses non-equity control, franchise and contractor webs |
 | Operational test | Entities acting together on the same deployment | Catches evasion | Vague and fact-heavy |
-| No definition, rely on 1.13's last sentence ("a new affiliate does not start a new evaluation period") | Current | Flexible | Predictability gap, which is the finding |
+| No definition, rely on 1.13's last sentence ("a new affiliate does not start a new evaluation period") | Previous text | Flexible | Predictability gap, which was the finding |
 
 ## 7. Where the text may be inconsistent
 
@@ -101,4 +101,4 @@ Current text: 1.11 includes use "by a charitable, educational, public-interest o
 - 1.10(c) and 1.10(d) overlap for an employee of a for-profit; both lead to the same result (Commercial Use).
 - 1.12 Permitted Personal Learning excludes "compensation". An employee learning at home on personal time is covered; a paid training course provided by the employer is unclear (the employer's equipment "lawfully made available" is allowed).
 
-Do not change the text from this document. Each item above waits for the owner decision or counsel review noted.
+Do not change the text from this document. The owner decisions of 2026-12-04 are applied in the text (1.10 last paragraph, 1.13) and recorded in LEGAL-DECISIONS.md.

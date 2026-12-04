@@ -30,11 +30,11 @@ Without a signed agreement a Contribution is licensed under NSAL only and no cop
 | Who owns the Contribution? | The contributor (Sec 3e). |
 | Does the contributor keep copyright? | Yes. |
 | License granted? | Project license to everyone, plus a perpetual non-exclusive license to Nova Inc. for use as part of the project (3a, 3b). |
-| Commercial relicensing? | Yes, only as part of the project, stated expressly (3c). Not alone and not by assignment. Open decision D7. |
+| Commercial relicensing? | Yes, only as part of the project, stated expressly (3c). Not alone and not by assignment. Decided by the owner, D7, 2026-12-04: kept as drafted. |
 | Patents? | Limited grant, ends on a patent suit (3d). |
 | Third-party code? | Must be identified with its license (Sec 2). |
-| How is acceptance recorded? | Proposal in [cla-acceptance-process.md](cla-acceptance-process.md), not active (D6). Until a valid record exists, no one has accepted the CLA and the extra CLA rights are not claimed. |
-| Withdrawn or rejected contributions? | A rejected one is never used. Licenses already granted for used contributions survive (Sec 6). Withdrawal cannot undo them where the law does not allow it. |
+| How is acceptance recorded? | The process in [cla-acceptance-process.md](cla-acceptance-process.md) is the adopted mechanism (owner decision D6, 2026-12-04), not active. Until a valid record exists, no one has accepted the CLA and the extra CLA rights are not claimed. |
+| Withdrawn or rejected contributions? | A rejected one is never used. A license granted under rc3/LICENSE 6.1 ends only under Section 9 (R3-2, owner decision 2026-12-04); whether local law limits that stays open by country. |
 
 ## Models, side by side
 
@@ -48,7 +48,7 @@ Independent adopters pick their own model. Nova's CLA applies only to repositori
 
 ## Auditable acceptance process (proposal, not active)
 
-A casual pull-request comment is not enough proof for relicensing. The proposal, the record schema, the validator and the maintainer checklist are in [cla-acceptance-process.md](cla-acceptance-process.md). The owner has not approved a method and counsel has not reviewed the CLA, so nothing is active.
+A casual pull-request comment is not enough proof for relicensing. The proposal, the record schema, the validator and the maintainer checklist are in [cla-acceptance-process.md](cla-acceptance-process.md). The process is adopted by owner decision (D6, 2026-12-04) and counsel has not reviewed the CLA; no record exists, so nothing is active.
 
 Until a valid record exists, do not claim a contributor accepted the CLA and do not use the extra CLA rights. A default NSAL-only contribution may still be accepted by the maintainer (rc3/LICENSE 6.1, 6.3).
 

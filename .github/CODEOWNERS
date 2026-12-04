@@ -1,6 +1,6 @@
 # Legal and governance files need review by the code owner.
-# Roles for a second reviewer are placeholders until the owner names people (D13):
-#   [LEGAL MAINTAINER] [SECOND REVIEWER] [RELEASE APPROVER]
+# D13 decided by the owner (2026-12-04): the legal maintainer and release approver is
+# the repository owner @segz7448; no second reviewer is named.
 # Code owner review is NOT enforced by the current ruleset (see GOVERNANCE.md).
 /LICENSE @segz7448
 /rc3/ @segz7448
