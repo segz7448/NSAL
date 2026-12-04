@@ -2,7 +2,7 @@
 
 Audit pass of 2026-12-04. Starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58` on `main`. Every tracked file at that commit was opened and read in full. Internal drafting and technical review, not legal review. "Final status" uses: VERIFIED, CORRECTED, OPEN OWNER DECISION, OPEN LEGAL REVIEW, OPEN EXTERNAL EVIDENCE, NOT APPLICABLE. A file is VERIFIED only where the stated evidence supports it. A status of OPEN means a decision, review or evidence outside this repository is still required, even when the file itself was also corrected.
 
-The operative RC3 license text was not changed. The root `LICENSE` and `rc3/LICENSE` are byte-identical. `versions/rc2/LICENSE` is unchanged.
+The operative RC3 license text was not changed by the audit pass. A later owner decision pass (2026-12-04) amended it; see legal/FINAL-AUDIT-REPORT.md. The root `LICENSE` and `rc3/LICENSE` stay byte-identical. `versions/rc2/LICENSE` is unchanged. The per-file rows below record the audit pass as it was.
 
 ## Current repository file count
 
