@@ -1,0 +1,94 @@
+Nova Source Available License (NSAL)
+Version 1.0 (release candidate, pending legal review and copyright holder approval)
+
+Copyright (c) [YEAR] [COPYRIGHT HOLDER]. All rights reserved.
+
+NOTE ON THIS DOCUMENT: These are the NSAL 1.0 license terms as drafted by
+Nova Inc. They have not yet completed legal review. See VERSIONING.md and
+the release checklist in GOVERNANCE.md. NSAL is a source-available license.
+It is not an Open Source Initiative (OSI) approved license.
+
+1. DEFINITIONS
+
+"Licensor" means the copyright holder named in the notice above.
+"Software" means the work this license is attached to, including source
+code, documentation and assets, in original or modified form.
+"You" means an individual or legal entity exercising rights under this license.
+"Commercial Use" means any use of the Software that is primarily intended
+for or directed toward commercial advantage or monetary compensation,
+including: selling, sublicensing, or renting the Software or a derivative;
+offering the Software or a derivative as a hosted or managed service;
+bundling it into a paid product or service; or using it in the operations
+of a for-profit entity beyond evaluation.
+"Non-Commercial Use" means personal use, education, academic research,
+evaluation, hobby projects, and use by non-profit organizations, in each
+case without Commercial Use.
+"Contribution" means any work submitted to the Licensor for inclusion in
+the Software, as described in CONTRIBUTING.md and CLA.md.
+
+2. GRANT OF RIGHTS
+
+Subject to this license, the Licensor grants You a worldwide, royalty-free,
+non-exclusive, non-transferable, revocable (only under Section 8) license to:
+(a) view, read and study the source code;
+(b) run the Software for Non-Commercial Use;
+(c) modify the Software for Non-Commercial Use; and
+(d) redistribute unmodified or modified copies for Non-Commercial Use,
+    provided Section 4 is met.
+
+3. RESTRICTIONS
+
+Without a separate written commercial license from the Licensor, You may not:
+(a) engage in Commercial Use of the Software or any derivative;
+(b) remove or alter copyright, license or attribution notices;
+(c) relicense the Software or a derivative under different terms;
+(d) use the Licensor's names, logos or trademarks, including "Nova" and
+    "NSAL", to imply endorsement, except to state the license name accurately;
+(e) state or imply that the Software is open source.
+
+4. REDISTRIBUTION CONDITIONS
+
+Every copy You distribute must include this license text and all existing
+notices. Modified files must carry a prominent notice that they were changed
+and by whom.
+
+5. COMMERCIAL LICENSING
+
+Commercial Use requires written authorization from the Licensor. See
+COMMERCIAL-LICENSE.md for how to request it. No commercial rights are
+granted by silence, delay, or past tolerance.
+
+6. CONTRIBUTIONS
+
+Contributions are accepted under CLA.md. Unless a signed agreement says
+otherwise, no Contribution is accepted into the main Software without it.
+
+7. OWNERSHIP
+
+The Licensor keeps all right, title and interest in the Software. This
+license grants only the rights stated in it. No other rights are granted by
+implication or estoppel.
+
+8. TERMINATION
+
+This license ends automatically if You breach it. It is reinstated if You
+cure the breach within 30 days of becoming aware of it, unless the breach
+was Commercial Use without authorization. Sections 3, 7, 9, 10 and 11 survive
+termination.
+
+9. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NON-INFRINGEMENT.
+
+10. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LICENSOR IS NOT LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM OR RELATED TO THE SOFTWARE OR
+ITS USE.
+
+11. GENERAL
+
+If a provision is unenforceable, the rest stays in effect. Governing law and
+venue: [TO BE SET BY THE LICENSOR AFTER LEGAL REVIEW].
