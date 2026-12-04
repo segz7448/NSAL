@@ -1,6 +1,6 @@
 # Commercial use matrix (NSAL 1.0 RC3)
 
-Explains [rc3/LICENSE](../rc3/LICENSE); it does not change it. If this table and the license disagree, the license controls and the table has a defect. Results: **Permitted** (no request needed), **Conditions** (permitted with limits), **Agreement** (needs the relevant Licensor's written Commercial Agreement, Section 3), **Open** (the text does not settle it; see [DRAFTING-DEFECTS](../legal/DRAFTING-DEFECTS.md) and [LEGAL-DECISIONS](../legal/LEGAL-DECISIONS.md)). The test is the activity and who benefits, not the legal status of the actor alone.
+Explains [rc3/LICENSE](../rc3/LICENSE); it does not change it. If this table and the license disagree, the license controls and the table has a defect. Results: **Permitted** (no request needed), **Conditions** (permitted with limits), **Agreement** (needs the relevant Licensor's written Commercial Agreement, Section 3), **Open** (the text does not settle it; see [DRAFTING-DEFECTS](../legal/DRAFTING-DEFECTS.md) and [LEGAL-DECISIONS](../legal/LEGAL-DECISIONS.md)). The open rows below were decided by the owner on 2026-12-04 as recorded; those decisions are owner policy, not legal review. The test is the activity and who benefits, not the legal status of the actor alone.
 
 | # | Activity | Result | Basis and note |
 |---|---|---|---|
@@ -12,15 +12,15 @@ Explains [rc3/LICENSE](../rc3/LICENSE); it does not change it. If this table and
 | 6 | Employee learning at home on personal time | Permitted | 1.12 |
 | 7 | Employee use for employer operations | Agreement | 1.10(c). Learning is not deployment. |
 | 8 | Internal corporate evaluation | Conditions | 1.13: 30 days in total, no production use |
-| 9 | Internal production deployment (for-profit) | Agreement | 1.10(c). Owner decision D8 open, alternatives in LEGAL-DECISIONS |
+| 9 | Internal production deployment (for-profit) | Agreement | 1.10(c). Owner decision D8 (2026-12-04): Alternative A stands |
 | 10 | Enterprise deployment | Agreement | 1.10(c) |
-| 11 | Government use | Open | 1.11 allows a government body's own mission; R3-8 open |
+| 11 | Government use | Conditions | 1.11 allows a government body's own mission; R3-8 closed by owner decision 2026-12-04: the same activity test governs, government use is not assumed noncommercial |
 | 12 | Charitable organizations | Conditions | Mission use is permitted; a paid service arm is Commercial Use (1.10) |
-| 13 | Educational institutions | Conditions | Teaching permitted; sponsored or paid services are Commercial Use or Open (R3-6) |
+| 13 | Educational institutions | Conditions | Teaching permitted; sponsored or paid services are Commercial Use; funding alone does not change the character of a use (R3-6, owner decision 2026-12-04) |
 | 14 | Contractors and freelancers | Agreement for client work | 1.10(d). Own learning is permitted. |
 | 15 | Consulting | Agreement if using the software in client work | 1.10(d). Advice that does not run or deploy it is not a use of the software. |
 | 16 | Managed services | Agreement | 1.10(b) |
-| 17 | Free hosting for others | Permitted if no consideration and no commercial advantage; otherwise Agreement | 1.10(b); R3-1 open |
+| 17 | Free hosting for others | Permitted if no consideration and no commercial advantage; otherwise Agreement | 1.10(b); R3-1 closed by owner decision 2026-12-04: the text stands, the examples stay illustrative |
 | 18 | Paid hosting | Agreement | 1.10(b) |
 | 19 | SaaS | Agreement | 1.10(b) |
 | 20 | Paid API services | Agreement | 1.10(b) |
@@ -32,13 +32,13 @@ Explains [rc3/LICENSE](../rc3/LICENSE); it does not change it. If this table and
 | 26 | OEM arrangements | Agreement | 1.10(e) |
 | 27 | Resale and bundling | Agreement | 1.10(a), (e) |
 | 28 | Commercial sublicensing | Agreement, and only if the agreement grants it | 2.2, 3 |
-| 29 | Donations | Open | D9, R3-4 |
-| 30 | Sponsorships | Open | D9; paid perks or support are Agreement (1.10(a), (d)) |
+| 29 | Donations | Permitted if the giver receives nothing in return | D9, R3-4: owner decision 2026-12-04, 1.10 last paragraph |
+| 30 | Sponsorships | Permitted if the giver receives nothing in return | D9: owner decision 2026-12-04; paid perks or support are Agreement (1.10(a), (b)) |
 | 31 | Advertising supported services | Agreement | 1.10(b) |
-| 32 | Grants and research funding | Open | R3-6 |
-| 33 | Noncommercial forks accepting financial support | Open | D9 |
+| 32 | Grants and research funding | Permitted if the use itself is noncommercial | R3-6: owner decision 2026-12-04, funding alone does not change the character of a use |
+| 33 | Noncommercial forks accepting financial support | Permitted if the support buys nothing in return | D9: owner decision 2026-12-04, 1.10 last paragraph |
 | 34 | Independent developers building unrelated interoperable software | Permitted, not covered | 1.5, 5.8. Running the Covered Software commercially is still Commercial Use. |
-| 34b | Evaluation by several related companies | Open | 1.13 "affiliated organizations" is undefined (R3-10) |
+| 34b | Evaluation by several related companies | Conditions | 1.13: one 30 day total for organizations under common control; "affiliated organizations" defined by control (R3-10, owner decision 2026-12-04) |
 | 35 | Commercial use of modified versions | Agreement from each holder of each portion | 1.10(f), 3.3, 5.5 |
 
 ## What a commercial agreement should state
