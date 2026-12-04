@@ -24,6 +24,9 @@
 #   nsal-check.sh staleci <repo-dir>        no stale "not committed, not pushed, not run in CI" wording; publication section present
 #   nsal-check.sh inventory <repo-dir>      audit inventory equals the actual file list (no missing, duplicate or invented path; counts agree)
 #   nsal-check.sh statusclaims <repo-dir>   D12 says preliminary research only and is DECIDED by owner instruction; D1 to D14 list closing evidence
+#   nsal-check.sh stalestatus <repo-dir>    no live document calls a decided or closed item (DD-8, DD-10, R3-n, D0 to D15, governing law) open or pending
+#   nsal-check.sh currentwording <repo-dir> no pre-decision wording (text silent, no mechanism, no category decided) as current; decided rows agree with LICENSE, NOTICE, D14 and 11.1
+#   nsal-check.sh template <repo-dir>       templates/commercial-agreement.txt is a marked draft and states Sections 3.2 to 3.4, 7.1 patent permission, 9.8, 12.3
 #   nsal-check.sh all <repo-dir>            every repository check above
 # Exit status is 0 when every check passed, 1 when any failed, 2 on bad usage.
 set -u
@@ -286,12 +289,38 @@ cmd_registers() {
   sc=$(grep -cE '^\| [0-9]+ \|' "$d/legal/SCENARIOS-RC3.md"); sn=$(grep -oE 'against [0-9]+ scenarios' "$d/legal/SCENARIOS-RC3.md" | grep -oE '[0-9]+')
   [ "$sc" = "$sn" ] || { echo "FAIL: scenario file says $sn but has $sc rows"; bad=1; }
   grep -q "($sc scenarios" "$d/README.md" || { echo "FAIL: README does not state $sc scenarios"; bad=1; }
+  # scenario totals: clear and not clear counted from the table must match the Result line and the README
+  sf="$d/legal/SCENARIOS-RC3.md"
+  nc=$(awk -F'|' '/^\| [0-9]+ \|/{c=$9; gsub(/^ +| +$/,"",c); if (c ~ /^(No|Partly)/ || c ~ /No \(R3/) n++} END{print n+0}' "$sf"); cl=$((sc-nc))
+  rl=$(grep -oE 'Marked clear: [0-9]+' "$sf" | grep -oE '[0-9]+'); rn=$(grep -oE 'Marked not clear or partly clear: [0-9]+' "$sf" | grep -oE '[0-9]+')
+  [ "$rl" = "$cl" ] && [ "$rn" = "$nc" ] || { echo "FAIL: scenario Result line says $rl clear and $rn not clear but the table has $cl clear and $nc not clear"; bad=1; }
+  grep -q "($sc scenarios; $cl clear, $nc not clear or partly clear)" "$d/README.md" || { echo "FAIL: README does not state $cl clear and $nc not clear or partly clear scenarios as the scenario table does"; bad=1; }
   rr="$d/legal/RELEASE-READINESS.md"
   for g in A B C D E F G H I J K L; do
     grep -qE "^\| $g \|" "$rr" || { echo "FAIL: gate $g missing from release readiness"; bad=1; }
   done
   p=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| PASS'); pa=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| PARTIAL'); fa=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| FAIL')
   grep -q "$p PASS, $pa PARTIAL" "$rr" && grep -q "$fa FAIL" "$rr" || { echo "FAIL: gate summary does not match table ($p PASS, $pa PARTIAL, $fa FAIL)"; bad=1; }
+  # gate rows against the decision register and the legal review status
+  lr=$(grep -E '^\| D(1|2|12) \|' "$ld" | grep -c 'not independently verified\|not completed')
+  gate_res() { grep -E "^\| $1 \|" "$rr" | awk -F'|' '{gsub(/^ +| +$/,"",$4); print $4}'; }
+  [ "$(gate_res L)" = FAIL ] || { echo "FAIL: gate L (independent legal review) is $(gate_res L) but legal review is not done"; bad=1; }
+  [ "$(gate_res I)" = FAIL ] || { echo "FAIL: gate I (release authentication) is $(gate_res I) but no signing key or signature exists"; bad=1; }
+  if [ "$lr" -gt 0 ]; then
+    [ "$(gate_res C)" != PASS ] || { echo "FAIL: gate C is PASS but D1, D2 and D12 are declarations or incomplete (no independent ownership evidence)"; bad=1; }
+    [ "$(gate_res F)" != PASS ] || { echo "FAIL: gate F is PASS but trademark clearance is not completed (D12)"; bad=1; }
+  fi
+  while IFS= read -r l; do
+    gname=$(echo "$l" | awk -F'|' '{gsub(/ /,"",$2); print $2}')
+    dep=$(echo "$l" | awk -F'|' '{print $8}')
+    for id in $(echo "$dep" | grep -oE '\bD([0-9]|1[0-5])\b'); do
+      grep -E "^\| $id \|" "$ld" | grep -q '| DECIDED' && { echo "FAIL: gate $gname lists $id as a blocking dependency but $id is DECIDED in the register"; bad=1; }
+    done
+    echo "$dep" | grep -qE 'R3-[0-9]+|DD-[0-9]+' && { echo "FAIL: gate $gname lists a closed or decided finding as a blocking dependency"; bad=1; }
+  done < <(grep -E '^\| [A-L] \|' "$rr")
+  for g in A B C D E F G H I J K L; do
+    awk '/^## Current position by gate/{s=1;next} /^## /{s=0} s' "$rr" | grep -qE "^\| $g: " || { echo "FAIL: current position table has no row for gate $g"; bad=1; }
+  done
   [ $bad = 0 ] && ok "registers: 14 DD, 13 R3 closed, D0 to D15 decided, scenario and gate counts agree, R3-13 present" || fail=1
 }
 
@@ -369,8 +398,8 @@ PY
 
 cmd_historical() {
   d=${1:?dir}; bad=0
-  for f in legal/BASELINE-REPORT.md legal/GAP-ANALYSIS.md legal/SCENARIOS.md legal/SCENARIOS-v1.md; do
-    head -2 "$d/$f" | grep -qi 'historical' || { echo "FAIL: $f is not labelled historical"; bad=1; }
+  for f in legal/BASELINE-REPORT.md legal/GAP-ANALYSIS.md legal/SCENARIOS.md legal/SCENARIOS-v1.md legal/FULL-REPOSITORY-AUDIT.md decisions/0001-keep-rc2-license-text.md; do
+    head -3 "$d/$f" | grep -qi 'historical' || { echo "FAIL: $f is not labelled historical"; bad=1; }
   done
   cmp -s "$d/SECURITY.md" "$d/.github/SECURITY.md" || { echo "FAIL: SECURITY.md and .github/SECURITY.md differ"; bad=1; }
   [ $bad = 0 ] && ok "historical documents labelled; duplicate SECURITY files match" || fail=1
@@ -425,9 +454,37 @@ cmd_staleci() {
     done < <(grep -hiE 'not committed|not pushed|not been pushed|has not run in CI|have not run in CI|never run in CI|not run in CI|local working draft|is local until|no commit has been made|no CI\b' "$d/$f")
   done
   r="$d/legal/FINAL-AUDIT-REPORT.md"
-  grep -q '^## Audit publication and current verification' "$r" || { echo "FAIL: final audit report lacks the section Audit publication and current verification"; bad=1; }
+  grep -q '^## Current verification' "$r" || { echo "FAIL: final audit report lacks the section Current verification"; bad=1; }
   grep -qE 'actions/runs/[0-9]{8,}' "$r" || { echo "FAIL: final audit report records no workflow run URL"; bad=1; }
-  [ $bad = 0 ] && ok "staleci: no stale commit, push or CI wording; publication section and run URL present" || fail=1
+  grep -qE '^## Earlier verification record \(historical' "$r" || { echo "FAIL: older verification record is not labelled historical"; bad=1; }
+  grep -qE '^## Tests actually run \(historical' "$r" || { echo "FAIL: older test record is not labelled historical"; bad=1; }
+  cur=$(awk '/^## Current verification/{s=1;next} /^## /{s=0} s' "$r")
+  echo "$cur" | grep -qE '`[0-9a-f]{40}`' || { echo "FAIL: current verification records no full commit SHA"; bad=1; }
+  echo "$cur" | grep -qE 'actions/runs/[0-9]{8,}' || { echo "FAIL: current verification records no workflow run URL"; bad=1; }
+  echo "$cur" | grep -qE '[0-9]+ of [0-9]+' || { echo "FAIL: current verification records no test count"; bad=1; }
+  echo "$cur" | grep -qi 'cannot record the CI' || { echo "FAIL: current verification does not say the report cannot record the CI of its own commit"; bad=1; }
+  # The run recorded for main must sit on the same row as the recorded commit SHA (offline text check only).
+  ciline=$(echo "$cur" | grep -E '^\| CI on main' | head -1)
+  if true; then
+    c0=$(echo "$cur" | grep -oE '`[0-9a-f]{40}`' | head -1 | tr -d '`')
+    echo "$ciline" | grep -qE 'actions/runs/[0-9]{8,}' || { echo "FAIL: current verification has no 'CI on main' row with a run URL"; bad=1; }
+    echo "$ciline" | grep -q "`echo "$c0" | cut -c1-7`" || { echo "FAIL: the recorded CI run on main does not name the recorded commit ${c0:0:7} on its row"; bad=1; }
+    echo "$ciline" | grep -qiE 'success' || { echo "FAIL: the recorded CI run on main does not state its conclusion"; bad=1; }
+    if [ "${NSAL_ONLINE:-0}" = 1 ] && command -v curl >/dev/null 2>&1; then
+      rid=$(echo "$ciline" | grep -oE 'actions/runs/[0-9]+' | head -1 | grep -oE '[0-9]+$')
+      hs=$(curl -s "https://api.github.com/repos/segz7448/NSAL/actions/runs/$rid" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("head_sha",""))' 2>/dev/null)
+      [ "$hs" = "$c0" ] || { echo "FAIL: GitHub says run $rid ran on ${hs:-unknown}, not on the recorded commit $c0"; bad=1; }
+    else
+      echo "note: run-to-commit binding checked from the report text only; set NSAL_ONLINE=1 to compare with the GitHub API (not checkable offline)"
+    fi
+  fi
+  lsha=$(sha256sum "$d/LICENSE" | cut -d' ' -f1)
+  echo "$cur" | grep -q "$lsha" || { echo "FAIL: current verification does not record the actual LICENSE SHA-256 $lsha"; bad=1; }
+  csha=$(echo "$cur" | grep -oE '`[0-9a-f]{40}`' | head -1 | tr -d '`')
+  if git -C "$d" rev-parse --git-dir >/dev/null 2>&1 && git -C "$d" cat-file -e "$csha^{commit}" 2>/dev/null; then
+    git -C "$d" merge-base --is-ancestor "$csha" HEAD || { echo "FAIL: the verified main commit $csha is not an ancestor of HEAD"; bad=1; }
+  fi
+  [ $bad = 0 ] && ok "staleci: no stale commit, push or CI wording; current verification section matches the LICENSE checksum, old records labelled historical" || fail=1
 }
 
 cmd_inventory() {
@@ -464,11 +521,64 @@ cmd_statusclaims() {
   [ $bad = 0 ] && ok "statusclaims: D12 states preliminary research only and is DECIDED by owner instruction; D1 to D14 each have closing evidence" || fail=1
 }
 
+cmd_stalestatus() {
+  d=${1:?dir}; bad=0
+  # Live documents may not call a decided or closed item open or pending. Historical records and the registers themselves are excluded.
+  while IFS= read -r f; do
+    rel=${f#"$d"/}
+    case "$rel" in tests/*|tools/*|versions/*|decisions/*|CHANGELOG.md|legal/DRAFTING-DEFECTS.md|legal/LEGAL-DECISIONS.md|legal/BASELINE-REPORT.md|legal/GAP-ANALYSIS.md|legal/SCENARIOS.md|legal/SCENARIOS-v1.md|legal/FULL-REPOSITORY-AUDIT.md|legal/FINAL-AUDIT-REPORT.md|legal/RC2-TO-RC3.md) continue;; esac
+    while IFS= read -r l; do
+      echo "$l" | grep -qiE 'were open|was open|time of the|earlier pass|formerly|before the|used to' && continue
+      echo "FAIL: $rel: a decided or closed item is called open or pending: $l" | cut -c1-260; bad=1
+    done < <(grep -hE '(DD-8|DD-10|R3-[0-9]+|D([0-9]|1[0-5]))\b[^.|]{0,50}\b(is open|are open|still open|stays open|remains open|open owner decision|pending|undecided|not decided|still required|open[.;,]?$)|\b(open|pending|undecided|not decided)\b[^.|]{0,40}\b(DD-8|DD-10|R3-[0-9]+|D([0-9]|1[0-5]))\b|(13 R3 findings|D1 to D14|D0 to D15)[^.|]{0,40}\b(open|pending|still required|undecided)|[Gg]overning law[^.|]{0,60}\b(pending|undecided|not decided|open|required before)' "$f" 2>/dev/null)
+  done < <(find "$d" -type f \( -name '*.md' -o -name '*.txt' -o -name NOTICE \) -not -path '*/.git/*')
+  [ $bad = 0 ] && ok "stalestatus: no live document calls a decided or closed item open or pending" || fail=1
+}
+
+cmd_currentwording() {
+  d=${1:?dir}; bad=0
+  # Pre-decision wording must not stand as current in live documents. Historical records are excluded.
+  while IFS= read -r f; do
+    rel=${f#"$d"/}
+    case "$rel" in tests/*|tools/*|versions/*|decisions/*|CHANGELOG.md|legal/BASELINE-REPORT.md|legal/GAP-ANALYSIS.md|legal/SCENARIOS.md|legal/SCENARIOS-v1.md|legal/FULL-REPOSITORY-AUDIT.md|legal/FINAL-AUDIT-REPORT.md|legal/RC2-TO-RC3.md) continue;; esac
+    while IFS= read -r l; do
+      echo "FAIL: $rel: pre-decision wording presented as current: $l" | cut -c1-260; bad=1
+    done < <(grep -hE '[Tt]ext is silent|[Nn]o mechanism is selected|[Nn]o category has a decided status|[Cc]opier cannot tell|terms are unstated|[Pp]rovisional effect|Drafted as a proposal|nothing implemented|no file says which|counsel first\.|[Rr]ecommendation:\*\* a signed record kept privately, method chosen by the owner after counsel' "$f" 2>/dev/null)
+  done < <(find "$d" -type f \( -name '*.md' -o -name '*.txt' -o -name NOTICE \) -not -path '*/.git/*')
+  ld="$d/legal/LEGAL-DECISIONS.md"
+  # decided rows must agree with the documents they changed
+  if grep -E '^\| D9 \|' "$ld" | grep -q '| DECIDED'; then
+    grep -qi 'donation' "$d/LICENSE" || { echo "FAIL: D9 is DECIDED but LICENSE has no donation paragraph"; bad=1; }
+  fi
+  if grep -E '^\| D14 \|' "$ld" | grep -q '| DECIDED'; then
+    grep -q 'every file in this repository is Covered Software' "$d/NOTICE" || { echo "FAIL: D14 is DECIDED but NOTICE does not say every file is Covered Software"; bad=1; }
+    sec=$(awk '/^### D14: /{s=1;next} /^### /{s=0} s' "$ld")
+    echo "$sec" | grep -q '11.1' || { echo "FAIL: D14 record does not explain how the license text is treated under Section 11.1"; bad=1; }
+  fi
+  if grep -E '^\| D5 \|' "$ld" | grep -q '| DECIDED'; then
+    sec=$(awk '/^### D5: /{s=1;next} /^### /{s=0} s' "$ld")
+    echo "$sec" | grep -qi 'no mechanism is selected' && { echo "FAIL: D5 is DECIDED but its record says no mechanism is selected"; bad=1; }
+  fi
+  [ $bad = 0 ] && ok "currentwording: no pre-decision wording presented as current; decided rows agree with LICENSE, NOTICE and their records" || fail=1
+}
+
+cmd_template() {
+  d=${1:?dir}; bad=0; f="$d/templates/commercial-agreement.txt"
+  [ -f "$f" ] || { echo "FAIL: commercial agreement template missing (templates/commercial-agreement.txt)"; fail=1; return; }
+  head -2 "$f" | grep -q 'DRAFT' && head -3 "$f" | grep -q 'NOT LEGALLY REVIEWED' || { echo "FAIL: commercial agreement template is not marked a draft and not legally reviewed"; bad=1; }
+  for k in 'Authorized Representative' 'PATENT PERMISSION' 'NSAL 7.1' 'NSAL 3.2' 'NSAL 3.3' 'NSAL 3.4' 'NSAL 9.8' 'NSAL 12.3' 'unsigned draft is not a Commercial Agreement'; do
+    grep -q "$k" "$f" || { echo "FAIL: commercial agreement template lacks '$k' (consistency with NSAL Sections 3, 7.1, 9.8 and 12.3)"; bad=1; }
+  done
+  grep -q "$NOVA_CONTACT" "$f" && { echo "FAIL: commercial agreement template names the Nova contact"; bad=1; }
+  grep -qiE 'has been (legally )?reviewed|legally approved|approved by counsel' "$f" && { echo "FAIL: commercial agreement template claims legal review or approval"; bad=1; }
+  [ $bad = 0 ] && ok "template: commercial agreement template is a marked draft and covers Sections 3.2 to 3.4, 7.1 patent permission, 9.8 and 12.3" || fail=1
+}
+
 cmd_all() {
   d=${1:?dir}
   cmd_required "$d"; cmd_links "$d"; cmd_dupes "$d"; cmd_stale "$d"; cmd_contact_scope "$d"
   cmd_grants "$d/rc3/LICENSE"; cmd_grants "$d/LICENSE"; cmd_records "$d"; cmd_pinned "$d"
-  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"
+  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"
   cmd_version "$d"
   head -3 "$d/rc3/LICENSE" | grep -q 'RC3' || err "rc3/LICENSE does not say RC3"
   head -3 "$d/LICENSE" | grep -q 'RC3' || err "root LICENSE does not say RC3"
@@ -500,6 +610,9 @@ case "${1:-}" in
   staleci) cmd_staleci "${2:-}";;
   inventory) cmd_inventory "${2:-}";;
   statusclaims) cmd_statusclaims "${2:-}";;
+  stalestatus) cmd_stalestatus "${2:-}";;
+  currentwording) cmd_currentwording "${2:-}";;
+  template) cmd_template "${2:-}";;
   all) cmd_all "${2:-}";;
   *) sed -n '2,27p' "$0"; exit 2;;
 esac
