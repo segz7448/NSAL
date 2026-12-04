@@ -1,74 +1,85 @@
 # Nova Source Available License (NSAL)
 
-**Publisher:** Nova Inc. | **Current version:** NSAL 1.0 (release candidate) | **Status:** pending legal review
+**Version:** NSAL 1.0 | **Status:** Release Candidate, pending legal review | **Publisher:** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
 
 Nova Source Available License. A reusable software licensing framework for community development, copyright protection and controlled commercial authorization.
 
-> NSAL is a **source-available** license. It is **not** an OSI-approved open source license. No certification, legal endorsement or SPDX identifier is claimed for it.
+> NSAL is a **source-available** license. It is **not** an OSI-approved open source license, has **no official SPDX identifier**, and has **not been legally reviewed**. Do not rely on it as a validated legal instrument yet. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md).
 
-## Philosophy
+## What NSAL is and why it exists
 
-The source stays readable. Individuals, students, researchers and non-profits can use and improve it. Commercial use needs the copyright holder's written approval. Contributors sign a CLA so ownership stays clear.
+NSAL lets a developer publish source code openly while keeping commercial rights. Anyone can read, run, modify and share the code for noncommercial purposes. Commercial use needs a written agreement with the copyright holder. Access, use, modification, redistribution and commercial use are separate permissions.
 
-## Permissions and restrictions
+NSAL is a standalone standard. It does not depend on any Nova project, and adopting it does not give Nova any rights over your software.
 
-| Activity | NSAL 1.0 |
-|---|---|
-| Read and study source | Allowed |
-| Personal, educational, research, non-profit use | Allowed |
-| Modify for non-commercial use | Allowed |
-| Redistribute with license and notices intact | Allowed (non-commercial) |
-| Sell, sublicense or rent | Needs commercial license |
-| Offer as hosted or managed service | Needs commercial license |
-| Use inside a for-profit business beyond evaluation | Needs commercial license |
-| Remove notices or relicense | Not allowed |
-| Use Nova names or logos to imply endorsement | Not allowed |
-| Call the software "open source" | Not allowed |
+## What you can and cannot do
+
+| Activity | Without asking | Needs written commercial license |
+|---|---|---|
+| View, download, study | Yes | |
+| Personal, educational, research use | Yes | |
+| Evaluate for up to 30 days | Yes | |
+| Noncommercial modification and bug fixes | Yes | |
+| Noncommercial redistribution and forks (notices kept) | Yes | |
+| Contribute improvements | Yes (see CLA) | |
+| Sell, sublicense or rent | | Yes |
+| Paid SaaS, paid API or commercial hosting | | Yes |
+| Use inside a for-profit company's operations | | Yes |
+| Build into a paid or revenue-generating product | | Yes |
+| Marketplace listing, white-label, commercial repackaging | | Yes |
+| Remove notices, relicense, claim ownership | Never allowed | |
+
+Selling or using a modified version commercially still needs permission. Modifying does not make a use noncommercial. Ambiguous cases are listed in [legal/SCENARIOS.md](legal/SCENARIOS.md).
 
 ## NSAL vs OSI-approved licenses
 
-| | NSAL | OSI-approved (MIT, Apache-2.0, GPL...) |
+| | NSAL | OSI-approved (MIT, Apache-2.0, GPL-3.0, MPL-2.0) |
 |---|---|---|
 | Source visible | Yes | Yes |
-| Commercial use free | No | Yes |
+| Free commercial use | No | Yes |
 | Meets the Open Source Definition | No | Yes |
 | Approved by OSI | No | Yes |
+
+NSAL is closest in spirit to noncommercial source-available licenses such as PolyForm Noncommercial and Business Source License. Comparison: [legal/LICENSE-COMPATIBILITY.md](legal/LICENSE-COMPATIBILITY.md).
 
 ## How it works
 
 ```mermaid
 flowchart TD
-    A[Developer finds NSAL project] --> B{Intended use}
-    B -->|Personal, research, education, non-profit| C[Use freely under LICENSE]
-    B -->|Commercial| D[Request authorization]
-    D --> E{Licensor decision}
-    E -->|Approved| F[Signed commercial license]
-    E -->|Declined| G[No commercial use]
-    C --> H[Optional: contribute under CLA]
+    A[Developer finds NSAL software] --> B{What use?}
+    B -->|Personal, education, research, noncommercial| C[Use, modify, share under the license]
+    B -->|Commercial| D[Email the copyright holder]
+    D --> E{Written agreement signed by both?}
+    E -->|Yes| F[Commercial use as agreed]
+    E -->|No| G[No commercial use]
+    C --> H[Optional: contribute under the CLA]
 ```
 
-## Adopt NSAL (independent developers)
+## Independent adoption
 
-1. Read `LICENSE`. Confirm you are the copyright holder of the work.
-2. Copy `LICENSE` into the root of your repository.
-3. Replace `[YEAR]` and `[COPYRIGHT HOLDER]`, and set governing law with your own legal advice.
-4. Add the notice below to your README and source file headers.
-5. Add a `COMMERCIAL-LICENSE.md` with your contact route.
+You can use NSAL for your own software. When you do:
 
-Add to an existing GitHub repo: open the repo, choose **Add file > Upload files** (or edit `LICENSE`), commit to a branch, open a pull request, and review it before merging.
+- You are the Licensor and keep your copyright. Nova gets nothing automatically.
+- You put your own copyright notice and your own commercial contact in the notice.
+- You decide who gets commercial permission and on what terms.
+- You are not a Nova representative.
 
-### Copyright notice template
+Steps: [ADOPTION.md](ADOPTION.md). Templates: [templates/](templates/). Example: [examples/independent-adoption](examples/independent-adoption/README.md).
 
-```
-Copyright (c) [YEAR] [COPYRIGHT HOLDER]
-Licensed under the Nova Source Available License (NSAL) 1.0.
-See the LICENSE file. Commercial use requires written authorization.
-```
+To add NSAL to an existing GitHub repository: copy the unmodified `LICENSE` of your chosen version, fill the notice, add the version label and a commit, and open a pull request for review.
 
-## Businesses
+## Commercial authorization for Nova-owned projects
 
-Follow [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md). See [examples/commercial-request](examples/commercial-request/README.md).
+Official contact for projects whose copyright holder is Nova Inc.: **osh@novamail.store**. Do not send confidential business details in public issues. Process: [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md). This address is not the contact for software owned by other adopters.
 
-## Versions and contributing
+## Copyright
 
-Releases follow [VERSIONING.md](VERSIONING.md) and are listed in [CHANGELOG.md](CHANGELOG.md). Contribution steps are in [CONTRIBUTING.md](CONTRIBUTING.md) and [CLA.md](CLA.md). Governance and the release checklist are in [GOVERNANCE.md](GOVERNANCE.md). Questions: [FAQ.md](FAQ.md), [ADOPTION.md](ADOPTION.md). Security: [SECURITY.md](SECURITY.md).
+Each copyright holder owns their own work. Contributors keep ownership of their contributions unless they sign a separate written assignment. Details: LICENSE Section 6 and [CLA.md](CLA.md).
+
+## Versions and verification
+
+Versions are `MAJOR.MINOR` and published as protected tags. See [VERSIONING.md](VERSIONING.md) to verify a copy against the official text. Beware of fake repositories and fake "official" emails.
+
+## Project files
+
+[FAQ](FAQ.md) | [Adoption](ADOPTION.md) | [Contributing](CONTRIBUTING.md) | [CLA](CLA.md) | [Governance](GOVERNANCE.md) | [Security](SECURITY.md) | [Changelog](CHANGELOG.md) | [Code of Conduct](CODE_OF_CONDUCT.md) | [Notice](NOTICE)
