@@ -43,4 +43,10 @@ Only MIT and Apache 2.0 were re-read for RC3 (see COMPARATIVE-ANALYSIS.md). Othe
 - Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0
 - GitHub licensing guidance: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-license-to-a-repository
 
-Additional counsel questions for RC3: ownership split in Section 5, the narrow patent trigger (7.2), acceptance by use (12.7), the D8 and D9 alternatives, and the ten R3 findings (R3-1 to R3-10) in [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md).
+Additional counsel questions for RC3: ownership split in Section 5, the narrow patent trigger (7.2), acceptance by use (12.7), the D8 and D9 alternatives, and the thirteen R3 findings (R3-1 to R3-13) in [DRAFTING-DEFECTS.md](DRAFTING-DEFECTS.md).
+
+Three further license questions for counsel (R3-11 to R3-13), recorded without any text change:
+
+1. **Section 5.4 and Section 9.1 (R3-11).** 5.4 makes licensing Original Modifications a condition of Distribution. 9.1 defines material breach by Sections 2, 4 and 8 only and does not name Section 5. Is that intended, and if not, what is the remedy? The owner decides the policy.
+2. **Section 12.1 and the notice template (R3-12).** 12.1 refers to governing law, venue and dispute resolution in the Licensor's notice. templates/copyright-notice.txt has an optional governing law and venue line and no dispute resolution field. Should the template gain a field or 12.1 be narrowed? This ties to D3, D4 and D5.
+3. **Section 7.1 and Commercial Agreements (R3-13).** The patent grant covers only uses the license permits, and Section 3 allows Commercial Use only under a Commercial Agreement. Should the license text say whether a Commercial Agreement includes patent permission? COMMERCIAL-LICENSE.md now tells requesters to have the agreement state it.
