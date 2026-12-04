@@ -591,12 +591,15 @@ cmd_review3() {
   grep -q 'D0 to D16' "$d/legal/AUDIT-PACKAGE.md" || { echo "FAIL: legal/AUDIT-PACKAGE.md does not refer to decisions D0 to D16"; bad=1; }
   grep -q 'versions/rc2/LICENSE' "$d/legal/LEGAL-DECISIONS.md" && grep -q 'RC2 .*Section 12' "$d/legal/LEGAL-DECISIONS.md" || { echo "FAIL: D14 does not distinguish RC3 Section 11.1 from RC2 Section 12"; bad=1; }
   grep -q 'RC2 Section 12\|its own Section 12' "$d/NOTICE" || { echo "FAIL: NOTICE does not distinguish the RC2 text (its own Section 12) from RC3 Section 11.1"; bad=1; }
-  if command -v git >/dev/null 2>&1 && [ -d "$d/.git" ]; then :; fi
+  vr_args=("$d"); [ "${NSAL_ONLINE:-}" = 1 ] && vr_args+=(--online); [ -n "${NSAL_API_FIXTURE_DIR:-}" ] && vr_args+=(--fixtures "$NSAL_API_FIXTURE_DIR")
+  if command -v python3 >/dev/null 2>&1; then
+    vr_out=$(python3 "$(dirname "${BASH_SOURCE[0]}")/nsal-verify-record.py" "${vr_args[@]}" 2>&1) || bad=1
+    echo "$vr_out" | grep -v '^ok:' || true
+    VR_NOTE=$(echo "$vr_out" | grep '^ok:' || true)
+  else echo "FAIL: python3 is required for the verification-record validator"; bad=1; fi
   grep -q 'nsal-docs-sync' "$d/GOVERNANCE.md" || { echo "FAIL: GOVERNANCE.md branch inventory omits nsal-docs-sync"; bad=1; }
-  grep -q 'Current verification (main 76ced11' "$d/legal/FINAL-AUDIT-REPORT.md" || { echo "FAIL: legal/FINAL-AUDIT-REPORT.md current verification does not record main 76ced11"; bad=1; }
-  grep -q '47416183362' "$d/legal/FINAL-AUDIT-REPORT.md" || { echo "FAIL: legal/FINAL-AUDIT-REPORT.md does not record CI run 47416183362"; bad=1; }
   grep -q 'required check `check`' "$d/GOVERNANCE.md" || { echo "FAIL: GOVERNANCE.md does not record the required status check"; bad=1; }
-  [ $bad = 0 ] && ok "review3: decision range, D14 RC2 versus RC3, branch inventory, current verification and required check recorded" || fail=1
+  [ $bad = 0 ] && ok "review3: decision range, D14 RC2 versus RC3, branch inventory, required check recorded; ${VR_NOTE:-verification record checked}" || fail=1
 }
 
 cmd_brand() {

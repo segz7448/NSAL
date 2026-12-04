@@ -14,19 +14,35 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main 76ced11, RC4 pass local)
+## Current verification (main 6d22468)
 
-Read from the GitHub API and the repository on 2026-12-04, after PR #13 (the brand identity pass) merged. The RC4 required-logo pass is a local change on top of it.
+Read from the GitHub API (public endpoints) and a clean clone of main on 2026-12-04, after PR #15. This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it. Live GitHub state is checked by `NSAL_ONLINE=1 bash tools/nsal-check.sh review3 .`; without it, `tools/nsal-check.sh` checks only formats, uniqueness, internal consistency, local checksums and local Git relationships.
 
 | Item | Record |
 |---|---|
-| Main head verified | `76ced11970668dd78f3c86146a5d35cda97b9e9b` ("Add animated NOVA INC. logo as visual identity (#13)"), squash merge of PR #13 (https://github.com/segz7448/NSAL/pull/13) |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47416183362 (push, `76ced11`), conclusion **success** |
-| Tests | **250 of 250** validator fixtures passed (`tests/run-tests.sh`), run locally on the RC4 tree on top of `76ced11` |
-| License checksum | SHA-256 `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` for root `LICENSE` and `rc4/LICENSE` (RC4, byte-identical). `rc3/LICENSE` is `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` and unchanged. `versions/rc2/LICENSE` is `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` and unchanged |
-| Repository state | 82 files with the RC4 pass; no tag, no release |
-| Ruleset `protect-main` | Required status check `check` (GitHub Actions) enabled 2026-12-04 and read back through the rules API |
-| This commit | The RC4 required-logo pass (LICENSE changed to RC4, D16) is recorded in CHANGELOG.md once merged and CI has run. This report cannot record the CI result of the commit that carries it |
+| Main head verified | `6d224686e11846a32e38a8b3a0a064dc89d04e08` ("NSAL: add the required NOVA INC. logo line to templates/commercial-agreement.txt (#15)"), squash merge of PR #15 (https://github.com/segz7448/NSAL/pull/15) |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47430167853 (push, `6d22468`, branch `main`, workflow `documentation-check`), conclusion **success** |
+| CI head SHA | `6d224686e11846a32e38a8b3a0a064dc89d04e08` |
+| CI conclusion | success |
+| Required job | `check` (conclusion success) |
+| Tests | **250 of 250** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally in a clean clone of `6d22468` |
+| Tracked files | 84 |
+| Root LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
+| rc4/LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
+| rc3/LICENSE SHA-256 | `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` |
+| RC2 LICENSE SHA-256 | `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` |
+| Root and rc4 equality | Verified: root LICENSE and rc4/LICENSE are byte-identical (RC4) |
+| Root and RC3 | Differ by design: the root is RC4 since PR #14. rc3/LICENSE is preserved unchanged and versions/rc2/LICENSE is unchanged |
+| Tags | 0 |
+| Releases | 0 |
+| Required status check | `check` (GitHub Actions) is enabled and verified on the active ruleset `protect-main`, read from the rulesets API |
+| This commit | This report cannot record the CI of its own commit. The correction commit's CI result is recorded after it runs |
+
+The operative license files were not changed by this correction: the diff of the correction commit does not touch LICENSE, rc4/LICENSE, rc3/LICENSE or versions/rc2/LICENSE.
+
+### Historical record (main 76ced11, RC4 local pass, superseded by the table above)
+
+Main was `76ced11970668dd78f3c86146a5d35cda97b9e9b` (PR #13), CI run https://github.com/segz7448/NSAL/actions/runs/47416183362 succeeded, and the RC4 pass was then a local change with 250 fixtures passing locally. PR #14 merged it as `17f68ffddf3c1c332a1770ea108927b89326d2f7` (CI run https://github.com/segz7448/NSAL/actions/runs/47429182247, success). Kept as history only.
 
 ### Historical record (main 0ba142b, earlier pass, superseded by the table above)
 
