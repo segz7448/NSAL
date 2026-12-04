@@ -1,0 +1,39 @@
+name: documentation-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch repository (no third-party actions)
+        env:
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$REPO" "$REF"
+          git checkout -q FETCH_HEAD
+      - name: Required files
+        run: |
+          for f in LICENSE README.md COMMERCIAL-LICENSE.md CONTRIBUTING.md CLA.md FAQ.md ADOPTION.md VERSIONING.md GOVERNANCE.md SECURITY.md CHANGELOG.md CODE_OF_CONDUCT.md NOTICE legal/LEGAL-REVIEW.md legal/LEGAL-DECISIONS.md .github/CODEOWNERS; do
+            test -f "$f" || { echo "missing $f"; exit 1; }
+          done
+      - name: Contact and version consistency
+        run: |
+          grep -q "osh@novamail.store" README.md
+          grep -q "osh@novamail.store" COMMERCIAL-LICENSE.md
+          grep -q "Release Candidate" LICENSE
+      - name: Relative links resolve
+        run: |
+          fail=0
+          for f in $(git ls-files '*.md'); do
+            d=$(dirname "$f")
+            grep -oE '\]\([^)#:]+\)' "$f" | sed 's/](//;s/)$//' | while read -r l; do
+              [ -e "$d/$l" ] || { echo "$f: broken link $l"; echo x >> /tmp/fail; }
+            done
+          done
+          test ! -f /tmp/fail
