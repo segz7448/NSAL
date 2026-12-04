@@ -1,16 +1,18 @@
 # Termination and enforcement model (explanation, not part of the license)
 
-LICENSE Section 10 controls.
+Section numbers refer to [rc3/LICENSE](../rc3/LICENSE) Section 9 and related sections. The text controls.
 
 | Situation | What happens |
 |---|---|
-| Commercial use without agreement | No right to it ever existed (10.1). The Licensor can ask the user to stop and may seek remedies the law allows. |
-| Unauthorized redistribution, false ownership claim, notice removal | Material breach. Licensor may end the user's rights by written notice (10.1). |
-| Minor or inadvertent breach | The text does not distinguish minor from material beyond "materially". Cure is possible (10.2). A drafting gap (DD-12). |
-| Cure | If the user stops the breach and the Licensor gives no notice in 30 days, rights are reinstated, or sooner by written confirmation (10.2). Past breach is not excused. |
-| Patent claim | Patent and copyright licenses end for that claimant on filing (8.2). Reinstatement is not stated. |
-| Downstream recipients | Copies given in compliance keep their license while the recipient complies (10.3). |
-| Commercial agreements | End only under their own terms (10.4). |
-| Previously distributed copies | Stay licensed to compliant recipients. The Licensor cannot withdraw rights the law makes irrevocable. NSAL does not claim it can. |
+| Commercial use without agreement | No right to it was ever granted (2.3, 9.1). The Licensor can ask the user to stop and may use the remedies the law allows. |
+| Unauthorized redistribution, false ownership claim, notice removal | Material breach (9.1). The Licensor may end the user's rights by written notice (9.2). |
+| Notice delivery | Email to the address the user gave, or posted in the project channel plus any public address (9.2). |
+| Cure | If the user cures within 30 days of the notice, the notice lapses and rights continue without a gap (9.3). |
+| No cure | Rights end when the 30 days end. |
+| Reinstatement | Only by the Licensor's written confirmation (9.4). It does not excuse past breach and does not reach Commercial Use. |
+| Retroactivity | Termination applies from its effective date. NSAL does not claim to undo licensed acts (9.5). |
+| Patent claim | Only patent licenses from the sued Licensor or Contributor end (7.2, 9.7). Copyright is unaffected (7.3). |
+| Downstream recipients | Compliant recipients keep their license (9.6). |
+| Commercial agreements | End only under their own terms (9.8). |
 
-Nothing promises automatic reinstatement in every case. Enforcement is the copyright holder's decision. NSAL does not claim worldwide enforceability.
+Nothing here promises enforcement anywhere. Enforcement is the copyright holder's decision. NSAL does not claim worldwide enforceability.
