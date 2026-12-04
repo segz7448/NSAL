@@ -14,7 +14,7 @@ You wrote the Contribution or have the right to submit it. You identify any thir
 
 (a) **Project license:** you license the Contribution to everyone under the same license as the project (NSAL for this repository).
 (b) **Maintainer license:** you grant Nova Inc. a perpetual, worldwide, non-exclusive, royalty-free, irrevocable license to use, modify, sublicense and distribute the Contribution.
-(c) **Commercial relicensing:** (b) includes the right for Nova Inc. to offer the Contribution as part of the project under separate commercial agreements. This is intended and is explained here so you do not grant it unknowingly. If you do not agree, do not contribute. [Open decision D4, pending legal review.]
+(c) **Commercial relicensing:** (b) includes the right for Nova Inc. to offer the Contribution as part of the project under separate commercial agreements. This is intended and is explained here so you do not grant it unknowingly. If you do not agree, do not contribute. [Open decision D7, pending legal review.]
 (d) **Patents:** you grant Nova Inc. and recipients a license under patent claims you own that are necessarily infringed by your Contribution alone or with the project, for those uses. Your patent license ends for a recipient who sues alleging the project infringes a patent.
 (e) **No assignment:** no ownership transfers. Any assignment needs a separate signed document.
 
