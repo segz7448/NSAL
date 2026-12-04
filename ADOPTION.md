@@ -4,11 +4,13 @@ You can use NSAL for software you own. Nova gets no rights in your software by t
 
 1. **Check fit.** NSAL is source-available. It blocks free commercial use. If you want an open source license, use an OSI-approved one.
 2. **Check ownership.** Make sure you own the code, or have the owners' permission. Third-party code keeps its own license.
-3. **Pick a version.** Download `LICENSE` from a release tag (RC only until a final release exists). Verify it using [VERSIONING.md](VERSIONING.md). Do not edit the text.
-4. **Add files.** Save it as `LICENSE` in your repo root. Add the notice from [templates/copyright-notice.txt](templates/copyright-notice.txt) with your name, year and **your own** commercial contact. Do not use Nova's address.
+3. **Pick a version.** Take the text from `rc3/LICENSE` (candidate only; no final release exists). Verify it using [VERSIONING.md](VERSIONING.md). Do not edit the text.
+4. **Add files.** Save it unmodified as `LICENSE` in your repo root. The text names no Licensor. Add the notice from [templates/copyright-notice.txt](templates/copyright-notice.txt) with your name, year and **your own** commercial contact. Do not use Nova's address.
 5. **State the version.** Write "NSAL 1.0" in your README. Tooling may use `LicenseRef-NSAL-1.0` (a custom identifier, not an official SPDX one).
 6. **Explain it to users.** Use [templates/adoption-notice.txt](templates/adoption-notice.txt). Add your commercial request instructions ([templates/commercial-request.txt](templates/commercial-request.txt)).
-7. **Contributors.** If you accept contributions, write your own contributor terms. Do not claim ownership of others' code.
-8. **Get your own legal review.** NSAL 1.0 has not been reviewed.
+7. **Contributors.** Under rc3/LICENSE 6.1 a Contribution is licensed to you under NSAL only, with no assignment and no right to relicense commercially. If you want more, write your own contributor agreement and record acceptances (see [docs/contributor-rights.md](docs/contributor-rights.md)). Do not claim ownership of others' code.
+8. **Get your own legal review.** NSAL 1.0 RC3 has not been reviewed by a lawyer.
 
 Your version stays fixed until you choose to change it. New NSAL versions never override an earlier grant.
+
+Optional: state governing law and venue in your notice (rc3/LICENSE 12.1). If you state none, ordinary rules of private international law apply. Ask counsel before choosing.
