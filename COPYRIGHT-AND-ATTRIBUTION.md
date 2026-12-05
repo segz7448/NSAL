@@ -17,3 +17,5 @@ Section numbers refer to the root [LICENSE](LICENSE), the RC4 candidate (identic
 Copyright ownership, copyright license, patent license, commercial sublicensing permission and copyright assignment are separate concepts. NSAL assigns nothing. An assignment needs a separate signed, reviewed agreement.
 
 Ownership of the NSAL text itself belongs to Nova Inc. by the owner's declaration of 2026-12-04 (D2); the declaration is recorded, not independently verified. The owner further declares Nova Inc. is the only owner and the only party claiming the Nova and NSAL names and marks; no trademark registration or clearance is claimed.
+
+A side-by-side reading of NSAL and NASL attribution terms, with forking and redistribution examples, is in [legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md](legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md) Sections 4 and 5. That document explains the license and adds no obligation.
