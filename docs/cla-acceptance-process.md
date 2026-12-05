@@ -6,6 +6,8 @@
 
 Related: [CLA.md](../CLA.md), [contributor-rights.md](contributor-rights.md), [templates/cla-acceptance-record.md](../templates/cla-acceptance-record.md), [templates/cla-acceptance-record.schema.json](../templates/cla-acceptance-record.schema.json), [templates/maintainer-merge-checklist.md](../templates/maintainer-merge-checklist.md), [legal/CONTRIBUTION-ANALYSIS.md](../legal/CONTRIBUTION-ANALYSIS.md).
 
+**Owner wording, 2026-12-05:** [CLA.md](../CLA.md) Section 5 now carries the owner's acceptance-at-submission wording: acceptance happens when the contribution is submitted, the project retains an appropriate record, and a later commercial arrangement does not require a new acceptance. This process describes the record the project keeps. It is still not active. The CLA stays not in force until the owner activates it.
+
 ## 1. Default contributions are not blocked
 
 Under [LICENSE](../LICENSE) 6.1, a Contribution is licensed under NSAL alone without any CLA. A maintainer may accept such a Contribution (6.3 lets the Licensor decline any Contribution). What a maintainer must not do without a valid record is use the extra CLA rights, in particular commercial relicensing.
