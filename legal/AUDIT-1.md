@@ -11,7 +11,7 @@ Scope: the NSAL repository, local tree based on main `db4c2650b201402aa8f50ccc86
 | `tests/run-tests.sh` | passed=372 failed=0 | PASSED |
 | Link and anchor check | `links` and `anchors` ok; 7 of 9 external URLs sampled returned 200; the two trademark-search pages did not answer from this environment | PARTIAL |
 | D14 and RC3/RC4 labels | D14 says RC4 operative; RC3-era documents carry a version note | VERIFIED |
-| Branch inventory | 16 branches in GOVERNANCE, structure checked by the verifier, compared with the live list online | VERIFIED |
+| Branch inventory | 18 branches in GOVERNANCE (16 when audited locally; PR #19 added two, see GOVERNANCE), structure checked by the verifier, compared with the live list online | VERIFIED |
 | Support framework, examples, pending decisions | Present, 14 sections kept, checked by `support` and `review3` | PASSED |
 | Cross-repo matrix | `legal/CROSS-REPO-MATRIX.md`, NASL read only | PARTIAL, NASL side owned by another agent |
 | Clean-copy test | Snapshot of the final tree in a new repository: `all` exit 0, tests 372/372, online `review3` ok. The snapshot has no history, so Git relationship checks were skipped | PASSED with that limit |
