@@ -11,7 +11,7 @@ Reassessed 2026-12-04 by the audit pass against the RC3 candidate (starting comm
 | E | Contributor protection transparent and auditable | FAIL | CLA draft, not in force. Acceptance process, schema, validator and checklist are drafted and tested but not active. D6 and D7 decided by the owner (process adopted, private storage, grant kept as drafted); the process is not active and no acceptance record exists. R3-2 closed by owner decision (6.1 amended) | Run the process for the first contribution; counsel review of the CLA (waived, not done) | Owner, counsel | First valid record; legal review | 2026-12-04 internal |
 | F | Patent and trademark boundaries defined and reviewed | FAIL | Defined in writing, not reviewed. Marks not cleared. Preliminary web search only (TRADEMARK-RESEARCH.md) | Formal trademark clearance and counsel review of D10 (D10 and D12 decided by the owner; review and clearance not done) | Counsel | Trademark clearance; legal review | 2026-12-04 internal |
 | G | Termination and liability consistent and reviewed | FAIL | Drafted; not reviewed (DD-12 addressed in draft) | Counsel review | Counsel | Gate L | 2026-12-04 internal |
-| H | Repository security controls implemented and verified | PARTIAL | Rulesets protect-main and protect-release-tags verified through the public rulesets API on 2026-12-04 (both active). The required status check `check` (GitHub Actions) is enabled and verified on protect-main; the pull request requirement, linear history, no force pushes and no deletion are also in the ruleset. Not enabled: required approving reviews (count 0), code owner review, a second reviewer. Absent: release signing key, signed release, backup mirror. Unverified: the bypass-list state (the public API does not show it) | Owner chooses to enforce approving reviews and code owner review, names a second reviewer, supplies a signing key and a backup mirror, and checks the bypass list (D13 names the owner as maintainer; no second reviewer) | Owner | Repository settings; signing key | 2026-12-04 rulesets read through the public API in the correction pass; other items from earlier signed-in check |
+| H | Repository security controls implemented and verified | PARTIAL | Rulesets protect-main and protect-release-tags verified through the public rulesets API on 2026-12-04 (both active). The required status check `check` (GitHub Actions) is enabled and verified on protect-main; the pull request requirement, linear history, no force pushes and no deletion are also in the ruleset. `protect-release-tags` has the rules update, deletion and non-fast-forward only: it protects existing tags and does not restrict tag creation. Re-read live on 2026-12-04 (main `51ed70b`): 0 tags, 0 releases, 0 open pull requests. Not enabled: required approving reviews (count 0), code owner review, a second reviewer. Absent: release signing key, signed release, backup mirror. Unverified: the bypass-list state (the public API does not show it) | Owner chooses to enforce approving reviews and code owner review, names a second reviewer, supplies a signing key and a backup mirror, and checks the bypass list (D13 names the owner as maintainer; no second reviewer) | Owner | Repository settings; signing key | 2026-12-04 rulesets read through the public API in the correction pass; other items from earlier signed-in check |
 | I | Release can be independently authenticated | FAIL | No tag, no signature, no release. Checksums pinned in legal/CHECKSUMS.txt and CHANGELOG for integrity only | Choose signing method, create key, sign, test verification | Owner, release approver | Owner key supply | 2026-12-04 internal |
 | J | Independent developers can adopt without Nova taking ownership | PARTIAL | Universal text names no Licensor; fixtures test adoption without Nova's contact; D14 decided by the owner (every repository file is covered by NSAL 1.0 RC3) | Outside reader test | Owner | none from the owner | 2026-12-04 internal |
 | K | Documentation understandable and consistent | PARTIAL | Cross-checked by tools/nsal-check.sh and tests/run-tests.sh (links, anchors, versions, registers, claims); not read by an outside reader | Outside reader review | Owner | none technical | 2026-12-04 internal |
@@ -52,6 +52,26 @@ Reassessed 2026-12-04 by the audit pass against the RC3 candidate (starting comm
 A checksum does not establish authenticity. A written CLA is not an operational acceptance process. A complete legal document does not establish ownership. A successful workflow does not authorize a release.
 
 Gate summary for RC3: 0 PASS, 5 PARTIAL (B, C, H, J, K), 7 FAIL (A, D, E, F, G, I, L). NSAL 1.0 is not ready for release. No tag or release exists.
+
+## Outstanding matters rechecked (2026-12-04, main `51ed70b`)
+
+Each item below was checked against this repository and, where stated, the public GitHub API. A state stays as recorded: a better document does not close a gate, and the support framework ([SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md](SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md)) does not bypass any of them.
+
+| Matter | Current state | Evidence |
+|---|---|---|
+| Ownership evidence | Not supplied. Nova Inc. is owner-declared only | [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md); D1, D2 |
+| Trademark clearance | Not done. Preliminary search only. The logo is an owner-declared, unregistered mark | [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md); D12 |
+| Independent legal review | Not done | Gate L; [LEGAL-REVIEW.md](LEGAL-REVIEW.md) |
+| Owner counsel waiver | Recorded for the owner's own decisions on 2026-12-04. It is not independent legal review and is not described as one | [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md) |
+| CLA | Draft, not in force. No acceptance record exists. Not waived | [CLA.md](../CLA.md); [cla-acceptance-process.md](../docs/cla-acceptance-process.md) |
+| Signing key and signed release | None exists. None created | Gate I; 0 tags and 0 releases read from the API |
+| Backup mirror | None exists | Gate H; [GOVERNANCE.md](../GOVERNANCE.md) |
+| Outside reader review | Not done | Gates J and K |
+| Publication | Not done, not authorized | Release checklist gate 10 |
+| Release authorization | Not given | [release-checklist.md](../templates/release-checklist.md) |
+| Scenario cases | 10 of 56 scenarios are not clear or only partly clear (the earlier audit counted 9 of 52, before RC4 added rows 53 to 56) | [SCENARIOS-RC3.md](SCENARIOS-RC3.md) |
+| Commercial Agreement | A draft template. Not signed, not independently reviewed, not approved | [commercial-agreement.txt](../templates/commercial-agreement.txt) |
+| Lawyer requests for documents | Procedure documented in 7 steps using routes the repository already has (public License question issue, the README contact for Nova-owned projects, private vulnerability reporting). No response time or outcome is promised | [SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md](SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md) Section 10 |
 
 ## Why release is still blocked
 
