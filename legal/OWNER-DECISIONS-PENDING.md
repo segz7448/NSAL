@@ -2,13 +2,15 @@
 
 Status: **PENDING OWNER DECISION.** Decision document and draft only. Nothing here is a license term. The historical records on this page describe the pre-RC5 pass. In the RC5 pass the root `LICENSE` and `rc5/LICENSE` changed only in the header and status paragraph ([RC4-TO-RC5.md](RC4-TO-RC5.md)); `rc4/LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` are unchanged. Decisions 1 and 2 stay pending and no wording from them was applied. These questions were put to the owner by the master correction prompt. The agent did not answer them on the owner's behalf. Not legal advice, not legally reviewed.
 
+Settled by the owner on 2026-12-05 (not open): CLA Sections 3(b) and 3(c) and Nova Inc.'s commercial relicensing permission stay; NASL keeps its existing license grant and contribution model; acceptance happens at submission; the voluntary pool is a 10% aggregate maximum with no individual monetary cap over exactly six months; legal review by an attorney is a completed milestone; no outside certification or identifier scheme is required; the earlier text-reuse question is closed. Implemented: acceptance wording (CLA.md Section 5), pool text (CLA.md Section 7), 3(b) and 3(c) preserved, checker and fixtures for all of these. Operational, no legal decision needed: synchronising the verification record to each new main. Still open: the numbered decisions below.
+
 Statuses used: PENDING OWNER DECISION (the owner has not answered), BLOCKED (cannot proceed until the named decision or outside requirement exists).
 
 | Decision | Question | Status | What it blocks |
 |---|---|---|---|
 | 1 | Express false ownership prohibition in the license texts | PENDING OWNER DECISION | Any change to LICENSE 9.1 or 4.1 wording; documentation stays explanatory |
 | 2 | Attribution scope | PENDING OWNER DECISION | Any change to the attribution conditions in 4.1; documentation reports only what 4.1 says |
-| 3 | NSAL CLA mandatory before accepting contributions | BLOCKED (approved wording missing from the repository) | Gate E; activation of the acceptance process; see [RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md) |
+| 3 | NSAL CLA mandatory before accepting contributions | PENDING OWNER DECISION (wording is in CLA.md Sections 5 and 7; activation not decided) | Gate E; activation of the acceptance process; see [RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md) |
 | 4 | Independent counsel review of the final NASL and NSAL texts | ANSWERED 2026-12-05 (attorney review recorded as completed and passed) | Nothing; Gates A, B, D, G, L follow the recorded milestone |
 | 5 | Ownership evidence for Nova's authority to publish and license | BLOCKED (not supplied) | Gate C |
 | 6 | Trademark review or clearance for the names and logos | BLOCKED (not done) | Gate F |
@@ -81,7 +83,7 @@ NASL is a separate license. This wording is not copied into NSAL and NSAL wordin
 | B. Keep the CLA inactive and say so in the documentation | Contributions come in under NSAL alone (LICENSE 6.1), with no commercial relicensing of them. The documents already say the CLA is not in force. This is the current state |
 | C. Replace the process with another owner-approved contributor agreement model | Needs the owner to name the model; the drafted files would be replaced |
 
-**Agent state.** Option B is the current state, and the documentation says so (CLA.md, the acceptance process, README, RELEASE-READINESS Gate E). Gate E stays BLOCKED on this decision.
+**Agent state.** Option B is the current state, and the documentation says so (CLA.md, the acceptance process, README, RELEASE-READINESS Gate E). The owner's acceptance-at-submission wording (CLA.md Section 5) and revised pool text (Section 7) are in the repository; CLA.md Sections 3(b) and 3(c) are kept. What remains is the activation decision itself. Gate E is PARTIAL.
 
 ## Decisions 4 to 8: external and owner-controlled requirements
 

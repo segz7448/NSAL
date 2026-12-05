@@ -1,6 +1,6 @@
-# CLA acceptance process (proposal, NOT ACTIVE)
+# CLA acceptance process (adopted mechanism, NOT ACTIVE)
 
-**Status: adopted as the acceptance mechanism by owner decision (D6, 2026-12-04). Not active. The CLA is not in force.** Nobody has accepted the CLA. This file describes how acceptance could be recorded and checked. It does not choose a legal method for the owner and does not name any signing service. The attorney-approved contributor terms were not supplied to this repository; see [legal/RC5-BLOCKED-SOURCE-MATERIAL.md](../legal/RC5-BLOCKED-SOURCE-MATERIAL.md).
+**Status: adopted as the acceptance mechanism by owner decision (D6, 2026-12-04). Not active. The CLA is not in force.** Nobody has accepted the CLA. This file describes how acceptance is recorded and checked. It does not choose a legal method for the owner and does not name any signing service. The owner's acceptance-at-submission wording is in CLA.md Section 5 and the voluntary pool text is in Section 7; the undefined pool terms are listed in [legal/RC5-BLOCKED-SOURCE-MATERIAL.md](../legal/RC5-BLOCKED-SOURCE-MATERIAL.md).
 
 **Status on 2026-12-05 (master correction pass):** what exists is drafted and tested: this process, the record template and schema, the maintainer checklist and `tools/cla-record-check.py`. What does not exist: any active enforcement in CI, a chosen storage location or signing method, and any acceptance record. No contributor has accepted the CLA and no record was invented. Whether the CLA becomes mandatory before contributions are accepted is Decision 3, PENDING OWNER DECISION ([legal/OWNER-DECISIONS-PENDING.md](../legal/OWNER-DECISIONS-PENDING.md)); until the owner decides, the CLA stays inactive and nothing may imply otherwise.
 
