@@ -2,6 +2,8 @@
 
 **Status: adopted as the acceptance mechanism by owner decision (D6, 2026-12-04). Not active. The CLA is not in force.** Nobody has accepted the CLA. This file describes how acceptance could be recorded and checked. It does not choose a legal method for the owner and does not name any signing service. Counsel has not reviewed it.
 
+**Status on 2026-12-05 (master correction pass):** what exists is drafted and tested: this process, the record template and schema, the maintainer checklist and `tools/cla-record-check.py`. What does not exist: any active enforcement in CI, a chosen storage location or signing method, and any acceptance record. No contributor has accepted the CLA and no record was invented. Whether the CLA becomes mandatory before contributions are accepted is Decision 3, PENDING OWNER DECISION ([legal/OWNER-DECISIONS-PENDING.md](../legal/OWNER-DECISIONS-PENDING.md)); until the owner decides, the CLA stays inactive and nothing may imply otherwise.
+
 Related: [CLA.md](../CLA.md), [contributor-rights.md](contributor-rights.md), [templates/cla-acceptance-record.md](../templates/cla-acceptance-record.md), [templates/cla-acceptance-record.schema.json](../templates/cla-acceptance-record.schema.json), [templates/maintainer-merge-checklist.md](../templates/maintainer-merge-checklist.md), [legal/CONTRIBUTION-ANALYSIS.md](../legal/CONTRIBUTION-ANALYSIS.md).
 
 ## 1. Default contributions are not blocked
