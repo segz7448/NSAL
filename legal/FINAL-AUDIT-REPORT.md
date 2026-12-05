@@ -14,19 +14,19 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main 12418e2; RC5 checksums recorded for the RC5 candidate tree)
+## Current verification (main 3990362)
 
-Read from the GitHub API (public endpoints) and a clean clone of main on 2026-12-05 (about 9:00 AM PST), after PR #19 (the master correction, completion and release readiness pass, squash merged 2026-12-05T11:08:02Z), by the final directive pass. This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
+Read from the GitHub API (public endpoints) on 2026-12-05 (about 1:30 PM PST), after PR #21 (the NSAL 1.0 RC5 preparation pass, squash merged 2026-12-05). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
 
 | Item | Record |
 |---|---|
-| Main head verified | `12418e24696305d7f55063a4fa8589e508eea32c` ("NSAL master correction, completion and release readiness pass (#19)"), squash merge of PR #19 (https://github.com/segz7448/NSAL/pull/19); GitHub reports the commit signature verified (reason valid, GitHub web-flow signature, not a Nova release key) |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47512890391 (push, `12418e2`, branch `main`, workflow `documentation-check`, started 2026-12-05T11:08:05Z), conclusion **success** |
-| CI head SHA | `12418e24696305d7f55063a4fa8589e508eea32c` |
+| Main head verified | `39903621cc3ae31a9450ab89365dee91ebea7318` ("NSAL 1.0 RC5 preparation (release candidate, not final) (#21)"), squash merge of PR #21 (https://github.com/segz7448/NSAL/pull/21), read from the GitHub API on 2026-12-05 |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47559744402 (push, `3990362`, branch `main`, workflow `documentation-check`, started 2026-12-05T19:27:56Z), conclusion **success** |
+| CI head SHA | `39903621cc3ae31a9450ab89365dee91ebea7318` |
 | CI conclusion | success |
-| Required job | `check` (conclusion success, read from the jobs API of run 47512890391 (job id 145651955566)) |
-| Tests | **372 of 372** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of `12418e2` on 2026-12-05. The CI job also ran the verifier online and its log line reads "verification record db4c265: offline consistency and live GitHub state (run, job, commit) verified", which is the check of the previous record |
-| Tracked files | 91 |
+| Required job | `check` (conclusion success, read from the jobs API of run 47559744402 (job id 145798033234)) |
+| Tests | **376 of 376** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of `3990362` on 2026-12-05 (a local result, not a CI result). The CI job passed on the same tree |
+| Tracked files | 97 |
 | Root LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
 | rc5/LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
 | rc4/LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
