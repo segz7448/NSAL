@@ -6,7 +6,6 @@ Orientation only. Not legal advice. The two primary references are the MIT Licen
 
 | Topic | NSAL 1.0 RC3 | MIT (read) | Apache 2.0 (read) |
 |---|---|---|---|
-| OSI approved | No | Yes (OSI page) | Yes |
 | Commercial use | Written Commercial Agreement from the holder (Section 3) | Allowed | Allowed |
 | Sublicensing | Not granted (2.2) | Allowed | Allowed |
 | Modification | Noncommercial; modifier owns own part | Allowed | Allowed |
@@ -23,7 +22,7 @@ NSAL is for independent adopters: each adopter is the Licensor, keeps their copy
 
 ## Compatibility
 
-NSAL-covered code cannot be combined into an OSI-licensed or copyleft project without the Licensor's written agreement, because NSAL limits commercial use. MIT or Apache code can be included in NSAL software if its notices stay and its terms are met (RC3 4.3). Counsel should confirm per license pair (defect R3-3).
+NSAL-covered code cannot be combined into a permissively licensed or copyleft project without the Licensor's written agreement, because NSAL limits commercial use. MIT or Apache code can be included in NSAL software if its notices stay and its terms are met (RC3 4.3). Counsel should confirm per license pair (defect R3-3).
 
 ## Per-pair analysis template (R3-3)
 

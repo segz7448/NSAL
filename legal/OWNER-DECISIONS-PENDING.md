@@ -1,6 +1,6 @@
 # Owner decisions pending (master correction pass, 2026-12-05)
 
-Status: **PENDING OWNER DECISION.** Decision document and draft only. Nothing here is a license term. No operative license file (`LICENSE`, `rc4/LICENSE`, `rc3/LICENSE`, `versions/rc2/LICENSE`) was changed in this pass, and none will be changed until the owner approves a specific wording in writing. These questions were put to the owner by the master correction prompt. The agent did not answer them on the owner's behalf. Not legal advice, not legally reviewed.
+Status: **PENDING OWNER DECISION.** Decision document and draft only. Nothing here is a license term. The historical records on this page describe the pre-RC5 pass. In the RC5 pass the root `LICENSE` and `rc5/LICENSE` changed only in the header and status paragraph ([RC4-TO-RC5.md](RC4-TO-RC5.md)); `rc4/LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` are unchanged. Decisions 1 and 2 stay pending and no wording from them was applied. These questions were put to the owner by the master correction prompt. The agent did not answer them on the owner's behalf. Not legal advice, not legally reviewed.
 
 Statuses used: PENDING OWNER DECISION (the owner has not answered), BLOCKED (cannot proceed until the named decision or outside requirement exists).
 
@@ -8,11 +8,11 @@ Statuses used: PENDING OWNER DECISION (the owner has not answered), BLOCKED (can
 |---|---|---|---|
 | 1 | Express false ownership prohibition in the license texts | PENDING OWNER DECISION | Any change to LICENSE 9.1 or 4.1 wording; documentation stays explanatory |
 | 2 | Attribution scope | PENDING OWNER DECISION | Any change to the attribution conditions in 4.1; documentation reports only what 4.1 says |
-| 3 | NSAL CLA mandatory before accepting contributions | PENDING OWNER DECISION | Gate E; activation of the acceptance process |
-| 4 | Independent counsel review of the final NASL and NSAL texts | BLOCKED (not done) | Gates A, D, G, L |
+| 3 | NSAL CLA mandatory before accepting contributions | BLOCKED (approved wording missing from the repository) | Gate E; activation of the acceptance process; see [RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md) |
+| 4 | Independent counsel review of the final NASL and NSAL texts | ANSWERED 2026-12-05 (attorney review recorded as completed and passed) | Nothing; Gates A, B, D, G, L follow the recorded milestone |
 | 5 | Ownership evidence for Nova's authority to publish and license | BLOCKED (not supplied) | Gate C |
 | 6 | Trademark review or clearance for the names and logos | BLOCKED (not done) | Gate F |
-| 7 | Official publication and download location | PENDING OWNER DECISION | Website verification, canonical download, release |
+| 7 | Official publication and download location | ANSWERED 2026-12-05 | Website verification, canonical download, release |
 | 8 | Release authorization for each license version | BLOCKED (not given) | Any tag, release or publication |
 
 ## Decision 1: explicit false ownership prohibition
@@ -87,7 +87,7 @@ NASL is a separate license. This wording is not copied into NSAL and NSAL wordin
 
 | Decision | Question | Why the answer is needed | Current state and evidence |
 |---|---|---|---|
-| 4 | Has qualified independent counsel reviewed the final NASL and NSAL operative texts? | Gates A, D, G and L cannot move without it. An owner waiver or an internal engineering review is not a substitute | No. The owner waived counsel review of the owner's own decisions on 2026-12-04; that is not independent review. Review needed: counsel's written review of the final text of each license |
+| 4 | Has qualified independent counsel reviewed the final NASL and NSAL operative texts? | Gates A, D, G and L depended on it | ANSWERED 2026-12-05 by the owner (message phonemsg-01M93S5H2W1435PC8P8A9BW67E, Section 1): legal review by a licensed attorney is completed and passed. Recorded as a project milestone in [LEGAL-REVIEW.md](LEGAL-REVIEW.md); no attorney report is stored here |
 | 5 | Can the owner provide documents that establish Nova's authority to publish and license the materials? | Gate C stays PARTIAL on an owner declaration alone | Not supplied. [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md); D1, D2 |
 | 6 | Has the owner obtained trademark review or clearance for the names and logos? | Gate F | No. [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md): preliminary web search only; D12 decided at the owner's risk |
 | 7 | What is the official publication and download location? | Website and canonical download cannot be verified until named | ANSWERED 2026-12-05 by the owner (message phonemsg-01M93JAA0Z0VWQG6S3PPG1MFP6): the official licensing website is https://license.novamail.store. The agent checked it on 2026-12-05: HTTPS 200, NSAL text byte-identical to LICENSE (SHA-256 `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf`). This is an owner designation plus a technical check, not a legal certification. A separate download endpoint for release archives does not exist |
