@@ -9,7 +9,7 @@ The repository is a legal asset: a tampered LICENSE would mislead every adopter.
 | Required status checks | Broken links, missing files merged | Only as good as the checks. |
 | CODEOWNERS | Routing review of legal files | Enforced only if code owner review is required. |
 | Force-push and deletion blocks | History rewriting | Admins may bypass if allowed. |
-| Tag ruleset | Moving or deleting a release tag | Does not stop a new fake tag name. |
+| Tag ruleset `protect-release-tags` | Creating, moving or deleting any tag (rules creation, update, deletion, non-fast-forward; bypass list empty) | Applies to everyone, so a real release needs the owner to change the ruleset first. Creation was added 2026-12-05; before that a new fake tag name was not stopped. Enforcement was not tested by creating a tag. |
 | Signed tags and commits | Impersonation | No key exists. |
 | Least-privilege workflow token | A compromised workflow writing code | Does not stop malicious workflow edits merged by the owner. |
 | SHA-pinned third-party actions | Action supply-chain swaps | The one workflow uses none. |
