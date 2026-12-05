@@ -46,6 +46,10 @@ Without a signed agreement a Contribution is licensed under NSAL only and no cop
 
 Independent adopters pick their own model. Nova's CLA applies only to repositories that reference it.
 
+## Voluntary contributor pool
+
+CLA.md Section 7 carries the voluntary pool text. The applicable Licensor or rights holder receiving eligible licensing income may choose to establish and distribute a pool. The aggregate maximum is 10% and does not rise with the number of contributors. There is no separate individual monetary cap. The sharing period is exactly six months. Sharing is voluntary, with no automatic royalty, no guaranteed payment and no automatic recurring obligation. It does not transfer copyright and does not change Nova Inc.'s commercial permission in CLA.md Sections 3(b) and 3(c). It does not give Nova Inc. ownership of an independent adopter's project. The income base, allocation method, qualifying records and period rules are not defined ([legal/RC5-BLOCKED-SOURCE-MATERIAL.md](../legal/RC5-BLOCKED-SOURCE-MATERIAL.md)).
+
 ## Auditable acceptance process (adopted mechanism, not active)
 
 A casual pull-request comment is not enough proof for relicensing. The proposal, the record schema, the validator and the maintainer checklist are in [cla-acceptance-process.md](cla-acceptance-process.md). The process is adopted by owner decision (D6, 2026-12-04); no record exists, so nothing is active. The owner's acceptance-at-submission wording is in CLA.md Section 5 and the voluntary pool text is in Section 7. The pool's undefined terms are listed in [legal/RC5-BLOCKED-SOURCE-MATERIAL.md](../legal/RC5-BLOCKED-SOURCE-MATERIAL.md).
