@@ -1,0 +1,94 @@
+# Governance
+
+Publisher and copyright holder: Nova Inc. (owner declaration of 2026-12-04, which also declares Nova Inc. the only owner and the only party claiming the Nova and NSAL names and marks; recorded, not independently verified; entity details were not supplied and are not stated, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) D1, D2). Repository owner and only maintainer: GitHub user `segz7448`, named legal maintainer and release approver by owner decision (D13, 2026-12-04). Legal status: **Release Candidate, drafted, not legally reviewed, not approved, not published.**
+
+## Release gates
+
+Gates and checklist: [templates/release-checklist.md](templates/release-checklist.md). Status: [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md). A failed gate blocks publication. No release or tag exists.
+
+## Repository security status
+
+Checked on 2026-12-04 through the GitHub settings pages while signed in as the owner. Words used: **Enabled and verified**, **Not enabled**, **Not applicable**, **Unable to verify**. A recommendation is never listed as enabled.
+
+| Control | Status | Evidence and limits |
+|---|---|---|
+| Branch ruleset `protect-main` (default branch) | Enabled and verified (re-read 2026-12-05 through the public GitHub rulesets API, no sign-in; first verified 2026-12-04) | Enforcement active, targets the default branch. Rules: linear history, pull request required (required approving reviews 0, code owner review off, last-push approval off, review thread resolution required, stale approvals not dismissed on push), merge, squash and rebase allowed, no force push, no deletion. Required status checks rule: enabled 2026-12-04 with the required check `check` (GitHub Actions, the job in `.github/workflows/documentation-check.yml`); read back through the public rules API after the change (`required_status_checks` lists `check`). The bypass list is not visible without sign-in: **unverified in this pass**. |
+| Required approvals | Not enabled | Only one maintainer exists. Requiring an approval would block the owner. The owner decided no second reviewer is named (D13, 2026-12-04). |
+| Code owner review | Not enabled | `.github/CODEOWNERS` exists and names the owner for legal files, but code owner review is not required by the ruleset. |
+| Required status checks | Enabled and verified (2026-12-04) | `protect-main` requires the status check `check` (the job of the `documentation-check` workflow), added by the owner's instruction and read back through the public rules API. An earlier same-day save had left the list empty; that was found and corrected. |
+| Tag ruleset `protect-release-tags` | Enabled and verified (public rulesets API, re-read 2026-12-05) | Active on all tags (`~ALL`). Rules: update, deletion, non-fast-forward. Tag creation is not restricted, so anyone with write access can create a tag. No tags exist (API: 0 tags, 0 releases). |
+| Code scanning (CodeQL) | Not enabled | Settings page shows CodeQL as "Set up" (not configured). No code scanning ruleset rule. |
+| Signed commits or tags | Not enabled | No signing key exists. No signed release has been made. |
+| Private vulnerability reporting | Enabled and verified | Settings page offers "Disable" for it after enabling. |
+| Secret scanning and push protection | Enabled and verified | Settings page shows Secret Protection enabled and push protection on. |
+| Dependency graph | Enabled and verified | Toggle on. |
+| Dependabot alerts | Enabled and verified | Toggle on. No dependencies exist. |
+| Dependabot security updates | Not enabled | No dependencies. |
+| Dependabot version updates | Not applicable | No `dependabot.yml`. No package files. |
+| Workflow default token permissions | Enabled and verified (read-only) | Actions settings show read repository contents and packages only. The workflow also sets `contents: read`. |
+| Restriction of allowed Actions | Not enabled | All actions are allowed. The one workflow uses no third-party actions. |
+| Collaborators | Enabled and verified (none) | Access page shows 0 collaborators. |
+| Two-factor authentication on the owner account | Unable to verify fully | The owner's account uses 2FA; the last sign-in needed GitHub Mobile approval. Not independently audited. Required for any future maintainer. |
+| Security key or passkey | Unable to verify | Not checked. |
+| Backup mirror and offline archive | Not enabled | None created. Nothing may be called a backup until it exists and is verified. |
+| Release signing and checksums | Not enabled | Candidate checksum is recorded in CHANGELOG.md. No release exists. |
+
+Items other than the two rulesets are as recorded on 2026-12-04 from the signed-in settings pages by an earlier pass. They were not re-checked in the 2026-12-05 pass because repository settings can only be read with an owner session. The 2026-12-05 pass re-read both rulesets through the public API (details in the table above and in [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md) Gate H) and changed no repository setting. Classic branch protection (`branches/main/protection`) answers 401 without sign-in and is not used by this repository; protection is by ruleset. Commit signature: the live head of `main` is a GitHub web-flow squash commit whose signature GitHub reports as verified (reason valid); that is GitHub's signature, not a Nova release signing key.
+
+## Branch inventory (read 2026-12-05 through the GitHub API, main at `db4c265`)
+
+16 branches exist on GitHub: `main` and 15 others. `main` is the only protected branch (ruleset `protect-main`). Every other branch is the head of a closed, merged pull request, is unprotected, is inactive (no open pull request exists) and was not deleted by this pass. Deleting a branch needs the owner; the owner has not asked for it, and no branch is assumed safe to delete. The head SHA column is each branch tip as read, so a branch head that equals the commit the pull request merged is not claimed to be anything more than that. The validator `tools/nsal-verify-record.py` compares this table with the live branch list in online mode and checks its structure offline.
+
+| Branch | Head SHA | Pull request | Purpose | Status | Protection |
+|---|---|---|---|---|---|
+| `main` | `db4c2650b201402aa8f50ccc86bb7987cbcbfce0` | #18 (latest merge) | default branch, operative license texts and documents | active | ruleset `protect-main` |
+| `phase6-governance` | `7b34e431b5e4fb56331dff975bcbc3e9e873b200` | #1 merged | governance and security status record | inactive | none |
+| `directive-v2` | `9e17cab01929fd76a8ee016d3c8210275d2a3c15` | #2 merged | directive audit, gap analysis, legal documents | inactive | none |
+| `rc3-mit-apache` | `5a10da4887e12940dda6834fe3935b3f1585828a` | #3 merged | RC3 draft (MIT and Apache 2.0 drafting foundations) | inactive | none |
+| `rc3-root-license` | `9ec6d6260c7483cf1d63f5f079d5fd9867551698` | #4 merged | RC3 made the root LICENSE | inactive | none |
+| `nsal-rc3-audit-v2` | `ffda80f4bbd357aed3b6bbb5fb300d31f2d271a6` | #5 merged | RC3 full audit and correction pass | inactive | none |
+| `nsal-strict-pass` | `5021a374d535d7c3f3bf0fabb98ff596ce960187` | #6 merged | strict compliance pass | inactive | none |
+| `nsal-correction-pass` | `93398d9f43b236272383c7e760a75776bcc86b53` | #7 merged | correction pass | inactive | none |
+| `segz7448-patch-1` | `e689d656a1d96fad1879f0b24e70521bd66b8a90` | #8 merged | task 12 reference fixes and validator coverage | inactive | none |
+| `segz7448-patch-2` | `be5e993296191f2805dddbbac772e77723135fed` | #9 merged | GOVERNANCE and audit branch inventory | inactive | none |
+| `nsal-owner-decisions` | `36f8c11d76e097275129640a7af1c0271afac8fc` | #10 merged | RC3 owner decision pass | inactive | none |
+| `nsal-docs-sync` | `a0e482e63510ecf94a593f12868d27b89e4f4e57` | #11 merged | documentation and validator sync | inactive | none |
+| `segz7448-patch-3` | `d7a2cb8e56228eb8953a01b5cea976b4820f67f8` | #15 merged | NOVA INC. logo line in the commercial agreement template | inactive | none |
+| `nsal-final-correction` | `3425a7a53f165ff8c8ba03d03b511cb8eac339cc` | #16 merged | final correction pass, reusable record validator | inactive | none |
+| `nsal-support-framework` | `dc0b11d553e259ddb86f9f039c89ba79a1f7bee3` | #17 merged | support and enforcement framework | inactive | none |
+| `segz7448-patch-4` | `188dffad077debafe120c0e7f90e0ebc7e56f71c` | #18 merged | verification record, branch inventory and push status sync to `860966c` | inactive | none |
+
+Stale branch references: the earlier 2026-12-04 inventory (fourteen other branches, main then `860966c`) omitted `segz7448-patch-4`, the branch of merged PR #18, and named the older main. Both are superseded by the table above (historical, kept in [legal/FINAL-AUDIT-REPORT.md](legal/FINAL-AUDIT-REPORT.md) and [CHANGELOG.md](CHANGELOG.md)). Branches that no longer exist on GitHub, as read on 2026-12-04: the junk branch `nsal-rc3-audit` (number-prefixed file names), the transient branches `nsal-review3` (merged as PR #12) and `nsal-review3-sync` (a junk upload, never merged), all deleted by the owner on 2026-12-04; `nsal-rc4-logo-condition` (merged as PR #14) and the junk branch `nsal-rc4-required-logo` (never merged), deleted on 2026-12-04 on the owner's approval; and `nsal-brand` (merged as PR #13), which is absent from the branch list (this pass did not delete it and does not record who did). A branch created for later work, including the working branch for this correction pass, is not in this table until it is pushed and the table is refreshed.
+
+## Support and enforcement role
+
+What Nova provides to adopters and their lawyers, and what it does not, is described in [legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md](legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md). It is supplementary, creates no license obligation and promises no service.
+
+## Review controls (D13 decided by the owner, 2026-12-04)
+
+The owner named the repository owner, GitHub user `segz7448`, as legal maintainer and release approver, and named no second reviewer. With one maintainer, a second reviewer cannot be enforced technically; requiring approvals would lock the owner out. The minimum-review table below stays advisory until a second reviewer exists.
+
+| Change | Minimum review | Enforced today? |
+|---|---|---|
+| Operative LICENSE (and rc3/LICENSE) | Pull request; written statement whether legal meaning changes; second reviewer when one exists; counsel before any release; update checksums in CHANGELOG and `legal/CHECKSUMS.txt` in the same pull request | No. Only the pull-request rule applies; the owner can merge their own |
+| CLA.md | Same, plus owner confirmation that the rights granted are unchanged or the change is disclosed | No |
+| COMMERCIAL-LICENSE.md and commercial policy | Owner review and a note of what changed for requesters | No |
+| NOTICE, COPYRIGHT-AND-ATTRIBUTION, ownership files | Owner review; no claim without evidence recorded in OWNERSHIP-EVIDENCE.md | No |
+| Release configuration (tags, releases, release workflow) | `[RELEASE APPROVER]` written approval; never on a workflow's own initiative | Partly: tag ruleset blocks edits and deletes |
+| Workflows and `.github/` | Owner review; least-privilege token; no third-party action unless pinned to a full commit SHA | Partly: read-only token |
+
+Technical options when a second person exists: require one approving review, require code owner review, the `check` status check is already required. Neither review option is enabled. CODEOWNERS routes review but enforces nothing by itself.
+
+Use two-factor authentication with unique passwords, keep recovery methods current, give collaborators least privilege, review access periodically, and never store passwords, tokens, recovery codes or signing keys in this repository. If a secret is exposed, treat it as compromised, revoke it, check exposure and remove it from history.
+
+## Legal file changes
+
+Changes to LICENSE, COMMERCIAL-LICENSE.md, CLA.md, VERSIONING.md or GOVERNANCE.md must say whether legal meaning changes. A change to rights or restrictions is a MAJOR version change and needs legal review. A documentation edit must not silently change permissions.
+
+## Release integrity
+
+Record the approved text, version, commit SHA, tag, SHA-256 of `LICENSE`, date and approval status. Tag, sign where signing actually works, publish notes, archive the exact text, and keep an independent mirror. Fix defects with a new version, never an edited tag.
+
+## Remaining gaps
+
+Code owner review enforcement, required checks, signing, backup mirror, 2FA audit, restricted Actions list. The owner decided on 2026-12-04 that no second reviewer is named (D13).
