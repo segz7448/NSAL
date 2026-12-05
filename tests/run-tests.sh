@@ -9,6 +9,7 @@ chk="bash $repo/tools/nsal-check.sh"
 clachk="python3 $repo/tools/cla-record-check.py"
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 pass=0; failn=0
+CURSHA=$(grep -E '^\| Main head verified' "$repo/legal/FINAL-AUDIT-REPORT.md" | grep -oE '[0-9a-f]{40}' | head -1); CURSH=${CURSHA:0:7}
 expect() { # name expected-status command...
   name=$1; want=$2; shift 2
   out=$("$@" 2>&1); got=$?
@@ -182,7 +183,7 @@ r=$(rc ci-stale); printf '\nStatus: local working draft. Not committed, not push
 r=$(rc ci-stale2); printf '\nThe strict pass below has not run in CI.\n' >> "$r/legal/RELEASE-READINESS.md"; expect_msg "stale 'has not run in CI' wording" 'stale publication or CI wording' $chk staleci "$r"
 r=$(rc ci-nosection); sed -i 's/^## Current verification/## Publication/' "$r/legal/FINAL-AUDIT-REPORT.md"; expect_msg "audit report lacks the current verification section" 'lacks the section Current verification' $chk staleci "$r"
 r=$(rc ci-nourl); sed -i 's|actions/runs/|actions/|g' "$r/legal/FINAL-AUDIT-REPORT.md"; expect_msg "audit report records no workflow run URL" 'records no workflow run URL' $chk staleci "$r"
-r=$(rc cv-sha); sed -i '/^| CI on main/s/`6d22468`/`1234567`/; /^| CI on main/s/6d22468/1234567/g' "$r/legal/FINAL-AUDIT-REPORT.md"; expect_msg "CI run on main does not name the recorded commit" 'does not name the recorded commit 6d22468' $chk staleci "$r"
+r=$(rc cv-sha); sed -i "/^| CI on main/s/\`$CURSH\`/\`1234567\`/; /^| CI on main/s/$CURSH/1234567/g" "$r/legal/FINAL-AUDIT-REPORT.md"; expect_msg "CI run on main does not name the recorded commit" "does not name the recorded commit $CURSH" $chk staleci "$r"
 r=$(rc cv-lic); sed -i 's/71b306e1862ee7dc/0000000000000000/g' "$r/legal/FINAL-AUDIT-REPORT.md"; expect_msg "current verification records a wrong LICENSE checksum" 'does not record the actual LICENSE SHA-256|differs from the actual' $chk staleci "$r"
 r=$(rc cv-hist); sed -i 's/^## Earlier verification record (historical/## Earlier verification record (older/' "$r/legal/FINAL-AUDIT-REPORT.md"; expect_msg "old verification record not labelled historical" 'older verification record is not labelled historical' $chk staleci "$r"
 r=$(rc cv-tests); sed -i 's/^## Tests actually run (historical/## Tests actually run (/' "$r/legal/FINAL-AUDIT-REPORT.md"; expect_msg "old test record not labelled historical" 'older test record is not labelled historical' $chk staleci "$r"
@@ -213,34 +214,37 @@ r=$(rc r3-branch); sed -i 's/nsal-docs-sync/other-branch/g' "$r/GOVERNANCE.md"; 
 # ---- verification record validator (tools/nsal-verify-record.py): offline fixtures, then online fixtures with a mocked GitHub API (no network)
 vr="python3 $repo/tools/nsal-verify-record.py"
 R=legal/FINAL-AUDIT-REPORT.md
-MS=6d224686e11846a32e38a8b3a0a064dc89d04e08
+# The record under test is the repository's own current record: nothing below hardcodes a commit, run or count, so refreshing the record never needs a test edit.
+MS=$(grep -E '^\| Main head verified' "$repo/$R" | grep -oE '[0-9a-f]{40}' | head -1); SH=${MS:0:7}
+RUN=$(grep -E '^\| CI on main' "$repo/$R" | grep -oE 'runs/[0-9]+' | head -1 | cut -d/ -f2)
+TN=$(grep -E '^\| Tests' "$repo/$R" | grep -oE '[0-9]+ of [0-9]+' | head -1 | cut -d' ' -f1)
 r=$(rc vr-valid); expect "verification record 1: valid record (offline)" 0 $vr "$r"
 out=$($vr "$r" 2>&1); echo "$out" | grep -q 'live GitHub state was NOT checked' && { pass=$((pass+1)); echo "PASS: verification record: offline mode says live GitHub state was not checked"; } || { failn=$((failn+1)); echo "TESTFAIL: offline mode does not say live state was not checked"; }
 r=$(rc vr-nosec); sed -i 's/^## Current verification/## Verification/' "$r/$R"; expect_msg "verification record 2: section missing" 'no current verification section' $vr "$r"
-r=$(rc vr-dupsec); printf '\n## Current verification (main 6d22468)\n\n| Item | Record |\n|---|---|\n| Tags | 0 |\n' >> "$r/$R"; expect_msg "verification record 3: duplicate current sections" 'expected exactly one' $vr "$r"
+r=$(rc vr-dupsec); printf '\n## Current verification (main '"$SH"')\n\n| Item | Record |\n|---|---|\n| Tags | 0 |\n' >> "$r/$R"; expect_msg "verification record 3: duplicate current sections" 'expected exactly one' $vr "$r"
 r=$(rc vr-duprow); sed -i '/^| Tags | 0 |/a | Tags | 1 |' "$r/$R"; expect_msg "verification record: duplicate row" "'Tags' more than once" $vr "$r"
-r=$(rc vr-badsha); sed -i '/^| Main head verified/s/6d224686e11846a32e38a8b3a0a064dc89d04e08/6d22468/' "$r/$R"; expect_msg "verification record 4: invalid main SHA" 'not a full 40-character SHA' $vr "$r"
-r=$(rc vr-nourl); sed -i '/^| CI on main/s|https://github.com/segz7448/NSAL/actions/runs/47430167853|no link|' "$r/$R"; expect_msg "verification record 5: CI URL missing" 'exactly one CI run URL' $vr "$r"
-r=$(rc vr-badrun); sed -i '/^| CI on main/s|runs/47430167853|runs/abc|' "$r/$R"; expect_msg "verification record 6: invalid run id" 'exactly one CI run URL' $vr "$r"
-r=$(rc vr-cihead); sed -i '/^| CI head SHA/s/6d224686e11846a32e38a8b3a0a064dc89d04e08/7f54fc4e58a88be6ca4f6fda48c1c00df9432815/' "$r/$R"; expect_msg "verification record 7: CI head differs from main" 'ran on 7f54fc4e58a88be6ca4f6fda48c1c00df9432815, not on the recorded main' $vr "$r"
+r=$(rc vr-badsha); sed -i '/^| Main head verified/s/'"$MS"'/'"$SH"'/' "$r/$R"; expect_msg "verification record 4: invalid main SHA" 'not a full 40-character SHA' $vr "$r"
+r=$(rc vr-nourl); sed -i '/^| CI on main/s|https://github.com/segz7448/NSAL/actions/runs/'"$RUN"'|no link|' "$r/$R"; expect_msg "verification record 5: CI URL missing" 'exactly one CI run URL' $vr "$r"
+r=$(rc vr-badrun); sed -i '/^| CI on main/s|runs/'"$RUN"'|runs/abc|' "$r/$R"; expect_msg "verification record 6: invalid run id" 'exactly one CI run URL' $vr "$r"
+r=$(rc vr-cihead); sed -i '/^| CI head SHA/s/'"$MS"'/7f54fc4e58a88be6ca4f6fda48c1c00df9432815/' "$r/$R"; expect_msg "verification record 7: CI head differs from main" 'ran on 7f54fc4e58a88be6ca4f6fda48c1c00df9432815, not on the recorded main' $vr "$r"
 r=$(rc vr-concl); sed -i '/^| CI conclusion/s/success/failure/' "$r/$R"; expect_msg "verification record 8: conclusion failure" 'conclusion is not success' $vr "$r"
 r=$(rc vr-nojob); sed -i '/^| Required job/s/`check`/build/' "$r/$R"; expect_msg "verification record 9: job check missing" 'required job `check` is not recorded' $vr "$r"
 r=$(rc vr-notests); sed -i '/^| Tests/s/[0-9]\+ of [0-9]\+/some/' "$r/$R"; expect_msg "verification record 10: test count missing" 'no valid test count' $vr "$r"
-r=$(rc vr-badtests); sed -i '/^| Tests/s/250 of 250/249 of 250/' "$r/$R"; expect_msg "verification record 11: invalid test count" 'not a complete passing run' $vr "$r"
+r=$(rc vr-badtests); sed -i '/^| Tests/s/'"$TN of $TN"'/'"$((TN-1)) of $TN"'/' "$r/$R"; expect_msg "verification record 11: invalid test count" 'not a complete passing run' $vr "$r"
 r=$(rc vr-rootsum); sed -i '/^| Root LICENSE SHA-256/s/71b306e1862ee7dc/0000000000000000/' "$r/$R"; expect_msg "verification record 12: wrong root checksum" 'recorded Root LICENSE SHA-256 .* differs from the actual' $vr "$r"
 r=$(rc vr-rootrc3); sed -i '/^| rc3\/LICENSE SHA-256/s/a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f/71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf/' "$r/$R"; expect_msg "verification record 13: root and RC3 recorded equal (root is RC4, they must differ)" 'root LICENSE and rc3/LICENSE checksums are equal' $vr "$r"
 r=$(rc vr-rc2sum); sed -i '/^| RC2 LICENSE SHA-256/s/811b9ccb6712e09d/ffffffffffffffff/' "$r/$R"; expect_msg "verification record 14: wrong RC2 checksum" 'recorded RC2 LICENSE SHA-256 .* differs from the actual' $vr "$r"
-r=$(rc vr-hist); sed -i 's/^## Current verification (main 6d22468)/## Current verification (main 6d22468, historical)/' "$r/$R"; expect_msg "verification record 15: historical mistaken for current" 'labelled historical' $vr "$r"
-r=$(rc vr-hist2); printf '\n### Historical record (main 6d22468, wrongly kept)\n\nMain was `%s`.\n' "$MS" >> "$r/$R"; expect_msg "verification record: current record also inside a historical record" 'appears in a record labelled historical' $vr "$r"
-r=$(rc vr-stale-gov); sed -i 's/main at `6d22468`/main at `7f54fc4`/' "$r/GOVERNANCE.md"; expect_msg "verification record: stale main in GOVERNANCE.md" 'GOVERNANCE.md asserts main at 7f54fc4 as current' $vr "$r"
+r=$(rc vr-hist); sed -i 's/^## Current verification (main '"$SH"')/## Current verification (main '"$SH"', historical)/' "$r/$R"; expect_msg "verification record 15: historical mistaken for current" 'labelled historical' $vr "$r"
+r=$(rc vr-hist2); printf '\n### Historical record (main '"$SH"', wrongly kept)\n\nMain was `%s`.\n' "$MS" >> "$r/$R"; expect_msg "verification record: current record also inside a historical record" 'appears in a record labelled historical' $vr "$r"
+r=$(rc vr-stale-gov); sed -i 's/main at `'"$SH"'`/main at `7f54fc4`/' "$r/GOVERNANCE.md"; expect_msg "verification record: stale main in GOVERNANCE.md" 'GOVERNANCE.md asserts main at 7f54fc4 as current' $vr "$r"
 r=$(rc vr-nocl); sed -i '/^- Final verification synchronization/d' "$r/CHANGELOG.md"; expect_msg "verification record: CHANGELOG entry missing" 'exactly one .Final verification synchronization' $vr "$r"
-r=$(rc vr-clrun); sed -i '/^- Final verification synchronization/s/47430167853/47398317256/' "$r/CHANGELOG.md"; expect_msg "verification record: CHANGELOG entry records another run" 'does not record CI run 47430167853' $vr "$r"
-r=$(rc vr-via-review3); sed -i '/^| Tests/s/250 of 250/249 of 250/' "$r/$R"; expect_msg "review3 runs the record validator" 'not a complete passing run' $chk review3 "$r"
+r=$(rc vr-clrun); sed -i '/^- Final verification synchronization/s/'"$RUN"'/47398317256/' "$r/CHANGELOG.md"; expect_msg "verification record: CHANGELOG entry records another run" 'does not record CI run '"$RUN"'' $vr "$r"
+r=$(rc vr-via-review3); sed -i '/^| Tests/s/'"$TN of $TN"'/'"$((TN-1)) of $TN"'/' "$r/$R"; expect_msg "review3 runs the record validator" 'not a complete passing run' $chk review3 "$r"
 r=$(rc vr-nohard); grep -q '76ced11\|47416183362' "$repo/tools/nsal-check.sh" && { failn=$((failn+1)); echo "TESTFAIL: nsal-check.sh still hardcodes an old SHA or run id"; } || { pass=$((pass+1)); echo "PASS: nsal-check.sh hardcodes no SHA or run id"; }
 # mocked GitHub API (shapes of the public API); NSAL_API_FIXTURE_DIR is never a network call
 mkapi() { # name: fresh mock dir with a matching run, jobs and compare
   m="$tmp/api-$1"; mkdir -p "$m"
-  printf '{"id":47430167853,"head_sha":"%s","head_branch":"main","status":"completed","conclusion":"success","repository":{"full_name":"segz7448/NSAL"}}' "$MS" > "$m/run.json"
+  printf '{"id":'"$RUN"',"head_sha":"%s","head_branch":"main","name":"documentation-check","status":"completed","conclusion":"success","repository":{"full_name":"segz7448/NSAL"}}' "$MS" > "$m/run.json"
   printf '{"total_count":1,"jobs":[{"name":"check","conclusion":"success"}]}' > "$m/jobs.json"
   printf '{"status":"identical","ahead_by":0}' > "$m/compare.json"; echo "$m"
 }
@@ -250,10 +254,10 @@ m=$(mkapi sha); sed -i "s/$MS/7f54fc4e58a88be6ca4f6fda48c1c00df9432815/" "$m/run
 m=$(mkapi fail); sed -i 's/"conclusion":"success"/"conclusion":"failure"/' "$m/run.json"; expect_msg "verification record 17: online failed conclusion" 'not completed / success' $vr "$r" --fixtures "$m"
 m=$(mkapi repo); sed -i 's|segz7448/NSAL|segz7448/NASL|' "$m/run.json"; expect_msg "verification record 18: online wrong repository" 'belongs to segz7448/NASL' $vr "$r" --fixtures "$m"
 m=$(mkapi branch); sed -i 's/"head_branch":"main"/"head_branch":"dev"/' "$m/run.json"; expect_msg "verification record 18b: online wrong branch" 'ran on branch dev, not main' $vr "$r" --fixtures "$m"
-m=$(mkapi bad); printf '{"id":47430167853,"status":"completed"' > "$m/run.json"; expect_msg "verification record 19: online malformed data" 'online verification could not be completed' $vr "$r" --fixtures "$m"
-m=$(mkapi inc); printf '{"id":47430167853,"status":"completed"}' > "$m/run.json"; expect_msg "verification record 19b: online incomplete data" 'lacks .head_sha' $vr "$r" --fixtures "$m"
+m=$(mkapi bad); printf '{"id":'"$RUN"',"status":"completed"' > "$m/run.json"; expect_msg "verification record 19: online malformed data" 'online verification could not be completed' $vr "$r" --fixtures "$m"
+m=$(mkapi inc); printf '{"id":'"$RUN"',"status":"completed"}' > "$m/run.json"; expect_msg "verification record 19b: online incomplete data" 'lacks .head_sha' $vr "$r" --fixtures "$m"
 m=$(mkapi nojob); printf '{"jobs":[{"name":"build","conclusion":"success"}]}' > "$m/jobs.json"; expect_msg "verification record: online job check missing" 'no job named `check`' $vr "$r" --fixtures "$m"
-m=$(mkapi jobfail); sed -i 's/"conclusion":"success"/"conclusion":"failure"/' "$m/jobs.json"; expect_msg "verification record: online job check failed" 'job `check` of run 47430167853 concluded failure' $vr "$r" --fixtures "$m"
+m=$(mkapi jobfail); sed -i 's/"conclusion":"success"/"conclusion":"failure"/' "$m/jobs.json"; expect_msg "verification record: online job check failed" 'job `check` of run '"$RUN"' concluded failure' $vr "$r" --fixtures "$m"
 m=$(mkapi stale); printf '{"status":"ahead","ahead_by":9}' > "$m/compare.json"; expect_msg "verification record: online live main far ahead (stale record)" 'record is stale' $vr "$r" --fixtures "$m"
 m=$(mkapi diverged); printf '{"status":"diverged","ahead_by":1}' > "$m/compare.json"; expect_msg "verification record: online recorded commit not on main" 'not an ancestor of the live main' $vr "$r" --fixtures "$m"
 m="$tmp/api-unreachable"; mkdir -p "$m"; expect_msg "verification record 20: online unreachable never succeeds" 'online verification could not be completed' $vr "$r" --fixtures "$m"
@@ -261,6 +265,57 @@ out=$($vr "$r" --fixtures "$m" 2>&1); echo "$out" | grep -q '^ok:' && { failn=$(
 m=$(mkapi viachk); expect "nsal-check review3 online with mocked API" 0 env NSAL_ONLINE=1 NSAL_API_FIXTURE_DIR="$m" $chk review3 "$r"
 m="$tmp/api-none"; mkdir -p "$m"; expect_msg "nsal-check review3 online with unreachable API fails" 'online verification could not be completed' env NSAL_ONLINE=1 NSAL_API_FIXTURE_DIR="$m" $chk review3 "$r"
 r=$(rc r3-req); sed -i 's/required check `check`/required check x/' "$r/GOVERNANCE.md"; expect_msg "governance omits the required check" 'does not record the required status check' $chk review3 "$r"
+# ---- verification record: workflow identity, stale and contradictory records, offline evidence, local Git history (added in the support framework pass)
+r=$(rc vr-wf); sed -i '/^| CI on main/s/`documentation-check`/`other-workflow`/' "$r/$R"; expect_msg "verification record: required workflow not named" 'does not name the required workflow' $vr "$r"
+m=$(mkapi wf); sed -i 's/"name":"documentation-check"/"name":"other-workflow"/' "$m/run.json"; expect_msg "verification record: online run of another workflow" 'belongs to workflow other-workflow' $vr "$r" --fixtures "$m"
+m=$(mkapi noname); sed -i 's/"name":"documentation-check",//' "$m/run.json"; expect_msg "verification record: online run lacks its workflow name" "lacks 'name'" $vr "$r" --fixtures "$m"
+r=$(rc vr-norow); sed -i '/^| Required job/d' "$r/$R"; expect_msg "verification record: malformed table lacks a required row" "lacks the row 'Required job'" $vr "$r"
+r=$(rc vr-garble); sed -i '/^| Main head verified/s/`[0-9a-f]\{40\}`/`not-a-sha`/' "$r/$R"; expect_msg "verification record: garbled main row" 'not a full 40-character SHA' $vr "$r"
+r=$(rc vr-clcount); sed -i '/^- Final verification synchronization/s/'"$TN of $TN"'/1 of 1/' "$r/CHANGELOG.md"; expect_msg "verification record: CHANGELOG records another fixture count" 'does not record .* of .* fixtures' $vr "$r"
+r=$(rc vr-clsha); sed -i '/^- Final verification synchronization/s/'"$MS"'/7f54fc4e58a88be6ca4f6fda48c1c00df9432815/g' "$r/CHANGELOG.md"; expect_msg "verification record: CHANGELOG records another commit than the record" 'does not record main' $vr "$r"
+r=$(rc vr-stale-run); sed -i 's/runs\/'"$RUN"'/runs\/47398317256/g' "$r/$R"; expect_msg "verification record: stale CI run id (belongs to another commit)" 'does not record CI run 47398317256' $vr "$r"
+m=$(mkapi stalerun); printf '{"id":47398317256,"head_sha":"7f54fc4e58a88be6ca4f6fda48c1c00df9432815","head_branch":"main","name":"documentation-check","status":"completed","conclusion":"success","repository":{"full_name":"segz7448/NSAL"}}' > "$m/run.json"; expect_msg "verification record: online, the recorded run belongs to another commit" 'GitHub returned run 47398317256, not the recorded run|ran on 7f54fc4e58a88be6ca4f6fda48c1c00df9432815, not on the recorded commit' $vr "$r" --fixtures "$m"
+e="$tmp/no-report"; mkdir -p "$e/legal"; expect_msg "verification record: report file missing" 'FINAL-AUDIT-REPORT.md is missing' $vr "$e"
+expect "verification record: no arguments is a usage error" 2 $vr
+r=$(rc vr-nohist); out=$($vr "$r" 2>&1); echo "$out" | grep -q 'local Git relationships were NOT checked' && { pass=$((pass+1)); echo "PASS: verification record: offline without Git history says local Git was not checked"; } || { failn=$((failn+1)); echo "TESTFAIL: offline without history overstates what it checked"; echo "$out" | sed 's/^/    /'; }
+mkgit() { # name: a Git copy of the repository whose current record names the first commit of that copy
+  d=$(rc "$1"); ( cd "$d" && git init -q && git config user.email t@example.invalid && git config user.name t && git add -A && git commit -q -m base )
+  S=$(git -C "$d" rev-parse HEAD); n=$(git -C "$d" ls-files | wc -l | tr -d ' ')
+  ( cd "$d" && grep -rlE "$MS|$SH" --include='*.md' . | xargs sed -i "s/$MS/$S/g; s/$SH/${S:0:7}/g"; sed -i "/^| Tracked files/s/[0-9]\+/$n/" "$R"; git add -A && git commit -q -m record )
+  echo "$d"
+}
+r=$(mkgit git-ok); expect "verification record: valid record with local Git history" 0 $vr "$r"
+out=$($vr "$r" 2>&1); echo "$out" | grep -q 'CHANGELOG, local Git)' && { pass=$((pass+1)); echo "PASS: verification record: with history it reports local Git as checked"; } || { failn=$((failn+1)); echo "TESTFAIL: with history local Git is not reported as checked"; echo "$out" | sed 's/^/    /'; }
+r=$(mkgit git-stale); for i in 1 2 3 4; do git -C "$r" commit -q --allow-empty -m "later $i"; done; expect_msg "verification record: record is stale by local Git (HEAD far ahead of the recorded commit)" 'commits ahead of the recorded main commit; the verification record is stale' $vr "$r"
+r=$(mkgit git-three); for i in 1 2; do git -C "$r" commit -q --allow-empty -m "later $i"; done; expect "verification record: record 3 commits behind is still current" 0 $vr "$r"
+r=$(mkgit git-anc); S2=$(git -C "$r" commit-tree -m other "$(git -C "$r" rev-parse 'HEAD^{tree}')"); ( cd "$r" && grep -rlE "$(git rev-parse HEAD~1)" --include='*.md' . | xargs sed -i "s/$(git rev-parse HEAD~1)/$S2/g; s/$(git rev-parse HEAD~1 | cut -c1-7)/${S2:0:7}/g" ); expect_msg "verification record: recorded commit is not an ancestor of HEAD" 'is not an ancestor of HEAD' $vr "$r"
+r=$(mkgit git-files); sed -i '/^| Tracked files/s/[0-9]\+/7/' "$r/$R"; expect_msg "verification record: recorded tracked file count is wrong" 'recorded tracked files 7 differ' $vr "$r"
+# ---- support and enforcement framework
+F=legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md
+r=$(rc sf-ok);      expect "support framework: real repository passes" 0 $chk support "$r"
+r=$(rc sf-missing); rm "$r/$F"; expect_msg "support framework: file missing" 'SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md is missing' $chk support "$r"
+r=$(rc sf-sec);     sed -i 's/^## 10\. /## 10 /' "$r/$F"; expect_msg "support framework: section 10 heading broken" 'expected 1 to 14 once each in order' $chk support "$r"
+r=$(rc sf-dupsec);  printf '\n## 14. Duplicate\n' >> "$r/$F"; expect_msg "support framework: duplicate section 14" 'expected 1 to 14 once each in order' $chk support "$r"
+r=$(rc sf-row);     sed -i '/^| Credit the original project owner |/d' "$r/$F"; expect_msg "support framework: attribution row removed" "lacks the row 'Credit the original project owner'" $chk support "$r"
+r=$(rc sf-hdr);     sed -i 's/^| Attribution issue | NASL actual requirement | NSAL actual requirement | Documentation action |$/| Attribution issue | NSAL | NASL |/' "$r/$F"; expect_msg "support framework: attribution table columns changed" 'four columns' $chk support "$r"
+r=$(rc sf-pin);     sed -i 's/commit `[0-9a-f]\{40\}`/the latest commit/' "$r/$F"; expect_msg "support framework: NASL source not pinned" 'pin the NASL text' $chk support "$r"
+r=$(rc sf-ex);      sed -i 's/\*\*E\. False ownership claim/**E. Other/' "$r/$F"; expect_msg "support framework: example E missing" "lacks the example 'E. False ownership claim'" $chk support "$r"
+r=$(rc sf-mail);    printf '\nWrite to counsel@example.invalid.\n' >> "$r/$F"; expect_msg "support framework: invented contact address" 'contains an email address' $chk support "$r"
+r=$(rc sf-sla);     printf '\nNova answers within 5 business days.\n' >> "$r/$F"; expect_msg "support framework: invented response deadline" 'response deadline or service level' $chk support "$r"
+r=$(rc sf-promise); printf '\nNova will represent every adopter.\n' >> "$r/$F"; expect_msg "support framework: promise of representation" 'promises representation or enforcement' $chk support "$r"
+r=$(rc sf-gap);     printf '\nThis is an operational gap for owner approval.\n' >> "$r/$F"; expect_msg "support framework: lawyer procedure framed as a gap or owner decision" 'frames the lawyer procedure as a gap' $chk support "$r"
+r=$(rc sf-route);   sed -i 's/"License question" template/issue template/' "$r/$F"; expect_msg "support framework: existing routes not named" 'does not name the existing routes' $chk support "$r"
+r=$(rc sf-step);    sed -i 's/\*\*Step 5\./**Step five./' "$r/$F"; expect_msg "support framework: procedure step missing" 'lacks Step 5' $chk support "$r"
+r=$(rc sf-advice);  sed -i 's/not legal advice/for information/g' "$r/$F"; expect_msg "support framework: no legal advice disclaimer" 'not legal advice' $chk support "$r"
+r=$(rc sf-readme);  sed -i 's|legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md|legal/OTHER.md|g' "$r/README.md"; expect_msg "support framework: README does not link it" 'README.md does not link the support framework' $chk support "$r"
+r=$(rc sf-logo);    sed -i 's/already contain/might contain/g' "$r/$F"; expect_msg "support framework: logo duty not described as an existing license term" 'already contains' $chk support "$r"
+r=$(rc sf-lic);     sed -i 's/^11\.4 /11.4x/' "$r/LICENSE"; expect_msg "support framework: cites an NSAL clause the license lacks" 'LICENSE has no such clause' $chk support "$r"
+r=$(rc sf-inv);     rm "$r/$F"; expect_msg "support framework: inventory notices a missing file" 'missing required file legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md' $chk required "$r"
+# ---- protected operative license files are byte-identical to the recorded blobs
+r=$(rc prot-ok);    expect "protected licenses: recorded checksums match" 0 $chk records "$r"
+r=$(rc prot-root);  printf '\n' >> "$r/LICENSE"; expect_msg "protected licenses: root LICENSE changed" 'checksum mismatch' $chk records "$r"
+r=$(rc prot-rc4);   printf '\n' >> "$r/rc4/LICENSE"; expect_msg "protected licenses: rc4/LICENSE changed" 'checksum mismatch' $chk records "$r"
+r=$(rc prot-rc2);   printf '\n' >> "$r/versions/rc2/LICENSE"; expect_msg "protected licenses: rc2 LICENSE changed" 'checksum mismatch' $chk records "$r"
 # ---- brand identity
 r=$(rc brand-ok);                                                 expect "real repository: brand check" 0 $chk brand "$r"
 r=$(rc brand-missing); rm "$r/assets/nova-inc-logo.svg";          expect_msg "logo asset missing" 'nova-inc-logo.svg missing' $chk brand "$r"
