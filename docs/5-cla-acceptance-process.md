@@ -1,0 +1,59 @@
+# CLA acceptance process (proposal, NOT ACTIVE)
+
+**Status: adopted as the acceptance mechanism by owner decision (D6, 2026-12-04). Not active. The CLA is not in force.** Nobody has accepted the CLA. This file describes how acceptance could be recorded and checked. It does not choose a legal method for the owner and does not name any signing service. Counsel has not reviewed it.
+
+**Status on 2026-12-05 (master correction pass):** what exists is drafted and tested: this process, the record template and schema, the maintainer checklist and `tools/cla-record-check.py`. What does not exist: any active enforcement in CI, a chosen storage location or signing method, and any acceptance record. No contributor has accepted the CLA and no record was invented. Whether the CLA becomes mandatory before contributions are accepted is Decision 3, PENDING OWNER DECISION ([legal/OWNER-DECISIONS-PENDING.md](../legal/OWNER-DECISIONS-PENDING.md)); until the owner decides, the CLA stays inactive and nothing may imply otherwise.
+
+Related: [CLA.md](../CLA.md), [contributor-rights.md](contributor-rights.md), [templates/cla-acceptance-record.md](../templates/cla-acceptance-record.md), [templates/cla-acceptance-record.schema.json](../templates/cla-acceptance-record.schema.json), [templates/maintainer-merge-checklist.md](../templates/maintainer-merge-checklist.md), [legal/CONTRIBUTION-ANALYSIS.md](../legal/CONTRIBUTION-ANALYSIS.md).
+
+## 1. Default contributions are not blocked
+
+Under [LICENSE](../LICENSE) 6.1, a Contribution is licensed under NSAL alone without any CLA. A maintainer may accept such a Contribution (6.3 lets the Licensor decline any Contribution). What a maintainer must not do without a valid record is use the extra CLA rights, in particular commercial relicensing.
+
+| Contribution type | Condition | Project may do |
+|---|---|---|
+| NSAL only (default) | None beyond LICENSE 6 | What NSAL says. No commercial relicensing of it |
+| CLA | A valid acceptance record exists for that contributor, CLA version and contribution | The CLA 3(b) and 3(c) rights, as disclosed |
+| Assignment | Separate signed agreement | Owner rights, not offered |
+
+If no valid record exists, the contributor must not be treated as having accepted the CLA.
+
+## 2. Methods evaluated (the process is the adopted mechanism, owner decision D6, 2026-12-04; the method for a record is chosen when that record is made)
+
+| Method | What it gives | Limits |
+|---|---|---|
+| Electronic signature through a signing provider | Strong signer identity and timestamp, provider keeps the audit trail | Needs a provider and cost. No provider is chosen or connected |
+| Signed agreement kept in private storage | Clear paper trail | Manual; storage and access must be set up by the owner |
+| Signed commits plus a recorded sign-off line naming CLA version and checksum | Links acceptance to code | Does not prove legal identity or employer authority alone; needs counsel's view |
+| GitHub-based acceptance with an external auditable record | Convenient | The external record is what carries the weight |
+| Pull request comment alone | Easy | **Not treated as sufficient proof** |
+
+## 3. Record contents
+
+Machine-readable schema: [templates/cla-acceptance-record.schema.json](../templates/cla-acceptance-record.schema.json). The record carries: contributor legal name, GitHub account, private contact, repository, CLA version and SHA-256, acceptance date and time (UTC), acceptance method, pull request or commit, capacity (personal, employer or client), employer or client name and authority evidence reference when not personal, the exact scope of rights accepted, and who recorded it. Identity documents and employer agreements are never stored in Git.
+
+## 4. Private storage
+
+Records contain personal data. Keep them outside the public repository, in access-controlled storage chosen by the owner. The owner must choose and supply the location. Only a record ID (not the personal details) may be mentioned in a pull request. The storage location, access list and retention period are chosen by the legal maintainer when the first record is made (D6, 2026-12-04). Nothing in this repository claims such storage exists.
+
+## 5. Matching an accepted CLA version to a contribution
+
+1. Compute the SHA-256 of the CLA file at the contribution's base commit.
+2. Find a record for that GitHub account whose `cla_sha256` equals it and whose scope covers the contribution.
+3. Check the acceptance time is before the contribution is merged.
+4. For an employer or client contribution, check the authority reference is present.
+5. Record the record ID against the pull request (private note).
+
+## 6. Validator
+
+`python3 tools/cla-record-check.py <record.json> [--cla CLA.md] [--merge-time ISO] [--mode completeness|enforce] [--compare OTHER.json]` does three different checks, and its output says which ran:
+
+1. **Completeness:** every field is present with an allowed value. Always runs.
+2. **Checksum match:** `cla_sha256` equals the SHA-256 of the CLA file given with `--cla`. Runs only when `--cla` is given.
+3. **Acceptance before merge:** the acceptance time is not after `--merge-time`. Runs only when `--merge-time` is given.
+
+A completeness-only run (the default, with neither option) is never proof of checks 2 or 3, and the tool prints what it did not verify. It never proves identity, consent or legal effect. `--mode enforce` fails unless both `--cla` and `--merge-time` are given; it is a design for a future owner-approved process and is not active. `--compare` reports a duplicate record ID or a conflicting record for the same account and contribution. A record without a scope is rejected. A missing record is not a pass.
+
+## 7. What is not done
+
+No signing method chosen. No private storage set up. No record exists. CLA.md still says the CLA is not in force. Nothing here makes the CLA active.
