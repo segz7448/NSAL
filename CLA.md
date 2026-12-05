@@ -1,4 +1,4 @@
-# Contributor License Agreement (draft for NSAL 1.0 RC3, not legally reviewed)
+# Contributor License Agreement (RC3-era text; RC5 update blocked, see legal/RC5-BLOCKED-SOURCE-MATERIAL.md)
 
 Applies to Contributions to repositories owned by Nova Inc. that reference this CLA, including this one. It is a **license**, not a copyright assignment. **You keep ownership of your Contribution.**
 

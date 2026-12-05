@@ -1,6 +1,6 @@
 # CLA acceptance process (proposal, NOT ACTIVE)
 
-**Status: adopted as the acceptance mechanism by owner decision (D6, 2026-12-04). Not active. The CLA is not in force.** Nobody has accepted the CLA. This file describes how acceptance could be recorded and checked. It does not choose a legal method for the owner and does not name any signing service. Counsel has not reviewed it.
+**Status: adopted as the acceptance mechanism by owner decision (D6, 2026-12-04). Not active. The CLA is not in force.** Nobody has accepted the CLA. This file describes how acceptance could be recorded and checked. It does not choose a legal method for the owner and does not name any signing service. The attorney-approved contributor terms were not supplied to this repository; see [legal/RC5-BLOCKED-SOURCE-MATERIAL.md](../legal/RC5-BLOCKED-SOURCE-MATERIAL.md).
 
 **Status on 2026-12-05 (master correction pass):** what exists is drafted and tested: this process, the record template and schema, the maintainer checklist and `tools/cla-record-check.py`. What does not exist: any active enforcement in CI, a chosen storage location or signing method, and any acceptance record. No contributor has accepted the CLA and no record was invented. Whether the CLA becomes mandatory before contributions are accepted is Decision 3, PENDING OWNER DECISION ([legal/OWNER-DECISIONS-PENDING.md](../legal/OWNER-DECISIONS-PENDING.md)); until the owner decides, the CLA stays inactive and nothing may imply otherwise.
 
@@ -24,7 +24,7 @@ If no valid record exists, the contributor must not be treated as having accepte
 |---|---|---|
 | Electronic signature through a signing provider | Strong signer identity and timestamp, provider keeps the audit trail | Needs a provider and cost. No provider is chosen or connected |
 | Signed agreement kept in private storage | Clear paper trail | Manual; storage and access must be set up by the owner |
-| Signed commits plus a recorded sign-off line naming CLA version and checksum | Links acceptance to code | Does not prove legal identity or employer authority alone; needs counsel's view |
+| Signed commits plus a recorded sign-off line naming CLA version and checksum | Links acceptance to code | Does not prove legal identity or employer authority alone; the approved mechanism decides |
 | GitHub-based acceptance with an external auditable record | Convenient | The external record is what carries the weight |
 | Pull request comment alone | Easy | **Not treated as sufficient proof** |
 

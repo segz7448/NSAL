@@ -39,3 +39,7 @@ Method: copy the final tree into a fresh repository, then break it on purpose. E
 | Website invalid response, mismatched downloadable file | No fixture fetches the live website; the check was done by hand (RELEASE-READINESS.md) and is not part of CI | PARTIAL |
 
 Weakness found and not fixed: the website check is manual. CI does not fetch https://license.novamail.store, so a later site change would not fail CI.
+
+## Third pass: RC5 preparation (2026-12-05, local, not pushed)
+
+Second reading of the RC5 tree. `bash tools/nsal-check.sh all .` prints no FAIL. Gate L is recorded PASS from the owner's statement of the attorney review. Gates E and I stay FAIL. Gates C, F, H, J and K stay PARTIAL. RC5 is a release candidate, not promoted to final, no tag or release exists, and no website deployment of RC5 has been made or verified. Checksums were created after the content was frozen. See [RC5-REMOVAL-EVIDENCE.md](RC5-REMOVAL-EVIDENCE.md) and [RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md).

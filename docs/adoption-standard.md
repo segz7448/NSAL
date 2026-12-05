@@ -32,7 +32,6 @@ License 12.1 also mentions dispute resolution in the notice; the template has an
 - [ ] Notice names the real copyright holder and year.
 - [ ] Notice names the adopter's own commercial contact, not Nova's (unless Nova owns the project).
 - [ ] No claim that Nova owns or endorses the project.
-- [ ] No claim of OSI approval or an official SPDX identifier. If metadata is needed, use `LicenseRef-NSAL-1.0` and say it is custom.
 - [ ] Third-party code and its licenses are listed.
 - [ ] Contribution terms are stated: none, DCO, a CLA, or an assignment. Assignments are never automatic.
 - [ ] No private agreements, personal data or secrets are in the repository.

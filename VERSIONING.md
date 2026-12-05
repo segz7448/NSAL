@@ -11,24 +11,23 @@ A published version is never edited. A defect is fixed in a new version with a n
 
 ## Records kept per version
 
-Canonical text, version, publication date, commit SHA, tag, SHA-256 checksum, changelog entry, legal approval status.
+Canonical text, version, publication date, commit SHA, tag, SHA-256 checksum, changelog entry, legal review status.
 
 ## Verify your copy
 
 
 ```text
-sha256sum LICENSE   # candidate RC4 (root)
-sha256sum rc4/LICENSE   # candidate (identical preserved copy)
+sha256sum LICENSE   # candidate RC5 (root)
+sha256sum rc5/LICENSE   # candidate RC5 (identical preserved copy)
+sha256sum rc4/LICENSE   # previous candidate RC4, unchanged
 sha256sum rc3/LICENSE   # previous candidate RC3, unchanged
 sha256sum versions/rc2/LICENSE   # historical baseline
 ```
 
 Compare the result with the checksum recorded for that tag in CHANGELOG.md, and compare the file against the same tag at https://github.com/segz7448/NSAL. A checksum shows the text matches. It does not prove who owns or wrote it.
 
-## SPDX
-
-No official SPDX identifier exists for NSAL. Use `LicenseRef-NSAL-1.0` only as an internal custom reference. GitHub may show a custom license as "Other".
+GitHub may show a custom license as "Other".
 
 ## Current status
 
-No release exists. NSAL 1.0 RC4 (root `LICENSE`, identical copy at `rc4/LICENSE`) is the current candidate; RC3 (`rc3/LICENSE`) is the previous candidate, kept unchanged; RC2 (`versions/rc2/LICENSE`) is the historical baseline and is never edited. No tag has been created. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md) for release gates.
+No release exists. NSAL 1.0 RC5 (root `LICENSE`, identical copy at `rc5/LICENSE`) is the current candidate; RC4 (`rc4/LICENSE`) and RC3 (`rc3/LICENSE`) are earlier candidates, kept unchanged; RC2 (`versions/rc2/LICENSE`) is the historical baseline and is never edited. No tag has been created. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md) for the legal review milestone and [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md) for release gates.
