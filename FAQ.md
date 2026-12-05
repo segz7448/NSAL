@@ -1,10 +1,10 @@
 # FAQ
 
-Answers follow the RC4 candidate, which is the root [LICENSE](LICENSE) (identical copy at [rc4/LICENSE](rc4/LICENSE); the RC3 text is kept unchanged at [rc3/LICENSE](rc3/LICENSE)). The license text controls. The RC2 baseline is historical, at `versions/rc2/LICENSE`.
+Answers follow the RC5 candidate, which is the root [LICENSE](LICENSE) (identical copy at [rc5/LICENSE](rc5/LICENSE); the RC4 text is kept unchanged at [rc4/LICENSE](rc4/LICENSE) and the RC3 text at [rc3/LICENSE](rc3/LICENSE)). The license text controls. The RC2 baseline is historical, at `versions/rc2/LICENSE`.
 
 **What is NSAL?** A source-available license any developer can adopt. It allows noncommercial use and reserves commercial use for the copyright holder.
 
-**Is NSAL open source?** No. It is not OSI-approved and does not meet the Open Source Definition.
+**Is NSAL open source?** No. NSAL is source-available. It allows noncommercial use and reserves commercial use for a written agreement.
 
 **Is NSAL free?** Noncommercial use is free. Commercial use needs a written agreement, free or paid, set by the copyright holder.
 
@@ -44,9 +44,8 @@ Answers follow the RC4 candidate, which is the root [LICENSE](LICENSE) (identica
 
 **What does "affiliated organizations" mean for the 30 day Evaluation?** Organizations that control, are controlled by, or are under common control with you (1.13, owner decision closing R3-10, 2026-12-04).
 
-**Is NSAL legally reviewed?** No. No lawyer has reviewed it. The owner waived counsel review on 2026-12-04 and made the license decisions himself; those are owner decisions, not legal review.
+**Has NSAL been legally reviewed?** Legal review by a licensed attorney is recorded as a completed project milestone. The record rests on the owner's statement of the project's legal history; the attorney's name, date and written opinion are not stored in this repository. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md).
 
-**Does NSAL have an official SPDX identifier?** No. `LicenseRef-NSAL-1.0` is a custom local reference only.
 
 **Do donations or sponsorship make my fork commercial?** Not by themselves. Donations and sponsorship without consideration in return are not Commercial Use; a paid tier, perk or support contract is (owner decision D9, 2026-12-04, LICENSE 1.10 last paragraph).
 
@@ -56,4 +55,4 @@ Answers follow the RC4 candidate, which is the root [LICENSE](LICENSE) (identica
 
 **Does the logo mean Nova owns or endorses my project?** No. It shows only that the software uses NSAL, and it gives Nova no right in your software (Section 11.5). The logo is an owner-declared, unregistered mark of Nova Inc.
 
-**What does a plain end user have to do?** A person who only runs software they received, and presents it to nobody, has nothing to show. They may not remove, alter or hide the logo where the software or its documentation already shows it (Section 11.4(b)). Whether that, or any part of the condition, is enforceable against an end user has not been reviewed by a lawyer, and an end user accepts the license only by exercising a right it grants (Section 12.7).
+**What does a plain end user have to do?** A person who only runs software they received, and presents it to nobody, has nothing to show. They may not remove, alter or hide the logo where the software or its documentation already shows it (Section 11.4(b)). Whether that, or any part of the condition, is enforceable against an end user depends on local law, and an end user accepts the license only by exercising a right it grants (Section 12.7).

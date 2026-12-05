@@ -1,6 +1,6 @@
 # Copyright and attribution guide (explanation, not part of the license)
 
-Section numbers refer to the root [LICENSE](LICENSE), the RC4 candidate (identical copy at [rc4/LICENSE](rc4/LICENSE); RC3 is kept unchanged at [rc3/LICENSE](rc3/LICENSE)). The RC2 historical text is at `versions/rc2/LICENSE`. Details: [docs/copyright-ownership.md](docs/copyright-ownership.md).
+Section numbers refer to the root [LICENSE](LICENSE), the RC5 candidate (identical copy at [rc5/LICENSE](rc5/LICENSE); RC4 and RC3 are kept unchanged at [rc4/LICENSE](rc4/LICENSE) and [rc3/LICENSE](rc3/LICENSE)). The RC2 historical text is at `versions/rc2/LICENSE`. Details: [docs/copyright-ownership.md](docs/copyright-ownership.md).
 
 | Topic | Position |
 |---|---|

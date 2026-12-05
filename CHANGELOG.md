@@ -1,6 +1,16 @@
 # Changelog
 
-All NSAL versions are Release Candidates until legal review and Nova Inc. approval are recorded. No release has been published and no tag exists.
+All NSAL versions are Release Candidates until Nova Inc. approves a final release. The attorney legal review is recorded as a completed milestone, based on the project's stated legal history. No release has been published and no tag exists.
+
+## [Unreleased] - NSAL 1.0 RC5 preparation (2026-12-05, local until pushed, not a release, not promoted to final)
+
+Based on main at `72ab3835c8f2c40e5f1d82e533ab6a2a61eca767` (PR #20). Release candidate only. No tag or release exists or was created.
+
+- RC5 candidate LICENSE SHA-256 (2026-12-05, not a release, not promoted to final): `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034`. Root `LICENSE` and `rc5/LICENSE` are byte-identical. `rc4/LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` are preserved unchanged.
+- Only LICENSE text change: the version line, and the status paragraph, which no longer carries the OSI and SPDX denial lines and now records the attorney legal review as a completed project milestone based on the project's stated legal history. No operative term was changed or weakened.
+- OSI and SPDX removed from operative files. Every remaining match is listed with its justification in `legal/RC5-REMOVAL-EVIDENCE.md`.
+- Contributor terms, acceptance at submission and the 10% pool are not written: the approved source text was not supplied. See `legal/RC5-BLOCKED-SOURCE-MATERIAL.md`.
+- Previous legal review and readiness records kept as `legal/LEGAL-REVIEW-RC4-HISTORICAL.md` and `legal/RELEASE-READINESS-RC4-HISTORICAL.md`. Change record: `legal/RC4-TO-RC5.md`.
 
 ## [Unreleased] - Final directive pass: live settings, tag creation rule, website verification (2026-12-05, local until pushed, not a release, not approved)
 

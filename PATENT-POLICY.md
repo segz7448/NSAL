@@ -7,4 +7,4 @@ Section numbers refer to [rc3/LICENSE](rc3/LICENSE) Section 7. The license text 
 - **Contributors:** a Contributor's patent license comes from 7.1. A broader patent license in favor of a Licensor needs a separate agreement (see [CLA.md](CLA.md)).
 - **Retaliation (decided by the owner, D10, 2026-12-04: the narrow trigger stands):** if You start patent litigation against a Licensor or Contributor alleging that its portion infringes a patent, the patent licenses that party gave You end on filing (7.2). A claim unrelated to the software, or against someone else, ends nothing. The copyright license does not end because of a patent claim (7.3).
 - **Ownership:** NSAL transfers no patents.
-- **Review:** the patent text has had no specialist review; the owner waived counsel review on 2026-12-04 (D10, D11).
+- **Review:** the patent text is part of the NSAL text covered by the recorded attorney review milestone ([legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md)); decisions D10 and D11 are owner decisions (2026-12-04).
