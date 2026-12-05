@@ -40,6 +40,10 @@ Selling or using a modified version commercially still needs permission. Modifyi
 
 Developers who want to publish source code for others to read, learn from and use noncommercially, while keeping commercial rights for themselves. It is not for people who want an open source license that allows free commercial use.
 
+## Choosing a Nova license: NASL or NSAL
+
+Nova maintains two separate licenses. NASL (Nova All-purpose Software License) is the permissive one: commercial and noncommercial use are both allowed if its conditions are met. Its text and repository are separate: https://github.com/segz7448/NASL. NSAL (this repository) is the source available one: noncommercial use is allowed under the conditions in [LICENSE](LICENSE), and Commercial Use needs a written Commercial Agreement with the Licensor. Pick the one that matches what you want others to be allowed to do. The two are not interchangeable, they are not merged, and a permission under one says nothing about the other. Neither choice makes Nova the owner of your project, your lawyer or your enforcer: see [legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md](legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md).
+
 ## What counts as Commercial Use
 
 Commercial Use is defined in [LICENSE](LICENSE) Section 1.10. In short: selling, licensing or charging for the software or access to it; running it for others for payment or commercial advantage; using it in a for-profit organization's operations or in paid client or employer work; and commercial marketplace, resale or bundling distribution. Making a modification never changes the character of a use. The owner decided the main edges on 2026-12-04 (D8, D9 and findings R3-1, R3-4, R3-6, R3-8, R3-10): the 1.10 activity test stands, donations and sponsorship without consideration in return are not Commercial Use, funding alone does not change the character of a use, government use is judged by the same test, and "affiliated organizations" is defined by control in 1.13. The readings are recorded in [legal/DRAFTING-DEFECTS.md](legal/DRAFTING-DEFECTS.md) and analysed in [legal/COMMERCIAL-BOUNDARY-ANALYSIS.md](legal/COMMERCIAL-BOUNDARY-ANALYSIS.md). They are owner decisions, not legal review. Worked cases: [examples/use-cases.md](examples/use-cases.md).
@@ -113,6 +117,25 @@ Each copyright holder owns their own work. Contributors keep ownership of their 
 ## Versions and verification
 
 Versions are `MAJOR.MINOR` and published as protected tags. See [VERSIONING.md](VERSIONING.md) to verify a copy against the official text. Beware of fake repositories and fake "official" emails.
+
+## Documentation map
+
+| You want to know | Read |
+|---|---|
+| The official license | [LICENSE](LICENSE) (RC4 candidate); history in [VERSIONING.md](VERSIONING.md) and [CHANGELOG.md](CHANGELOG.md) |
+| Which Nova license to choose | "Choosing a Nova license" above, [docs/legal-architecture.md](docs/legal-architecture.md) |
+| Who owns what (copyright) | [docs/copyright-ownership.md](docs/copyright-ownership.md), [COPYRIGHT-AND-ATTRIBUTION.md](COPYRIGHT-AND-ATTRIBUTION.md) |
+| Forking and modifying, with the Jerry and Alex illustration | [Support framework, Section 4](legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md#4-forking-and-redistribution), [examples/fork-and-attribution](examples/fork-and-attribution/README.md) |
+| Attribution, with an example notice | [Support framework, Section 5](legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md#5-attribution-and-copyright-notices), [examples/fork-and-attribution](examples/fork-and-attribution/README.md) |
+| Contributions and who owns them | [docs/contributor-rights.md](docs/contributor-rights.md), [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Redistribution | [REDISTRIBUTION-GUIDE.md](REDISTRIBUTION-GUIDE.md) |
+| Violations and enforcement | [docs/enforcement-model.md](docs/enforcement-model.md), [Support framework, Section 7](legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md#7-alleged-license-violations) |
+| Nova's role and its limits; the project owner's responsibilities | [Support framework, Sections 2, 3 and 12](legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md) |
+| How a lawyer asks for official documents | [Support framework, Section 10](legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md#10-requests-from-project-owners-lawyers) |
+| Keeping evidence | [Support framework, Sections 7 and 11](legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md#11-evidence-and-document-integrity) |
+| Common questions | [FAQ.md](FAQ.md) |
+| Example adoption, example fork, example false ownership case | [examples/independent-adoption](examples/independent-adoption/README.md), [examples/fork-and-attribution](examples/fork-and-attribution/README.md) |
+| What is still open (owner decisions, release gates) | [legal/OWNER-DECISIONS-PENDING.md](legal/OWNER-DECISIONS-PENDING.md), [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md) |
 
 ## Legal and technical documents
 
