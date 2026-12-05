@@ -41,14 +41,14 @@ Without a signed agreement a Contribution is licensed under NSAL only and no cop
 | Model | Who can relicense commercially | Ownership | Status |
 |---|---|---|---|
 | NSAL only | Only the contributor | Contributor | Default today |
-| CLA (license) | Nova Inc., as part of the project, disclosed | Contributor | Drafted, not in force |
+| CLA (license) | Nova Inc., as part of the project, disclosed | Contributor | Wording in place (Sections 3, 5 and 7), not in force |
 | Assignment | The assignee | Assignee | Not offered, separate agreement only |
 
 Independent adopters pick their own model. Nova's CLA applies only to repositories that reference it.
 
-## Auditable acceptance process (proposal, not active)
+## Auditable acceptance process (adopted mechanism, not active)
 
-A casual pull-request comment is not enough proof for relicensing. The proposal, the record schema, the validator and the maintainer checklist are in [cla-acceptance-process.md](cla-acceptance-process.md). The process is adopted by owner decision (D6, 2026-12-04); no record exists, so nothing is active. The attorney-approved contributor terms were not supplied to this repository, so RC5 does not restate them ([legal/RC5-BLOCKED-SOURCE-MATERIAL.md](../legal/RC5-BLOCKED-SOURCE-MATERIAL.md)).
+A casual pull-request comment is not enough proof for relicensing. The proposal, the record schema, the validator and the maintainer checklist are in [cla-acceptance-process.md](cla-acceptance-process.md). The process is adopted by owner decision (D6, 2026-12-04); no record exists, so nothing is active. The owner's acceptance-at-submission wording is in CLA.md Section 5 and the voluntary pool text is in Section 7. The pool's undefined terms are listed in [legal/RC5-BLOCKED-SOURCE-MATERIAL.md](../legal/RC5-BLOCKED-SOURCE-MATERIAL.md).
 
 Until a valid record exists, do not claim a contributor accepted the CLA and do not use the extra CLA rights. A default NSAL-only contribution may still be accepted by the maintainer (rc3/LICENSE 6.1, 6.3).
 
