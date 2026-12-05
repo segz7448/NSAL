@@ -100,6 +100,8 @@ To add NSAL to an existing GitHub repository: copy the unmodified license text o
 
 ## Commercial authorization for Nova-owned projects
 
+Official licensing website (designated by the owner on 2026-12-05, checked the same day, see [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md)): https://license.novamail.store. The repository stays the controlling source of the license text.
+
 Official contact for projects whose copyright holder is Nova Inc.: **osh@novamail.store**. For Nova-owned projects the notice states governing law and venue: the laws of the State of Delaware and applicable United States federal law, and exclusive jurisdiction of the state and federal courts located in Delaware ([NOTICE](NOTICE), owner decisions D3 to D5, 2026-12-04). Do not send confidential business details in public issues. Process: [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md). This address is not the contact for software owned by other adopters.
 
 ## License

@@ -14,7 +14,35 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main db4c265)
+## Current verification (main 12418e2)
+
+Read from the GitHub API (public endpoints) and a clean clone of main on 2026-12-05 (about 9:00 AM PST), after PR #19 (the master correction, completion and release readiness pass, squash merged 2026-12-05T11:08:02Z), by the final directive pass. This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
+
+| Item | Record |
+|---|---|
+| Main head verified | `12418e24696305d7f55063a4fa8589e508eea32c` ("NSAL master correction, completion and release readiness pass (#19)"), squash merge of PR #19 (https://github.com/segz7448/NSAL/pull/19); GitHub reports the commit signature verified (reason valid, GitHub web-flow signature, not a Nova release key) |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47512890391 (push, `12418e2`, branch `main`, workflow `documentation-check`, started 2026-12-05T11:08:05Z), conclusion **success** |
+| CI head SHA | `12418e24696305d7f55063a4fa8589e508eea32c` |
+| CI conclusion | success |
+| Required job | `check` (conclusion success, read from the jobs API of run 47512890391 (job id 145651955566)) |
+| Tests | **372 of 372** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of `12418e2` on 2026-12-05. The CI job also ran the verifier online and its log line reads "verification record db4c265: offline consistency and live GitHub state (run, job, commit) verified", which is the check of the previous record |
+| Tracked files | 91 |
+| Root LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
+| rc4/LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
+| rc3/LICENSE SHA-256 | `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` |
+| RC2 LICENSE SHA-256 | `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` |
+| Root and rc4 equality | Verified: root LICENSE and rc4/LICENSE are byte-identical (RC4) |
+| Root and RC3 | Differ by design: the root is RC4 since PR #14. rc3/LICENSE is preserved unchanged and versions/rc2/LICENSE is unchanged |
+| Tags | 0 |
+| Releases | 0 |
+| Required status check | `check` (GitHub Actions) is enabled and verified on the active ruleset `protect-main`, read from the rulesets API |
+| This commit | This report cannot record the CI of its own commit. The correction commit's CI result is recorded after it runs |
+
+A passing CI run and passing fixtures show that the repository checks pass. They are not legal review, legal approval or release authorization, and every gate in [RELEASE-READINESS.md](RELEASE-READINESS.md) stays as recorded there.
+
+The operative license files were not changed by this correction: the diff of the correction commit does not touch LICENSE, rc4/LICENSE, rc3/LICENSE or versions/rc2/LICENSE.
+
+### Historical record (main db4c265, PR #18, superseded by the table above)
 
 Read from the GitHub API (public endpoints) and a clean clone of main on 2026-12-05 (about 2:30 AM PST), after PR #18, by the master correction pass. This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it. Live GitHub state is checked by `NSAL_ONLINE=1 bash tools/nsal-check.sh review3 .`; without it, `tools/nsal-check.sh` checks only formats, uniqueness, internal consistency, local checksums and local Git relationships.
 

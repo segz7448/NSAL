@@ -80,6 +80,8 @@ r=$(rc approved); printf '\nThe text is legally approved.\n' >> "$r/FAQ.md"; exp
 r=$(rc evaldays); printf '\nEvaluation is allowed for up to 90 days.\n' >> "$r/FAQ.md"; expect_msg "Evaluation period differs from LICENSE 1.13" 'Evaluation period is 90 days but LICENSE 1.13 says 30' $chk consistency "$r"
 r=$(rc allfree); printf '\nAll company use is free.\n' >> "$r/FAQ.md"; expect_msg "claim that all company use is free" 'contradicts the commercial model' $chk consistency "$r"
 r=$(rc allcomm); printf '\nEvery free activity is Commercial Use.\n' >> "$r/FAQ.md"; expect_msg "claim that every free activity is Commercial Use" 'contradicts the commercial model' $chk consistency "$r"
+r=$(rc nova-owns-all); printf '\nNova owns every project that adopts NSAL.\n' >> "$r/FAQ.md"; expect_msg "false ownership assertion: Nova owns adopters' projects" "asserts that Nova owns adopters" $chk consistency "$r"
+r=$(rc nova-owns-neg); printf '\nNova does not own every project that adopts NSAL.\n' >> "$r/FAQ.md"; expect "negated ownership sentence is allowed" 0 $chk consistency "$r"
 r=$(rc cryear); sed -i '0,/^Copyright (c) 2026/s//Copyright (c) 2025/' "$r/NOTICE"; printf 'Copyright (c) 2026 Nova Inc.\n' >> "$r/COPYRIGHT-AND-ATTRIBUTION.md"; expect_msg "copyright years disagree" 'different years' $chk consistency "$r"
 r=$(rc nasl); sed -i '1s/.*/Nova All-purpose Software License (NASL)/' "$r/LICENSE"; expect_msg "NASL identity in the license" 'exact official name|NASL identity' $chk identity "$r"
 r=$(rc dual); printf '\nYou may choose MIT OR Apache terms.\n' >> "$r/rc4/LICENSE"; expect_msg "dual MIT or Apache option in the license" 'dual MIT or Apache option' $chk identity "$r"
@@ -420,7 +422,7 @@ expect "nsal-check.sh all with no directory argument uses the current directory 
 expect "nsal-check.sh usage without a command prints usage and exits 2" 2 $chk
 out=$($chk 2>&1); echo "$out" | grep -q 'Live GitHub verification' && { pass=$((pass+1)); echo "PASS: usage text explains that live verification needs NSAL_ONLINE=1"; } || { failn=$((failn+1)); echo "TESTFAIL: usage text does not mention live verification"; }
 r=$(rc inv-stale-main); sed -i '/^| `main` | /s/`[0-9a-f]\{40\}`/`7f54fc4e58a88be6ca4f6fda48c1c00df9432815`/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: main row names a stale commit" 'branch inventory records main at 7f54fc4' $vr "$r"
-r=$(rc inv-count); sed -i 's/^18 branches exist/17 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 17 branches but lists 18' $vr "$r"
+r=$(rc inv-count); sed -i 's/^19 branches exist/18 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 18 branches but lists 19' $vr "$r"
 r=$(rc inv-dup); grep -m1 '^| `directive-v2` |' "$r/GOVERNANCE.md" > "$tmp/dup-row"; sed -i '/^| `directive-v2` |/r '"$tmp/dup-row" "$r/GOVERNANCE.md"; expect_msg "branch inventory: duplicate branch row" "lists branch 'directive-v2' more than once" $vr "$r"
 r=$(rc inv-nopr); sed -i '/^| `directive-v2` |/s/#2 merged/none/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: branch with no pull request" "row for 'directive-v2' names no pull request" $vr "$r"
 r=$(rc inv-none); sed -i 's/^## Branch inventory/## Branches/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: section missing" "exactly one 'Branch inventory' section" $vr "$r"
