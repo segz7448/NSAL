@@ -14,18 +14,18 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main 860966c)
+## Current verification (main db4c265)
 
-Read from the GitHub API (public endpoints) and a clean clone of main on 2026-12-04, after PR #17. This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it. Live GitHub state is checked by `NSAL_ONLINE=1 bash tools/nsal-check.sh review3 .`; without it, `tools/nsal-check.sh` checks only formats, uniqueness, internal consistency, local checksums and local Git relationships.
+Read from the GitHub API (public endpoints) and a clean clone of main on 2026-12-05 (about 2:30 AM PST), after PR #18, by the master correction pass. This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it. Live GitHub state is checked by `NSAL_ONLINE=1 bash tools/nsal-check.sh review3 .`; without it, `tools/nsal-check.sh` checks only formats, uniqueness, internal consistency, local checksums and local Git relationships.
 
 | Item | Record |
 |---|---|
-| Main head verified | `860966c04ca6d244afe0b7cfee41cb641fd3da50` ("NSAL support and enforcement framework, verification record refresh, validator hardening (#17)"), squash merge of PR #17 (https://github.com/segz7448/NSAL/pull/17) |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47486417602 (push, `860966c`, branch `main`, workflow `documentation-check`), conclusion **success** |
-| CI head SHA | `860966c04ca6d244afe0b7cfee41cb641fd3da50` |
+| Main head verified | `db4c2650b201402aa8f50ccc86bb7987cbcbfce0` ("NSAL: sync verification record, branch inventory and push status to main 860966c (#18)"), squash merge of PR #18 (https://github.com/segz7448/NSAL/pull/18); GitHub reports the commit signature verified (reason valid, GitHub web-flow signature, not a Nova release key) |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47489591673 (push, `db4c265`, branch `main`, workflow `documentation-check`, started 2026-12-05T06:34:01Z), conclusion **success** |
+| CI head SHA | `db4c2650b201402aa8f50ccc86bb7987cbcbfce0` |
 | CI conclusion | success |
-| Required job | `check` (conclusion success) |
-| Tests | **328 of 328** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally in a clean clone of `860966c` |
+| Required job | `check` (conclusion success, read from the jobs API of run 47489591673) |
+| Tests | **328 of 328** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally in a clean clone of `db4c265` on 2026-12-05 |
 | Tracked files | 86 |
 | Root LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
 | rc4/LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
@@ -41,6 +41,10 @@ Read from the GitHub API (public endpoints) and a clean clone of main on 2026-12
 A passing CI run and passing fixtures show that the repository checks pass. They are not legal review, legal approval or release authorization, and every gate in [RELEASE-READINESS.md](RELEASE-READINESS.md) stays as recorded there.
 
 The operative license files were not changed by this correction: the diff of the correction commit does not touch LICENSE, rc4/LICENSE, rc3/LICENSE or versions/rc2/LICENSE.
+
+### Historical record (main 860966c, earlier pass, superseded by the table above)
+
+Main was `860966c04ca6d244afe0b7cfee41cb641fd3da50` (PR #17), CI run https://github.com/segz7448/NSAL/actions/runs/47486417602 succeeded (workflow `documentation-check`, job `check`), and 328 fixtures passed locally at that time. Its branch inventory omitted the branch of PR #18. Kept as history only.
 
 ### Historical record (main 6d22468, earlier pass, superseded by the table above)
 
@@ -87,6 +91,18 @@ Historical record, kept unchanged as evidence of the state after PR #8. It is no
 | Tag or release? | None. The API listed 0 tags and 0 releases. |
 
 This report does not constitute legal approval or a release.
+
+## What each kind of review does and does not establish (2026-12-05 pass)
+
+| Kind | What it covers | Where recorded | Status |
+| --- | --- | --- | --- |
+| Technical audit | Scripts, tests, workflow, links, anchors, file inventory, license blob hashes | This report, `tests/run-tests.sh`, `tools/nsal-check.sh all` | PASSED locally; live state VERIFIED at main `db4c265`, not at the local tree |
+| Documentation audit | Version labels (RC3 vs RC4), cross-repo matrix, support framework, pending decisions | [AUDIT-1.md](AUDIT-1.md), [AUDIT-2.md](AUDIT-2.md), [CROSS-REPO-MATRIX.md](CROSS-REPO-MATRIX.md) | PASSED locally, see the audits for open points |
+| Legal review | Whether a lawyer has reviewed the license text | None exists | NOT STARTED |
+| External review | Independent review outside this project | None exists | NOT STARTED |
+| Release authorization | Owner approval, signed tag, release | None exists; no tag, no release | NOT STARTED |
+
+A technical or documentation pass is not a legal review and does not authorize a release.
 
 ## Answers required by the audit prompt (Part 17)
 

@@ -14,6 +14,15 @@ It applies to the licensing model Nova maintains for both NASL and NSAL, while k
 
 Nova maintains the official NSAL text, its version history ([VERSIONING.md](../VERSIONING.md), [CHANGELOG.md](../CHANGELOG.md)), the explanatory documents in this repository and the repository's own governance ([GOVERNANCE.md](../GOVERNANCE.md)). Publisher and steward of the text is Nova Inc., by the owner's declaration of 2026-12-04, which is recorded and not independently verified ([legal/LEGAL-DECISIONS.md](LEGAL-DECISIONS.md) D1, D2).
 
+Two things are kept apart throughout this framework, because they are different rights held by different people:
+
+| | Whose right | What it covers | Who decides what to do about a problem |
+|---|---|---|---|
+| Nova's own rights | Nova Inc., as declared by the owner (D1, D2) | The NSAL text, its name and version labels, the NOVA INC. logo and credits file, Nova's official documentation | Nova, through the process in Section 7, part B |
+| The project owner's rights | The project owner (in the example, Jerry) | Jerry's copyright in Jerry's original project | Jerry, with a lawyer Jerry chooses and pays |
+
+If Nova receives a complaint about Jerry's copyright, Nova does not decide it. Jerry and Jerry's lawyer decide what action to take, and Nova may provide its own official documentation and the factual records it actually holds (Sections 9 and 10). If Nova receives a complaint about misuse of Nova's own license identity, logo or official documentation, Nova treats that as its own matter under Section 7, part B, and that process does not stand in for Jerry's rights.
+
 That role covers the license text and these materials only. It does not make Nova the copyright owner, licensor, partner or representative of any project that uses NSAL (LICENSE, opening paragraph; Section 11.5). A project that applies NSAL has its own Licensor, named in its own notice.
 
 ## 3. Project owner and copyright ownership
@@ -21,6 +30,16 @@ That role covers the license text and these materials only. It does not make Nov
 Applying NSAL to a project does not transfer the project to Nova (LICENSE 5.1, 11.5). The project owner keeps whatever copyright they actually hold. NSAL does not assume that the person who applies it owns everything in the repository: each Licensor grants rights only in what they own or are authorized to license (1.1, 5.7).
 
 A fork, contribution, modification or redistribution does not by itself move ownership of the original work (5.1, 5.2, 5.3). NSAL does not assume that contributors have assigned their copyright to the repository owner: a contribution is licensed under NSAL alone unless the parties sign a separate agreement, and an assignment needs its own express agreement (6.1, 6.2). Nova's CLA is a draft and is not in force ([CLA.md](../CLA.md), [docs/cla-acceptance-process.md](../docs/cla-acceptance-process.md)). A project may adopt its own contribution policy; that policy is separate from the license.
+
+Project owner responsibilities. Jerry, as the owner of his project, is responsible for:
+
+- establishing and keeping his own evidence of ownership;
+- choosing and applying the correct license and keeping his copyright notices;
+- monitoring his project as he thinks appropriate;
+- deciding whether to pursue a suspected violation, and whether to negotiate, send a notice, file a claim or do nothing;
+- choosing, hiring and paying his own lawyer, and giving that lawyer the evidence.
+
+Nova is not Jerry's lawyer, law firm, legal representative, copyright owner, litigation team or private investigator, and it is not the enforcement authority for every project that uses a Nova license.
 
 ## 4. Forking and redistribution
 
@@ -37,6 +56,49 @@ Terms used here follow LICENSE Section 1 and are different things:
 | Original copyright | The Licensor's copyright in the Original Work. |
 | Contributor copyright | The copyright of whoever wrote an Original Modification or Contribution (5.2, 5.4, 6.1). |
 
+### Illustration: Jerry, Alex and the license
+
+This is an illustration of the example below. It describes a way of thinking about ownership and licensing, not a license term.
+
+```text
+                    JERRY
+             Original project owner
+                       |
+                       |
+              Creates original work
+                       |
+                       v
+              JERRY'S ORIGINAL CODE
+                       |
+                       |
+             Selects a Nova license
+                       |
+              +--------+--------+
+              |                 |
+             NASL              NSAL
+              |                 |
+              +--------+--------+
+                       |
+                       v
+                ALEX FORKS IT
+                       |
+                       v
+                ALEX MODIFIES IT
+                       |
+             +---------+---------+
+             |                   |
+       Jerry retains        Alex may own
+       original copyright   original contribution
+             |                   |
+             +---------+---------+
+                       |
+                       v
+             Applicable license terms
+             continue to govern the work
+```
+
+In ordinary language: Jerry writes a project and owns the copyright in what he wrote, unless someone else holds a real right in it. He picks NASL or NSAL and applies it. Alex copies (forks) the project and changes it. Forking does not hand Jerry's copyright to Alex, and changing the code does not make Alex the author of Jerry's original work. Alex may own the copyright in the new parts Alex wrote himself, but that does not make Alex the owner of the whole project. The license Jerry chose keeps governing Jerry's original work, and Alex must keep the notices and meet the conditions that license actually contains. Choosing a Nova license does not give Nova ownership of Jerry's project or of Alex's contribution, and not every contribution belongs to Jerry.
+
 Whether a developer may fork or modify depends on the license that applies. Under NSAL, noncommercial viewing, running, modifying and distributing are allowed if Section 4 and the other conditions are met (2.1). Commercial Use needs a written Commercial Agreement with the Licensor (3, 4.4, 5.5). Under NASL, commercial and noncommercial use are both permitted (NASL LICENSE Section 2), subject to its own conditions (Section 4 and the About-this-document condition). Permission under one license says nothing about the other.
 
 ### Example: Jerry and his project
@@ -50,6 +112,56 @@ Whether a developer may fork or modify depends on the license that applies. Unde
 **D. Alleged removal of required notices.** A developer allegedly removes a copyright or license notice that the license requires to be kept. Under NSAL, removing required notices is named as a material breach (9.1). Under NASL, failing a Section 4 condition is a violation that ends the license grant automatically, with a 30 day cure window (NASL Section 11). Other legal claims may also exist depending on the facts and the law that applies. The project owner may preserve evidence and talk to their own lawyer. Nova may provide the documents described in Section 9. Nova does not become the owner's lawyer or enforcement agent.
 
 **E. False ownership claim.** A developer allegedly presents Jerry's work as their own. These are different things and are not treated as identical: claiming ownership of the developer's own original contributions (which can be true); claiming ownership of the entire original project (a false claim of ownership, named in NSAL 9.1); failing to keep required notices (4.1(b)); making an inaccurate statement about where the project came from (which may or may not break a specific license condition); and breaking one particular license condition. Before making any claim, the project owner should identify the exact conduct, the evidence, and the legal basis, with their own lawyer.
+
+### Example notice (illustration only)
+
+This is an example of a notice a fork might carry. It is not a mandatory legal form. The real notice has to be adapted to the actual project and license, and it does not replace the notices and license text the applicable license requires.
+
+```text
+This project is based on:
+
+Original project: Jerry's Project
+Original author: Jerry
+Original repository: [repository URL]
+Original license: [NASL or NSAL version]
+
+Modifications:
+This fork contains modifications made by Alex.
+
+Original copyright notices and applicable license
+notices have been preserved.
+
+Copyright in independently original contributions
+remains subject to the applicable law and agreements.
+```
+
+### Example: a false ownership claim (illustration only)
+
+```text
+Incorrect:
+
+Alex forks Jerry's project, changes the README and
+announces that Alex created the original project.
+
+Correct:
+
+Alex identifies the project as a fork or derivative
+of Jerry's original project, preserves applicable
+notices, identifies Alex's own modifications and
+does not claim Jerry's original work as Alex's own.
+```
+
+The first case misdescribes who created the original work. Whether it breaks a particular license condition, creates another legal claim, or is only a misleading statement depends on the facts, the license text that applies and the law of the place. This example does not decide anyone's liability. The five situations below are different and are not treated as identical violations:
+
+| Situation | What it is | Where the rule comes from |
+|---|---|---|
+| A. Removing or altering a copyright or license notice | A breach if the operative license requires the notice to be kept | The license text: NSAL 4.1(b) and 9.1; NASL Section 4(c) |
+| B. Not giving attribution where the license requires it | A breach only to the extent the license requires attribution | The license text. Neither license requires crediting the owner by name beyond the notices (Section 5 table) |
+| C. Not marking modifications where the license requires it | A breach only to the extent the license requires change notices | NSAL 4.1(c); NASL Section 4(b) |
+| D. Falsely presenting someone else's original work as one's own | A false statement about authorship. NSAL 9.1 lists false claims of ownership among its examples of a material breach (a breach of the Sections 9.1 names, not a free-standing prohibition); the NASL text read on 2026-12-05 has no condition of that kind, so under NASL the question turns on the other conditions, general law and the facts | NSAL 9.1; otherwise general law |
+| E. Owning a new contribution while keeping the upstream copyright intact | Normal and lawful. It is not a violation | NSAL 5.2, 6.1; NASL Sections 5 and 6 |
+
+Remedies depend on the license, the facts and the jurisdiction. Guidance here is explanation, not a license condition. Whether the two licenses should add an express, separate prohibition on false ownership claims is an open owner question (Decision 1 in [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md)) and nothing in this file adds one.
 
 ## 5. Attribution and copyright notices
 
@@ -88,6 +200,15 @@ A project owner who suspects a violation can follow this careful sequence. It is
 9. Consider contacting the person or the hosting platform.
 10. Get legal advice where appropriate.
 11. Decide independently whether to pursue enforcement.
+
+Four things are kept separate when a violation is alleged:
+
+- **A. The project owner enforces the owner's own rights.** Jerry decides what to do, with his own lawyer.
+- **B. Nova protects its own licensing identity and rights.** This covers misuse of the NSAL text, its name and version labels, the NOVA INC. logo and credits file, impersonation of Nova and tampering with official documents. It is a separate process from A. For tampering and impersonation, report through GitHub private vulnerability reporting ([SECURITY.md](../SECURITY.md)). For the logo condition, NSAL 11.6 lets Nova Inc. give notice of a breach of the logo condition (see below). Nova decides whether to act. Nothing here is a promise to act on any report.
+- **C. Nova provides official documents and the factual records it holds** (Sections 9 and 10).
+- **D. Independent legal representation** is for the owner to arrange (Section 8).
+
+Nova does not promise to investigate, pursue or contact an alleged violator on behalf of a project owner, and does not promise legal representation. An alleged license violation or copyright infringement is not automatically a criminal offence. Many disputes are civil. Whether conduct has civil consequences, criminal consequences or none depends on the conduct, the law that applies and the jurisdiction, and Nova does not label an attribution dispute a crime, promise a criminal prosecution or promise any enforcement outcome.
 
 Nova does not automatically investigate or enforce any allegation. For NSAL, the Licensor chooses whether to give written notice of a breach and how (9.2); termination and the 30 day cure are described in [docs/enforcement-model.md](../docs/enforcement-model.md). The one place NSAL names Nova Inc. in a notice role is the logo condition, where the steward of the text may give notice (11.6). Whether any claim would succeed depends on the facts and the law that applies. Possible contract, copyright and other remedies are not guaranteed outcomes.
 
@@ -149,6 +270,41 @@ Public issues are visible to everyone. Anything the lawyer would not want public
 
 **Step 7. Records of the exchange.** Where appropriate, Nova keeps a record of the request and the response. The lawyer should keep their own record and note the commit, checksum and retrieval date of anything received.
 
+**Example request (an illustration, not a mandatory legal form).** A lawyer may adapt this text. Nova does not publish a mailbox or endpoint for it: use the routes in Step 2. Do not put confidential client information in a public issue.
+
+```text
+Subject: Official Nova License Documentation Request
+
+Project name:
+Project repository:
+Project owner:
+Applicable Nova license:
+License version:
+Requester's name:
+Requester's role:
+Law firm, if applicable:
+Authorization confirmation:
+
+Requested official documents:
+1.
+2.
+3.
+
+Purpose of request:
+
+Relevant public repository references:
+
+Preferred response method:
+
+Declaration:
+This request seeks official licensing documentation
+and factual records available from Nova. It does not
+constitute a request for Nova to provide legal
+representation or legal advice.
+```
+
+Nova confirms receipt and records the request only through the route used (for a public issue, the issue itself is the record). It answers on the same route. Personal data in a request is limited to what the requester supplies and is not published by Nova unless the requester posts it publicly. A request that exceeds Nova's role or records gets a plain answer saying so (Steps 5 and 6). An official contact route for non-public requests other than the one in Step 2 does not exist: if the owner wants a dedicated one, that is the owner's to create, and it is recorded as BLOCKED in [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md) until then.
+
 ## 11. Evidence and document integrity
 
 An official Nova document is one that matches the text Nova publishes for a version, and, for the license text, whose SHA-256 matches the published checksum (LICENSE 11.3, [legal/CHECKSUMS.txt](CHECKSUMS.txt)). An externally supplied record, such as a screenshot, a GitHub export or a project owner's file, is a different thing and is only as reliable as its source.
@@ -194,6 +350,10 @@ Nova does not:
 ## 13. Jurisdiction and legal review
 
 Copyright, contract and enforcement rules differ between countries and places, and one country's rules do not automatically govern every project. NSAL leaves governing law and venue to each Licensor's notice (12.1). Nova's own notice states Delaware law and courts for Nova-owned projects ([NOTICE](../NOTICE)); that choice does not apply to other adopters' projects, and a choice of law does not make terms enforceable everywhere ([docs/international-considerations.md](../docs/international-considerations.md)). NASL states its own governing law in its Section 12.
+
+Privacy: Nova keeps no register of adopters' projects, and this framework does not create one. Requests are handled on the route they arrive by, and personal data in them is used only to answer them.
+
+Open owner decisions that affect this framework: Decision 1 (an express false ownership prohibition in the license texts) and Decision 2 (attribution scope) in [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md). They are PENDING OWNER DECISION. Until the owner decides, the operative license files are unchanged and everything in this framework about attribution and false ownership is explanation, not a license condition.
 
 No lawyer has reviewed this framework or the license. Legal review is needed before any new operative legal obligation or major legal policy is published, and before a final release ([legal/RELEASE-READINESS.md](RELEASE-READINESS.md) Gate L). The owner waived counsel review of the owner's own decisions; that is not independent legal review.
 

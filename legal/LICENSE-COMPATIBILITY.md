@@ -1,5 +1,7 @@
 # Comparison with other licenses
 
+Version note (2026-12-05): written for NSAL 1.0 RC3. The current candidate is RC4 (root LICENSE). RC4 differs from RC3 only in the header, 4.1(b), 9.1, 11.1 and new 11.4 to 11.6 ([RC3-TO-RC4.md](RC3-TO-RC4.md)); the Section 1 to 10 and 12 clauses cited here read the same in RC4 and the text of this document was not otherwise re-reviewed against RC4. Historical analysis, not legal review.
+
 Orientation only. Not legal advice. The two primary references are the MIT License and Apache License 2.0, whose official texts were read on 2026-12-04 (see [COMPARATIVE-ANALYSIS.md](COMPARATIVE-ANALYSIS.md) for sources and provision-level analysis). Other licenses are named only as context. Their official texts were not re-read for RC3 and their terms are not NSAL requirements.
 
 | Topic | NSAL 1.0 RC3 | MIT (read) | Apache 2.0 (read) |

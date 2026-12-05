@@ -1,5 +1,7 @@
 # International considerations (research notes, not legal advice)
 
+Version note (2026-12-05): written for NSAL 1.0 RC3. The current candidate is RC4 (root LICENSE). RC4 differs from RC3 only in the header, 4.1(b), 9.1, 11.1 and new 11.4 to 11.6 ([RC3-TO-RC4.md](../legal/RC3-TO-RC4.md)); the Section 1 to 10 and 12 clauses cited here read the same in RC4 and the text of this document was not otherwise re-reviewed against RC4. Historical analysis, not legal review.
+
 Nova Inc. is the owner-declared entity (D1, 2026-12-04; recorded, not independently verified; type, place of formation and address were not supplied and are not stated). For Nova-owned projects the notice states Delaware law and the Delaware courts (D3 to D5, 2026-12-04, see NOTICE). RC3 uses an adopter-specific model: each Licensor may state law and venue in its notice (rc3/LICENSE 12.1); otherwise ordinary private international law applies.
 
 | Topic | Note | Needs counsel? |

@@ -1,5 +1,7 @@
 # Contributions, the CLA and contributor withdrawal (RC3)
 
+Version note (2026-12-05): written for NSAL 1.0 RC3. The current candidate is RC4 (root LICENSE). RC4 differs from RC3 only in the header, 4.1(b), 9.1, 11.1 and new 11.4 to 11.6 ([RC3-TO-RC4.md](RC3-TO-RC4.md)); the Section 1 to 10 and 12 clauses cited here read the same in RC4 and the text of this document was not otherwise re-reviewed against RC4. Historical analysis, not legal review.
+
 Internal drafting analysis of [LICENSE](../LICENSE) Section 6 and [CLA.md](../CLA.md). Not legal advice. Findings: DD-6, R3-2, decisions D6 and D7.
 
 ## 1. Three separate things (never interchangeable)

@@ -1,0 +1,96 @@
+# Owner decisions pending (master correction pass, 2026-12-05)
+
+Status: **PENDING OWNER DECISION.** Decision document and draft only. Nothing here is a license term. No operative license file (`LICENSE`, `rc4/LICENSE`, `rc3/LICENSE`, `versions/rc2/LICENSE`) was changed in this pass, and none will be changed until the owner approves a specific wording in writing. These questions were put to the owner by the master correction prompt. The agent did not answer them on the owner's behalf. Not legal advice, not legally reviewed.
+
+Statuses used: PENDING OWNER DECISION (the owner has not answered), BLOCKED (cannot proceed until the named decision or outside requirement exists).
+
+| Decision | Question | Status | What it blocks |
+|---|---|---|---|
+| 1 | Express false ownership prohibition in the license texts | PENDING OWNER DECISION | Any change to LICENSE 9.1 or 4.1 wording; documentation stays explanatory |
+| 2 | Attribution scope | PENDING OWNER DECISION | Any change to the attribution conditions in 4.1; documentation reports only what 4.1 says |
+| 3 | NSAL CLA mandatory before accepting contributions | PENDING OWNER DECISION | Gate E; activation of the acceptance process |
+| 4 | Independent counsel review of the final NASL and NSAL texts | BLOCKED (not done) | Gates A, D, G, L |
+| 5 | Ownership evidence for Nova's authority to publish and license | BLOCKED (not supplied) | Gate C |
+| 6 | Trademark review or clearance for the names and logos | BLOCKED (not done) | Gate F |
+| 7 | Official publication and download location | PENDING OWNER DECISION | Website verification, canonical download, release |
+| 8 | Release authorization for each license version | BLOCKED (not given) | Any tag, release or publication |
+
+## Decision 1: explicit false ownership prohibition
+
+**Question.** Should both NASL and NSAL expressly prohibit a fork author or redistributor from falsely claiming authorship or ownership of the original upstream project, as a separate operative license condition?
+
+**Current NSAL wording (RC4 `LICENSE`, Section 9.1):** "A "material breach" is a breach of Section 2, 4, 5.4, 8 or 11.4 that is not trivial, including unauthorized Commercial Use, removing required notices, not showing the logo required by Section 11.4, false claims of ownership or of another license, or Distribution without this license text."
+
+**The problem.** In NSAL, "false claims of ownership" appears only as an example of a material breach of the Sections 9.1 names. There is no free-standing condition in Section 4 that says "do not claim the original work as yours". A reader has to infer the duty from 4.1(b) (keep notices), 5.1 to 5.3 (ownership stays) and the 9.1 example. The NASL text read on 2026-12-05 (commit `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4`) contains no condition of that kind at all.
+
+**Why it matters.** Without an explicit condition, whether a false authorship claim is a breach of the license, as opposed to a misleading statement that other law may cover, depends on facts and on the jurisdiction. An express condition makes the rule easier to point to. It also adds an obligation for every user and widens what can end a license, which needs counsel's view.
+
+| Option | What happens | Consequences |
+|---|---|---|
+| A. Add an explicit condition to both licenses | A new operative sentence in each license | Changes both texts and their checksums. NSAL needs a new label after RC4 (VERSIONING.md: a pinned text is never changed under the same label). NASL needs its own version step. Existing adopters stay on their pinned version. Adds a condition counsel has not reviewed |
+| B. Keep the current texts and explain the rules in documentation | No license change | Zero legal change. The documentation (support framework, examples) explains copyright, forks and attribution as guidance, labelled as not a condition. The gap in the NASL text remains |
+| C. Prepare proposed clauses for both licenses and implement none until separately approved | Draft wording kept here | No license change now. The owner can later approve A with the wording below or adjust it |
+
+**Agent state.** Option C material is prepared below. Nothing was implemented. Documentation follows Option B in effect: it explains and does not add a condition.
+
+### Proposed wording, NSAL (draft only, not applied)
+
+Exact insertion point: a new Section 4.1(e), after the current 4.1(d), and the 9.1 list unchanged except for naming 4.1(e) where it names Section 4.
+
+> (e) not state or imply that You, or anyone other than the Copyright Holder, created or owns the copyright in the Original Work, and, where You Distribute a Modification, identify it as a Modification of the Original Work. You may state that You created and own Your Original Modifications.
+
+Affected files and versions if later approved: `LICENSE` and `rc4/LICENSE` would become a new label (for example RC5), `legal/CHECKSUMS.txt`, CHANGELOG checksums, `legal/RC3-TO-RC4.md` (new comparison file), README, VERSIONING.md, the support framework attribution table, `tools/nsal-check.sh` identity and brand checks, `tests/run-tests.sh` fixtures. `rc3/LICENSE` and `versions/rc2/LICENSE` stay unchanged.
+
+Compatibility: a stricter condition. Anyone who complies with 4.1(a) to (d) and also makes an honest origin statement already satisfies it. A user who misattributes would newly be in breach. It does not change Commercial Use rules.
+
+Tests needed: fixtures that fail when the condition text is missing from the root and the new versioned copy, root equals the versioned copy, the historical files are unchanged, and the documentation cites the right section number.
+
+Legal decision required from the owner: approve or reject the wording, the section number, and the new label. Counsel review is advised before any release.
+
+### Proposed wording, NASL (draft only, for the NASL repository; not applied anywhere)
+
+Insertion point: a new item in NASL Section 4 after current item (e), with the Section 11 termination reference left unchanged unless the owner wants a false claim to end the license by itself.
+
+> (f) You must not state or imply that You, or anyone other than the Copyright Owner, created or owns the copyright in the Work, and where You distribute a Derivative Work You must identify it as a Derivative Work of the Work. You may state that You created and own Your own original Contributions and modifications.
+
+NASL is a separate license. This wording is not copied into NSAL and NSAL wording is not copied into NASL (see the master prompt, Part 0.4). The NASL change belongs to the NASL repository and the agent working on it. Affected: NASL `LICENSE`, its checksum record, version label, validator and fixtures.
+
+## Decision 2: attribution scope
+
+**Question.** Should attribution requirements apply to (a) every fork and redistribution, (b) redistribution of unmodified and modified versions with different notice requirements, or (c) only the notices and conditions already specified in each operative license?
+
+**Current state.** NSAL 4.1 applies only when You Distribute. It requires the license text, the original notices, the logo and credits file, change marks and any NOTICE file. A fork that is only hosted and not Distributed is not covered by 4.1 (Section 1.8), although the logo duty in 11.4 reaches anyone who hosts. NASL Section 4 is similar, with its own wording (support framework, Section 5 table). Neither license requires public credit of the owner by name beyond the notices.
+
+| Option | Consequences |
+|---|---|
+| (a) Every fork and redistribution | Widest reach. Would reach private forks and hosting-only forks. Adds duties on people who today have none, and needs new definitions of fork. Changes both licenses |
+| (b) Unmodified and modified versions with different notice requirements | Clearer for readers: unmodified copies keep notices and text; modified copies also mark changes and identify themselves as modified. NSAL already marks changes (4.1(c)); the unmodified case is already covered by 4.1(a), (b), (d). The change is mostly drafting, but is still a change to operative text |
+| (c) Only what each license already specifies | No change. Documentation reports the actual text. This is the current state |
+
+**Agent state.** Option (c) is what the documentation reflects today because it is the only one that matches the unchanged license files. Nothing was decided on the owner's behalf.
+
+## Decision 3: NSAL CLA mandatory before accepting contributions
+
+**Question.** Should the NSAL CLA become mandatory before accepting contributions?
+
+**What is implemented.** Drafted and tested only: [CLA.md](../CLA.md) (draft, not in force), [docs/cla-acceptance-process.md](../docs/cla-acceptance-process.md), [templates/cla-acceptance-record.md](../templates/cla-acceptance-record.md), [templates/cla-acceptance-record.schema.json](../templates/cla-acceptance-record.schema.json), [templates/maintainer-merge-checklist.md](../templates/maintainer-merge-checklist.md) and [tools/cla-record-check.py](../tools/cla-record-check.py) (checks completeness, CLA checksum match and acceptance before merge). **Not implemented:** an active process, any pull request enforcement in CI, a storage location, a signing method and any acceptance record. No acceptance record exists and none was invented. No contributor has signed or accepted anything.
+
+| Option | Consequences |
+|---|---|
+| A. Activate mandatory CLA acceptance before merging contributions | Needs: contributor identity and authority rules, a fixed agreement version, timestamp, repository and contribution reference, an immutable private record, validation in CI, pull request enforcement, failure handling, privacy safeguards and record retrieval. This is a legally consequential agreement that needs counsel and the owner's written authorization first. Without them it must not be turned on |
+| B. Keep the CLA inactive and say so in the documentation | Contributions come in under NSAL alone (LICENSE 6.1), with no commercial relicensing of them. The documents already say the CLA is not in force. This is the current state |
+| C. Replace the process with another owner-approved contributor agreement model | Needs the owner to name the model; the drafted files would be replaced |
+
+**Agent state.** Option B is the current state, and the documentation says so (CLA.md, the acceptance process, README, RELEASE-READINESS Gate E). Gate E stays BLOCKED on this decision.
+
+## Decisions 4 to 8: external and owner-controlled requirements
+
+| Decision | Question | Why the answer is needed | Current state and evidence |
+|---|---|---|---|
+| 4 | Has qualified independent counsel reviewed the final NASL and NSAL operative texts? | Gates A, D, G and L cannot move without it. An owner waiver or an internal engineering review is not a substitute | No. The owner waived counsel review of the owner's own decisions on 2026-12-04; that is not independent review. Review needed: counsel's written review of the final text of each license |
+| 5 | Can the owner provide documents that establish Nova's authority to publish and license the materials? | Gate C stays PARTIAL on an owner declaration alone | Not supplied. [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md); D1, D2 |
+| 6 | Has the owner obtained trademark review or clearance for the names and logos? | Gate F | No. [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md): preliminary web search only; D12 decided at the owner's risk |
+| 7 | What is the official publication and download location? | Website and canonical download cannot be verified until named | Not stated by the owner. The only published location this repository can verify is https://github.com/segz7448/NSAL (public repository, read on 2026-12-05). No separate official website or download endpoint is recorded, and none is invented here |
+| 8 | Has the owner explicitly authorized publication of each license version? | No tag, release or publication may be created without it | No authorization has been given. No tag or release exists |
+
+A related gap, recorded as BLOCKED: the lawyer request procedure in [SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md](SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md) Section 10 uses only the routes the repository already has. A dedicated, private official mailbox or endpoint for documentation requests does not exist. If the owner wants one, the owner must create it and give the exact address for the README, because none may be invented.

@@ -1,5 +1,7 @@
 # Modification versus interoperability, and redistribution (RC3)
 
+Version note (2026-12-05): written for NSAL 1.0 RC3. The current candidate is RC4 (root LICENSE). RC4 differs from RC3 only in the header, 4.1(b), 9.1, 11.1 and new 11.4 to 11.6 ([RC3-TO-RC4.md](RC3-TO-RC4.md)); the Section 1 to 10 and 12 clauses cited here read the same in RC4 and the text of this document was not otherwise re-reviewed against RC4. Historical analysis, not legal review.
+
 Internal drafting analysis of [LICENSE](../LICENSE) Sections 1.4, 1.5, 1.7, 1.8, 2, 4 and 5. Not legal advice. It records what the operative text says and where legal analysis is needed. It invents no legal test beyond the text. Findings: R3-5, R3-3, R3-7, and RC2 defects DD-4 and DD-5.
 
 ## 1. R3-5: Modification or independent interoperating software

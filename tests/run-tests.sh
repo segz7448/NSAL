@@ -246,7 +246,13 @@ mkapi() { # name: fresh mock dir with a matching run, jobs and compare
   m="$tmp/api-$1"; mkdir -p "$m"
   printf '{"id":'"$RUN"',"head_sha":"%s","head_branch":"main","name":"documentation-check","status":"completed","conclusion":"success","repository":{"full_name":"segz7448/NSAL"}}' "$MS" > "$m/run.json"
   printf '{"total_count":1,"jobs":[{"name":"check","conclusion":"success"}]}' > "$m/jobs.json"
-  printf '{"status":"identical","ahead_by":0}' > "$m/compare.json"; echo "$m"
+  printf '{"status":"identical","ahead_by":0}' > "$m/compare.json"
+  python3 - "$repo/GOVERNANCE.md" "$m/branches.json" <<'PYEOF'
+import json, re, sys
+names = re.findall(r"^\| `([^`]+)` \| `[0-9a-f]{40}` \|", open(sys.argv[1], encoding="utf-8").read(), re.M)
+json.dump([{"name": n} for n in names], open(sys.argv[2], "w"))
+PYEOF
+  echo "$m"
 }
 r=$(rc vr-online); m=$(mkapi ok); expect "verification record: valid record, mocked online" 0 $vr "$r" --fixtures "$m"
 out=$($vr "$r" --fixtures "$m" 2>&1); echo "$out" | grep -q 'live GitHub state (run, job, commit) verified' && { pass=$((pass+1)); echo "PASS: mocked online success says it was checked"; } || { failn=$((failn+1)); echo "TESTFAIL: mocked online success is not reported as checked"; }
@@ -285,7 +291,7 @@ mkgit() { # name: a Git copy of the repository whose current record names the fi
   echo "$d"
 }
 r=$(mkgit git-ok); expect "verification record: valid record with local Git history" 0 $vr "$r"
-out=$($vr "$r" 2>&1); echo "$out" | grep -q 'CHANGELOG, local Git)' && { pass=$((pass+1)); echo "PASS: verification record: with history it reports local Git as checked"; } || { failn=$((failn+1)); echo "TESTFAIL: with history local Git is not reported as checked"; echo "$out" | sed 's/^/    /'; }
+out=$($vr "$r" 2>&1); echo "$out" | grep -q 'CHANGELOG, branch inventory structure, local Git)' && { pass=$((pass+1)); echo "PASS: verification record: with history it reports local Git as checked"; } || { failn=$((failn+1)); echo "TESTFAIL: with history local Git is not reported as checked"; echo "$out" | sed 's/^/    /'; }
 r=$(mkgit git-stale); for i in 1 2 3 4; do git -C "$r" commit -q --allow-empty -m "later $i"; done; expect_msg "verification record: record is stale by local Git (HEAD far ahead of the recorded commit)" 'commits ahead of the recorded main commit; the verification record is stale' $vr "$r"
 r=$(mkgit git-three); for i in 1 2; do git -C "$r" commit -q --allow-empty -m "later $i"; done; expect "verification record: record 3 commits behind is still current" 0 $vr "$r"
 r=$(mkgit git-anc); S2=$(git -C "$r" commit-tree -m other "$(git -C "$r" rev-parse 'HEAD^{tree}')"); ( cd "$r" && grep -rlE "$(git rev-parse HEAD~1)" --include='*.md' . | xargs sed -i "s/$(git rev-parse HEAD~1)/$S2/g; s/$(git rev-parse HEAD~1 | cut -c1-7)/${S2:0:7}/g" ); expect_msg "verification record: recorded commit is not an ancestor of HEAD" 'is not an ancestor of HEAD' $vr "$r"
@@ -409,5 +415,58 @@ r=$(rc rc3-changed); printf '\nextra\n' >> "$r/rc3/LICENSE"; expect_msg "preserv
 r=$(rc rc3-label); sed -i '2s/RC3/RC4/' "$r/rc3/LICENSE"; expect_msg "RC3 text relabelled" 'rc3/LICENSE line 2 does not state Version 1.0 RC3' $chk identity "$r"
 r=$(rc rc4-svg); printf '<svg></svg>\n' >> "$r/LICENSE"; expect_msg "SVG inside the root LICENSE" 'LICENSE contains SVG markup' $chk brand "$r"
 r=$(rc rc4-d16); sed -i '/^| D16 |/d' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "decision D16 removed from the register" 'D16 appears 0 times' $chk registers "$r"
+# ---- master correction pass 2026-12-05: default directory, branch inventory, workflow online mode, D14/RC4, pending decisions, release procedure, environment and API failures
+expect "nsal-check.sh all with no directory argument uses the current directory (the documented command)" 0 bash -c 'cd "$0" && bash tools/nsal-check.sh all' "$(rc dflt)"
+expect "nsal-check.sh usage without a command prints usage and exits 2" 2 $chk
+out=$($chk 2>&1); echo "$out" | grep -q 'Live GitHub verification' && { pass=$((pass+1)); echo "PASS: usage text explains that live verification needs NSAL_ONLINE=1"; } || { failn=$((failn+1)); echo "TESTFAIL: usage text does not mention live verification"; }
+r=$(rc inv-stale-main); sed -i '/^| `main` | /s/`[0-9a-f]\{40\}`/`7f54fc4e58a88be6ca4f6fda48c1c00df9432815`/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: main row names a stale commit" 'branch inventory records main at 7f54fc4' $vr "$r"
+r=$(rc inv-count); sed -i 's/^18 branches exist/17 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 17 branches but lists 18' $vr "$r"
+r=$(rc inv-dup); grep -m1 '^| `directive-v2` |' "$r/GOVERNANCE.md" > "$tmp/dup-row"; sed -i '/^| `directive-v2` |/r '"$tmp/dup-row" "$r/GOVERNANCE.md"; expect_msg "branch inventory: duplicate branch row" "lists branch 'directive-v2' more than once" $vr "$r"
+r=$(rc inv-nopr); sed -i '/^| `directive-v2` |/s/#2 merged/none/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: branch with no pull request" "row for 'directive-v2' names no pull request" $vr "$r"
+r=$(rc inv-none); sed -i 's/^## Branch inventory/## Branches/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: section missing" "exactly one 'Branch inventory' section" $vr "$r"
+r=$(rc inv-nomain); sed -i '/^| `main` | /d' "$r/GOVERNANCE.md"; expect_msg "branch inventory: no main row" 'no row for main' $vr "$r"
+r=$(rc inv-live); m=$(mkapi liveok); expect "branch inventory: equals the live branch list (mocked API)" 0 $vr "$r" --fixtures "$m"
+m=$(mkapi livenew); python3 - "$m/branches.json" <<'PYEOF'
+import json, sys
+d = json.load(open(sys.argv[1])); d.append({"name": "brand-new-branch"}); json.dump(d, open(sys.argv[1], "w"))
+PYEOF
+expect_msg "branch inventory: live branch missing from the inventory" "omits the live branch 'brand-new-branch'" $vr "$r" --fixtures "$m"
+m=$(mkapi livegone); python3 - "$m/branches.json" <<'PYEOF'
+import json, sys
+d = [b for b in json.load(open(sys.argv[1])) if b["name"] != "directive-v2"]; json.dump(d, open(sys.argv[1], "w"))
+PYEOF
+expect_msg "branch inventory: listed branch no longer exists" "lists 'directive-v2', which does not exist on GitHub" $vr "$r" --fixtures "$m"
+m=$(mkapi nobr); rm "$m/branches.json"; expect_msg "branch inventory: online without the branch list never succeeds" 'online verification could not be completed' $vr "$r" --fixtures "$m"
+m=$(mkapi ratelimit); printf '{"message":"API rate limit exceeded for 203.0.113.1.","documentation_url":"https://docs.github.com/rest"}' > "$m/run.json"; expect_msg "online: GitHub API rate limit is reported as a failure" 'rate limit' $vr "$r" --fixtures "$m"
+expect_msg "environment: invalid NSAL_MAX_COMMITS_AHEAD is rejected clearly" 'NSAL_MAX_COMMITS_AHEAD must be a non-negative whole number' env NSAL_MAX_COMMITS_AHEAD=abc python3 "$repo/tools/nsal-verify-record.py" "$r"
+e="$tmp/empty-report"; mkdir -p "$e/legal"; : > "$e/legal/FINAL-AUDIT-REPORT.md"; expect_msg "empty input: an empty report has no current verification section" 'no current verification section' $vr "$e"
+expect_msg "invalid file path: a repository directory that does not exist" 'FINAL-AUDIT-REPORT.md is missing' $vr "$tmp/does-not-exist"
+r=$(rc wf-online); sed -i '/NSAL_ONLINE/d' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow: CI would silently verify offline (NSAL_ONLINE removed)" 'does not set NSAL_ONLINE=1' $chk workflow "$r"
+r=$(rc wf-actions); sed -i '/^  actions: read/d' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow: actions read permission removed" 'lacks the read-only actions permission' $chk workflow "$r"
+r=$(rc wf-assert); sed -i "s/live GitHub state (run, job, commit) verified/something else/g" "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow: does not assert live verification in the log" 'does not assert that the log reports live verification' $chk workflow "$r"
+r=$(rc wf-write); sed -i 's/^  actions: read/  actions: write/' "$r/.github/workflows/documentation-check.yml"; expect_msg "workflow: write permission is refused" 'suppresses failures or widens permissions' $chk workflow "$r"
+r=$(rc d14-rc3); sed -i 's/the root `LICENSE` is the NSAL 1.0 RC4 text/the root `LICENSE` is the NSAL RC3 text/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "RC3 versus RC4: D14 presents RC3 as the root LICENSE" 'D14 presents the RC3 text as the root LICENSE' $chk review3 "$r"
+r=$(rc d14-op); sed -i 's/Operative today:\*\* RC4/Operative today:** RC3/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "RC3 versus RC4: D14 does not say RC4 is operative" 'D14 does not state that RC4 is operative today' $chk review3 "$r"
+r=$(rc d14-hist); sed -i 's/What the RC3 decision originally stated/What was said/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "RC3 versus RC4: the historical RC3 decision was erased" 'does not preserve what the RC3 decision originally stated' $chk review3 "$r"
+r=$(rc rr-cand); sed -i 's/against the RC4 candidate/against the candidate/' "$r/legal/RELEASE-READINESS.md"; expect_msg "release readiness does not identify the RC4 candidate" 'does not identify the RC4 candidate' $chk review3 "$r"
+r=$(rc rr-rc3); printf '\nAssessed 2026-12-05 assessed against the RC3 candidate.\n' >> "$r/legal/RELEASE-READINESS.md"; expect_msg "release readiness still assesses RC3 as current" 'still assesses the RC3 candidate as current' $chk review3 "$r"
+r=$(rc pend-missing); rm "$r/legal/OWNER-DECISIONS-PENDING.md"; expect_msg "pending decisions document missing" 'missing required file legal/OWNER-DECISIONS-PENDING.md' $chk required "$r"
+r=$(rc pend-d3); sed -i '/^| 3 |/s/PENDING OWNER DECISION/DECIDED/' "$r/legal/OWNER-DECISIONS-PENDING.md"; expect_msg "pending decisions: a decision marked decided without the owner" 'does not list Decision 3' $chk review3 "$r"
+r=$(rc rel-proc); sed -i 's/Release authentication procedure/Release notes/; s/NOT executed/executed/' "$r/docs/release-integrity.md"; expect_msg "release authentication procedure missing or presented as executed" 'lacks the release authentication procedure' $chk review3 "$r"
+r=$(rc rel-key); printf '\nA signing key was created and the release has been signed.\n' >> "$r/docs/release-integrity.md"; expect_msg "release document claims a key or signature exists" 'claims a signature or key exists' $chk review3 "$r"
+r=$(rc cla-d3); sed -i 's/Decision 3/the question/g' "$r/docs/cla-acceptance-process.md"; expect_msg "CLA process document does not record the pending decision" 'does not record Decision 3 as pending' $chk review3 "$r"
+r=$(rc cla-active); printf '\nThe CLA is now active and all contributors have signed it.\n' >> "$r/CLA.md"; expect_msg "CLA documentation implies the CLA is active" 'FAIL' $chk cla "$r"
+r=$(rc ex-missing); rm "$r/examples/fork-and-attribution/README.md"; expect_msg "fork and attribution example missing" 'missing required file examples/fork-and-attribution/README.md' $chk required "$r"
+r=$(rc sf-jerry); sed -i 's/JERRY/JANE/' "$r/legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md"; expect_msg "support framework: Jerry illustration altered" 'does not contain the required Jerry illustration' $chk support "$r"
+r=$(rc sf-crime); sed -i 's/is not automatically a criminal offence/is a crime/' "$r/legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md"; expect_msg "support framework: criminal liability overstated" 'does not say an alleged violation is not automatically a criminal offence' $chk support "$r"
+r=$(rc sf-tmpl); sed -i 's/Official Nova License Documentation Request/Request/' "$r/legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md"; expect_msg "support framework: request template missing" 'lacks the example documentation request' $chk support "$r"
+r=$(rc sf-attr); sed -i 's/Original author: Jerry/Original author: someone/' "$r/legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md"; expect_msg "support framework: attribution example altered" 'lacks the example attribution notice' $chk support "$r"
+r=$(rc sf-false); sed -i 's/announces that Alex created the original project/announces something/' "$r/legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md"; expect_msg "support framework: false ownership example altered" 'lacks the incorrect and correct false ownership example' $chk support "$r"
+r=$(rc sf-decision); sed -i 's/OWNER-DECISIONS-PENDING.md/OWNER-DECISIONS.md/g' "$r/legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md"; expect_msg "support framework: pending decisions not linked" 'does not link the pending owner decisions' $chk support "$r"
+r=$(rc lic-touch); printf '\n' >> "$r/rc4/LICENSE"; expect_msg "operative license edited (rc4/LICENSE): checksum no longer matches" 'checksum mismatch|differs from' $chk records "$r"
+r=$(rc lic-root); printf '\n' >> "$r/LICENSE"; expect_msg "operative license edited (root LICENSE) while rc4/LICENSE is unchanged" 'checksum mismatch|differs from' $chk records "$r"
+r=$(rc lic-rc2); printf '\n' >> "$r/versions/rc2/LICENSE"; expect_msg "historical RC2 license edited" 'checksum mismatch' $chk records "$r"
+r=$(rc lic-missing); rm "$r/rc4/LICENSE"; expect_msg "missing license file (rc4/LICENSE)" 'missing|No such file|FAIL' $chk records "$r"
+r=$(rc badckt); expect_msg "invalid checksum argument is rejected" 1 $chk checksum "$r/LICENSE" 0000
 echo "passed=$pass failed=$failn"
 [ "$failn" = 0 ]
