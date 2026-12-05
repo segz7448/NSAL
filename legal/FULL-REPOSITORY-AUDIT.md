@@ -8,7 +8,7 @@ The operative RC3 license text was not changed by the audit pass. A later owner 
 
 ## Current repository file count
 
-Files tracked in the repository at the commit this inventory describes: **86** (64 at the starting commit, 12 created by the audit pass, 1 added by the later documentation sync (`templates/commercial-agreement.txt`), 1 added by the brand identity pass (`assets/nova-inc-logo.svg`) and 6 added by the RC4 required-logo pass (`rc4/LICENSE`, `legal/RC3-TO-RC4.md`, `templates/readme-license-section.md`, `tools/nsal-logo.sh`, `NSAL-CREDITS.md`, `templates/NSAL-CREDITS.md`) and 1 added by the final correction pass (`tools/nsal-verify-record.py`) and 1 added by the support and enforcement framework pass (`legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md`)). The count in the first heading below is historical and stays as recorded; the created-files heading was raised by two. `tools/nsal-check.sh inventory` compares this inventory with the actual file list and fails on a missing, duplicate or fictional path.
+Files tracked in the repository at the commit this inventory describes: **91** (64 at the starting commit, 12 created by the audit pass, 1 added by the later documentation sync (`templates/commercial-agreement.txt`), 1 added by the brand identity pass (`assets/nova-inc-logo.svg`) and 6 added by the RC4 required-logo pass (`rc4/LICENSE`, `legal/RC3-TO-RC4.md`, `templates/readme-license-section.md`, `tools/nsal-logo.sh`, `NSAL-CREDITS.md`, `templates/NSAL-CREDITS.md`) and 1 added by the final correction pass (`tools/nsal-verify-record.py`) and 1 added by the support and enforcement framework pass (`legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md`) and 5 added by the master correction pass of 2026-12-05 (`legal/CROSS-REPO-MATRIX.md`, `legal/OWNER-DECISIONS-PENDING.md`, `legal/AUDIT-1.md`, `legal/AUDIT-2.md`, `examples/fork-and-attribution/README.md`)). The count in the first heading below is historical and stays as recorded; the created-files heading was raised by two. `tools/nsal-check.sh inventory` compares this inventory with the actual file list and fails on a missing, duplicate or fictional path.
 
 ## Tracked files at the starting commit (64)
 
@@ -79,7 +79,7 @@ Files tracked in the repository at the commit this inventory describes: **86** (
 | `tools/nsal-check.sh` | Validator | Yes | Only keyword and structure checks; no identity, claims, CLA, register, pinned, workflow or anchor checks | Extended with those checks and fixtures | none | Executed | CORRECTED |
 | `versions/rc2/LICENSE` | Historical RC2 baseline, never edited | Yes (read in full earlier; compared by checksum) | Unchanged; checksum matches the pinned and CHANGELOG records | None. Not edited | ADR 0001 | sha256 811b9ccb...; records and pinned checks; test fixture for archive change | VERIFIED |
 
-## Files created by this pass (22)
+## Files created by this pass (27)
 
 | Path | Purpose | Fully inspected | Current correctness | Correction made or required | Related finding or decision | Evidence or test | Final status |
 |---|---|---|---|---|---|---|---|
@@ -104,6 +104,11 @@ Files tracked in the repository at the commit this inventory describes: **86** (
 | `NSAL-CREDITS.md` | This repository's own logo notice file for everyone Section 11.4 binds | n/a | New | Created in the RC4 pass | D16 | nsal-check brand | VERIFIED |
 | `tools/nsal-verify-record.py` | Reusable validator for the current verification record (offline, and online against the public GitHub API or mocked fixtures) | n/a | New | Created in the final correction pass | R3 verification record | nsal-check review3; run-tests fixtures (offline and mocked online) | VERIFIED |
 | `legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md` | Supplementary explanation of Nova's role, attribution comparison with NASL, lawyer request procedure and limits of support (not a license term) | n/a | New | Created in the support and enforcement framework pass | Owner master prompt of 2026-12-04 | nsal-check support; run-tests fixtures | OPEN LEGAL REVIEW |
+| `legal/OWNER-DECISIONS-PENDING.md` | Decision document: owner Decisions 1 to 8 with options, consequences and draft clause wording (not applied) | n/a | New | Created in the master correction pass (2026-12-05) | Master prompt Parts 2.6, 4.10, 12.3 | tools/nsal-check.sh review3 | NEW |
+| `legal/AUDIT-1.md` | First independent self audit of the master correction pass | n/a | New | Created in the master correction pass (2026-12-05) | Master prompt Part 10 | tools/nsal-check.sh required | NEW |
+| `legal/AUDIT-2.md` | Second independent self audit, rebuilt from the final tree | n/a | New | Created in the master correction pass (2026-12-05) | Master prompt Part 11 | tools/nsal-check.sh required | NEW |
+| `examples/fork-and-attribution/README.md` | Example: Jerry, Alex, attribution notice and false ownership scenario | n/a | New | Created in the master correction pass (2026-12-05) | Master prompt Part 6 | tools/nsal-check.sh required, links | NEW |
+| `legal/CROSS-REPO-MATRIX.md` | Cross-repository comparison of NSAL and NASL with contradiction search | n/a | New | Created in the master correction pass (2026-12-05) | Master prompt Part 5 | tools/nsal-check.sh inventory | NEW |
 | `tools/nsal-logo.sh` | Inserts and checks the required logo in an adopter README | n/a | New | Created in the RC4 pass | D16 | nsal-check brand; run-tests fixtures | VERIFIED |
 
 ## Non-file items inspected

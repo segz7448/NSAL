@@ -1,6 +1,8 @@
 # Legal review status and checklist
 
-**Status of NSAL 1.0 RC3: Release Candidate. Drafted, not legally reviewed, not approved, not published.** Internal AI-assisted drafting review is not independent legal review.
+Version note (2026-12-05): written for NSAL 1.0 RC3. The current candidate is RC4 (root LICENSE). RC4 differs from RC3 only in the header, 4.1(b), 9.1, 11.1 and new 11.4 to 11.6 ([RC3-TO-RC4.md](RC3-TO-RC4.md)); the Section 1 to 10 and 12 clauses cited here read the same in RC4 and the text of this document was not otherwise re-reviewed against RC4. Historical analysis, not legal review.
+
+**Status of NSAL 1.0 (current candidate RC4; RC3 is the text this review was first written for): Release Candidate. Drafted, not legally reviewed, not approved, not published.** Internal AI-assisted drafting review is not independent legal review.
 
 No lawyer has reviewed this text. Drafting here is by the project's tooling and owner direction, not legal advice.
 
