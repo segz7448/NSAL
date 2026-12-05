@@ -25,6 +25,7 @@
 #   nsal-check.sh inventory <repo-dir>      audit inventory equals the actual file list (no missing, duplicate or invented path; counts agree)
 #   nsal-check.sh statusclaims <repo-dir>   D12 says preliminary research only and is DECIDED by owner instruction; D1 to D14 list closing evidence
 #   nsal-check.sh review3 <repo-dir>        decision range D0 to D16, D14 RC2 versus RC3, branch inventory, current verification, required check
+#   nsal-check.sh support <repo-dir>        support and enforcement framework: 14 sections, attribution table, examples A to E, no invented contact, deadline or promise
 #   nsal-check.sh stalestatus <repo-dir>    no live document calls a decided or closed item (DD-8, DD-10, R3-n, D0 to D16, governing law) open or pending
 #   nsal-check.sh currentwording <repo-dir> no pre-decision wording (text silent, no mechanism, no category decided) as current; decided rows agree with LICENSE, NOTICE, D14 and 11.1
 #   nsal-check.sh template <repo-dir>       templates/commercial-agreement.txt is a marked draft and states Sections 3.2 to 3.4, 7.1 patent permission, 9.8, 12.3
@@ -147,7 +148,7 @@ cmd_spdx() {
 
 cmd_required() {
   d=${1:?dir}; miss=0
-  for f in LICENSE README.md COMMERCIAL-LICENSE.md CONTRIBUTING.md CLA.md FAQ.md ADOPTION.md VERSIONING.md GOVERNANCE.md SECURITY.md CHANGELOG.md CODE_OF_CONDUCT.md NOTICE COPYRIGHT-AND-ATTRIBUTION.md REDISTRIBUTION-GUIDE.md PATENT-POLICY.md TRADEMARK-POLICY.md COMPLIANCE-GUIDE.md rc3/LICENSE rc4/LICENSE versions/rc2/LICENSE legal/LEGAL-REVIEW.md legal/LEGAL-DECISIONS.md legal/DRAFTING-DEFECTS.md legal/RELEASE-READINESS.md legal/RISK-REGISTER.md legal/AUDIT-PACKAGE.md legal/COMPARATIVE-ANALYSIS.md legal/SCENARIOS-RC3.md legal/RC2-TO-RC3.md legal/RC3-TO-RC4.md templates/readme-license-section.md templates/NSAL-CREDITS.md NSAL-CREDITS.md tools/nsal-logo.sh docs/commercial-use-matrix.md docs/adoption-standard.md docs/contributor-rights.md docs/copyright-ownership.md docs/legal-architecture.md docs/enforcement-model.md docs/international-considerations.md docs/release-integrity.md docs/security-standard.md .github/CODEOWNERS .github/workflows/documentation-check.yml tools/nsal-check.sh tools/cla-record-check.py tests/run-tests.sh legal/FULL-REPOSITORY-AUDIT.md legal/CHECKSUMS.txt legal/COMMERCIAL-BOUNDARY-ANALYSIS.md legal/INTEROPERABILITY-AND-REDISTRIBUTION.md legal/CONTRIBUTION-ANALYSIS.md legal/TRADEMARK-RESEARCH.md legal/THIRD-PARTY-LICENSES.md legal/LICENSE-COMPATIBILITY.md legal/OWNERSHIP-EVIDENCE.md docs/cla-acceptance-process.md templates/cla-acceptance-record.md templates/cla-acceptance-record.schema.json templates/maintainer-merge-checklist.md templates/copyright-notice.txt templates/adoption-notice.txt templates/commercial-request.txt templates/release-checklist.md examples/basic-project/LICENSE examples/independent-adoption/README.md examples/commercial-request/README.md examples/use-cases.md decisions/0001-keep-rc2-license-text.md decisions/0002-mit-and-apache-drafting-foundations.md decisions/0003-rc3-draft-location.md; do
+  for f in legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md LICENSE README.md COMMERCIAL-LICENSE.md CONTRIBUTING.md CLA.md FAQ.md ADOPTION.md VERSIONING.md GOVERNANCE.md SECURITY.md CHANGELOG.md CODE_OF_CONDUCT.md NOTICE COPYRIGHT-AND-ATTRIBUTION.md REDISTRIBUTION-GUIDE.md PATENT-POLICY.md TRADEMARK-POLICY.md COMPLIANCE-GUIDE.md rc3/LICENSE rc4/LICENSE versions/rc2/LICENSE legal/LEGAL-REVIEW.md legal/LEGAL-DECISIONS.md legal/DRAFTING-DEFECTS.md legal/RELEASE-READINESS.md legal/RISK-REGISTER.md legal/AUDIT-PACKAGE.md legal/COMPARATIVE-ANALYSIS.md legal/SCENARIOS-RC3.md legal/RC2-TO-RC3.md legal/RC3-TO-RC4.md templates/readme-license-section.md templates/NSAL-CREDITS.md NSAL-CREDITS.md tools/nsal-logo.sh docs/commercial-use-matrix.md docs/adoption-standard.md docs/contributor-rights.md docs/copyright-ownership.md docs/legal-architecture.md docs/enforcement-model.md docs/international-considerations.md docs/release-integrity.md docs/security-standard.md .github/CODEOWNERS .github/workflows/documentation-check.yml tools/nsal-check.sh tools/cla-record-check.py tests/run-tests.sh legal/FULL-REPOSITORY-AUDIT.md legal/CHECKSUMS.txt legal/COMMERCIAL-BOUNDARY-ANALYSIS.md legal/INTEROPERABILITY-AND-REDISTRIBUTION.md legal/CONTRIBUTION-ANALYSIS.md legal/TRADEMARK-RESEARCH.md legal/THIRD-PARTY-LICENSES.md legal/LICENSE-COMPATIBILITY.md legal/OWNERSHIP-EVIDENCE.md docs/cla-acceptance-process.md templates/cla-acceptance-record.md templates/cla-acceptance-record.schema.json templates/maintainer-merge-checklist.md templates/copyright-notice.txt templates/adoption-notice.txt templates/commercial-request.txt templates/release-checklist.md examples/basic-project/LICENSE examples/independent-adoption/README.md examples/commercial-request/README.md examples/use-cases.md decisions/0001-keep-rc2-license-text.md decisions/0002-mit-and-apache-drafting-foundations.md decisions/0003-rc3-draft-location.md; do
     [ -f "$d/$f" ] || { echo "FAIL: missing required file $f"; miss=1; }
   done
   [ $miss = 0 ] && ok "required legal documents present" || fail=1
@@ -602,6 +603,43 @@ cmd_review3() {
   [ $bad = 0 ] && ok "review3: decision range, D14 RC2 versus RC3, branch inventory, required check recorded; ${VR_NOTE:-verification record checked}" || fail=1
 }
 
+cmd_support() {
+  d=${1:?dir}; bad=0; f="$d/legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md"
+  [ -f "$f" ] || { echo "FAIL: legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md is missing"; fail=1; return; }
+  # 14 numbered sections, each exactly once, in order
+  nums=$(grep -oE '^## [0-9]+\. ' "$f" | grep -oE '[0-9]+' | tr '\n' ' ')
+  [ "$nums" = "1 2 3 4 5 6 7 8 9 10 11 12 13 14 " ] || { echo "FAIL: support framework sections are '$nums', expected 1 to 14 once each in order"; bad=1; }
+  head -3 "$f" | grep -qi 'not part of the license' || { echo "FAIL: support framework does not say it is not part of the license"; bad=1; }
+  grep -qi 'creates no obligation under NSAL' "$f" || { echo "FAIL: support framework does not say it creates no obligation under NSAL"; bad=1; }
+  for k in 'Preserve original copyright notice' 'Preserve license text or notice' 'Credit the original project owner' 'Identify modified files or versions' 'Preserve attribution in forks' 'Redistribution conditions' 'Additional notices'; do
+    grep -q "^| $k |" "$f" || { echo "FAIL: support framework attribution table lacks the row '$k'"; bad=1; }
+  done
+  grep -q '^| Attribution issue | NASL actual requirement | NSAL actual requirement | Documentation action |$' "$f" || { echo "FAIL: support framework attribution table header is not the required four columns"; bad=1; }
+  grep -qE 'commit `[0-9a-f]{40}`' "$f" || { echo "FAIL: support framework does not pin the NASL text it was read from to a full commit SHA"; bad=1; }
+  for k in 'A. Original repository' 'B. A developer forks it' 'C. A modified version is redistributed' 'D. Alleged removal of required notices' 'E. False ownership claim'; do
+    grep -q "\*\*$k" "$f" || { echo "FAIL: support framework lacks the example '$k'"; bad=1; }
+  done
+  # each NSAL section the table cites must exist in the license text
+  for s in '4.1' '4.4' '4.5' '5.4' '9.1' '11.4' '11.6'; do
+    grep -qE "^$(echo "$s" | sed 's/\./\\./g') " "$d/LICENSE" || { echo "FAIL: framework cites NSAL $s but LICENSE has no such clause"; bad=1; }
+  done
+  # no invented authority, promises or contact details
+  grep -qE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' "$f" && { echo "FAIL: support framework contains an email address (no contact may be published without the owner)"; bad=1; }
+  grep -qE 'within [0-9]+ (business |working )?(days|hours)|service level agreement of|SLA of' "$f" && { echo "FAIL: support framework states a response deadline or service level"; bad=1; }
+  while IFS= read -r l; do
+    echo "$l" | grep -qiE 'not|no |never|does not|without|cannot|neither|nor |unless|or |gap|propos|recommend|may ' && continue
+    echo "FAIL: support framework promises representation or enforcement: $l" | cut -c1-240; bad=1
+  done < <(grep -iE 'nova (will|shall) (represent|enforce|sue|investigate|pay|provide a lawyer)|nova is (your|the owner.s) (lawyer|attorney|counsel)|attorney-client relationship (exists|is created)' "$f")
+  grep -q '"License question" template' "$f" && grep -qi 'private vulnerability reporting' "$f" && grep -q 'Commercial authorization for Nova-owned projects' "$f" || { echo "FAIL: support framework lawyer procedure does not name the existing routes (License question issue template, README contact, private vulnerability reporting)"; bad=1; }
+  grep -qiE 'operational gap|owner approval|for approval' "$f" && { echo "FAIL: support framework frames the lawyer procedure as a gap or an owner decision"; bad=1; }
+  for k in 'Step 1\.' 'Step 2\.' 'Step 3\.' 'Step 4\.' 'Step 5\.' 'Step 6\.' 'Step 7\.'; do grep -qE "\*\*$k" "$f" || { echo "FAIL: support framework lawyer procedure lacks $k"; bad=1; }; done
+  grep -qi 'not legal advice' "$f" || { echo "FAIL: support framework does not say it is not legal advice"; bad=1; }
+  grep -q 'legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md' "$d/README.md" || { echo "FAIL: README.md does not link the support framework"; bad=1; }
+  # the framework must not say a duty exists that LICENSE does not contain: the logo duty is described as a term the license contains
+  grep -q 'already contain' "$f" || { echo "FAIL: framework does not describe the logo display as a term the license already contains"; bad=1; }
+  [ $bad = 0 ] && ok "support: framework has 14 sections, the attribution table, examples A to E, no invented contact or promise, and links from README" || fail=1
+}
+
 cmd_brand() {
   d=${1:?dir}; bad=0
   svg="$d/assets/nova-inc-logo.svg"
@@ -669,7 +707,7 @@ cmd_all() {
   d=${1:?dir}
   cmd_required "$d"; cmd_links "$d"; cmd_dupes "$d"; cmd_stale "$d"; cmd_contact_scope "$d"
   cmd_grants "$d/rc3/LICENSE"; cmd_grants "$d/rc4/LICENSE"; cmd_grants "$d/LICENSE"; cmd_records "$d"; cmd_pinned "$d"
-  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"; cmd_review3 "$d"; cmd_brand "$d"
+  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"; cmd_review3 "$d"; cmd_support "$d"; cmd_brand "$d"
   cmd_version "$d"
   head -3 "$d/rc3/LICENSE" | grep -q 'RC3' || err "rc3/LICENSE does not say RC3"
   head -3 "$d/rc4/LICENSE" | grep -q 'RC4' || err "rc4/LICENSE does not say RC4"
@@ -706,6 +744,7 @@ case "${1:-}" in
   currentwording) cmd_currentwording "${2:-}";;
   template) cmd_template "${2:-}";;
   review3) cmd_review3 "${2:-}";;
+  support) cmd_support "${2:-}";;
   brand) cmd_brand "${2:-}";;
   all) cmd_all "${2:-}";;
   *) sed -n '2,27p' "$0"; exit 2;;
