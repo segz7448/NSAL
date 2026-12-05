@@ -1,5 +1,31 @@
 # RC5: items blocked by missing source material
 
+## Current status (2026-12-05, main `629d6fa`): active register
+
+Resolved, no longer blocked (kept below as history):
+
+- Acceptance at submission: placed in [CLA.md](../CLA.md) Section 5 from the owner's wording.
+- Voluntary pool provision: placed in CLA.md Section 7 from the owner's revised wording (10% aggregate maximum, no individual monetary cap, exactly six months, voluntary, applicable Licensor or rights holder).
+- Commercial permission: the owner decided to keep CLA.md Sections 3(b) and 3(c) (Nova Inc.'s commercial relicensing and sublicensing as part of the project). The earlier noncommercial-only terms were not applied.
+
+Still blocked by missing source material (the owner has not supplied them, and none is invented):
+
+| # | Undefined term | Where it would go |
+|---|---|---|
+| 1 | "eligible licensing income" (the income base) | CLA.md Section 7 or a separate sharing document |
+| 2 | "qualifying contribution records" | Same |
+| 3 | "eligible contributors" | Same |
+| 4 | The contribution-size allocation method (no formula exists) | Same |
+| 5 | The expiry rules and the "governing distribution records and rules" | Same |
+| 6 | When the six-month period starts and how it is counted | Same |
+| 7 | The meaning of "rights holder" (LICENSE defines only "Licensor") | CLA.md Section 7 |
+
+Owner decision, not missing source material: whether to activate the CLA (OWNER-DECISIONS-PENDING.md Decision 3). Until then CLA.md is not in force and no acceptance record exists.
+
+## History: the register as written before the owner's wording arrived
+
+Everything below this line is a historical record of the state before the owner supplied the contributor terms and pool text. Its "Blocked" and "None" entries describe that earlier state, not the current one. The current state is the section above.
+
 Update 2026-12-05 (later): the owner decided to keep CLA.md 3(b) and 3(c) and asked for the acceptance mechanism and revised pool text to be added. Acceptance at submission and the pool text are now in CLA.md Sections 5 and 7. The undefined pool terms below remain Blocked by missing source material.
 
 Update 2026-12-05: the owner supplied the contributor terms (four sections) and the voluntary income-sharing pool text (seven sections). Both are stored verbatim in [RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md](RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md), prepared locally and not placed in operative text. Items 1 and 2 below now have source text awaiting placement; item 3 has the revised pool wording (10% aggregate maximum, no individual cap, six-month period) but still lacks the definition of eligible licensing income, the qualifying contribution records, the allocation method, eligible contributors, the period start and the expiry rules; item 4 is open for those terms.

@@ -8,7 +8,7 @@
 - Nobody who maintains this repository, and no automated tool, conducted or claims to have conducted the attorney review.
 - The legal provisions the attorney approved are preserved. RC5 does not reinterpret, weaken, expand or replace them. The only change to the license text from RC4 is the header and status paragraph ([RC4-TO-RC5.md](RC4-TO-RC5.md)).
 - The milestone covers the NSAL text. It does not cover an adopter's own projects, contracts or jurisdiction.
-- The contributor and income-sharing provisions the attorney approved are not present in this repository. They are not restated here and no substitute text was written. See [RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md).
+- As first recorded, the contributor and income-sharing provisions the attorney approved were not in this repository. The owner has since supplied acceptance-at-submission wording and revised voluntary pool text, now in CLA.md Sections 5 and 7; this file does not restate them and no substitute text was written. See [RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md).
 
 ## Release status
 
