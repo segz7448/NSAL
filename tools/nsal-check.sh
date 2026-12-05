@@ -253,6 +253,9 @@ cmd_cla() {
   grep -qiE 'not a copyright assignment|\*\*license\*\*, not a copyright assignment' "$f" || { echo "FAIL: CLA.md does not say it is not a copyright assignment"; bad=1; }
   grep -qiE 'no ownership transfers|You keep ownership' "$f" || { echo "FAIL: CLA.md does not state that ownership stays with the contributor"; bad=1; }
   grep -qiE 'commercial agreements' "$f" || { echo "FAIL: CLA.md does not disclose the commercial relicensing grant"; bad=1; }
+  grep -q 'sublicensing the Contribution as part of the project' "$f" || { echo "FAIL: CLA.md no longer keeps the Section 3(c) commercial relicensing permission of Nova Inc."; bad=1; }
+  grep -q 'Acceptance must occur at the time the contribution is submitted' "$f" || { echo "FAIL: CLA.md lacks the owner-approved acceptance-at-submission wording"; bad=1; }
+  grep -q 'ten percent (10%) of the applicable eligible licensing income' "$f" && grep -q 'exactly six (6) months' "$f" || { echo "FAIL: CLA.md lacks the owner-approved voluntary pool wording (10% aggregate maximum, six months)"; bad=1; }
   grep -qiE 'Nova Inc\. owns|assigns? (all )?(right|title|copyright)|hereby assign' "$f" && { echo "FAIL: CLA.md implies assignment or Nova ownership"; bad=1; }
   while IFS= read -r l; do
     echo "$l" | grep -qiE "$NEG|designed|proposal|drafted" && continue

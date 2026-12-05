@@ -1,6 +1,10 @@
 # RC5: items blocked by missing source material
 
-Status for every item below: **Blocked by missing source material.** The RC5 directive (Sections 3 to 5) requires the exact attorney-approved wording and forbids inventing definitions, caps, expiry periods, formulas or payment terms. A search of all tracked files at main `72ab383` and of the owner's messages from 2026-12-04 to 2026-12-05 found no such wording. The only mention is in the directive itself, which gives no cap amounts, no expiry period and no weighting definition.
+Update 2026-12-05 (later): the owner decided to keep CLA.md 3(b) and 3(c) and asked for the acceptance mechanism and revised pool text to be added. Acceptance at submission and the pool text are now in CLA.md Sections 5 and 7. The undefined pool terms below remain Blocked by missing source material.
+
+Update 2026-12-05: the owner supplied the contributor terms (four sections) and the voluntary income-sharing pool text (seven sections). Both are stored verbatim in [RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md](RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md), prepared locally and not placed in operative text. Items 1 and 2 below now have source text awaiting placement; item 3 has the revised pool wording (10% aggregate maximum, no individual cap, six-month period) but still lacks the definition of eligible licensing income, the qualifying contribution records, the allocation method, eligible contributors, the period start and the expiry rules; item 4 is open for those terms.
+
+Status for every item below as written before that update: **Blocked by missing source material.** The RC5 directive (Sections 3 to 5) requires the exact attorney-approved wording and forbids inventing definitions, caps, expiry periods, formulas or payment terms. A search of all tracked files at main `72ab383` and of the owner's messages from 2026-12-04 to 2026-12-05 found no such wording. The only mention is in the directive itself, which gives no cap amounts, no expiry period and no weighting definition.
 
 | # | Missing text | Where it would go | What exists now |
 |---|---|---|---|

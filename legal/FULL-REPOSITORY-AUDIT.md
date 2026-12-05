@@ -8,7 +8,7 @@ The operative RC3 license text was not changed by the audit pass. A later owner 
 
 ## Current repository file count
 
-Files tracked in the repository at the commit this inventory describes: **97** (64 at the starting commit, 12 created by the audit pass, 1 added by the later documentation sync (`templates/commercial-agreement.txt`), 1 added by the brand identity pass (`assets/nova-inc-logo.svg`) and 6 added by the RC4 required-logo pass (`rc4/LICENSE`, `legal/RC3-TO-RC4.md`, `templates/readme-license-section.md`, `tools/nsal-logo.sh`, `NSAL-CREDITS.md`, `templates/NSAL-CREDITS.md`) and 1 added by the final correction pass (`tools/nsal-verify-record.py`) and 1 added by the support and enforcement framework pass (`legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md`) and 6 added by the RC5 preparation pass (`rc5/LICENSE`, `legal/RC4-TO-RC5.md`, `legal/RC5-BLOCKED-SOURCE-MATERIAL.md`, `legal/RC5-REMOVAL-EVIDENCE.md`, `legal/LEGAL-REVIEW-RC4-HISTORICAL.md`, `legal/RELEASE-READINESS-RC4-HISTORICAL.md`) and 5 added by the master correction pass of 2026-12-05 (`legal/CROSS-REPO-MATRIX.md`, `legal/OWNER-DECISIONS-PENDING.md`, `legal/AUDIT-1.md`, `legal/AUDIT-2.md`, `examples/fork-and-attribution/README.md`)). The count in the first heading below is historical and stays as recorded; the created-files heading was raised by two. `tools/nsal-check.sh inventory` compares this inventory with the actual file list and fails on a missing, duplicate or fictional path.
+Files tracked in the repository at the commit this inventory describes: **98** (64 at the starting commit, 12 created by the audit pass, 1 added by the later documentation sync (`templates/commercial-agreement.txt`), 1 added by the brand identity pass (`assets/nova-inc-logo.svg`) and 6 added by the RC4 required-logo pass (`rc4/LICENSE`, `legal/RC3-TO-RC4.md`, `templates/readme-license-section.md`, `tools/nsal-logo.sh`, `NSAL-CREDITS.md`, `templates/NSAL-CREDITS.md`) and 1 added by the final correction pass (`tools/nsal-verify-record.py`) and 1 added by the support and enforcement framework pass (`legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md`) and 1 added by the contributor terms pass (`legal/RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md`) and 6 added by the RC5 preparation pass (`rc5/LICENSE`, `legal/RC4-TO-RC5.md`, `legal/RC5-BLOCKED-SOURCE-MATERIAL.md`, `legal/RC5-REMOVAL-EVIDENCE.md`, `legal/LEGAL-REVIEW-RC4-HISTORICAL.md`, `legal/RELEASE-READINESS-RC4-HISTORICAL.md`) and 5 added by the master correction pass of 2026-12-05 (`legal/CROSS-REPO-MATRIX.md`, `legal/OWNER-DECISIONS-PENDING.md`, `legal/AUDIT-1.md`, `legal/AUDIT-2.md`, `examples/fork-and-attribution/README.md`)). The count in the first heading below is historical and stays as recorded; the created-files heading was raised by two. `tools/nsal-check.sh inventory` compares this inventory with the actual file list and fails on a missing, duplicate or fictional path.
 
 ## Tracked files at the starting commit (64)
 
@@ -79,7 +79,7 @@ Files tracked in the repository at the commit this inventory describes: **97** (
 | `tools/nsal-check.sh` | Validator | Yes | Only keyword and structure checks; no identity, claims, CLA, register, pinned, workflow or anchor checks | Extended with those checks and fixtures | none | Executed | CORRECTED |
 | `versions/rc2/LICENSE` | Historical RC2 baseline, never edited | Yes (read in full earlier; compared by checksum) | Unchanged; checksum matches the pinned and CHANGELOG records | None. Not edited | ADR 0001 | sha256 811b9ccb...; records and pinned checks; test fixture for archive change | VERIFIED |
 
-## Files created by this pass (33)
+## Files created by this pass (34)
 
 | Path | Purpose | Fully inspected | Current correctness | Correction made or required | Related finding or decision | Evidence or test | Final status |
 |---|---|---|---|---|---|---|---|
@@ -103,6 +103,7 @@ Files tracked in the repository at the commit this inventory describes: **97** (
 | `legal/RC4-TO-RC5.md` | RC4 to RC5 change record | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
 | `legal/RC5-BLOCKED-SOURCE-MATERIAL.md` | Items blocked by missing source material | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
 | `legal/RC5-REMOVAL-EVIDENCE.md` | Every remaining OSI and SPDX match, with justification | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
+| `legal/RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md` | Owner's approved contributor terms (verbatim) and conflict analysis | n/a | New | Created in the contributor terms pass | D14 | Read back | VERIFIED |
 | `legal/LEGAL-REVIEW-RC4-HISTORICAL.md` | Preserved RC4 legal review document (history) | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
 | `legal/RELEASE-READINESS-RC4-HISTORICAL.md` | Preserved RC4 release readiness document (history) | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
 | `templates/readme-license-section.md` | Adopter README License section with the required logo | n/a | New | Created in the RC4 pass | D16 | nsal-check brand | VERIFIED |

@@ -95,6 +95,10 @@ r=$(rc link); printf '\n[x](nope.md)\n' >> "$r/README.md";            expect_msg
 r=$(rc anchor); printf '\n[x](README.md#no-such-heading)\n' >> "$r/FAQ.md"; expect_msg "broken anchor" 'anchor #no-such-heading not found' $chk anchors "$r"
 r=$(rc version); printf '\nLicensed under NSAL version 1.5.\n' >> "$r/README.md"; expect_msg "contradictory version in README" 'says version 1.5 but LICENSE says' $chk version "$r"
 r=$(rc cla-warning); sed -i 's/not in force/in force/g' "$r/CLA.md"; expect_msg "remove the CLA not-in-force warning" 'does not say it is not in force' $chk cla "$r"
+r=$(rc cla-keep3c); sed -i 's/sublicensing the Contribution as part of the project/sublicensing nothing/' "$r/CLA.md"; expect_msg "CLA: Section 3(c) permission removed" 'no longer keeps the Section 3\(c\) commercial relicensing permission' $chk cla "$r"
+r=$(rc cla-accept); sed -i 's/Acceptance must occur at the time the contribution is submitted/Acceptance is optional/' "$r/CLA.md"; expect_msg "CLA: acceptance-at-submission wording removed" 'lacks the owner-approved acceptance-at-submission wording' $chk cla "$r"
+r=$(rc cla-pool); sed -i 's/exactly six (6) months/about six months/' "$r/CLA.md"; expect_msg "CLA: pool six-month period changed" 'lacks the owner-approved voluntary pool wording' $chk cla "$r"
+r=$(rc cla-pool10); sed -i 's/ten percent (10%) of the applicable eligible licensing income/twenty percent of income/' "$r/CLA.md"; expect_msg "CLA: pool 10 percent maximum changed" 'lacks the owner-approved voluntary pool wording' $chk cla "$r"
 r=$(rc cla-draft); sed -i '1,12s/[Dd]raft/text/g; 1,12s/RC3-era/text/g' "$r/CLA.md"; expect_msg "remove the CLA draft marking" 'not marked draft' $chk cla "$r"
 r=$(rc cla-active); printf '\nThe acceptance process is now implemented.\n' >> "$r/CONTRIBUTING.md"; expect_msg "claim the CLA process is implemented" 'claim that the CLA process is implemented' $chk cla "$r"
 r=$(rc cla-assign); printf '\nNova Inc. owns the Contribution.\n' >> "$r/CLA.md"; expect_msg "CLA implies assignment" 'implies assignment' $chk cla "$r"
@@ -427,7 +431,7 @@ expect "nsal-check.sh all with no directory argument uses the current directory 
 expect "nsal-check.sh usage without a command prints usage and exits 2" 2 $chk
 out=$($chk 2>&1); echo "$out" | grep -q 'Live GitHub verification' && { pass=$((pass+1)); echo "PASS: usage text explains that live verification needs NSAL_ONLINE=1"; } || { failn=$((failn+1)); echo "TESTFAIL: usage text does not mention live verification"; }
 r=$(rc inv-stale-main); sed -i '/^| `main` | /s/`[0-9a-f]\{40\}`/`7f54fc4e58a88be6ca4f6fda48c1c00df9432815`/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: main row names a stale commit" 'branch inventory records main at 7f54fc4' $vr "$r"
-r=$(rc inv-count); sed -i 's/^20 branches exist/19 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 19 branches but lists 20' $vr "$r"
+r=$(rc inv-count); sed -i 's/^21 branches exist/20 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 20 branches but lists 21' $vr "$r"
 r=$(rc inv-dup); grep -m1 '^| `directive-v2` |' "$r/GOVERNANCE.md" > "$tmp/dup-row"; sed -i '/^| `directive-v2` |/r '"$tmp/dup-row" "$r/GOVERNANCE.md"; expect_msg "branch inventory: duplicate branch row" "lists branch 'directive-v2' more than once" $vr "$r"
 r=$(rc inv-nopr); sed -i '/^| `directive-v2` |/s/#2 merged/none/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: branch with no pull request" "row for 'directive-v2' names no pull request" $vr "$r"
 r=$(rc inv-none); sed -i 's/^## Branch inventory/## Branches/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: section missing" "exactly one 'Branch inventory' section" $vr "$r"

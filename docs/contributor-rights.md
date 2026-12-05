@@ -33,7 +33,7 @@ Without a signed agreement a Contribution is licensed under NSAL only and no cop
 | Commercial relicensing? | Yes, only as part of the project, stated expressly (3c). Not alone and not by assignment. Decided by the owner, D7, 2026-12-04: kept as drafted. |
 | Patents? | Limited grant, ends on a patent suit (3d). |
 | Third-party code? | Must be identified with its license (Sec 2). |
-| How is acceptance recorded? | The process in [cla-acceptance-process.md](cla-acceptance-process.md) is the adopted mechanism (owner decision D6, 2026-12-04), not active. Until a valid record exists, no one has accepted the CLA and the extra CLA rights are not claimed. |
+| How is acceptance recorded? | Acceptance happens when the contribution is submitted (owner wording, CLA.md Section 5); the project keeps the record. The process in [cla-acceptance-process.md](cla-acceptance-process.md) is the adopted mechanism (owner decision D6, 2026-12-04), not active. Until a valid record exists, no one has accepted the CLA and the extra CLA rights are not claimed. |
 | Withdrawn or rejected contributions? | A rejected one is never used. A license granted under rc3/LICENSE 6.1 ends only under Section 9 (R3-2, owner decision 2026-12-04); whether local law limits that is unknown and varies by country. |
 
 ## Models, side by side
