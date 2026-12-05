@@ -433,6 +433,10 @@ cmd_consistency() {
       echo "$l" | grep -qiE "$NEG|\\bif\\b|\\bonly\\b|myth|wrong|false" && continue
       echo "FAIL: $f: contradicts the commercial model (says all company use or all free activity decides): $l"; bad=1
     done < <(grep -hiE '(all|any|every) (company|corporate|business|for-profit) (use|deployment)s? (is|are) (free|permitted|allowed)|(every|any) free (activity|use|service) is Commercial Use' "$f" 2>/dev/null)
+    while IFS= read -r l; do
+      echo "$l" | grep -qiE "$NEG|does not|do not|never|\\bnot\\b|myth|wrong|false|incorrect|\\bno\\b" && continue
+      echo "FAIL: $f: asserts that Nova owns adopters' software or projects: $l"; bad=1
+    done < <(grep -hiE 'Nova( Inc\.?)? (owns|becomes the owner of|is the owner of) (every|all|any|your|the adopter|adopters|each)[^.|]{0,40}(project|software|code|work)' "$f" 2>/dev/null)
   done < <(find "$d" -type f \( -name '*.md' -o -name '*.txt' -o -name NOTICE \) -not -path '*/.git/*')
   yrs=$(grep -hE '^Copyright \(c\) [0-9]{4}' "$d/NOTICE" "$d/README.md" "$d/COPYRIGHT-AND-ATTRIBUTION.md" 2>/dev/null | grep -oE '[0-9]{4}(-[0-9]{4})?' | sort -u | wc -l)
   [ "$yrs" -le 1 ] || { echo "FAIL: copyright notices in NOTICE, README and COPYRIGHT-AND-ATTRIBUTION use different years"; bad=1; }
