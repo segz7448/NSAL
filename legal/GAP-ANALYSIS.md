@@ -34,4 +34,4 @@ Status words: **Implemented and verified**, **Implemented, not fully verified**,
 | 27 | Gates A to L | Implemented and verified | [RELEASE-READINESS.md](RELEASE-READINESS.md). Most gates FAIL. |
 | 28 | Deliverables | Partial | Listed above. |
 | 29 | Execution report | Implemented | Delivered to the owner in chat, mirrored in the CHANGELOG. |
-| 30 | Operating principles | Followed | No release, no tag, no signing claim, no OSI or SPDX claim, no invented law or entity. |
+| 30 | Operating principles | Followed | No release, no tag, no signing claim, no external-registry or identifier claim, no invented law or entity. |

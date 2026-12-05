@@ -1,6 +1,7 @@
 # Pinned SHA-256 records. Integrity only, not authenticity. Checked by tools/nsal-check.sh.
 # format: <sha256>  <path>
-71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf  LICENSE
+78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034  LICENSE
+78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034  rc5/LICENSE
 71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf  rc4/LICENSE
 a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f  rc3/LICENSE
 811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6  versions/rc2/LICENSE

@@ -36,3 +36,14 @@ Scope: NSAL at main `12418e24696305d7f55063a4fa8589e508eea32c` (PR #19, CI run 4
 | C4 commercial contact | `osh@novamail.store` appears for Nova-owned projects in COMMERCIAL-LICENSE.md, README.md, FAQ.md and examples; the adopter templates carry no Nova contact on purpose (contact-scope check) | VERIFIED |
 | Tests | `tests/run-tests.sh` passed=374 failed=0; `tools/nsal-check.sh all .` no FAIL | PASSED |
 | Online verifier | `NSAL_ONLINE=1 bash tools/nsal-check.sh review3 .` against the live API: ok (record 12418e2) | PASSED |
+
+## Third pass: RC5 preparation (2026-12-05, local, not pushed)
+
+Independent adversarial checks run on the RC5 tree, based on main `72ab383`:
+
+- License diff against main: only the version line and the status paragraph changed in `LICENSE`. No operative section changed, no restriction weakened. `rc5/LICENSE` is byte-identical to `LICENSE`. `rc4/LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` are byte-unchanged.
+- OSI and SPDX: a search of the whole tree lists every remaining match in [RC5-REMOVAL-EVIDENCE.md](RC5-REMOVAL-EVIDENCE.md). Each is history, a test fixture or the checker. The `obsolete` and `identity` checks fail on any operative match.
+- Contributor and sharing wording: a search for "10%", "pool", "percent" and "royalty" finds only the existing royalty-free license grants. No pool, cap, expiry, formula or definition was written. The items are recorded as blocked in [RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md).
+- NASL and NSAL separation: `identity` rejects NASL identity and any MIT OR Apache option in the NSAL license files. The repositories were not merged.
+- Legal review: recorded as a completed milestone based on the project's stated legal history. This audit did not conduct a legal review.
+- Mutation tests: `bash tests/run-tests.sh` passes 376 of 376 fixtures. New fixtures cover RC5 identity, OSI and SPDX text in operative files, a pending-legal-review claim, an rc5 checksum mismatch and root versus rc5 differences.

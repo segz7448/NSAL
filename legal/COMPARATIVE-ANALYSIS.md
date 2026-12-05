@@ -8,7 +8,7 @@ Both texts were fetched and read on 2026-12-04 by the drafting agent.
 
 | Source | URL | Accessed | Read |
 |---|---|---|---|
-| MIT License (OSI page) | https://opensource.org/license/mit | 2026-12-04 | Full text (permission grant, notice condition, warranty and liability paragraph) |
+| MIT License (primary text page) | https://opensource.org/license/mit | 2026-12-04 | Full text (permission grant, notice condition, warranty and liability paragraph) |
 | Apache License 2.0 (text) | https://www.apache.org/licenses/LICENSE-2.0.txt | 2026-12-04 | Full text, Sections 1 to 9 and the appendix |
 
 No other license text was read for this revision. Earlier RC2 comparisons of other licenses are not repeated here and nothing in RC3 relies on them (see "Other licenses" below).
