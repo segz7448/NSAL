@@ -4,7 +4,7 @@ Status: **designed, not used.** No release, tag or signature exists.
 
 ## What each official release must have
 
-Version number; release date; immutable tag `nsal-X.Y` on the protected tag ruleset; the source commit SHA; changelog entry; release notes; LICENSE text; SHA-256 checksum file; signature where it works; verification instructions; recorded approval; recorded legal review status.
+Version number; release date; immutable tag `nsal-X.Y` on the protected tag ruleset; the source commit SHA; changelog entry; release notes; LICENSE text; SHA-256 checksum file; signature where it works; verification instructions; recorded approval; recorded legal review status (completed milestone, see legal/LEGAL-REVIEW.md).
 
 ## Integrity versus authentication
 
@@ -64,7 +64,7 @@ This procedure turns the proposals above into steps. It is a written procedure o
 8. **SHA-256 checksums.** Generate `SHA256SUMS` over the archive and the license file for that version (`sha256sum NSAL-<version>.tar.gz LICENSE > SHA256SUMS`) and record the license checksum in [CHANGELOG.md](../CHANGELOG.md) and [legal/CHECKSUMS.txt](../legal/CHECKSUMS.txt).
 9. **Checksum verification.** Before publishing, and from a second fresh clone, run `sha256sum -c SHA256SUMS`, `git tag -v <tag>` and `tools/nsal-check.sh checksum LICENSE <recorded value>`. Record the outputs. A failure stops the release.
 10. **Published source commit.** The release notes name the exact source commit SHA and the tag, and the checks above are run against that commit only.
-11. **Release notes.** State the version, the date, what changed from the previous version, the checksums, the signature status (signed or unsigned), the legal review status (not reviewed, unless counsel's review exists) and that publication was authorized by the owner on a stated date.
+11. **Release notes.** State the version, the date, what changed from the previous version, the checksums, the signature status (signed or unsigned), the legal review status as recorded in legal/LEGAL-REVIEW.md and that publication was authorized by the owner on a stated date.
 12. **Recovery procedure.** Follow the recovery steps in the previous section (verify against the offline copy and mirror, restore, publish a notice, issue a new version).
 
-Prerequisites that do not exist today: a release signing key (owner), an offline archive and a second-hosting mirror (owner), counsel's review and the owner's written release authorization. Each is BLOCKED until the owner supplies it ([legal/OWNER-DECISIONS-PENDING.md](../legal/OWNER-DECISIONS-PENDING.md), [legal/RELEASE-READINESS.md](../legal/RELEASE-READINESS.md) Gate I).
+Prerequisites that do not exist today: a release signing key (owner), an offline archive and a second-hosting mirror (owner), and the owner's written release authorization. Each is BLOCKED until the owner supplies it ([legal/OWNER-DECISIONS-PENDING.md](../legal/OWNER-DECISIONS-PENDING.md), [legal/RELEASE-READINESS.md](../legal/RELEASE-READINESS.md) Gate I).

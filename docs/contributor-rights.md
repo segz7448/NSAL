@@ -48,7 +48,7 @@ Independent adopters pick their own model. Nova's CLA applies only to repositori
 
 ## Auditable acceptance process (proposal, not active)
 
-A casual pull-request comment is not enough proof for relicensing. The proposal, the record schema, the validator and the maintainer checklist are in [cla-acceptance-process.md](cla-acceptance-process.md). The process is adopted by owner decision (D6, 2026-12-04) and counsel has not reviewed the CLA; no record exists, so nothing is active.
+A casual pull-request comment is not enough proof for relicensing. The proposal, the record schema, the validator and the maintainer checklist are in [cla-acceptance-process.md](cla-acceptance-process.md). The process is adopted by owner decision (D6, 2026-12-04); no record exists, so nothing is active. The attorney-approved contributor terms were not supplied to this repository, so RC5 does not restate them ([legal/RC5-BLOCKED-SOURCE-MATERIAL.md](../legal/RC5-BLOCKED-SOURCE-MATERIAL.md)).
 
 Until a valid record exists, do not claim a contributor accepted the CLA and do not use the extra CLA rights. A default NSAL-only contribution may still be accepted by the maintainer (rc3/LICENSE 6.1, 6.3).
 
