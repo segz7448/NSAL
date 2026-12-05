@@ -110,7 +110,7 @@ def main():
             fail("current verification records '%s' more than once" % k)
         rows[k] = m.group(2)
     need = ["Main head verified", "CI on main", "CI head SHA", "CI conclusion", "Required job", "Tests",
-            "Tracked files", "Root LICENSE SHA-256", "rc4/LICENSE SHA-256", "rc3/LICENSE SHA-256",
+            "Tracked files", "Root LICENSE SHA-256", "rc5/LICENSE SHA-256", "rc4/LICENSE SHA-256", "rc3/LICENSE SHA-256",
             "RC2 LICENSE SHA-256", "Tags", "Releases", "Required status check", "This commit"]
     for k in need:
         if k not in rows:
@@ -171,7 +171,7 @@ def main():
         fail("current verification does not say the report cannot record the CI of its own commit")
 
     # 4. licence checksums against the actual files
-    files = {"Root LICENSE SHA-256": "LICENSE", "rc4/LICENSE SHA-256": "rc4/LICENSE",
+    files = {"Root LICENSE SHA-256": "LICENSE", "rc5/LICENSE SHA-256": "rc5/LICENSE", "rc4/LICENSE SHA-256": "rc4/LICENSE",
              "rc3/LICENSE SHA-256": "rc3/LICENSE", "RC2 LICENSE SHA-256": "versions/rc2/LICENSE"}
     rec = {}
     for label, path in files.items():
@@ -185,10 +185,12 @@ def main():
             fail("%s is missing" % path)
         elif actual != m.group(1):
             fail("recorded %s %s differs from the actual %s" % (label, m.group(1), actual))
-    if rec.get("Root LICENSE SHA-256") and rec.get("rc4/LICENSE SHA-256") and rec["Root LICENSE SHA-256"] != rec["rc4/LICENSE SHA-256"]:
-        fail("recorded root LICENSE and rc4/LICENSE checksums differ, but the root must equal the rc4 copy")
+    if rec.get("Root LICENSE SHA-256") and rec.get("rc5/LICENSE SHA-256") and rec["Root LICENSE SHA-256"] != rec["rc5/LICENSE SHA-256"]:
+        fail("recorded root LICENSE and rc5/LICENSE checksums differ, but the root must equal the rc5 copy")
+    if rec.get("Root LICENSE SHA-256") and rec.get("rc4/LICENSE SHA-256") and rec["Root LICENSE SHA-256"] == rec["rc4/LICENSE SHA-256"]:
+        fail("recorded root LICENSE and rc4/LICENSE checksums are equal, but the root is RC5")
     if rec.get("Root LICENSE SHA-256") and rec.get("rc3/LICENSE SHA-256") and rec["Root LICENSE SHA-256"] == rec["rc3/LICENSE SHA-256"]:
-        fail("recorded root LICENSE and rc3/LICENSE checksums are equal, but the root is RC4")
+        fail("recorded root LICENSE and rc3/LICENSE checksums are equal, but the root is RC5")
 
     # 5. a historical record must not be presented as current
     if SHA.match(main_sha) and main_sha in hist_text:

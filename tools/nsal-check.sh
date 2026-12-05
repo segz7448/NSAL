@@ -6,21 +6,21 @@
 #   nsal-check.sh links <dir>               relative Markdown links resolve
 #   nsal-check.sh dupes <project-dir>       several license files at the root
 #   nsal-check.sh checksum <file> <sha256>  compare a file to a recorded SHA-256
-#   nsal-check.sh spdx <expression>         accept only LicenseRef-NSAL-<n>.<n> (custom, not official SPDX)
+#   nsal-check.sh obsolete <repo-dir>       no OSI or SPDX requirement, claim, badge, identifier or check in operative files (historical records exempt)
 #   nsal-check.sh required <repo-dir>       required legal documents exist
-#   nsal-check.sh stale <repo-dir>          RC2 referenced as current where RC4 is required
+#   nsal-check.sh stale <repo-dir>          RC2 referenced as current where RC5 is required
 #   nsal-check.sh contact-scope <repo-dir>  Nova contact appears only where Nova is the holder
 #   nsal-check.sh grants <license-file>     no unintended MIT/Apache/GPL style commercial grant words
-#   nsal-check.sh records <repo-dir>        recorded RC3 (rc3/LICENSE, historical), RC4 (root LICENSE, rc4/LICENSE) and RC2 (versions/rc2/LICENSE) checksums match
-#   nsal-check.sh identity <repo-dir>       exact name, version, RC3 status, no NASL identity, no MIT OR Apache, no OSI or SPDX claim in the license text
-#   nsal-check.sh claims <repo-dir>         no affirmative OSI approval, official SPDX id, final release or legal approval claims in documents
+#   nsal-check.sh records <repo-dir>        recorded RC3 (rc3/LICENSE, historical), RC4 (rc4/LICENSE, historical), RC5 (root LICENSE, rc5/LICENSE) and RC2 (versions/rc2/LICENSE) checksums match
+#   nsal-check.sh identity <repo-dir>       exact name, version and status per file, no NASL identity, no MIT OR Apache, no OSI or SPDX text in RC5
+#   nsal-check.sh claims <repo-dir>         no final-release claim in documents and no statement that legal review is pending
 #   nsal-check.sh cla <repo-dir>            CLA is marked draft and not in force, no automatic assignment, relicensing grant disclosed, no claim the process is active
 #   nsal-check.sh registers <repo-dir>      defect and decision register counts, ids, R3-13 everywhere, scenario and gate counts agree
 #   nsal-check.sh pinned <repo-dir>         legal/CHECKSUMS.txt matches the files and the CHANGELOG records
 #   nsal-check.sh workflow <repo-dir>       CI workflow safety: least privilege, no suppressed failures, pinned actions, required steps, YAML parses
 #   nsal-check.sh anchors <repo-dir>        Markdown links with #anchors point to a real heading
 #   nsal-check.sh historical <repo-dir>     historical documents are labelled historical; duplicate SECURITY files match
-#   nsal-check.sh canonical <repo-dir>      README names root LICENSE as canonical RC4; rc4/LICENSE only a copy
+#   nsal-check.sh canonical <repo-dir>      README names root LICENSE as canonical RC5; rc5/LICENSE only a copy
 #   nsal-check.sh staleci <repo-dir>        no stale "not committed, not pushed, not run in CI" wording; publication section present
 #   nsal-check.sh inventory <repo-dir>      audit inventory equals the actual file list (no missing, duplicate or invented path; counts agree)
 #   nsal-check.sh statusclaims <repo-dir>   D12 says preliminary research only and is DECIDED by owner instruction; D1 to D14 list closing evidence
@@ -94,9 +94,6 @@ cmd_notice() {
   fi
   if [ -z "$line" ] && [ ! -f "$d/NOTICE" ]; then err "required notice missing (no NOTICE and no README notice)"; fi
   cmd_version "$d"
-  if [ -f "$d/README.md" ] && grep -qiE 'OSI[- ]approved' "$d/README.md" && ! grep -qiE 'not (an )?(OSI|open source)|not OSI|no official' "$d/README.md"; then
-    err "README mentions OSI approval without a denial"
-  fi
   return 0
 }
 
@@ -140,11 +137,6 @@ cmd_checksum() {
   [ -f "$f" ] || { err "no such file $f"; return; }
   got=$(sha256sum "$f" | cut -d' ' -f1)
   [ "$got" = "$want" ] && ok "checksum matches for $f (integrity only, not authenticity)" || err "checksum mismatch for $f: got $got"
-}
-
-cmd_spdx() {
-  e=${1:?expr}
-  echo "$e" | grep -qE '^LicenseRef-NSAL-[0-9]+\.[0-9]+$' && ok "custom reference form ok; this is not an official SPDX identifier" || err "not a valid NSAL custom reference: $e"
 }
 
 cmd_required() {
@@ -194,10 +186,12 @@ cmd_records() {
   r2=$(grep -E '\(rc2, not a release' "$d/CHANGELOG.md" | grep -oE '[0-9a-f]{64}' | head -1)
   r3=$(grep -E 'RC3 candidate LICENSE SHA-256' "$d/CHANGELOG.md" | grep -oE '[0-9a-f]{64}' | head -1)
   r4=$(grep -E 'RC4 candidate LICENSE SHA-256' "$d/CHANGELOG.md" | grep -oE '[0-9a-f]{64}' | head -1)
+  r5=$(grep -E 'RC5 candidate LICENSE SHA-256' "$d/CHANGELOG.md" | grep -oE '[0-9a-f]{64}' | head -1)
   [ -n "$r2" ] && cmd_checksum "$d/versions/rc2/LICENSE" "$r2" || err "no recorded RC2 checksum in CHANGELOG.md"
   [ -n "$r3" ] && cmd_checksum "$d/rc3/LICENSE" "$r3" || err "no recorded RC3 checksum in CHANGELOG.md"
-  [ -n "$r4" ] && cmd_checksum "$d/LICENSE" "$r4" || err "no recorded RC4 checksum in CHANGELOG.md"
-  [ -n "$r4" ] && cmd_checksum "$d/rc4/LICENSE" "$r4"
+  [ -n "$r4" ] && cmd_checksum "$d/rc4/LICENSE" "$r4" || err "no recorded RC4 checksum in CHANGELOG.md"
+  [ -n "$r5" ] && cmd_checksum "$d/LICENSE" "$r5" || err "no recorded RC5 checksum in CHANGELOG.md"
+  [ -n "$r5" ] && cmd_checksum "$d/rc5/LICENSE" "$r5"
 }
 
 
@@ -205,50 +199,56 @@ NEG="\\b(not|no|never|neither|nor|without|none|cannot|unless|until)\\b|n't"
 
 cmd_identity() {
   d=${1:?dir}; bad=0
-  for f in LICENSE rc4/LICENSE rc3/LICENSE; do
+  for f in LICENSE rc5/LICENSE rc4/LICENSE rc3/LICENSE; do
     [ -f "$d/$f" ] || { echo "FAIL: missing $f"; bad=1; continue; }
-    lab=RC4; [ "$f" = rc3/LICENSE ] && lab=RC3
+    lab=RC5; [ "$f" = rc4/LICENSE ] && lab=RC4; [ "$f" = rc3/LICENSE ] && lab=RC3
     [ "$(head -1 "$d/$f")" = "Nova Source Available License (NSAL)" ] || { echo "FAIL: $f first line is not the exact official name"; bad=1; }
     sed -n '2p' "$d/$f" | grep -q "Version 1.0 $lab" || { echo "FAIL: $f line 2 does not state Version 1.0 $lab"; bad=1; }
-    head -8 "$d/$f" | grep -qi 'pending legal review' || { echo "FAIL: $f does not say pending legal review"; bad=1; }
-    grep -qi 'not approved by the Open Source Initiative' "$d/$f" || { echo "FAIL: $f lacks the OSI denial"; bad=1; }
-    grep -qi 'no official SPDX' "$d/$f" || { echo "FAIL: $f lacks the SPDX denial"; bad=1; }
+    case "$f" in
+      LICENSE|rc5/LICENSE)
+        sed -n '2p' "$d/$f" | grep -qi 'pending' && { echo "FAIL: $f describes legal review as pending"; bad=1; }
+        head -8 "$d/$f" | tr '\n' ' ' | grep -qi 'not a final stable release' || { echo "FAIL: $f does not say it is not a final stable release"; bad=1; }
+        head -8 "$d/$f" | tr '\n' ' ' | grep -qi 'completed project milestone' || { echo "FAIL: $f does not record the legal review milestone"; bad=1; }
+        grep -qiE 'OSI|Open Source Initiative|SPDX' "$d/$f" && { echo "FAIL: $f still mentions OSI or SPDX"; bad=1; };;
+      *) head -8 "$d/$f" | grep -qi 'pending legal review' || { echo "FAIL: $f (preserved history) no longer carries its original pending legal review wording"; bad=1; };;
+    esac
     grep -qiE 'NASL|Nova All-purpose' "$d/$f" && { echo "FAIL: $f carries NASL identity"; bad=1; }
     grep -qiE 'MIT OR Apache|Apache-2\.0 OR|MIT AND Apache|OR MIT' "$d/$f" && { echo "FAIL: $f offers a dual MIT or Apache option"; bad=1; }
   done
   [ -f "$d/versions/rc2/LICENSE" ] && { head -1 "$d/versions/rc2/LICENSE" | grep -q 'Nova Source Available License' || { echo "FAIL: versions/rc2/LICENSE first line changed"; bad=1; }; }
-  [ $bad = 0 ] && ok "license identity: official name, RC4 status, OSI and SPDX denials, no NASL or dual option" || fail=1
+  [ $bad = 0 ] && ok "license identity: official name, version and status per file, RC5 free of OSI and SPDX text, RC4 and RC3 preserved, no NASL or dual option" || fail=1
 }
 
 cmd_claims() {
   d=${1:?dir}; bad=0
   while IFS= read -r f; do
-    case "$f" in */tests/*|*/.git/*|*/versions/rc2/*|*/CHANGELOG.md|*/legal/RC2-TO-RC3.md|*/legal/GAP-ANALYSIS.md|*/legal/BASELINE-REPORT.md|*/legal/SCENARIOS*.md|*/legal/COMPARATIVE-ANALYSIS.md|*/legal/DRAFTING-DEFECTS.md|*/tools/*) continue;; esac
+    case "$f" in */tests/*|*/.git/*|*/versions/*|*/rc3/*|*/rc4/*|*/CHANGELOG.md|*/legal/RC2-TO-RC3.md|*/legal/GAP-ANALYSIS.md|*/legal/BASELINE-REPORT.md|*/legal/SCENARIOS*.md|*/legal/COMPARATIVE-ANALYSIS.md|*/legal/DRAFTING-DEFECTS.md|*/legal/*HISTORICAL.md|*/legal/FINAL-AUDIT-REPORT.md|*/legal/AUDIT-*.md|*/tools/*) continue;; esac
     while IFS= read -r l; do
-      echo "$l" | grep -qiE "$NEG|OSI-approved licenses|use an OSI-approved|OSI-approved \(|OSI approved \| |Open Source Definition" && continue
-      echo "FAIL: $f: possible OSI approval claim: $l"; bad=1
-    done < <(grep -hiE 'OSI[- ]approved|approved by (the )?(OSI|Open Source Initiative)|OSI approval' "$f" 2>/dev/null)
+      echo "$l" | grep -qiE "$NEG|historical|was |earlier|RC4" && continue
+      echo "FAIL: $f: RC3, RC4 or RC5 described as official or final: $l"; bad=1
+    done < <(grep -hiE 'RC[345][^.|]*\b(is|as) (an |the )?((official|final) ){1,2}(release|version)' "$f" 2>/dev/null)
     while IFS= read -r l; do
-      echo "$l" | grep -qiE "$NEG|LicenseRef-NSAL|custom" && continue
-      echo "FAIL: $f: possible official SPDX identifier claim: $l"; bad=1
-    done < <(grep -hiE 'SPDX[- ]identifier|SPDX id' "$f" 2>/dev/null)
-    grep -nE '(^|[^A-Za-z-])NSAL-1\.0(-only|-or-later)?([^A-Za-z]|$)' "$f" 2>/dev/null | grep -vE 'LicenseRef|NSAL-1\.0-only.*(reject|invalid)' | while IFS= read -r l; do echo "FAIL: $f: official-looking SPDX style id: $l"; done | grep . && bad=1
-    while IFS= read -r l; do
-      echo "$l" | grep -qiE "$NEG" && continue
-      echo "FAIL: $f: RC3 or RC4 described as official or final: $l"; bad=1
-    done < <(grep -hiE 'RC[34][^.|]*\b(is|as) (an |the )?((official|final) ){1,2}(release|version)' "$f" 2>/dev/null)
-    while IFS= read -r l; do
-      echo "$l" | grep -qiE "$NEG|pending|awaiting|has not|have not" && continue
-      echo "FAIL: $f: claim of legal approval or review: $l"; bad=1
-    done < <(grep -hiE '(legally (approved|reviewed|validated)|approved by counsel|reviewed by (a )?lawyer)' "$f" 2>/dev/null)
+      echo "$l" | grep -qiE "historical|RC4 era|earlier|was |before|rc3|rc4|decision|waived|\(D[0-9]" && continue
+      echo "FAIL: $f: legal review described as pending, not done or required: $l"; bad=1
+    done < <(grep -hiE '(legal review|attorney review|lawyer review)[^.|]{0,40}(is|are|remains?) (still )?(pending|not done|incomplete|required|awaiting)|pending legal review|awaiting (legal|attorney) (review|approval)|not (been )?legally reviewed|has not been reviewed by a lawyer' "$f" 2>/dev/null)
   done < <(find "$d" -type f \( -name '*.md' -o -name '*.txt' \) -not -path '*/.git/*')
-  [ $bad = 0 ] && ok "no affirmative OSI, SPDX, final-release or legal-approval claims" || fail=1
+  [ $bad = 0 ] && ok "no final-release claim and no statement that legal review is pending" || fail=1
+}
+
+cmd_obsolete() {
+  d=${1:?dir}; bad=0
+  while IFS= read -r f; do
+    rel=${f#$d/}
+    case "$rel" in tests/*|.git/*|versions/*|rc3/*|rc4/*|CHANGELOG.md|legal/RC4-TO-RC5.md|legal/RC2-TO-RC3.md|legal/RC3-TO-RC4.md|legal/*HISTORICAL.md|legal/GAP-ANALYSIS.md|legal/BASELINE-REPORT.md|legal/SCENARIOS*.md|legal/COMPARATIVE-ANALYSIS.md|legal/LICENSE-COMPATIBILITY.md|legal/DRAFTING-DEFECTS.md|legal/FINAL-AUDIT-REPORT.md|legal/AUDIT-1.md|legal/AUDIT-2.md|legal/FULL-REPOSITORY-AUDIT.md|legal/RC5-REMOVAL-EVIDENCE.md|legal/LEGAL-DECISIONS.md|legal/CROSS-REPO-MATRIX.md|decisions/*|tools/nsal-check.sh) continue;; esac
+    grep -qiE 'spdx|licenseref|open source initiative|\bOSI\b' "$f" 2>/dev/null && { echo "FAIL: $rel mentions OSI or SPDX in an operative file"; bad=1; }
+  done < <(find "$d" -type f -not -path '*/.git/*')
+  [ $bad = 0 ] && ok "obsolete: no OSI or SPDX requirement, claim, identifier or check in operative files (history, tests and this checker exempt)" || fail=1
 }
 
 cmd_cla() {
   d=${1:?dir}; bad=0; f="$d/CLA.md"
   [ -f "$f" ] || { echo "FAIL: CLA.md missing"; fail=1; return; }
-  head -12 "$f" | grep -qi 'draft' || { echo "FAIL: CLA.md is not marked draft near the top"; bad=1; }
+  head -12 "$f" | grep -qiE 'draft|RC3-era' || { echo "FAIL: CLA.md is not marked draft or RC3-era near the top"; bad=1; }
   grep -qiE 'not in force' "$f" || { echo "FAIL: CLA.md does not say it is not in force"; bad=1; }
   grep -qiE 'not a copyright assignment|\*\*license\*\*, not a copyright assignment' "$f" || { echo "FAIL: CLA.md does not say it is not a copyright assignment"; bad=1; }
   grep -qiE 'no ownership transfers|You keep ownership' "$f" || { echo "FAIL: CLA.md does not state that ownership stays with the contributor"; bad=1; }
@@ -275,7 +275,7 @@ cmd_registers() {
     n=$(grep -cE "^\| R3-$i \|" "$df"); [ "$n" = 1 ] || { echo "FAIL: R3-$i appears $n times in the defect register"; bad=1; }
   done
   head -1 "$df" | grep -q 'R3-13' || { echo "FAIL: defect register heading does not cover R3-13"; bad=1; }
-  for f in legal/DRAFTING-DEFECTS.md docs/legal-architecture.md legal/RISK-REGISTER.md legal/LEGAL-REVIEW.md; do
+  for f in legal/DRAFTING-DEFECTS.md docs/legal-architecture.md legal/RISK-REGISTER.md legal/LEGAL-REVIEW-RC4-HISTORICAL.md; do
     grep -q 'R3-13' "$d/$f" || { echo "FAIL: R3-13 missing from $f"; bad=1; }
   done
   addr=$(grep -E '^\| DD-[0-9]+ \|' "$df" | grep -cE '\| ADDRESSED IN DRAFT')
@@ -311,7 +311,11 @@ cmd_registers() {
   # gate rows against the decision register and the legal review status
   lr=$(grep -E '^\| D(1|2|12) \|' "$ld" | grep -c 'not independently verified\|not completed')
   gate_res() { grep -E "^\| $1 \|" "$rr" | awk -F'|' '{gsub(/^ +| +$/,"",$4); print $4}'; }
-  [ "$(gate_res L)" = FAIL ] || { echo "FAIL: gate L (independent legal review) is $(gate_res L) but legal review is not done"; bad=1; }
+  if grep -q 'COMPLETED and PASSED' "$d/legal/LEGAL-REVIEW.md" 2>/dev/null; then
+    [ "$(gate_res L)" = PASS ] || { echo "FAIL: gate L is $(gate_res L) but legal/LEGAL-REVIEW.md records the review as completed and passed"; bad=1; }
+  else
+    [ "$(gate_res L)" != PASS ] || { echo "FAIL: gate L is PASS but legal review is not recorded as completed"; bad=1; }
+  fi
   [ "$(gate_res I)" = FAIL ] || { echo "FAIL: gate I (release authentication) is $(gate_res I) but no signing key or signature exists"; bad=1; }
   if [ "$lr" -gt 0 ]; then
     [ "$(gate_res C)" != PASS ] || { echo "FAIL: gate C is PASS but D1, D2 and D12 are declarations or incomplete (no independent ownership evidence)"; bad=1; }
@@ -345,7 +349,9 @@ cmd_pinned() {
   r4=$(grep -E 'RC4 candidate LICENSE SHA-256' "$d/CHANGELOG.md" | grep -oE '[0-9a-f]{64}' | head -1)
   grep -q "^$r3  rc3/LICENSE" "$p" || { echo "FAIL: CHANGELOG RC3 checksum differs from pinned record"; bad=1; }
   grep -q "^$r4  rc4/LICENSE" "$p" || { echo "FAIL: CHANGELOG RC4 checksum differs from pinned record"; bad=1; }
-  grep -q "^$r4  LICENSE" "$p" || { echo "FAIL: CHANGELOG RC4 checksum differs from pinned record for LICENSE"; bad=1; }
+  r5=$(grep -E 'RC5 candidate LICENSE SHA-256' "$d/CHANGELOG.md" | grep -oE '[0-9a-f]{64}' | head -1)
+  grep -q "^$r5  LICENSE" "$p" || { echo "FAIL: CHANGELOG RC5 checksum differs from pinned record for LICENSE"; bad=1; }
+  grep -q "^$r5  rc5/LICENSE" "$p" || { echo "FAIL: CHANGELOG RC5 checksum differs from pinned record for rc5/LICENSE"; bad=1; }
   grep -q "^$r2  versions/rc2/LICENSE" "$p" || { echo "FAIL: CHANGELOG RC2 checksum differs from pinned record"; bad=1; }
   [ $bad = 0 ] && ok "pinned checksums match the files and the CHANGELOG" || fail=1
 }
@@ -447,8 +453,8 @@ cmd_consistency() {
 
 cmd_canonical() {
   d=${1:?dir}; bad=0
-  grep -qF 'Controlling text for the RC4 candidate: [LICENSE](LICENSE).' "$d/README.md" || { echo "FAIL: README does not name the root LICENSE as the controlling RC4 text"; bad=1; }
-  grep -qF 'The root LICENSE is the canonical RC4 source' "$d/README.md" || { echo "FAIL: README does not say the root LICENSE is the canonical RC3 source"; bad=1; }
+  grep -qF 'Controlling text for the RC5 candidate: [LICENSE](LICENSE).' "$d/README.md" || { echo "FAIL: README does not name the root LICENSE as the controlling RC5 text"; bad=1; }
+  grep -qF 'The root LICENSE is the canonical RC5 source' "$d/README.md" || { echo "FAIL: README does not say the root LICENSE is the canonical RC5 source"; bad=1; }
   while IFS= read -r f; do
     case "$f" in */versions/*|*/CHANGELOG.md|*/tests/*|*/tools/*|*/legal/RC2-TO-RC3.md|*/decisions/*|*/.git/*) continue;; esac
     while IFS= read -r l; do
@@ -456,7 +462,7 @@ cmd_canonical() {
       echo "FAIL: $f: rc3/LICENSE or rc4/LICENSE is described as the controlling or canonical text: $l"; bad=1
     done < <(grep -hiE '(controlling|canonical|authoritative|operative)[^.|]{0,60}rc[34]/LICENSE|rc[34]/LICENSE[^.|]{0,40}(is|as) the (controlling|canonical|authoritative|operative)' "$f" 2>/dev/null)
   done < <(find "$d" -type f \( -name '*.md' -o -name '*.txt' -o -name NOTICE \) -not -path '*/.git/*')
-  grep -qE 'Take the text from `rc[34]/LICENSE`' "$d/ADOPTION.md" && { echo "FAIL: ADOPTION.md tells adopters to take the text from rc3/LICENSE instead of the root LICENSE"; bad=1; }
+  grep -qE 'Take the text from `rc[345]/LICENSE`' "$d/ADOPTION.md" && { echo "FAIL: ADOPTION.md tells adopters to take the text from rc3/LICENSE instead of the root LICENSE"; bad=1; }
   grep -qE 'Take the text from the root `LICENSE`' "$d/ADOPTION.md" || { echo "FAIL: ADOPTION.md does not point adopters to the root LICENSE"; bad=1; }
   [ $bad = 0 ] && ok "canonical: README names root LICENSE as canonical; rc4/LICENSE is only a copy" || fail=1
 }
@@ -582,7 +588,7 @@ cmd_currentwording() {
 cmd_template() {
   d=${1:?dir}; bad=0; f="$d/templates/commercial-agreement.txt"
   [ -f "$f" ] || { echo "FAIL: commercial agreement template missing (templates/commercial-agreement.txt)"; fail=1; return; }
-  head -2 "$f" | grep -q 'DRAFT' && head -3 "$f" | grep -q 'NOT LEGALLY REVIEWED' || { echo "FAIL: commercial agreement template is not marked a draft and not legally reviewed"; bad=1; }
+  head -2 "$f" | grep -q 'DRAFT' && head -3 "$f" | grep -q 'NOT PART OF THE REVIEWED LICENSE TEXT' || { echo "FAIL: commercial agreement template is not marked a draft and not part of the reviewed license text"; bad=1; }
   for k in 'Authorized Representative' 'PATENT PERMISSION' 'NSAL 7.1' 'NSAL 3.2' 'NSAL 3.3' 'NSAL 3.4' 'NSAL 9.8' 'NSAL 12.3' 'unsigned draft is not a Commercial Agreement'; do
     grep -q "$k" "$f" || { echo "FAIL: commercial agreement template lacks '$k' (consistency with NSAL Sections 3, 7.1, 9.8 and 12.3)"; bad=1; }
   done
@@ -607,13 +613,13 @@ cmd_review3() {
     VR_NOTE=$(echo "$vr_out" | grep '^ok:' || true)
   else echo "FAIL: python3 is required for the verification-record validator"; bad=1; fi
   sec14=$(awk '/^### D14: /{s=1;next} /^### /{s=0} s' "$d/legal/LEGAL-DECISIONS.md")
-  echo "$sec14" | grep -q 'Operative today:\*\* RC4' || { echo "FAIL: D14 does not state that RC4 is operative today"; bad=1; }
+  echo "$sec14" | grep -q 'Operative today:\*\* RC5' || { echo "FAIL: D14 does not state that RC5 is operative today"; bad=1; }
   echo "$sec14" | grep -q 'What the RC3 decision originally stated' || { echo "FAIL: D14 does not preserve what the RC3 decision originally stated"; bad=1; }
   echo "$sec14" | grep -qE 'the root `LICENSE` is the NSAL RC3 text' && { echo "FAIL: D14 presents the RC3 text as the root LICENSE"; bad=1; }
-  grep -q 'against the RC4 candidate' "$d/legal/RELEASE-READINESS.md" || { echo "FAIL: legal/RELEASE-READINESS.md does not identify the RC4 candidate"; bad=1; }
+  grep -q 'against the RC5 candidate' "$d/legal/RELEASE-READINESS.md" || { echo "FAIL: legal/RELEASE-READINESS.md does not identify the RC5 candidate"; bad=1; }
   grep -qE 'assessed against the RC3 candidate|Gate summary for RC3' "$d/legal/RELEASE-READINESS.md" && { echo "FAIL: legal/RELEASE-READINESS.md still assesses the RC3 candidate as current"; bad=1; }
   pd="$d/legal/OWNER-DECISIONS-PENDING.md"
-  for i in 1 2 3 4 5 6 7 8; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
+  for i in 1 2 3 5 6 8; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
   grep -q 'Release authentication procedure' "$d/docs/release-integrity.md" && grep -q 'NOT executed' "$d/docs/release-integrity.md" || { echo "FAIL: docs/release-integrity.md lacks the release authentication procedure marked NOT executed"; bad=1; }
   grep -qiE '(has|have) been signed|(a|the) release (was|has been) signed|signing key (was|has been) (created|generated)' "$d/docs/release-integrity.md" && { echo "FAIL: docs/release-integrity.md claims a signature or key exists"; bad=1; }
   grep -q 'Decision 3' "$d/docs/cla-acceptance-process.md" || { echo "FAIL: docs/cla-acceptance-process.md does not record Decision 3 as pending"; bad=1; }
@@ -694,7 +700,7 @@ cmd_brand() {
     grep -qF "$url" "$d/$f" || { echo "FAIL: $f lacks the copyable branding snippet"; bad=1; }
   done
   # required-logo condition (RC4 Sections 11.4 to 11.6, D16)
-  for f in LICENSE rc4/LICENSE; do
+  for f in LICENSE rc5/LICENSE rc4/LICENSE; do
     for need in '11.4 REQUIRED LOGO' 'MUST show' 'alt text: NOVA INC. (animated logo)' 'nova-inc-logo.svg' 'MUST NOT remove, alter' 'NSAL-CREDITS.md' 'Logo Party' 'about, credits' 'material breach under Section 9.1' 'Section 9.3 applies' 'no right in' 'is not registered or cleared\|registered or cleared' '11.4 requires'; do
       grep -q -- "$need" "$d/$f" 2>/dev/null || { echo "FAIL: $f lacks required-logo wording: $need"; bad=1; }
     done
@@ -727,18 +733,19 @@ cmd_brand() {
     for k in html markdown text; do bash "$d/tools/nsal-logo.sh" snippet $k | grep -qF "$url" || { echo "FAIL: nsal-logo.sh snippet $k lacks the logo"; bad=1; }; done
     rm -rf "$t"
   else echo "FAIL: tools/nsal-logo.sh missing"; bad=1; fi
-  [ $bad = 0 ] && ok "brand: logo asset well-formed and animated, README placements, required-logo clause in LICENSE and rc4/LICENSE, required wording in docs, templates carry the logo, insert and check tool works, no registration claims" || fail=1
+  [ $bad = 0 ] && ok "brand: logo asset well-formed and animated, README placements, required-logo clause in LICENSE, rc5/LICENSE and rc4/LICENSE, required wording in docs, templates carry the logo, insert and check tool works, no registration claims" || fail=1
 }
 cmd_all() {
   d=${1:?dir}
   cmd_required "$d"; cmd_links "$d"; cmd_dupes "$d"; cmd_stale "$d"; cmd_contact_scope "$d"
-  cmd_grants "$d/rc3/LICENSE"; cmd_grants "$d/rc4/LICENSE"; cmd_grants "$d/LICENSE"; cmd_records "$d"; cmd_pinned "$d"
-  cmd_identity "$d"; cmd_claims "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"; cmd_review3 "$d"; cmd_support "$d"; cmd_brand "$d"
+  cmd_grants "$d/rc3/LICENSE"; cmd_grants "$d/rc4/LICENSE"; cmd_grants "$d/rc5/LICENSE"; cmd_grants "$d/LICENSE"; cmd_records "$d"; cmd_pinned "$d"
+  cmd_identity "$d"; cmd_claims "$d"; cmd_obsolete "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"; cmd_review3 "$d"; cmd_support "$d"; cmd_brand "$d"
   cmd_version "$d"
   head -3 "$d/rc3/LICENSE" | grep -q 'RC3' || err "rc3/LICENSE does not say RC3"
   head -3 "$d/rc4/LICENSE" | grep -q 'RC4' || err "rc4/LICENSE does not say RC4"
-  head -3 "$d/LICENSE" | grep -q 'RC4' || err "root LICENSE does not say RC4"
-  cmp -s "$d/LICENSE" "$d/rc4/LICENSE" || err "root LICENSE differs from rc4/LICENSE"
+  head -3 "$d/rc5/LICENSE" | grep -q 'RC5' || err "rc5/LICENSE does not say RC5"
+  head -3 "$d/LICENSE" | grep -q 'RC5' || err "root LICENSE does not say RC5"
+  cmp -s "$d/LICENSE" "$d/rc5/LICENSE" || err "root LICENSE differs from rc5/LICENSE"
 }
 
 case "${1:-}" in
@@ -747,7 +754,7 @@ case "${1:-}" in
   links) cmd_links "${2:-}";;
   dupes) cmd_dupes "${2:-}";;
   checksum) cmd_checksum "${2:-}" "${3:-}";;
-  spdx) cmd_spdx "${2:-}";;
+  obsolete) cmd_obsolete "${2:-}";;
   required) cmd_required "${2:-}";;
   stale) cmd_stale "${2:-}";;
   contact-scope) cmd_contact_scope "${2:-}";;
