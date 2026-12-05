@@ -6,20 +6,26 @@ stale values in current documents, local checksums and local Git relationships.
 It never claims to have checked GitHub.
 
 Online mode (--online, or NSAL_ONLINE=1 in nsal-check.sh): also checks the recorded run,
-job and commit against the public GitHub API (no secret needed; GITHUB_TOKEN is used only if set,
+job, commit and branch list against the public GitHub API (no secret needed; GITHUB_TOKEN is used only if set,
 to raise the rate limit). If the API cannot be reached or answers with incomplete data the
 check FAILS; it never reports online success without having checked.
 Tests mock the API with --fixtures DIR holding run.json, jobs.json and compare.json
-(the same shapes the GitHub API returns); the regression suite never needs the network.
+plus branches.json (the same shapes the GitHub API returns); the regression suite never needs the network.
 
 Usage: nsal-verify-record.py <repo-dir> [--online] [--fixtures DIR]
 Exit: 0 all checks passed, 1 at least one FAIL.
 """
-import hashlib, json, os, re, subprocess, sys, urllib.request
+import hashlib, json, os, re, subprocess, sys, urllib.error, urllib.request
 
 REPO = "segz7448/NSAL"
 WORKFLOW = "documentation-check"
-MAX_AHEAD = int(os.environ.get("NSAL_MAX_COMMITS_AHEAD", "3"))
+try:
+    MAX_AHEAD = int(os.environ.get("NSAL_MAX_COMMITS_AHEAD", "3"))
+    if MAX_AHEAD < 0:
+        raise ValueError
+except ValueError:
+    print("FAIL: NSAL_MAX_COMMITS_AHEAD must be a non-negative whole number, got '%s'" % os.environ.get("NSAL_MAX_COMMITS_AHEAD"))
+    sys.exit(1)
 SHA = re.compile(r"^[0-9a-f]{40}$")
 fails = []
 
@@ -250,6 +256,38 @@ def main():
                 if re.fullmatch(r"\d+", rows["Tracked files"].strip()) and int(rows["Tracked files"]) != actual:
                     fail("recorded tracked files %s differ from the %d files at %s" % (rows["Tracked files"], actual, main_sha[:7]))
 
+    # 8b. branch inventory in GOVERNANCE.md: one table, one row per branch, main row equals the recorded main commit
+    gov = read(os.path.join(d, "GOVERNANCE.md")) or ""
+    inv_secs = [(h, b) for h, b in sections(gov, 2) if h.lower().startswith("branch inventory")]
+    inv_names = None
+    if len(inv_secs) != 1:
+        fail("GOVERNANCE.md must hold exactly one 'Branch inventory' section, found %d" % len(inv_secs))
+    else:
+        ih, ib = inv_secs[0]
+        inv = {}
+        for line in ib.splitlines():
+            m = re.match(r"^\|\s*`([^`]+)`\s*\|\s*`([0-9a-f]{40})`\s*\|\s*(.*?)\s*\|", line)
+            if not m:
+                continue
+            if m.group(1) in inv:
+                fail("the branch inventory lists branch '%s' more than once" % m.group(1))
+            inv[m.group(1)] = (m.group(2), m.group(3))
+        inv_names = set(inv)
+        mc = re.search(r"\b(\d+) branches\b", ib)
+        if not mc:
+            fail("the branch inventory does not state its branch count ('<n> branches')")
+        elif int(mc.group(1)) != len(inv):
+            fail("the branch inventory states %s branches but lists %d" % (mc.group(1), len(inv)))
+        if "main" not in inv:
+            fail("the branch inventory has no row for main")
+        elif SHA.match(main_sha) and inv["main"][0] != main_sha:
+            fail("the branch inventory records main at %s, but the current record is %s" % (inv["main"][0][:7], main_sha[:7]))
+        for b, (sha_, pr) in inv.items():
+            if b != "main" and not re.search(r"#\d+", pr):
+                fail("the branch inventory row for '%s' names no pull request" % b)
+        if not re.search(r"read \d{4}-\d{2}-\d{2}", ih):
+            fail("the branch inventory heading does not say when it was read")
+
     # 9. online mode
     if online:
         def api(name, url):
@@ -258,12 +296,23 @@ def main():
                 data = read(p)
                 if data is None:
                     raise RuntimeError("GitHub API unavailable: no response fixture %s" % name)
-                return json.loads(data)
+                data = json.loads(data)
+                if isinstance(data, dict) and "rate limit" in str(data.get("message", "")).lower():
+                    raise RuntimeError("GitHub API rate limit reached for %s" % name)
+                return data
             req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "nsal-verify-record"})
             if os.environ.get("GITHUB_TOKEN"):
                 req.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
-            with urllib.request.urlopen(req, timeout=20) as r:
-                return json.loads(r.read().decode())
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    data = json.loads(r.read().decode())
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 429):
+                    raise RuntimeError("GitHub API rate limit or permission failure (HTTP %d) for %s" % (e.code, name))
+                raise RuntimeError("GitHub API error (HTTP %d) for %s" % (e.code, name))
+            if isinstance(data, dict) and "rate limit" in str(data.get("message", "")).lower():
+                raise RuntimeError("GitHub API rate limit reached for %s" % name)
+            return data
         base = "https://api.github.com/repos/" + REPO
         try:
             if not run_id:
@@ -300,6 +349,15 @@ def main():
                 fail("the recorded commit %s is not an ancestor of the live main (compare status %s)" % (main_sha[:7], cmp_["status"]))
             elif cmp_["status"] == "ahead" and int(cmp_.get("ahead_by", 0)) > MAX_AHEAD:
                 fail("live main is %s commits ahead of the recorded commit; the verification record is stale (limit %d)" % (cmp_.get("ahead_by"), MAX_AHEAD))
+            br = api("branches.json", "%s/branches?per_page=100" % base)
+            if not isinstance(br, list):
+                raise ValueError("GitHub branches response is not a list")
+            live = set(b.get("name") for b in br)
+            if inv_names is not None:
+                for b in sorted(live - inv_names):
+                    fail("the branch inventory omits the live branch '%s'" % b)
+                for b in sorted(inv_names - live):
+                    fail("the branch inventory lists '%s', which does not exist on GitHub" % b)
         except (ValueError, KeyError, TypeError) as e:
             fail("online verification could not be completed: malformed or incomplete GitHub data (%s)" % e)
         except Exception as e:  # network down, rate limit, missing fixture
@@ -310,7 +368,7 @@ def main():
     if online:
         print("ok: verification record %s: offline consistency and live GitHub state (run, job, commit) verified" % main_sha[:7])
     else:
-        print("ok: verification record %s: offline consistency only (formats, uniqueness, checksums, CHANGELOG%s); live GitHub state was NOT checked%s" % (
+        print("ok: verification record %s: offline consistency only (formats, uniqueness, checksums, CHANGELOG, branch inventory structure%s); live GitHub state was NOT checked%s" % (
             main_sha[:7], ", local Git" if git_checked else "",
             "" if git_checked else "; local Git relationships were NOT checked (no usable history)"))
     return 0

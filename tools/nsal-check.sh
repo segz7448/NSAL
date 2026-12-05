@@ -30,7 +30,8 @@
 #   nsal-check.sh currentwording <repo-dir> no pre-decision wording (text silent, no mechanism, no category decided) as current; decided rows agree with LICENSE, NOTICE, D14 and 11.1
 #   nsal-check.sh template <repo-dir>       templates/commercial-agreement.txt is a marked draft and states Sections 3.2 to 3.4, 7.1 patent permission, 9.8, 12.3
 #   nsal-check.sh brand <repo-dir>          NOVA INC. logo asset, README placements, adoption snippet, no registration claims
-#   nsal-check.sh all <repo-dir>            every repository check above
+#   nsal-check.sh all [repo-dir]            every repository check above (repo-dir defaults to the current directory)
+#   Live GitHub verification of the recorded CI run, job and commit runs only with NSAL_ONLINE=1; without it the output says so.
 # Exit status is 0 when every check passed, 1 when any failed, 2 on bad usage.
 set -u
 fail=0
@@ -148,7 +149,7 @@ cmd_spdx() {
 
 cmd_required() {
   d=${1:?dir}; miss=0
-  for f in legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md LICENSE README.md COMMERCIAL-LICENSE.md CONTRIBUTING.md CLA.md FAQ.md ADOPTION.md VERSIONING.md GOVERNANCE.md SECURITY.md CHANGELOG.md CODE_OF_CONDUCT.md NOTICE COPYRIGHT-AND-ATTRIBUTION.md REDISTRIBUTION-GUIDE.md PATENT-POLICY.md TRADEMARK-POLICY.md COMPLIANCE-GUIDE.md rc3/LICENSE rc4/LICENSE versions/rc2/LICENSE legal/LEGAL-REVIEW.md legal/LEGAL-DECISIONS.md legal/DRAFTING-DEFECTS.md legal/RELEASE-READINESS.md legal/RISK-REGISTER.md legal/AUDIT-PACKAGE.md legal/COMPARATIVE-ANALYSIS.md legal/SCENARIOS-RC3.md legal/RC2-TO-RC3.md legal/RC3-TO-RC4.md templates/readme-license-section.md templates/NSAL-CREDITS.md NSAL-CREDITS.md tools/nsal-logo.sh docs/commercial-use-matrix.md docs/adoption-standard.md docs/contributor-rights.md docs/copyright-ownership.md docs/legal-architecture.md docs/enforcement-model.md docs/international-considerations.md docs/release-integrity.md docs/security-standard.md .github/CODEOWNERS .github/workflows/documentation-check.yml tools/nsal-check.sh tools/cla-record-check.py tests/run-tests.sh legal/FULL-REPOSITORY-AUDIT.md legal/CHECKSUMS.txt legal/COMMERCIAL-BOUNDARY-ANALYSIS.md legal/INTEROPERABILITY-AND-REDISTRIBUTION.md legal/CONTRIBUTION-ANALYSIS.md legal/TRADEMARK-RESEARCH.md legal/THIRD-PARTY-LICENSES.md legal/LICENSE-COMPATIBILITY.md legal/OWNERSHIP-EVIDENCE.md docs/cla-acceptance-process.md templates/cla-acceptance-record.md templates/cla-acceptance-record.schema.json templates/maintainer-merge-checklist.md templates/copyright-notice.txt templates/adoption-notice.txt templates/commercial-request.txt templates/release-checklist.md examples/basic-project/LICENSE examples/independent-adoption/README.md examples/commercial-request/README.md examples/use-cases.md decisions/0001-keep-rc2-license-text.md decisions/0002-mit-and-apache-drafting-foundations.md decisions/0003-rc3-draft-location.md; do
+  for f in legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md legal/OWNER-DECISIONS-PENDING.md legal/AUDIT-1.md legal/AUDIT-2.md examples/fork-and-attribution/README.md LICENSE README.md COMMERCIAL-LICENSE.md CONTRIBUTING.md CLA.md FAQ.md ADOPTION.md VERSIONING.md GOVERNANCE.md SECURITY.md CHANGELOG.md CODE_OF_CONDUCT.md NOTICE COPYRIGHT-AND-ATTRIBUTION.md REDISTRIBUTION-GUIDE.md PATENT-POLICY.md TRADEMARK-POLICY.md COMPLIANCE-GUIDE.md rc3/LICENSE rc4/LICENSE versions/rc2/LICENSE legal/LEGAL-REVIEW.md legal/LEGAL-DECISIONS.md legal/DRAFTING-DEFECTS.md legal/RELEASE-READINESS.md legal/RISK-REGISTER.md legal/AUDIT-PACKAGE.md legal/COMPARATIVE-ANALYSIS.md legal/SCENARIOS-RC3.md legal/RC2-TO-RC3.md legal/RC3-TO-RC4.md templates/readme-license-section.md templates/NSAL-CREDITS.md NSAL-CREDITS.md tools/nsal-logo.sh docs/commercial-use-matrix.md docs/adoption-standard.md docs/contributor-rights.md docs/copyright-ownership.md docs/legal-architecture.md docs/enforcement-model.md docs/international-considerations.md docs/release-integrity.md docs/security-standard.md .github/CODEOWNERS .github/workflows/documentation-check.yml tools/nsal-check.sh tools/cla-record-check.py tests/run-tests.sh legal/FULL-REPOSITORY-AUDIT.md legal/CHECKSUMS.txt legal/COMMERCIAL-BOUNDARY-ANALYSIS.md legal/INTEROPERABILITY-AND-REDISTRIBUTION.md legal/CONTRIBUTION-ANALYSIS.md legal/TRADEMARK-RESEARCH.md legal/THIRD-PARTY-LICENSES.md legal/LICENSE-COMPATIBILITY.md legal/OWNERSHIP-EVIDENCE.md docs/cla-acceptance-process.md templates/cla-acceptance-record.md templates/cla-acceptance-record.schema.json templates/maintainer-merge-checklist.md templates/copyright-notice.txt templates/adoption-notice.txt templates/commercial-request.txt templates/release-checklist.md examples/basic-project/LICENSE examples/independent-adoption/README.md examples/commercial-request/README.md examples/use-cases.md decisions/0001-keep-rc2-license-text.md decisions/0002-mit-and-apache-drafting-foundations.md decisions/0003-rc3-draft-location.md; do
     [ -f "$d/$f" ] || { echo "FAIL: missing required file $f"; miss=1; }
   done
   [ $miss = 0 ] && ok "required legal documents present" || fail=1
@@ -364,6 +365,9 @@ cmd_workflow() {
   grep -q 'tests/run-tests.sh' "$w" || { echo "FAIL: workflow does not run tests/run-tests.sh"; bad=1; }
   grep -qE 'pull_request' "$w" || { echo "FAIL: workflow does not run on pull requests"; bad=1; }
   grep -q 'timeout-minutes' "$w" || { echo "FAIL: workflow has no timeout"; bad=1; }
+  grep -qE '^\s+NSAL_ONLINE: "1"' "$w" || { echo "FAIL: workflow does not set NSAL_ONLINE=1, so CI would silently verify offline only"; bad=1; }
+  grep -qE '^  actions: read' "$w" || { echo "FAIL: workflow lacks the read-only actions permission the live run and job lookup needs"; bad=1; }
+  grep -q 'live GitHub state (run, job, commit) verified' "$w" || { echo "FAIL: workflow does not assert that the log reports live verification"; bad=1; }
   if python3 -c 'import yaml' 2>/dev/null; then
     python3 -c 'import sys,yaml; yaml.safe_load(open(sys.argv[1]))' "$w" 2>/dev/null || { echo "FAIL: workflow YAML does not parse"; bad=1; }
   else warn "PyYAML not available; YAML parse not checked"; fi
@@ -598,6 +602,17 @@ cmd_review3() {
     echo "$vr_out" | grep -v '^ok:' || true
     VR_NOTE=$(echo "$vr_out" | grep '^ok:' || true)
   else echo "FAIL: python3 is required for the verification-record validator"; bad=1; fi
+  sec14=$(awk '/^### D14: /{s=1;next} /^### /{s=0} s' "$d/legal/LEGAL-DECISIONS.md")
+  echo "$sec14" | grep -q 'Operative today:\*\* RC4' || { echo "FAIL: D14 does not state that RC4 is operative today"; bad=1; }
+  echo "$sec14" | grep -q 'What the RC3 decision originally stated' || { echo "FAIL: D14 does not preserve what the RC3 decision originally stated"; bad=1; }
+  echo "$sec14" | grep -qE 'the root `LICENSE` is the NSAL RC3 text' && { echo "FAIL: D14 presents the RC3 text as the root LICENSE"; bad=1; }
+  grep -q 'against the RC4 candidate' "$d/legal/RELEASE-READINESS.md" || { echo "FAIL: legal/RELEASE-READINESS.md does not identify the RC4 candidate"; bad=1; }
+  grep -qE 'assessed against the RC3 candidate|Gate summary for RC3' "$d/legal/RELEASE-READINESS.md" && { echo "FAIL: legal/RELEASE-READINESS.md still assesses the RC3 candidate as current"; bad=1; }
+  pd="$d/legal/OWNER-DECISIONS-PENDING.md"
+  for i in 1 2 3 4 5 6 7 8; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
+  grep -q 'Release authentication procedure' "$d/docs/release-integrity.md" && grep -q 'NOT executed' "$d/docs/release-integrity.md" || { echo "FAIL: docs/release-integrity.md lacks the release authentication procedure marked NOT executed"; bad=1; }
+  grep -qiE '(has|have) been signed|(a|the) release (was|has been) signed|signing key (was|has been) (created|generated)' "$d/docs/release-integrity.md" && { echo "FAIL: docs/release-integrity.md claims a signature or key exists"; bad=1; }
+  grep -q 'Decision 3' "$d/docs/cla-acceptance-process.md" || { echo "FAIL: docs/cla-acceptance-process.md does not record Decision 3 as pending"; bad=1; }
   grep -q 'nsal-docs-sync' "$d/GOVERNANCE.md" || { echo "FAIL: GOVERNANCE.md branch inventory omits nsal-docs-sync"; bad=1; }
   grep -q 'required check `check`' "$d/GOVERNANCE.md" || { echo "FAIL: GOVERNANCE.md does not record the required status check"; bad=1; }
   [ $bad = 0 ] && ok "review3: decision range, D14 RC2 versus RC3, branch inventory, required check recorded; ${VR_NOTE:-verification record checked}" || fail=1
@@ -637,6 +652,13 @@ cmd_support() {
   grep -q 'legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md' "$d/README.md" || { echo "FAIL: README.md does not link the support framework"; bad=1; }
   # the framework must not say a duty exists that LICENSE does not contain: the logo duty is described as a term the license contains
   grep -q 'already contain' "$f" || { echo "FAIL: framework does not describe the logo display as a term the license already contains"; bad=1; }
+  grep -q "JERRY'S ORIGINAL CODE" "$f" && grep -q 'Original project owner' "$f" && grep -q 'Applicable license terms' "$f" && grep -q 'ALEX FORKS IT' "$f" || { echo "FAIL: support framework does not contain the required Jerry illustration"; bad=1; }
+  grep -q 'is not automatically a criminal offence' "$f" || { echo "FAIL: support framework does not say an alleged violation is not automatically a criminal offence"; bad=1; }
+  grep -q 'Subject: Official Nova License Documentation Request' "$f" && grep -q 'does not$' "$f" || { echo "FAIL: support framework lacks the example documentation request"; bad=1; }
+  grep -q 'Original author: Jerry' "$f" && grep -q 'This fork contains modifications made by Alex.' "$f" || { echo "FAIL: support framework lacks the example attribution notice"; bad=1; }
+  grep -q 'announces that Alex created the original project' "$f" && grep -q "does not claim Jerry's original work as Alex's own" "$f" || { echo "FAIL: support framework lacks the incorrect and correct false ownership example"; bad=1; }
+  grep -q 'OWNER-DECISIONS-PENDING.md' "$f" || { echo "FAIL: support framework does not link the pending owner decisions"; bad=1; }
+  grep -qiE 'nova (will|shall|always) (provide|assign|supply) (you |the owner )?(a |with a )?(lawyer|attorney|legal team)|every (adopter|license adopter) (gets|receives) a lawyer' "$f" && { echo "FAIL: support framework implies Nova supplies lawyers"; bad=1; }
   [ $bad = 0 ] && ok "support: framework has 14 sections, the attribution table, examples A to E, no invented contact or promise, and links from README" || fail=1
 }
 
@@ -743,10 +765,10 @@ case "${1:-}" in
   stalestatus) cmd_stalestatus "${2:-}";;
   currentwording) cmd_currentwording "${2:-}";;
   template) cmd_template "${2:-}";;
-  review3) cmd_review3 "${2:-}";;
+  review3) cmd_review3 "${2:-.}";;
   support) cmd_support "${2:-}";;
   brand) cmd_brand "${2:-}";;
-  all) cmd_all "${2:-}";;
-  *) sed -n '2,27p' "$0"; exit 2;;
+  all) cmd_all "${2:-.}";;
+  *) sed -n '2,/^# Exit status/p' "$0"; exit 2;;
 esac
 exit $fail
