@@ -28,6 +28,8 @@ Answers follow the RC5 candidate, which is the root [LICENSE](LICENSE) (identica
 
 **Does the CLA make Nova the owner of my contribution?** No. It is a license, not an assignment (CLA.md 3(e)). It would add disclosed rights, including inclusion of your contribution in commercial agreements as part of the project, and only after a valid acceptance record exists.
 
+**Is there a contributor pool, and is a payment guaranteed?** CLA.md Section 7 has a voluntary contributor pool provision: the applicable Licensor or rights holder receiving the relevant licensing income may choose to set up and distribute a pool, with an aggregate maximum of 10% of eligible licensing income, no separate individual monetary cap and a sharing period of exactly six months. Nothing is guaranteed, there is no automatic royalty, copyright does not transfer, and the pool does not change the commercial permissions in the CLA or the license. The contribution-size allocation method has not been specified. For an independent adopter's project, Nova Inc. does not own the project or control its income.
+
 **Who owns modifications and contributions?** The person who wrote them. A contribution is licensed, not assigned, unless a separate signed assignment exists.
 
 **Can another company adopt NSAL? Does it transfer copyright to Nova?** Yes it can adopt it. No, nothing transfers to Nova. The adopter is the Licensor and sets their own commercial contact.
