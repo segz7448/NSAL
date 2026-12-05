@@ -256,6 +256,10 @@ cmd_cla() {
   grep -q 'sublicensing the Contribution as part of the project' "$f" || { echo "FAIL: CLA.md no longer keeps the Section 3(c) commercial relicensing permission of Nova Inc."; bad=1; }
   grep -q 'Acceptance must occur at the time the contribution is submitted' "$f" || { echo "FAIL: CLA.md lacks the owner-approved acceptance-at-submission wording"; bad=1; }
   grep -q 'ten percent (10%) of the applicable eligible licensing income' "$f" && grep -q 'exactly six (6) months' "$f" || { echo "FAIL: CLA.md lacks the owner-approved voluntary pool wording (10% aggregate maximum, six months)"; bad=1; }
+  grep -q 'There is no separate individual monetary cap' "$f" || { echo "FAIL: CLA.md pool lacks the no-individual-monetary-cap wording"; bad=1; }
+  grep -q 'shall not be shorter than six months or longer than six months' "$f" || { echo "FAIL: CLA.md pool lacks the fixed six-month wording"; bad=1; }
+  grep -q 'does not require the applicable Licensor or rights holder to establish a pool' "$f" || { echo "FAIL: CLA.md pool lacks the no-automatic-payment wording"; bad=1; }
+  awk '/^## 7\./,0' "$f" | grep -qiE '(fifteen|twenty|twenty-five|thirty) percent|\b(15|20|25|30)%|per contributor|each contributor (may|shall) receive|automatic royalty is|guaranteed to receive' && { echo "FAIL: CLA.md pool section states a higher percentage, a per-contributor amount or a guaranteed payment"; bad=1; }
   grep -qiE 'Nova Inc\. owns|assigns? (all )?(right|title|copyright)|hereby assign' "$f" && { echo "FAIL: CLA.md implies assignment or Nova ownership"; bad=1; }
   while IFS= read -r l; do
     echo "$l" | grep -qiE "$NEG|designed|proposal|drafted" && continue
