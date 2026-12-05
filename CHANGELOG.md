@@ -10,7 +10,7 @@ Based on main at `db4c2650b201402aa8f50ccc86bb7987cbcbfce0` (PR #18, CI run 4748
 - `legal/RELEASE-READINESS.md`: reassessment of Gates A to L with the prompt's statuses. `legal/CROSS-REPO-MATRIX.md` compares NSAL and NASL (read only).
 - `legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md`: Nova rights and owner rights, Jerry and Alex illustration, attribution and false-ownership examples, no-automatic-crime wording, lawyer request template. `examples/fork-and-attribution/README.md` added.
 - `legal/OWNER-DECISIONS-PENDING.md`: Decisions 1 to 8 with options; nothing applied. `docs/release-integrity.md`: release authentication procedure, marked not executed; no key or signature exists. `CLA.md` and `docs/cla-acceptance-process.md`: status notes, Decision 3 pending.
-- GOVERNANCE branch inventory table (16 branches, read 2026-12-05). Validator checks its structure and, online, compares it with the live branch list.
+- GOVERNANCE branch inventory table (18 branches, read 2026-12-05 and extended for the two branches of PR #19). Validator checks its structure and, online, compares it with the live branch list.
 - `tools/nsal-check.sh`: `all` and `review3` default the directory; the workflow check needs NSAL_ONLINE, `actions: read` and the live-verified assertion; new review3 and support checks. `documentation-check.yml` runs the verifier online. A bad NSAL_MAX_COMMITS_AHEAD exits 1 with a clear message.
 - `tests/run-tests.sh`: about 45 new fixtures. `legal/AUDIT-1.md` and `legal/AUDIT-2.md` added. File count 91.
 
