@@ -88,6 +88,7 @@ You can use NSAL for your own software. When you do:
 - You put your own copyright notice and your own commercial contact in the notice.
 - You decide who gets commercial permission and on what terms.
 - You are not a Nova representative.
+- Nova is not your lawyer, legal representative or enforcement agent. You choose and pay your own lawyer and decide whether to enforce. What Nova does and does not provide: [legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md](legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md).
 
 Steps: [ADOPTION.md](ADOPTION.md). Templates: [templates/](templates/) (including a draft Commercial Agreement, not legally reviewed). Example: [examples/independent-adoption](examples/independent-adoption/README.md).
 
@@ -116,7 +117,7 @@ Versions are `MAJOR.MINOR` and published as protected tags. See [VERSIONING.md](
 ## Legal and technical documents
 
 Controlling text for the RC4 candidate: [LICENSE](LICENSE). The file [rc4/LICENSE](rc4/LICENSE) is a preserved byte-identical compatibility copy. The RC3 text is preserved unchanged at [rc3/LICENSE](rc3/LICENSE). The historical RC2 text is preserved at [versions/rc2/LICENSE](versions/rc2/LICENSE). The root LICENSE is the canonical RC4 source. Supporting documents explain the candidate and do not independently change its legal terms.
-[Commercial use matrix](docs/commercial-use-matrix.md) | [Adoption standard](docs/adoption-standard.md) | [Contributor rights](docs/contributor-rights.md) | [Patent policy](PATENT-POLICY.md) | [Trademark policy](TRADEMARK-POLICY.md) | [Redistribution guide](REDISTRIBUTION-GUIDE.md) | [Copyright and attribution](COPYRIGHT-AND-ATTRIBUTION.md) | [Compliance guide](COMPLIANCE-GUIDE.md) | [Enforcement model](docs/enforcement-model.md) | [International notes](docs/international-considerations.md) | [Release integrity](docs/release-integrity.md) | [Security standard](docs/security-standard.md) | [Legal architecture](docs/legal-architecture.md)
+[Commercial use matrix](docs/commercial-use-matrix.md) | [Adoption standard](docs/adoption-standard.md) | [Contributor rights](docs/contributor-rights.md) | [Patent policy](PATENT-POLICY.md) | [Trademark policy](TRADEMARK-POLICY.md) | [Redistribution guide](REDISTRIBUTION-GUIDE.md) | [Copyright and attribution](COPYRIGHT-AND-ATTRIBUTION.md) | [Compliance guide](COMPLIANCE-GUIDE.md) | [Enforcement model](docs/enforcement-model.md) | [International notes](docs/international-considerations.md) | [Release integrity](docs/release-integrity.md) | [Security standard](docs/security-standard.md) | [Legal architecture](docs/legal-architecture.md) | [Support and enforcement framework](legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md)
 
 Analysis notes: [commercial boundary](legal/COMMERCIAL-BOUNDARY-ANALYSIS.md) | [interoperability and redistribution](legal/INTEROPERABILITY-AND-REDISTRIBUTION.md) | [contributions](legal/CONTRIBUTION-ANALYSIS.md) | [ownership evidence](legal/OWNERSHIP-EVIDENCE.md) | [trademark research](legal/TRADEMARK-RESEARCH.md) | [third-party materials](legal/THIRD-PARTY-LICENSES.md).
 

@@ -18,6 +18,7 @@ Exit: 0 all checks passed, 1 at least one FAIL.
 import hashlib, json, os, re, subprocess, sys, urllib.request
 
 REPO = "segz7448/NSAL"
+WORKFLOW = "documentation-check"
 MAX_AHEAD = int(os.environ.get("NSAL_MAX_COMMITS_AHEAD", "3"))
 SHA = re.compile(r"^[0-9a-f]{40}$")
 fails = []
@@ -138,6 +139,8 @@ def main():
         fail("the recorded CI conclusion is not success: '%s'" % rows["CI conclusion"])
     if not re.search(r"\*?\*?success", rows["CI on main"], re.I):
         fail("the 'CI on main' row does not state a successful conclusion")
+    if "`%s`" % WORKFLOW not in rows["CI on main"]:
+        fail("the 'CI on main' row does not name the required workflow `%s`" % WORKFLOW)
     if "`check`" not in rows["Required job"]:
         fail("the required job `check` is not recorded")
     elif not re.search(r"success", rows["Required job"], re.I):
@@ -229,10 +232,12 @@ def main():
     def git(*a):
         return subprocess.run(["git", "-C", d] + list(a), capture_output=True, text=True)
     local_git = git("rev-parse", "--git-dir").returncode == 0
+    git_checked = False
     if local_git and SHA.match(main_sha):
         if git("cat-file", "-e", main_sha + "^{commit}").returncode != 0:
             print("note: commit %s is not in the local Git history (shallow or no history), so local Git relationships were not checked" % main_sha[:7])
         else:
+            git_checked = True
             if git("merge-base", "--is-ancestor", main_sha, "HEAD").returncode != 0:
                 fail("the recorded main commit %s is not an ancestor of HEAD" % main_sha)
             else:
@@ -264,7 +269,7 @@ def main():
             if not run_id:
                 raise RuntimeError("no valid run id recorded, so the run cannot be looked up")
             run = api("run.json", "%s/actions/runs/%s" % (base, run_id))
-            for k in ("head_sha", "head_branch", "status", "conclusion", "id"):
+            for k in ("head_sha", "head_branch", "status", "conclusion", "id", "name"):
                 if k not in run:
                     raise ValueError("GitHub run response lacks '%s'" % k)
             repo_name = (run.get("repository") or {}).get("full_name", REPO)
@@ -274,6 +279,8 @@ def main():
                 fail("GitHub returned run %s, not the recorded run %s" % (run["id"], run_id))
             if run["head_sha"] != main_sha:
                 fail("GitHub says run %s ran on %s, not on the recorded commit %s" % (run_id, run["head_sha"], main_sha))
+            if run["name"] != WORKFLOW:
+                fail("GitHub says run %s belongs to workflow %s, not the required workflow %s" % (run_id, run.get("name"), WORKFLOW))
             if run["head_branch"] != "main":
                 fail("GitHub says run %s ran on branch %s, not main" % (run_id, run["head_branch"]))
             if run["status"] != "completed" or run["conclusion"] != "success":
@@ -303,7 +310,9 @@ def main():
     if online:
         print("ok: verification record %s: offline consistency and live GitHub state (run, job, commit) verified" % main_sha[:7])
     else:
-        print("ok: verification record %s: offline consistency only (formats, uniqueness, checksums, CHANGELOG, local Git); live GitHub state was NOT checked" % main_sha[:7])
+        print("ok: verification record %s: offline consistency only (formats, uniqueness, checksums, CHANGELOG%s); live GitHub state was NOT checked%s" % (
+            main_sha[:7], ", local Git" if git_checked else "",
+            "" if git_checked else "; local Git relationships were NOT checked (no usable history)"))
     return 0
 
 

@@ -16,4 +16,6 @@ Section numbers refer to [rc3/LICENSE](../rc3/LICENSE) Section 9 and related sec
 | Downstream recipients | Compliant recipients keep their license (9.6). |
 | Commercial agreements | End only under their own terms (9.8). |
 
+Nova's limited support role, how a project owner responds to a suspected violation and how a lawyer can ask for documents are in [legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md](../legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md).
+
 Nothing here promises enforcement anywhere. Enforcement is the copyright holder's decision. NSAL does not claim worldwide enforceability.
