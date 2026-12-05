@@ -83,7 +83,7 @@ Owner decisions are no longer the blocker. The blockers are:
 4. No signing key, signature or authenticated release exists.
 5. The CLA process is adopted but not active, and no record exists.
 6. Repository controls are only partly enforced (the `check` status check is required on main; no required reviews, no second reviewer, no backup mirror).
-7. No outside reader review, and the website and publication step are not done.
+7. No outside reader review. The website exists and was verified on 2026-12-05 (record below); no release or tag has been published.
 8. Owner approval of publication (release checklist gate 10) is not given.
 
 ## Reassessment on 2026-12-05 (master correction pass): exact deliverables, evidence and owners
@@ -99,7 +99,7 @@ Candidate: NSAL 1.0 RC4 (root `LICENSE` = `rc4/LICENSE`). Status words follow th
 | Gate E: contributor protection | BLOCKED | An owner decision on the CLA (Decision 3), then, if activated, a running acceptance process with a first valid record | [CLA.md](../CLA.md) draft, [cla-acceptance-process.md](../docs/cla-acceptance-process.md), schema, [cla-record-check.py](../tools/cla-record-check.py): drafted and tested, not active, no acceptance record exists | Decision 3; legal review of the CLA; a real record | Owner, counsel |
 | Gate F: patent and trademark | BLOCKED | Official register searches and counsel clearance | [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md): preliminary web search only; D10 and D12 decided by the owner at the owner's risk | Trademark clearance (Decision 6) and counsel review | Owner, counsel |
 | Gate G: termination and liability | BLOCKED | Counsel review of Sections 9 and 10 | Drafted, not reviewed | Gate L | Counsel |
-| Gate H: repository security | PARTIAL | Enforced review, a second reviewer or an owner-accepted single-maintainer position, tag creation control, signing key, backup mirror | Rulesets read live 2026-12-05: `protect-main` (pull request, linear history, required check `check`, no force push, no deletion, review count 0, code owner review off, stale approvals not dismissed) and `protect-release-tags` (update, deletion, non-fast-forward; creation not restricted) | Owner's choices on approvals and tag creation; bypass list (not visible without sign-in); key; mirror | Owner |
+| Gate H: repository security | PARTIAL | Enforced review, a second reviewer or an owner-accepted single-maintainer position, tag creation control (rule added 2026-12-05, see GOVERNANCE.md), signing key, backup mirror | Rulesets read live 2026-12-05: `protect-main` (pull request, linear history, required check `check`, no force push, no deletion, review count 0, code owner review off, stale approvals not dismissed) and `protect-release-tags` (creation, update, deletion, non-fast-forward since 2026-12-05 17:02 UTC; bypass list empty; enforcement not tested by creating a tag) | Owner's choices on approvals and tag creation; bypass list (not visible without sign-in); key; mirror | Owner |
 | Gate I: release authentication | PARTIAL | Executed signed tag or signed release plus verified checksums | Procedure written in [release-integrity.md](../docs/release-integrity.md) (2026-12-05); no key, no signature, no tag, no release | A signing key the owner creates and holds, then a signed release | Owner, release approver |
 | Gate J: independent adoption | PARTIAL | An outside reader adopts NSAL from the documents alone | Fixtures test adoption; D14 decided; [examples/fork-and-attribution](../examples/fork-and-attribution/README.md) added | The outside reader test | Owner |
 | Gate K: documentation | PARTIAL | Outside reader review of the documents | Script checks (links, anchors, versions, registers); two internal audits ([AUDIT-1.md](AUDIT-1.md), [AUDIT-2.md](AUDIT-2.md)) | Outside reader review | Owner |
@@ -122,4 +122,23 @@ An owner waiver of counsel review is not independent legal review and is never c
 | Backup mirror | None exists | Gate H |
 | Archive and checksums | Checksums pinned for integrity ([CHECKSUMS.txt](CHECKSUMS.txt)); no release archive exists | Gate I |
 | Tag creation authorization, release authorization | Not given | [release-checklist.md](../templates/release-checklist.md) |
-| Website and canonical distribution | Not verified; the owner has not named an official download location (Decision 7) | Decision 7 |
+| Website and canonical distribution | Owner designated https://license.novamail.store on 2026-12-05 (owner message phonemsg-01M93JAA0Z0VWQG6S3PPG1MFP6). Verified 2026-12-05, see the website verification record below: DNS, HTTPS, certificate, status codes, and the NSAL text byte-identical to LICENSE. No release archive or signed release exists; the page offers the candidate text only | Decision 7 (answered), Gate I |
+
+## Website verification record (2026-12-05)
+
+Subject: https://license.novamail.store, designated the official licensing website by the owner on 2026-12-05 (owner declaration, not independent verification). Performed by the engineering agent from a sandbox with `curl`, `openssl`, `dig` and a browser at about 9:01 AM PST. Status words follow the master prompt.
+
+| Check | Observed result | Status |
+|---|---|---|
+| DNS | Resolves to Cloudflare addresses (104.21.31.164, 172.67.178.72, plus IPv6) | VERIFIED |
+| HTTPS and certificate | TLS certificate for `novamail.store` with subject alternative names `novamail.store`, `license.novamail.store`, `*.license.novamail.store`; issuer Google Trust Services (WE1); valid 2026-12-05 to 2027-03-05 | VERIFIED |
+| HTTP | `http://license.novamail.store/` answers 200 and does not redirect to HTTPS (observed `HTTP/1.1 200 OK`) | PARTIAL: not a security failure for static text, but no forced HTTPS |
+| Pages | `/`, `/nsal/`, `/nasl/`, `/verify.json`, `/sitemap.xml` return 200; `/nope` returns a 404 page | VERIFIED |
+| NSAL text | `/nsal/LICENSE.txt` is byte-identical to repository `LICENSE` and `rc4/LICENSE` (`cmp` identical; SHA-256 `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf`) | VERIFIED |
+| Version label | The NSAL page states "Version 1.0 RC4 (candidate)", status "Release Candidate, pending legal review", commit 12418e246963 | VERIFIED |
+| Banner and claims | Home and NSAL pages state: not legally reviewed, not OSI-approved, no SPDX identifier, no legal approval from automated checks; NSAL described as source-available and requiring a written agreement for commercial use; NASL as the permissive license; contact `osh@novamail.store` only for Nova-owned projects | VERIFIED by reading the page text |
+| `verify.json` | Lists NSAL commit `12418e24696305d7f55063a4fa8589e508eea32c` and SHA-256 equal to the value above | VERIFIED |
+| Desktop and phone rendering | Not repeated by this agent in this record; the site builder reported screenshots to the owner's assistant | NOT STARTED here |
+| Release archive | None exists | NOT APPLICABLE until a release is authorized |
+
+Limits: this is a technical check of one moment. It does not show who controls the Cloudflare account, and it is not legal review.

@@ -17,3 +17,25 @@ Method: start from the claims in Audit 1 and try to break each one on a copy of 
 | Trademark pages | Two external pages did not answer here | PARTIAL |
 
 Weaknesses found: `review3` prints an older label ("D14 RC2 versus RC3") in its ok line, which is cosmetic. The clean-copy test has no Git history, so history checks were skipped. No finding changes the conclusion in the final report.
+
+## Second pass: final directive (2026-12-05)
+
+Method: copy the final tree into a fresh repository, then break it on purpose. Each row is a real command result.
+
+| Attack | Result | Status |
+|---|---|---|
+| Remove LICENSE | `FAIL: missing required file LICENSE` | VERIFIED, caught |
+| Empty LICENSE | `FAIL: ./LICENSE has no commercial agreement requirement` (and checksum) | VERIFIED, caught |
+| Wrong version text in LICENSE | `FAIL: checksum mismatch for ./LICENSE` | VERIFIED, caught |
+| One word changed in LICENSE | `FAIL: checksum mismatch for ./LICENSE` | VERIFIED, caught |
+| Wrong pinned checksum | `FAIL: pinned checksum mismatch for LICENSE` | VERIFIED, caught |
+| Broken relative link | `FAIL: ./legal/RELEASE-READINESS.md: broken link ../docs/nope-missing.md` | VERIFIED, caught |
+| Missing asset | `FAIL: audit inventory lists a path that does not exist: assets/nova-inc-logo.svg` | VERIFIED, caught |
+| Fabricated record SHA | `FAIL: the recorded CI run on main does not name the recorded commit 1111111` | VERIFIED, caught |
+| Failed CI recorded | `FAIL: the recorded CI conclusion is not success: 'failure'` | VERIFIED, caught |
+| Wrong run id in CHANGELOG | `FAIL: the CHANGELOG synchronization entry does not record CI run 47512890392` | VERIFIED, caught |
+| False ownership statement ("Nova owns every project that adopts NSAL") appended to README | **Not caught** by `all` before this pass: exit 0 | FAILED, then fixed: new check in `consistency` plus two fixtures; the same sentence now fails, the negated sentence passes |
+| Missing copyright notice, missing attribution, invalid CLA record, invalid contribution record, incorrect repository or branch, mismatched website download | Covered by existing fixtures in `tests/run-tests.sh` (notice, support, cla, branch inventory, online record fixtures); not repeated by hand here | PASSED as fixtures |
+| Website invalid response, mismatched downloadable file | No fixture fetches the live website; the check was done by hand (RELEASE-READINESS.md) and is not part of CI | PARTIAL |
+
+Weakness found and not fixed: the website check is manual. CI does not fetch https://license.novamail.store, so a later site change would not fail CI.

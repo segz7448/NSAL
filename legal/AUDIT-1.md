@@ -19,3 +19,20 @@ Scope: the NSAL repository, local tree based on main `db4c2650b201402aa8f50ccc86
 | Legal review, external review, release | None exist | NOT STARTED |
 
 Open for the owner: Decisions 1 to 8 in [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md).
+
+## Second pass: final directive (2026-12-05, about 9:00 to 9:10 AM PST)
+
+Scope: NSAL at main `12418e24696305d7f55063a4fa8589e508eea32c` (PR #19, CI run 47512890391, job `check`, success) plus the local changes of this pass. Same method as above. Self audit, not a legal review.
+
+| Check | Evidence | Status |
+|---|---|---|
+| Live main and CI | Commit 12418e2 on main, run 47512890391 success; PR #19 merged 2026-12-05T11:08:02Z | VERIFIED |
+| License files | Root LICENSE and rc4/LICENSE SHA-256 `71b306e1...b328cf`; rc3 `a372979b...`; rc2 `811b9ccb...`; none edited by this pass | VERIFIED |
+| Live rulesets | `protect-main` active, rules unchanged; `protect-release-tags` now has creation, update, deletion, non-fast-forward (rulesets API, updated 2026-12-05T17:02:26Z); bypass list empty | VERIFIED |
+| Other live settings | Secret protection and push protection on, private vulnerability reporting on, dependency graph and Dependabot alerts on, workflow token read-only, no code scanning, no required reviews or code owner review (settings pages, signed in as the owner) | VERIFIED |
+| Tag creation rule enforced | Not tested by creating a tag; read from configuration only | PARTIAL |
+| Website | DNS, TLS, 200 pages, NSAL text byte-identical to LICENSE; see RELEASE-READINESS.md | VERIFIED; plain HTTP is not redirected: PARTIAL |
+| Section 12 of the directive | The NSAL LICENSE has Sections 1 to 11; there is no Section 12 in the actual text, so none was checked | NOT APPLICABLE |
+| C4 commercial contact | `osh@novamail.store` appears for Nova-owned projects in COMMERCIAL-LICENSE.md, README.md, FAQ.md and examples; the adopter templates carry no Nova contact on purpose (contact-scope check) | VERIFIED |
+| Tests | `tests/run-tests.sh` passed=374 failed=0; `tools/nsal-check.sh all .` no FAIL | PASSED |
+| Online verifier | `NSAL_ONLINE=1 bash tools/nsal-check.sh review3 .` against the live API: ok (record 12418e2) | PASSED |
