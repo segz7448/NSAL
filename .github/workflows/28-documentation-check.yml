@@ -1,0 +1,42 @@
+name: documentation-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch repository (no third-party actions)
+        env:
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$REPO" "$SHA"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$SHA"
+      - name: Contact and version consistency
+        run: |
+          grep -q "osh@novamail.store" README.md
+          grep -q "osh@novamail.store" COMMERCIAL-LICENSE.md
+          grep -q "Release Candidate" LICENSE
+          grep -q "RC4" LICENSE
+          grep -q "RC4" rc4/LICENSE
+          grep -q "RC3" rc3/LICENSE
+      - name: Repository checks (required files, links, duplicates, stale RC2, Nova contact scope, grant words, recorded RC4, RC3 and RC2 checksums, root equals rc4 copy, required logo) with LIVE GitHub verification of the recorded run, job, commit and branch list
+        env:
+          NSAL_ONLINE: "1"
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          bash tools/nsal-check.sh all . | tee /tmp/nsal-check.log
+          # fail loudly instead of silently running offline: the log must say the live check happened
+          grep -q 'live GitHub state (run, job, commit) verified' /tmp/nsal-check.log
+          if grep -q 'live GitHub state was NOT checked' /tmp/nsal-check.log; then echo "FAIL: offline result where live verification was required"; exit 1; fi
+      - name: Validator fixtures (passing and failing cases)
+        run: bash tests/run-tests.sh .
