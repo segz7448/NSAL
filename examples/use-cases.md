@@ -1,5 +1,7 @@
 # Worked use cases (RC3)
 
+Version note (2026-12-05): written for NSAL 1.0 RC3. The current candidate is RC4 (root LICENSE). RC4 differs from RC3 only in the header, 4.1(b), 9.1, 11.1 and new 11.4 to 11.6 ([RC3-TO-RC4.md](../legal/RC3-TO-RC4.md)); the Section 1 to 10 and 12 clauses cited here read the same in RC4 and the text of this document was not otherwise re-reviewed against RC4. Historical analysis, not legal review.
+
 Each case cites the clause of [LICENSE](../LICENSE) it depends on. Where the text does not settle the case, it says OPEN INTERPRETATION and names the finding. These are explanations, not legal advice, and the license text controls. Assumption: the software carries an NSAL notice naming a Licensor, and the user holds no Commercial Agreement.
 
 | # | Case | Result | Clauses | Open? |
