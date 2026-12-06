@@ -525,5 +525,18 @@ r=$(rc lic-root); printf '\n' >> "$r/LICENSE"; expect_msg "operative license edi
 r=$(rc lic-rc2); printf '\n' >> "$r/versions/rc2/LICENSE"; expect_msg "historical RC2 license edited" 'checksum mismatch' $chk records "$r"
 r=$(rc lic-missing); rm "$r/rc4/LICENSE"; expect_msg "missing license file (rc4/LICENSE)" 'missing|No such file|FAIL' $chk records "$r"
 r=$(rc badckt); expect_msg "invalid checksum argument is rejected" 1 $chk checksum "$r/LICENSE" 0000
+# ---- ownership and verification status (rectification pass 2026-12-06)
+expect "ownership status passes on the repository" 0 $chk ownership "$repo"
+r=$(rc own-ns); sed -i '0,/COMPLETED within the ownership verification/s//NOT SUPPLIED/' "$r/legal/OWNERSHIP-EVIDENCE.md"; expect_msg "ownership evidence says NOT SUPPLIED" 'presents completed ownership evidence as outstanding' $chk ownership "$r"
+r=$(rc own-open); printf '\nRows stay open until evidence exists.\n' >> "$r/legal/OWNERSHIP-EVIDENCE.md"; expect_msg "ownership evidence says rows stay open" 'presents completed ownership evidence as outstanding' $chk ownership "$r"
+r=$(rc own-nv); sed -i '0,/| Reference not recorded here. Verified (owner-confirmed 2026-12-05) |/s//| Not verified |/' "$r/legal/OWNERSHIP-EVIDENCE.md"; expect_msg "ownership evidence row Not verified" 'marks a current row Not verified' $chk ownership "$r"
+r=$(rc own-nostat); sed -i 's/ are COMPLETED\./ are under review./' "$r/legal/OWNERSHIP-EVIDENCE.md"; expect_msg "ownership evidence drops the COMPLETED status" 'does not record the ownership verification as COMPLETED' $chk ownership "$r"
+r=$(rc reg-missing); rm "$r/legal/VERIFICATION-EVIDENCE-REGISTER.md"; expect_msg "verification register missing" 'ownership status record missing: legal/VERIFICATION-EVIDENCE-REGISTER.md' $chk ownership "$r"
+r=$(rc reg-pending); sed -i '0,/| VER-NSAL-004 | Legal review by a licensed attorney | COMPLETED, LEGALLY REVIEWED/s//| VER-NSAL-004 | Legal review by a licensed attorney | PENDING/' "$r/legal/VERIFICATION-EVIDENCE-REGISTER.md"; expect_msg "register row pending" 'not COMPLETED or VERIFIED' $chk ownership "$r"
+r=$(rc reg-dup); sed -i 's/VER-NSAL-005/VER-NSAL-004/' "$r/legal/VERIFICATION-EVIDENCE-REGISTER.md"; expect_msg "register repeats an ID" 'repeats an ID' $chk ownership "$r"
+r=$(rc reg-regno); printf '\nTrademark registration number: 9876543.\n' >> "$r/legal/VERIFICATION-EVIDENCE-REGISTER.md"; expect_msg "register invents a registration number" 'registration or bar number the record does not support' $chk ownership "$r"
+r=$(rc reg-col); sed -i 's/| Verifier |/| Person |/' "$r/legal/VERIFICATION-EVIDENCE-REGISTER.md"; expect_msg "register lacks the Verifier column" 'lacks the column Verifier' $chk ownership "$r"
+r=$(rc own-readme); sed -i 's/transfers no ownership/transfers ownership/' "$r/README.md"; expect_msg "README drops the no-transfer statement" 'does not say adopting NSAL transfers no ownership' $chk ownership "$r"
+r=$(rc own-notice); printf '\nOwnership: Not verified.\n' >> "$r/NOTICE"; expect_msg "NOTICE says ownership not verified" 'presents ownership as unverified' $chk ownership "$r"
 echo "passed=$pass failed=$failn"
 [ "$failn" = 0 ]
