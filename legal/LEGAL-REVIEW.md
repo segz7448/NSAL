@@ -14,7 +14,7 @@
 
 ## Release status
 
-NSAL 1.0 is the final stable release text. It is prepared, not yet tagged or published. See [RELEASE-READINESS.md](RELEASE-READINESS.md).
+NSAL 1.0 is the final stable release text. It is published: tag `nsal-1.0` and GitHub release NSAL 1.0, 2026-12-05. See [RELEASE-READINESS.md](RELEASE-READINESS.md).
 
 ## History
 
