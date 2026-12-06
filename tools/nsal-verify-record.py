@@ -185,12 +185,12 @@ def main():
             fail("%s is missing" % path)
         elif actual != m.group(1):
             fail("recorded %s %s differs from the actual %s" % (label, m.group(1), actual))
-    if rec.get("Root LICENSE SHA-256") and rec.get("rc5/LICENSE SHA-256") and rec["Root LICENSE SHA-256"] != rec["rc5/LICENSE SHA-256"]:
-        fail("recorded root LICENSE and rc5/LICENSE checksums differ, but the root must equal the rc5 copy")
+    if rec.get("Root LICENSE SHA-256") and rec.get("rc5/LICENSE SHA-256") and rec["Root LICENSE SHA-256"] == rec["rc5/LICENSE SHA-256"]:
+        fail("recorded root LICENSE and rc5/LICENSE checksums are equal, but the root is NSAL 1.0 and rc5/LICENSE is the preserved RC5 candidate")
     if rec.get("Root LICENSE SHA-256") and rec.get("rc4/LICENSE SHA-256") and rec["Root LICENSE SHA-256"] == rec["rc4/LICENSE SHA-256"]:
-        fail("recorded root LICENSE and rc4/LICENSE checksums are equal, but the root is RC5")
+        fail("recorded root LICENSE and rc4/LICENSE checksums are equal, but the root is NSAL 1.0")
     if rec.get("Root LICENSE SHA-256") and rec.get("rc3/LICENSE SHA-256") and rec["Root LICENSE SHA-256"] == rec["rc3/LICENSE SHA-256"]:
-        fail("recorded root LICENSE and rc3/LICENSE checksums are equal, but the root is RC5")
+        fail("recorded root LICENSE and rc3/LICENSE checksums are equal, but the root is NSAL 1.0")
 
     # 5. a historical record must not be presented as current
     if SHA.match(main_sha) and main_sha in hist_text:

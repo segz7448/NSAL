@@ -11,7 +11,7 @@
 #   nsal-check.sh stale <repo-dir>          RC2 referenced as current where RC5 is required
 #   nsal-check.sh contact-scope <repo-dir>  Nova contact appears only where Nova is the holder
 #   nsal-check.sh grants <license-file>     no unintended MIT/Apache/GPL style commercial grant words
-#   nsal-check.sh records <repo-dir>        recorded RC3 (rc3/LICENSE, historical), RC4 (rc4/LICENSE, historical), RC5 (root LICENSE, rc5/LICENSE) and RC2 (versions/rc2/LICENSE) checksums match
+#   nsal-check.sh records <repo-dir>        recorded NSAL 1.0 (root LICENSE), RC5 (rc5/LICENSE, historical), RC4 (rc4/LICENSE, historical), RC3 (rc3/LICENSE, historical) and RC2 (versions/rc2/LICENSE) checksums match
 #   nsal-check.sh identity <repo-dir>       exact name, version and status per file, no NASL identity, no MIT OR Apache, no removed certification wording
 #   nsal-check.sh claims <repo-dir>         no final-release claim in documents and no statement that legal review is pending
 #   nsal-check.sh cla <repo-dir>            CLA is marked draft and not in force, no automatic assignment, relicensing grant disclosed, no claim the process is active
@@ -20,7 +20,7 @@
 #   nsal-check.sh workflow <repo-dir>       CI workflow safety: least privilege, no suppressed failures, pinned actions, required steps, YAML parses
 #   nsal-check.sh anchors <repo-dir>        Markdown links with #anchors point to a real heading
 #   nsal-check.sh historical <repo-dir>     historical documents are labelled historical; duplicate SECURITY files match
-#   nsal-check.sh canonical <repo-dir>      README names root LICENSE as canonical RC5; rc5/LICENSE only a copy
+#   nsal-check.sh canonical <repo-dir>      README names the root LICENSE as the canonical NSAL 1.0 text; rc5/LICENSE is the preserved candidate
 #   nsal-check.sh staleci <repo-dir>        no stale "not committed, not pushed, not run in CI" wording; publication section present
 #   nsal-check.sh inventory <repo-dir>      audit inventory equals the actual file list (no missing, duplicate or invented path; counts agree)
 #   nsal-check.sh statusclaims <repo-dir>   D12 says preliminary research only and is DECIDED by owner instruction; D1 to D14 list closing evidence
@@ -191,8 +191,9 @@ cmd_records() {
   [ -n "$r2" ] && cmd_checksum "$d/versions/rc2/LICENSE" "$r2" || err "no recorded RC2 checksum in CHANGELOG.md"
   [ -n "$r3" ] && cmd_checksum "$d/rc3/LICENSE" "$r3" || err "no recorded RC3 checksum in CHANGELOG.md"
   [ -n "$r4" ] && cmd_checksum "$d/rc4/LICENSE" "$r4" || err "no recorded RC4 checksum in CHANGELOG.md"
-  [ -n "$r5" ] && cmd_checksum "$d/LICENSE" "$r5" || err "no recorded RC5 checksum in CHANGELOG.md"
-  [ -n "$r5" ] && cmd_checksum "$d/rc5/LICENSE" "$r5"
+  r10=$(grep -E 'NSAL 1\.0 LICENSE SHA-256' "$d/CHANGELOG.md" | grep -oE '[0-9a-f]{64}' | head -1)
+  [ -n "$r5" ] && cmd_checksum "$d/rc5/LICENSE" "$r5" || err "no recorded RC5 checksum in CHANGELOG.md"
+  [ -n "$r10" ] && cmd_checksum "$d/LICENSE" "$r10" || err "no recorded NSAL 1.0 checksum in CHANGELOG.md"
 }
 
 
@@ -203,10 +204,21 @@ cmd_identity() {
   for f in LICENSE rc5/LICENSE rc4/LICENSE rc3/LICENSE; do
     [ -f "$d/$f" ] || { echo "FAIL: missing $f"; bad=1; continue; }
     lab=RC5; [ "$f" = rc4/LICENSE ] && lab=RC4; [ "$f" = rc3/LICENSE ] && lab=RC3
+    if [ "$f" = LICENSE ]; then
+      [ "$(head -1 "$d/$f")" = "Nova Source Available License (NSAL)" ] || { echo "FAIL: $f first line is not the exact official name"; bad=1; }
+      [ "$(sed -n '2p' "$d/$f")" = "Version 1.0" ] || { echo "FAIL: LICENSE line 2 is not exactly Version 1.0"; bad=1; }
+      head -8 "$d/$f" | tr '\n' ' ' | grep -qi 'final stable release' || { echo "FAIL: LICENSE does not say it is the final stable release"; bad=1; }
+      head -8 "$d/$f" | tr '\n' ' ' | grep -qiE 'release candidate|pending legal review' && { echo "FAIL: LICENSE still describes itself as a candidate or pending review"; bad=1; }
+      head -8 "$d/$f" | tr '\n' ' ' | grep -qi 'completed project milestone' || { echo "FAIL: LICENSE does not record the legal review milestone"; bad=1; }
+      grep -qiE "$BANNED" "$d/$f" && { echo "FAIL: $f still carries removed certification wording"; bad=1; }
+      grep -qiE 'NASL|Nova All-purpose' "$d/$f" && { echo "FAIL: $f carries NASL identity"; bad=1; }
+      grep -qiE 'MIT OR Apache|Apache-2\.0 OR|MIT AND Apache|OR MIT' "$d/$f" && { echo "FAIL: $f offers a dual MIT or Apache option"; bad=1; }
+      continue
+    fi
     [ "$(head -1 "$d/$f")" = "Nova Source Available License (NSAL)" ] || { echo "FAIL: $f first line is not the exact official name"; bad=1; }
     sed -n '2p' "$d/$f" | grep -q "Version 1.0 $lab" || { echo "FAIL: $f line 2 does not state Version 1.0 $lab"; bad=1; }
     case "$f" in
-      LICENSE|rc5/LICENSE)
+      rc5/LICENSE)
         sed -n '2p' "$d/$f" | grep -qi 'pending' && { echo "FAIL: $f describes legal review as pending"; bad=1; }
         head -8 "$d/$f" | tr '\n' ' ' | grep -qi 'not a final stable release' || { echo "FAIL: $f does not say it is not a final stable release"; bad=1; }
         head -8 "$d/$f" | tr '\n' ' ' | grep -qi 'completed project milestone' || { echo "FAIL: $f does not record the legal review milestone"; bad=1; }
@@ -323,7 +335,11 @@ cmd_registers() {
   else
     [ "$(gate_res L)" != PASS ] || { echo "FAIL: gate L is PASS but legal review is not recorded as completed"; bad=1; }
   fi
-  [ "$(gate_res I)" = FAIL ] || { echo "FAIL: gate I (release authentication) is $(gate_res I) but no signing key or signature exists"; bad=1; }
+  if [ "$(gate_res I)" = PASS ]; then
+    grep -q 'phonemsg-01M94C6MHWA78XZWJC9FQRGTK5' "$d/docs/release-integrity.md" || { echo "FAIL: gate I is PASS but docs/release-integrity.md does not record the owner's checksum-only decision (phonemsg-01M94C6MHWA78XZWJC9FQRGTK5)"; bad=1; }
+  else
+    echo "FAIL: gate I (release authentication) is $(gate_res I); expected PASS: the owner accepted checksum-only integrity (phonemsg-01M94C6MHWA78XZWJC9FQRGTK5)"; bad=1
+  fi
   if [ "$lr" -gt 0 ]; then
     if grep -E '^\| 5 \|' "$d/legal/OWNER-DECISIONS-PENDING.md" | head -1 | grep -q 'completed (owner-stated 2026-12-05, not independently verified)'; then
       [ "$(gate_res C)" = PASS ] || { echo "FAIL: gate C is $(gate_res C) but Decision 5 records ownership evidence as completed (owner-stated)"; bad=1; }
@@ -365,7 +381,8 @@ cmd_pinned() {
   grep -q "^$r3  rc3/LICENSE" "$p" || { echo "FAIL: CHANGELOG RC3 checksum differs from pinned record"; bad=1; }
   grep -q "^$r4  rc4/LICENSE" "$p" || { echo "FAIL: CHANGELOG RC4 checksum differs from pinned record"; bad=1; }
   r5=$(grep -E 'RC5 candidate LICENSE SHA-256' "$d/CHANGELOG.md" | grep -oE '[0-9a-f]{64}' | head -1)
-  grep -q "^$r5  LICENSE" "$p" || { echo "FAIL: CHANGELOG RC5 checksum differs from pinned record for LICENSE"; bad=1; }
+  r10=$(grep -E 'NSAL 1\.0 LICENSE SHA-256' "$d/CHANGELOG.md" | grep -oE '[0-9a-f]{64}' | head -1)
+  grep -q "^$r10  LICENSE" "$p" || { echo "FAIL: CHANGELOG NSAL 1.0 checksum differs from pinned record for LICENSE"; bad=1; }
   grep -q "^$r5  rc5/LICENSE" "$p" || { echo "FAIL: CHANGELOG RC5 checksum differs from pinned record for rc5/LICENSE"; bad=1; }
   grep -q "^$r2  versions/rc2/LICENSE" "$p" || { echo "FAIL: CHANGELOG RC2 checksum differs from pinned record"; bad=1; }
   [ $bad = 0 ] && ok "pinned checksums match the files and the CHANGELOG" || fail=1
@@ -468,8 +485,8 @@ cmd_consistency() {
 
 cmd_canonical() {
   d=${1:?dir}; bad=0
-  grep -qF 'Controlling text for the RC5 candidate: [LICENSE](LICENSE).' "$d/README.md" || { echo "FAIL: README does not name the root LICENSE as the controlling RC5 text"; bad=1; }
-  grep -qF 'The root LICENSE is the canonical RC5 source' "$d/README.md" || { echo "FAIL: README does not say the root LICENSE is the canonical RC5 source"; bad=1; }
+  grep -qF 'Controlling text: [LICENSE](LICENSE) (NSAL 1.0, final).' "$d/README.md" || { echo "FAIL: README does not name the root LICENSE as the controlling text"; bad=1; }
+  grep -qF 'The root LICENSE is the canonical source' "$d/README.md" || { echo "FAIL: README does not say the root LICENSE is the canonical source"; bad=1; }
   while IFS= read -r f; do
     case "$f" in */versions/*|*/CHANGELOG.md|*/tests/*|*/tools/*|*/legal/RC2-TO-RC3.md|*/decisions/*|*/.git/*) continue;; esac
     while IFS= read -r l; do
@@ -628,13 +645,14 @@ cmd_review3() {
     VR_NOTE=$(echo "$vr_out" | grep '^ok:' || true)
   else echo "FAIL: python3 is required for the verification-record validator"; bad=1; fi
   sec14=$(awk '/^### D14: /{s=1;next} /^### /{s=0} s' "$d/legal/LEGAL-DECISIONS.md")
-  echo "$sec14" | grep -q 'Operative today:\*\* RC5' || { echo "FAIL: D14 does not state that RC5 is operative today"; bad=1; }
+  echo "$sec14" | grep -q 'Operative today:\*\* NSAL 1.0' || { echo "FAIL: D14 does not state that NSAL 1.0 is operative today"; bad=1; }
   echo "$sec14" | grep -q 'What the RC3 decision originally stated' || { echo "FAIL: D14 does not preserve what the RC3 decision originally stated"; bad=1; }
   echo "$sec14" | grep -qE 'the root `LICENSE` is the NSAL RC3 text' && { echo "FAIL: D14 presents the RC3 text as the root LICENSE"; bad=1; }
   grep -q 'against the RC5 candidate' "$d/legal/RELEASE-READINESS.md" || { echo "FAIL: legal/RELEASE-READINESS.md does not identify the RC5 candidate"; bad=1; }
   grep -qE 'assessed against the RC3 candidate|Gate summary for RC3' "$d/legal/RELEASE-READINESS.md" && { echo "FAIL: legal/RELEASE-READINESS.md still assesses the RC3 candidate as current"; bad=1; }
   pd="$d/legal/OWNER-DECISIONS-PENDING.md"
-  for i in 1 2 3 8; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
+  for i in 1 2 3; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
+  grep -E '^\| 8 \|' "$pd" | grep -q 'phonemsg-01M94BX0CMBJYA99ZSQX75831Y' || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 8 as answered with the owner's release authorization"; bad=1; }
   grep -q '^| 5 |.*completed (owner-stated 2026-12-05, not independently verified)' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 5 (ownership evidence) as completed, owner-stated"; bad=1; }
   grep -q '^| 6 |.*completed (owner-stated 2026-12-05, not independently verified)' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 6 (trademark clearance) as completed, owner-stated"; bad=1; }
   grep -q 'Caleb Williams' "$d/legal/LEGAL-REVIEW.md" && grep -q 'APEX' "$d/legal/LEGAL-REVIEW.md" && grep -q 'not independently verified' "$d/legal/LEGAL-REVIEW.md" || { echo "FAIL: legal/LEGAL-REVIEW.md does not record the owner-stated reviewer as owner-stated, not independently verified"; bad=1; }
@@ -762,8 +780,8 @@ cmd_all() {
   head -3 "$d/rc3/LICENSE" | grep -q 'RC3' || err "rc3/LICENSE does not say RC3"
   head -3 "$d/rc4/LICENSE" | grep -q 'RC4' || err "rc4/LICENSE does not say RC4"
   head -3 "$d/rc5/LICENSE" | grep -q 'RC5' || err "rc5/LICENSE does not say RC5"
-  head -3 "$d/LICENSE" | grep -q 'RC5' || err "root LICENSE does not say RC5"
-  cmp -s "$d/LICENSE" "$d/rc5/LICENSE" || err "root LICENSE differs from rc5/LICENSE"
+  head -3 "$d/LICENSE" | grep -qiE 'RC[0-9]|candidate' && err "root LICENSE still says it is a candidate"
+  cmp -s "$d/LICENSE" "$d/rc5/LICENSE" && err "root LICENSE is identical to rc5/LICENSE, so it was not moved to Version 1.0"
 }
 
 case "${1:-}" in
