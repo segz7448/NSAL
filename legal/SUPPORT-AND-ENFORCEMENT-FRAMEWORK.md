@@ -18,7 +18,7 @@ Two things are kept apart throughout this framework, because they are different 
 
 | | Whose right | What it covers | Who decides what to do about a problem |
 |---|---|---|---|
-| Nova's own rights | Nova Inc., as declared by the owner (D1, D2) | The NSAL text, its name and version labels, the NOVA INC. logo and credits file, Nova's official documentation | Nova, through the process in Section 7, part B |
+| Nova's own rights | Nova Inc. (D1, D2) | The NSAL text, its name and version labels, the NOVA INC. logo and credits file, Nova's official documentation | Nova, through the process in Section 7, part B |
 | The project owner's rights | The project owner (in the example, Jerry) | Jerry's copyright in Jerry's original project | Jerry, with a lawyer Jerry chooses and pays |
 
 If Nova receives a complaint about Jerry's copyright, Nova does not decide it. Jerry and Jerry's lawyer decide what action to take, and Nova may provide its own official documentation and the factual records it actually holds (Sections 9 and 10). If Nova receives a complaint about misuse of Nova's own license identity, logo or official documentation, Nova treats that as its own matter under Section 7, part B, and that process does not stand in for Jerry's rights.
@@ -323,7 +323,7 @@ When a document is supplied, the supplier should say:
 | Status | A published original, a copy, or a supplied record |
 | Known limits | What the document cannot show |
 
-A checksum shows that two files are the same. It does not prove copyright ownership. A Git commit does not prove every element of ownership. Nova does not promise that any record would be admissible in court. Whether evidence is accepted is decided under the legal rules that apply. Nova does not claim to hold ownership certificates, project histories or logs for adopters' projects, and it supplies none that it does not have. See [legal/OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md) for what is and is not established about Nova's own ownership declaration.
+A checksum shows that two files are the same. It does not prove copyright ownership. A Git commit does not prove every element of ownership. Nova does not promise that any record would be admissible in court. Whether evidence is accepted is decided under the legal rules that apply. Nova does not claim to hold ownership certificates, project histories or logs for adopters' projects, and it supplies none that it does not have. See [legal/OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md) for what is recorded about Nova's own ownership.
 
 | Kind of record | Who holds it |
 |---|---|

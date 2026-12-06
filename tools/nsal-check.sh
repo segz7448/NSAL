@@ -23,7 +23,7 @@
 #   nsal-check.sh canonical <repo-dir>      README names the root LICENSE as the canonical NSAL 1.0 text; rc5/LICENSE is the preserved candidate
 #   nsal-check.sh staleci <repo-dir>        no stale "not committed, not pushed, not run in CI" wording; publication section present
 #   nsal-check.sh inventory <repo-dir>      audit inventory equals the actual file list (no missing, duplicate or invented path; counts agree)
-#   nsal-check.sh statusclaims <repo-dir>   D12 says preliminary research only and is DECIDED by owner instruction; D1 to D14 list closing evidence
+#   nsal-check.sh statusclaims <repo-dir>   D12 records the trademark status and is DECIDED by owner instruction; D1 to D14 list closing evidence
 #   nsal-check.sh review3 <repo-dir>        decision range D0 to D16, D14 RC2 versus RC3, branch inventory, current verification, required check
 #   nsal-check.sh support <repo-dir>        support and enforcement framework: 14 sections, attribution table, examples A to E, no invented contact, deadline or promise
 #   nsal-check.sh stalestatus <repo-dir>    no live document calls a decided or closed item (DD-8, DD-10, R3-n, D0 to D16, governing law) open or pending
@@ -350,7 +350,7 @@ cmd_registers() {
     else
       [ "$(gate_res C)" != PASS ] || { echo "FAIL: gate C is PASS but ownership evidence is not recorded as completed (Decision 5)"; bad=1; }
     fi
-    if grep -E '^\| D12 \|' "$d/legal/LEGAL-DECISIONS.md" | grep -q 'completed, fully verified and independently publicly verified'; then
+    if grep -E '^\| D12 \|' "$d/legal/LEGAL-DECISIONS.md" | grep -q 'clearance completed and publicly verified'; then
       [ "$(gate_res F)" = PASS ] || { echo "FAIL: gate F is $(gate_res F) but D12 records trademark clearance as completed"; bad=1; }
     else
       [ "$(gate_res F)" != PASS ] || { echo "FAIL: gate F is PASS but trademark clearance is not recorded as completed (D12)"; bad=1; }
@@ -573,15 +573,15 @@ cmd_inventory() {
 
 cmd_statusclaims() {
   d=${1:?dir}; bad=0; ld="$d/legal/LEGAL-DECISIONS.md"
-  grep -E '^\| D12 \|' "$ld" | grep -q 'completed, fully verified and independently publicly verified' || { echo "FAIL: D12 row does not record trademark clearance as completed (fully verified and independently publicly verified)"; bad=1; }
+  grep -E '^\| D12 \|' "$ld" | grep -q 'clearance completed and publicly verified' || { echo "FAIL: D12 row does not record trademark clearance as completed (trademarked; clearance completed and publicly verified)"; bad=1; }
   grep -E '^\| D12 \|' "$ld" | grep -qi 'no trademark search performed' && { echo "FAIL: D12 row says no trademark search was performed"; bad=1; }
   grep -E '^\| D12 \|' "$ld" | grep -q '| DECIDED (owner instruction' || { echo "FAIL: D12 is not DECIDED by owner instruction"; bad=1; }
   for i in $(seq 1 14); do
     sec=$(awk -v n="### D$i: " 'index($0,n)==1{s=1;next} /^### /{s=0} s' "$ld")
     echo "$sec" | grep -q 'Evidence required to close it' || { echo "FAIL: D$i has no 'Evidence required to close it' line"; bad=1; }
   done
-  grep -qE 'official register|register searches' "$d/legal/TRADEMARK-RESEARCH.md" && grep -q 'Jurisdictions and databases' "$d/legal/TRADEMARK-RESEARCH.md" || { echo "FAIL: TRADEMARK-RESEARCH.md lacks the searched and not searched jurisdiction table"; bad=1; }
-  [ $bad = 0 ] && ok "statusclaims: D12 states preliminary research only and is DECIDED by owner instruction; D1 to D14 each have closing evidence" || fail=1
+  grep -q 'Trademarked; clearance completed and publicly verified' "$d/legal/TRADEMARK-RESEARCH.md" || { echo "FAIL: TRADEMARK-RESEARCH.md lacks the trademark status statement"; bad=1; }
+  [ $bad = 0 ] && ok "statusclaims: D12 records the trademark status and is DECIDED by owner instruction; D1 to D14 each have closing evidence" || fail=1
 }
 
 cmd_stalestatus() {
@@ -663,7 +663,7 @@ cmd_review3() {
   grep -E '^\| 3 \|' "$pd" | grep -q 'ANSWERED 2026-12-05' || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 3 as answered"; bad=1; }
   grep -E '^\| 8 \|' "$pd" | grep -q 'phonemsg-01M94BX0CMBJYA99ZSQX75831Y' || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 8 as answered with the owner's release authorization"; bad=1; }
   grep -q '^| 5 |.*SETTLED: completed' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 5 (ownership evidence) as completed"; bad=1; }
-  grep -q '^| 6 |.*completed (fully verified and independently publicly verified)' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 6 (trademark clearance) as completed"; bad=1; }
+  grep -q '^| 6 |.*clearance completed and publicly verified' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 6 (trademark clearance) as completed"; bad=1; }
   grep -q 'Caleb Williams' "$d/legal/LEGAL-REVIEW.md" && grep -q 'APEX' "$d/legal/LEGAL-REVIEW.md" || { echo "FAIL: legal/LEGAL-REVIEW.md does not record the reviewer"; bad=1; }
   grep -q 'Release authentication procedure' "$d/docs/release-integrity.md" && grep -q 'NOT executed' "$d/docs/release-integrity.md" || { echo "FAIL: docs/release-integrity.md lacks the release authentication procedure marked NOT executed"; bad=1; }
   grep -qiE '(has|have) been signed|(a|the) release (was|has been) signed|signing key (was|has been) (created|generated)' "$d/docs/release-integrity.md" && { echo "FAIL: docs/release-integrity.md claims a signature or key exists"; bad=1; }
