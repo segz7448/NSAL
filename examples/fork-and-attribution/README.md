@@ -1,6 +1,6 @@
 # Example: Jerry's project, Alex's fork, attribution and false ownership
 
-Illustration only. Not a legal form, not legal advice, and not a license condition. The operative terms are in the root [LICENSE](../../LICENSE) (NSAL 1.0 RC5, candidate). The longer explanation, with the Jerry and Alex diagram and the comparison with NASL, is in [legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md](../../legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md).
+Illustration only. Not a legal form, not legal advice, and not a license condition. The operative terms are in the root [LICENSE](../../LICENSE) (NSAL 1.0, the final stable release text). The longer explanation, with the Jerry and Alex diagram and the comparison with NASL, is in [legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md](../../legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md).
 
 ## The setting
 
