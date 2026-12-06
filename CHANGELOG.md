@@ -9,6 +9,10 @@ NSAL 1.0 is the final stable release, approved for publication by Nova Inc. on 2
 
 
 
+## [Unreleased] - Ownership and legal status rectification pass (2026-12-06, post-release, not a tag, not a GitHub release)
+
+No change to any LICENSE text, CLA.md, NOTICE, legal/CHECKSUMS.txt, the nsal-1.0 tag or the release archive. legal/OWNERSHIP-EVIDENCE.md, D1 and D2 in legal/LEGAL-DECISIONS.md, legal/OWNER-DECISIONS-PENDING.md, legal/RELEASE-READINESS.md, legal/RISK-REGISTER.md and README.md now state the owner-confirmed completed verifications (ownership, public, independent, legal review and approval, trademark, publisher and licensing authority) and no longer list them as outstanding. New: legal/VERIFICATION-EVIDENCE-REGISTER.md and legal/RECTIFICATION-REPORT.md (findings, classification, first and second audit). New `ownership` check in tools/nsal-check.sh with 11 fixtures. Tracked files 104 to 106. Entity type, jurisdiction and address of Nova Inc., registration numbers and verification references are not recorded and none is invented.
+
 ## [Unreleased] - Verification record pass (2026-12-06, post-release, not a tag, not a GitHub release)
 
 No change to any LICENSE text, CLA.md, the nsal-1.0 tag or the release archive. Main CI for 30f55c2 (PR #43, run 47629793912) failed the check that the verification record may lag main by at most 3 commits (main was 4 ahead). The record in legal/FINAL-AUDIT-REPORT.md, GOVERNANCE.md and the synchronization entry below now names main 68ff18e (PR #42, CI run 47629243435, success). Nothing else changed.

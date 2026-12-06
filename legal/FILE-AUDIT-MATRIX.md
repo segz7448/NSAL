@@ -8,7 +8,7 @@ Every tracked file was processed by a program: size, line count, SHA-256, relati
 
 ## Totals
 
-- Tracked files: 104
+- Tracked files: 106
 - Folders: 20
 - Bytes: 861772
 - Broken relative Markdown links: 0
@@ -77,6 +77,8 @@ Every tracked file was processed by a program: size, line count, SHA-256, relati
 | `legal/FILE-AUDIT-MATRIX.md` | File audit matrix (RC5 candidate) | Legal record | 125 | 24610 | 65682c1807a1 | 0 | 0 | 0 | 0 | This file; its own hash is not recorded | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/FINAL-AUDIT-REPORT.md` | NSAL RC3 final audit report | Legal record | 293 | 23772 | bd4c8874889d | 5 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/FINAL-POST-RELEASE-AUDIT.md` | NSAL 1.0 final post-release audit | Legal record | 108 | 11879 | aa65a6d956b9 | 13 | 0 | 0 | 0 | No stale-wording hit | New in the post-release audit pass |
+| `legal/RECTIFICATION-REPORT.md` | Rectification findings, classification and two audits | Legal record | 63 | 10369 | 96ef822db61a | 0 | 0 | 0 | 0 | No stale-wording hit in current status | New in the rectification pass (2026-12-06) |
+| `legal/VERIFICATION-EVIDENCE-REGISTER.md` | Central verification evidence register | Legal record | 22 | 5390 | e0c55ea9a6f3 | 0 | 0 | 0 | 0 | No stale-wording hit in current status | New in the rectification pass (2026-12-06) |
 | `legal/FULL-REPOSITORY-AUDIT.md` | Full repository audit and file inventory | Historical record | 137 | 24529 | 986de9f4282b | 4 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/GAP-ANALYSIS.md` | Gap analysis against the master engineering directive | Historical record | 38 | 4819 | 0ac2658b2bc1 | 19 | 0 | 0 | 0 | Historical or tooling; no hits | No change needed |
 | `legal/INTEROPERABILITY-AND-REDISTRIBUTION.md` | Modification versus interoperability, and redistribution (RC3) | Legal record | 62 | 6731 | 0bb0e635d0b5 | 4 | 0 | 0 | 0 | No stale-wording hit | No change needed |
