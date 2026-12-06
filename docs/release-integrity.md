@@ -1,8 +1,8 @@
 # Release integrity system
 
-Status: **designed, not used.** No release, tag or signature exists.
+Status: **signing designed, not used.** Tag `nsal-1.0` and the unsigned GitHub release NSAL 1.0 exist (2026-12-05); no signature exists.
 
-Owner decision (2026-12-05, message phonemsg-01M94C6MHWA78XZWJC9FQRGTK5): the owner accepted publishing NSAL 1.0 with checksums only, without a signature key. NSAL 1.0 will ship as an unsigned, integrity-only release: `SHA256SUMS` plus the pinned checksums in [CHANGELOG.md](../CHANGELOG.md) and [legal/CHECKSUMS.txt](../legal/CHECKSUMS.txt). The signing sections below stay as the procedure for any future signed release; for NSAL 1.0 the signature steps are waived by this decision, and no authenticity beyond the repository's own records is claimed.
+Owner decision (2026-12-05, message phonemsg-01M94C6MHWA78XZWJC9FQRGTK5): the owner accepted publishing NSAL 1.0 with checksums only, without a signature key. NSAL 1.0 shipped as an unsigned, integrity-only release on 2026-12-05: `SHA256SUMS` plus the pinned checksums in [CHANGELOG.md](../CHANGELOG.md) and [legal/CHECKSUMS.txt](../legal/CHECKSUMS.txt). The signing sections below stay as the procedure for any future signed release; for NSAL 1.0 the signature steps are waived by this decision, and no authenticity beyond the repository's own records is claimed.
 
 ## What each official release must have
 
@@ -35,7 +35,7 @@ Verification of a copy:
 
 ```text
 git clone https://github.com/segz7448/NSAL && cd NSAL
-git checkout nsal-1.0     # tag does not exist yet
+git checkout nsal-1.0     # the tag exists (created 2026-12-05)
 sha256sum LICENSE     # or the versioned file for that tag
 git tag -v nsal-1.0       # only after a signed tag exists
 ```
@@ -52,7 +52,7 @@ git tag -v nsal-1.0       # only after a signed tag exists
 - **Signing keys:** this pass generated no key and created no signature. The owner must choose a method (see table above), generate and protect the key themselves (hardware key or offline storage, with a recovery plan), and publish the public key through a second channel. No key material may be committed to the repository or pasted into a chat.
 - **Adopter verification:** clone the official repository, check the tag, run `sha256sum` and compare it with CHANGELOG and `legal/CHECKSUMS.txt`, then run `git tag -v` once a signed tag exists. Until a signed release exists, authenticity cannot be shown, only integrity against the repository's own records.
 
-## Release authentication procedure (written 2026-12-05; NOT executed, no key, no tag, no release exists)
+## Release authentication procedure (written 2026-12-05; NOT executed, no key and no signature; the unsigned tag and release exist)
 
 This procedure turns the proposals above into steps. It is a written procedure only. It does not create a key, a signature, a tag or a release, and no step may be reported done until its evidence exists. Nothing here is legal approval.
 
