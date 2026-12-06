@@ -27,7 +27,7 @@ Scope: NSAL at main `12418e24696305d7f55063a4fa8589e508eea32c` (PR #19, CI run 4
 | Check | Evidence | Status |
 |---|---|---|
 | Live main and CI | Commit 12418e2 on main, run 47512890391 success; PR #19 merged 2026-12-05T11:08:02Z | VERIFIED |
-| License files | Root LICENSE and rc4/LICENSE SHA-256 `71b306e1...b328cf`; rc3 `a372979b...`; rc2 `811b9ccb...`; none edited by this pass | VERIFIED |
+| License files | Root LICENSE and rc4/LICENSE SHA-256 `71b306e1...b328cf`; rc3 `a372979b...`; rc2 `811b9ccb...` (values at the time of this pass; later changed by owner directive, see CHANGELOG) | VERIFIED |
 | Live rulesets | `protect-main` active, rules unchanged; `protect-release-tags` now has creation, update, deletion, non-fast-forward (rulesets API, updated 2026-12-05T17:02:26Z); bypass list empty | VERIFIED |
 | Other live settings | Secret protection and push protection on, private vulnerability reporting on, dependency graph and Dependabot alerts on, workflow token read-only, no code scanning, no required reviews or code owner review (settings pages, signed in as the owner) | VERIFIED |
 | Tag creation rule enforced | Not tested by creating a tag; read from configuration only | PARTIAL |
@@ -42,8 +42,8 @@ Scope: NSAL at main `12418e24696305d7f55063a4fa8589e508eea32c` (PR #19, CI run 4
 Independent adversarial checks run on the RC5 tree, based on main `72ab383`:
 
 - License diff against main: only the version line and the status paragraph changed in `LICENSE`. No operative section changed, no restriction weakened. `rc5/LICENSE` is byte-identical to `LICENSE`. `rc4/LICENSE`, `rc3/LICENSE` and `versions/rc2/LICENSE` are byte-unchanged.
-- OSI and SPDX: a search of the whole tree lists every remaining match in [RC5-REMOVAL-EVIDENCE.md](RC5-REMOVAL-EVIDENCE.md). Each is history, a test fixture or the checker. The `obsolete` and `identity` checks fail on any operative match.
+- Removed certification wording: a case-insensitive search of the whole tree returns no match; see [RC5-REMOVAL-EVIDENCE.md](RC5-REMOVAL-EVIDENCE.md). The `obsolete` and `identity` checks fail on any match anywhere.
 - Contributor and sharing wording: a search for "10%", "pool", "percent" and "royalty" finds only the existing royalty-free license grants. No pool, cap, expiry, formula or definition was written. The items are recorded as blocked in [RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md).
 - NASL and NSAL separation: `identity` rejects NASL identity and any MIT OR Apache option in the NSAL license files. The repositories were not merged.
 - Legal review: recorded as a completed milestone based on the project's stated legal history. This audit did not conduct a legal review.
-- Mutation tests: `bash tests/run-tests.sh` passes 376 of 376 fixtures. New fixtures cover RC5 identity, OSI and SPDX text in operative files, a pending-legal-review claim, an rc5 checksum mismatch and root versus rc5 differences.
+- Mutation tests: `bash tests/run-tests.sh` passes 376 of 376 fixtures. New fixtures cover RC5 identity, removed certification wording in any file, a pending-legal-review claim, an rc5 checksum mismatch and root versus rc5 differences.

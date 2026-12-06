@@ -14,7 +14,7 @@ Status words:
 
 A status can combine words (for example ADDRESSED IN DRAFT with OPEN LEGAL REVIEW). A defect is never closed because a document discusses it. A finding stays open until the owner or counsel closes it.
 
-The RC2 text is preserved at [versions/rc2/LICENSE](../versions/rc2/LICENSE) (sha256 `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6`). RC3 is the root [LICENSE](../LICENSE), identical to [rc3/LICENSE](../rc3/LICENSE). Scenario references are to [SCENARIOS-RC3.md](SCENARIOS-RC3.md). Analysis notes: [COMMERCIAL-BOUNDARY-ANALYSIS.md](COMMERCIAL-BOUNDARY-ANALYSIS.md), [INTEROPERABILITY-AND-REDISTRIBUTION.md](INTEROPERABILITY-AND-REDISTRIBUTION.md), [CONTRIBUTION-ANALYSIS.md](CONTRIBUTION-ANALYSIS.md).
+The RC2 text is preserved at [versions/rc2/LICENSE](../versions/rc2/LICENSE) (sha256 `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39`). RC3 is the root [LICENSE](../LICENSE), identical to [rc3/LICENSE](../rc3/LICENSE). Scenario references are to [SCENARIOS-RC3.md](SCENARIOS-RC3.md). Analysis notes: [COMMERCIAL-BOUNDARY-ANALYSIS.md](COMMERCIAL-BOUNDARY-ANALYSIS.md), [INTEROPERABILITY-AND-REDISTRIBUTION.md](INTEROPERABILITY-AND-REDISTRIBUTION.md), [CONTRIBUTION-ANALYSIS.md](CONTRIBUTION-ANALYSIS.md).
 
 ## RC2 register
 

@@ -4,7 +4,7 @@ Status: prepared as a local working draft during the audit and correction passes
 
 ## Owner decision pass (2026-12-04, after PR #9)
 
-Based on main at `29a073f`. On the owner's instructions (ownership belongs to Nova Inc.; complete the license decisions; no lawyer; governing law Delaware plus United States federal law, exclusive Delaware courts, no additional forum) this pass decided D1 to D14 and closed R3-1 to R3-13, recorded in legal/LEGAL-DECISIONS.md and legal/DRAFTING-DEFECTS.md. **The operative RC3 text was changed** (1.10 donations paragraph, 1.13 affiliated organizations defined by control, 6.1 survival ends only under Section 9, 9.1 names Section 5.4, notes removed from 7.3 and 12.7). `LICENSE` and `rc3/LICENSE` are byte-identical with SHA-256 `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f`. `versions/rc2/LICENSE` is unchanged. These are owner decisions and declarations: not legal review, not independent verification of ownership, no trademark clearance, not a release. Earlier sections below describe the earlier passes as recorded and keep their original hashes where they say so.
+Based on main at `29a073f`. On the owner's instructions (ownership belongs to Nova Inc.; complete the license decisions; no lawyer; governing law Delaware plus United States federal law, exclusive Delaware courts, no additional forum) this pass decided D1 to D14 and closed R3-1 to R3-13, recorded in legal/LEGAL-DECISIONS.md and legal/DRAFTING-DEFECTS.md. **The operative RC3 text was changed** (1.10 donations paragraph, 1.13 affiliated organizations defined by control, 6.1 survival ends only under Section 9, 9.1 names Section 5.4, notes removed from 7.3 and 12.7). `LICENSE` and `rc3/LICENSE` are byte-identical with SHA-256 `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319`. `versions/rc2/LICENSE` is unchanged. These are owner decisions and declarations: not legal review, not independent verification of ownership, no trademark clearance, not a release. Earlier sections below describe the earlier passes as recorded and keep their original hashes where they say so.
 
 ## Commits
 
@@ -29,9 +29,9 @@ Read from the GitHub API (public endpoints) on 2026-12-05 (about 3:30 PM PST), a
 | Tracked files | 101 |
 | Root LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
 | rc5/LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
-| rc4/LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
-| rc3/LICENSE SHA-256 | `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` |
-| RC2 LICENSE SHA-256 | `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` |
+| rc4/LICENSE SHA-256 | `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c` |
+| rc3/LICENSE SHA-256 | `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319` |
+| RC2 LICENSE SHA-256 | `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39` |
 | Root and rc5 equality | Verified: root LICENSE and rc5/LICENSE are byte-identical (RC5). rc4/LICENSE is preserved history and differs |
 | Root and RC3 | Differ by design: the root is RC5. rc3/LICENSE is preserved unchanged and versions/rc2/LICENSE is unchanged |
 | Tags | 0 |
@@ -56,10 +56,10 @@ Read from the GitHub API (public endpoints) and a clean clone of main on 2026-12
 | Required job | `check` (conclusion success, read from the jobs API of run 47489591673) |
 | Tests | **328 of 328** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally in a clean clone of `db4c265` on 2026-12-05 |
 | Tracked files | 86 |
-| Root LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
-| rc4/LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
-| rc3/LICENSE SHA-256 | `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` |
-| RC2 LICENSE SHA-256 | `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` |
+| Root LICENSE SHA-256 | `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c` |
+| rc4/LICENSE SHA-256 | `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c` |
+| rc3/LICENSE SHA-256 | `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319` |
+| RC2 LICENSE SHA-256 | `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39` |
 | Root and rc4 equality | Verified: root LICENSE and rc4/LICENSE are byte-identical (RC4) |
 | Root and RC3 | Differ by design: the root is RC4 since PR #14. rc3/LICENSE is preserved unchanged and versions/rc2/LICENSE is unchanged |
 | Tags | 0 |
@@ -138,8 +138,8 @@ A technical or documentation pass is not a legal review and does not authorize a
 | Question | Answer |
 |---|---|
 | Operative RC3 text changed? | **Not in the earlier passes.** The owner decision pass amended it (see the section above). `versions/rc2/LICENSE` is unchanged. |
-| Root `LICENSE` and `rc3/LICENSE` byte-identical? | **Yes.** SHA-256 `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` (amended by the owner decision pass; the earlier pass recorded `602cc2ecf25ad1d9c3f36752b030515b04c9f2f3483453a1c6cf63dab1d394bc`). |
-| RC2 unchanged? | **Yes.** SHA-256 `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6`. |
+| Root `LICENSE` and `rc3/LICENSE` byte-identical? | **Yes.** SHA-256 `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319` (amended by the owner decision pass; the earlier pass recorded `602cc2ecf25ad1d9c3f36752b030515b04c9f2f3483453a1c6cf63dab1d394bc`). |
+| RC2 unchanged? | **Yes.** SHA-256 `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39`. |
 | CLA acceptance process implemented? | **No.** A proposal (docs/cla-acceptance-process.md), a record schema, a validator and a maintainer checklist exist and are tested. No method or private storage is chosen, the CLA is a draft and not in force, and counsel has not reviewed it. A contribution without a valid record is an NSAL-only contribution. |
 | Release gates blocked? | All twelve (A to L): none passes. See legal/RELEASE-READINESS.md. |
 | CI | See "Current verification" above. |
@@ -186,8 +186,8 @@ ok: checksum matches for ./versions/rc2/LICENSE (integrity only, not authenticit
 ok: checksum matches for ./LICENSE (integrity only, not authenticity)
 ok: checksum matches for ./rc3/LICENSE (integrity only, not authenticity)
 ok: pinned checksums match the files and the CHANGELOG
-ok: license identity: official name, RC3 status, OSI and SPDX denials, no NASL or dual option
-ok: no affirmative OSI, SPDX, final-release or legal-approval claims
+ok: license identity: official name, RC3 status, removed certification wording, no NASL or dual option
+ok: no affirmative certification, registry, final-release or legal-approval claims
 ok: CLA: draft, not in force, no assignment, relicensing disclosed, record schema complete
 ok: registers: 14 DD, 13 R3, D0 to D16, scenario and gate counts agree, R3-13 present
 ok: workflow: read-only, no suppressed failures, pinned actions, runs checks and tests

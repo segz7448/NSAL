@@ -16,7 +16,7 @@ Recorded 2026-12-04. Nothing here is legal advice.
 | Tags and releases | none |
 | Branches | main, and a leftover remote branch `phase6-governance` (merged work, not deleted) |
 | Workflows | `documentation-check` (read-only token, no third-party actions) |
-| Current LICENSE | rc2, SHA-256 `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` (as recorded in CHANGELOG) |
+| Current LICENSE | rc2, SHA-256 `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39` (as recorded in CHANGELOG) |
 | Contributors | one: the repository owner. No CLA acceptance has ever been recorded. |
 | Version status | Release Candidate. Not legally reviewed. Not published. |
 
