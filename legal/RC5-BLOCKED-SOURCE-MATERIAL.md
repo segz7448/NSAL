@@ -8,7 +8,9 @@ Resolved, no longer blocked (kept below as history):
 - Voluntary pool provision: placed in CLA.md Section 7 from the owner's revised wording (10% aggregate maximum, no individual monetary cap, exactly six months, voluntary, applicable Licensor or rights holder).
 - Commercial permission: the owner decided to keep CLA.md Sections 3(b) and 3(c) (Nova Inc.'s commercial relicensing and sublicensing as part of the project). The earlier noncommercial-only terms were not applied.
 
-Still blocked by missing source material (the owner has not supplied them, and none is invented):
+Confirmed by the owner on 2026-12-06 (owner message phonemsg-01M969ZTPN0TDCJWD561M7NR7V): the agreed pool terms are preserved, a 10% maximum aggregate pool, exactly six months, no individual allocation cap, voluntary participation and distribution, and no automatic payment obligation. The owner did not supply an allocation formula, eligibility criteria, accounting rules, qualifying income definitions or administrative procedures and explicitly kept those matters open for a separate owner decision; none is invented and the existing license provisions are not weakened or rewritten.
+
+Still open by that owner decision (not supplied, none invented):
 
 | # | Undefined term | Where it would go |
 |---|---|---|
