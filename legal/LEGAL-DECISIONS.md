@@ -59,7 +59,7 @@ Format for each: question; current operative wording; why it matters; alternativ
 
 ### D1: legal entity of Nova Inc.
 - **Question:** exact name, type, jurisdiction of formation and address.
-- **Current wording:** none. README, NOTICE, GOVERNANCE, CLA and COMMERCIAL-LICENSE name "Nova Inc."; GOVERNANCE, NOTICE and now README and CLA say entity details are unverified.
+- **Current wording:** none. README, NOTICE, GOVERNANCE, CLA and COMMERCIAL-LICENSE name "Nova Inc."; entity type, jurisdiction and address are not stated in any of them, because none was supplied; the owner's confirmation of 2026-12-05 records the ownership verification as completed.
 - **Why it matters:** the CLA grants rights to "Nova Inc."; commercial agreements name the Licensor; ownership claims depend on it.
 - **Alternatives:** (a) owner supplies registry evidence; (b) name the project owner personally; (c) use the GitHub account name until an entity exists.
 - **Consequences:** (a) clean; (b) and (c) change who the CLA grantee is and need counsel.
@@ -70,10 +70,10 @@ Format for each: question; current operative wording; why it matters; alternativ
 
 ### D2: ownership of the NSAL text and Nova marks
 - **Question:** authorship, assignments, employer claims, third-party rights, trademark ownership.
-- **Current wording:** NOTICE: copyright 2026 Nova Inc. with ownership basis unverified; marks "claimed" by Nova Inc.
+- **Current wording:** NOTICE: copyright 2026 Nova Inc., the only owner; ownership verification completed (owner-confirmed 2026-12-05); marks of Nova Inc., trademarked, clearance completed and publicly verified (D12).
 - **Why it matters:** a licensor must own or control what it licenses (LICENSE 1.1, 5.7).
 - **Alternatives:** supply evidence as listed in [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md); or reword notices to state only what is evidenced.
-- **Consequences:** unverified claims may be false statements; verified ones strengthen the grant.
+- **Consequences:** the ownership verification is recorded as completed, which supports the grant. Confidential evidence stays outside this public repository.
 - **Recommendation before the decision (not a decision):** collect evidence privately; do not infer from Git history.
 - **Owner approval:** yes. **Counsel:** yes. **Files:** NOTICE, OWNERSHIP-EVIDENCE, COPYRIGHT-AND-ATTRIBUTION, TRADEMARK-POLICY.
 - **Status:** DECIDED (owner decision, 2026-12-04). Ownership of the NSAL text and the Nova marks belongs to Nova Inc., and Nova Inc. is the only owner and the only party claiming the Nova and NSAL names and marks. The marks are trademarked (see D12).

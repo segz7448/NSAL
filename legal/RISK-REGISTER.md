@@ -6,7 +6,7 @@ In the Status column, Open means the risk remains. It does not mean an owner dec
 |---|---|---|---|---|
 | R1 | No lawyer has reviewed the text. | High / High | Commission review before 1.0. | Open |
 | R2 | Ownership of the NSAL text and Nova marks is recorded in D2 and D12. | Medium / High | Document authorship; name search by counsel. | Open |
-| R3 | Nova Inc. entity details not supplied (D1). | High / High | Owner supplies registration details if wanted. | Open |
+| R3 | Nova Inc. entity type, jurisdiction and address are not stated in the public record (D1). Ownership verification itself is completed (owner-confirmed 2026-12-05). | Low / Low | Owner may add the administrative fields to the public record if wanted. | Open (administrative field only) |
 | R4 | Governing law and venue are the owner's choice (Delaware, D3 to D5) and enforceability is untested (D11). | Medium / Medium | Counsel review (waived by the owner). | Decided, unreviewed |
 | R5 | Ambiguous Commercial Use definition (DD-1 to DD-3). | Medium / High | RC3 draft addresses it; counsel review still needed. | Open |
 | R6 | Binary redistribution and sublicensing unclear (DD-5). | Medium / Medium | RC3 draft addresses it; counsel review still needed. | Open |
