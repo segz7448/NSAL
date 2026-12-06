@@ -25,7 +25,7 @@ NSAL is a standalone standard. It does not depend on any Nova project, and adopt
 | Evaluate for up to 30 days in total (no production use) | Yes | |
 | Noncommercial modification and bug fixes | Yes | |
 | Noncommercial redistribution and forks (notices kept) | Yes | |
-| Contribute improvements | Yes, under NSAL alone (LICENSE 6.1). The CLA is a draft and not in force | |
+| Contribute improvements | Yes, under NSAL alone (LICENSE 6.1). The CLA is in force for new submissions (acceptance statement required in the pull request) | |
 | Sell, sublicense or rent | | Yes |
 | Paid SaaS, paid API or commercial hosting | | Yes |
 | Use inside a for-profit company's operations (owner decision D8) | | Yes |
@@ -50,7 +50,7 @@ Commercial Use is defined in [LICENSE](LICENSE) Section 1.10. In short: selling,
 
 ## Contributions and the CLA
 
-By default a contribution is licensed under NSAL alone (LICENSE 6.1): no copyright is assigned and the project gets no right to relicense it commercially. The maintainer may accept or decline it. The [CLA](CLA.md) would add disclosed extra rights, including inclusion of the contribution in commercial agreements and sublicensing as part of the project (Sections 3(b) and 3(c), unchanged). It never assigns ownership. Section 5 states that acceptance happens when the contribution is submitted and that the project keeps a record. Section 7 holds the voluntary contributor pool text (10% aggregate maximum, no individual monetary cap, exactly six months, no guaranteed payment). **The CLA is not in force and its acceptance process is not active**, so nobody has accepted it and no acceptance record exists. Activation is an owner decision (Decision 3). Process: [docs/cla-acceptance-process.md](docs/cla-acceptance-process.md).
+By default a contribution is licensed under NSAL alone (LICENSE 6.1): no copyright is assigned and the project gets no right to relicense it commercially. The maintainer may accept or decline it. The [CLA](CLA.md) would add disclosed extra rights, including inclusion of the contribution in commercial agreements and sublicensing as part of the project (Sections 3(b) and 3(c), unchanged). It never assigns ownership. Section 5 states that acceptance happens when the contribution is submitted and that the project keeps a record. Section 7 holds the voluntary contributor pool text (10% aggregate maximum, no individual monetary cap, exactly six months, no guaranteed payment). **The CLA is in force for new submissions from 2026-12-05** (Decision 3 answered; master prompt section 5.2): the acceptance check runs on every pull request, and a pull request from anyone other than the repository owner must carry the acceptance statement naming the CLA version and the CLA.md checksum. Nobody has accepted it yet and no acceptance record exists. Process: [docs/cla-acceptance-process.md](docs/cla-acceptance-process.md).
 
 ## Redistribution
 

@@ -24,7 +24,7 @@ Answers follow NSAL 1.0, the final text at the root [LICENSE](LICENSE) (the RC5 
 
 **Can I fork it?** Yes, for permitted purposes, keeping notices.
 
-**Can I submit improvements?** Yes. A contribution is licensed under NSAL alone by default (rc3/LICENSE 6.1); the maintainer may accept or decline it. See [CONTRIBUTING.md](CONTRIBUTING.md). The [CLA](CLA.md) is a draft, not in force, and nobody has accepted it.
+**Can I submit improvements?** Yes. A contribution is licensed under NSAL alone by default (LICENSE 6.1); the maintainer may accept or decline it. See [CONTRIBUTING.md](CONTRIBUTING.md). The [CLA](CLA.md) is in force for new submissions from 2026-12-05 (acceptance at submission, Section 5; the pull request check enforces the acceptance statement), and nobody has accepted it yet.
 
 **Does the CLA make Nova the owner of my contribution?** No. It is a license, not an assignment (CLA.md 3(e)). It would add disclosed rights, including inclusion of your contribution in commercial agreements as part of the project, and only after a valid acceptance record exists.
 
