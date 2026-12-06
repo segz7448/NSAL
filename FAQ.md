@@ -46,7 +46,7 @@ Answers follow the RC5 candidate, which is the root [LICENSE](LICENSE) (identica
 
 **What does "affiliated organizations" mean for the 30 day Evaluation?** Organizations that control, are controlled by, or are under common control with you (1.13, owner decision closing R3-10, 2026-12-04).
 
-**Has NSAL been legally reviewed?** Legal review by a licensed attorney is recorded as a completed project milestone. The record rests on the owner's statement of the project's legal history; the attorney's name, date and written opinion are not stored in this repository. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md).
+**Has NSAL been legally reviewed?** Legal review by a licensed attorney is recorded as a completed project milestone. The record rests on the owner's statement of the project's legal history; the owner states the attorney is Caleb Williams, 15 years of experience, law firm APEX (owner-stated, not independently verified); the attorney's date, address and written opinion are not stored in this repository. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md).
 
 
 **Do donations or sponsorship make my fork commercial?** Not by themselves. Donations and sponsorship without consideration in return are not Commercial Use; a paid tier, perk or support contract is (owner decision D9, 2026-12-04, LICENSE 1.10 last paragraph).
