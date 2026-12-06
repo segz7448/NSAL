@@ -443,7 +443,7 @@ expect "nsal-check.sh all with no directory argument uses the current directory 
 expect "nsal-check.sh usage without a command prints usage and exits 2" 2 $chk
 out=$($chk 2>&1); echo "$out" | grep -q 'Live GitHub verification' && { pass=$((pass+1)); echo "PASS: usage text explains that live verification needs NSAL_ONLINE=1"; } || { failn=$((failn+1)); echo "TESTFAIL: usage text does not mention live verification"; }
 r=$(rc inv-stale-main); sed -i '/^| `main` | /s/`[0-9a-f]\{40\}`/`7f54fc4e58a88be6ca4f6fda48c1c00df9432815`/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: main row names a stale commit" 'branch inventory records main at 7f54fc4' $vr "$r"
-r=$(rc inv-count); sed -i 's/^46 branches exist/24 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 24 branches but lists 46' $vr "$r"
+r=$(rc inv-count); sed -i 's/^47 branches exist/24 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 24 branches but lists 47' $vr "$r"
 r=$(rc inv-dup); grep -m1 '^| `directive-v2` |' "$r/GOVERNANCE.md" > "$tmp/dup-row"; sed -i '/^| `directive-v2` |/r '"$tmp/dup-row" "$r/GOVERNANCE.md"; expect_msg "branch inventory: duplicate branch row" "lists branch 'directive-v2' more than once" $vr "$r"
 r=$(rc inv-nopr); sed -i '/^| `directive-v2` |/s/#2 merged/none/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: branch with no pull request" "row for 'directive-v2' names no pull request" $vr "$r"
 r=$(rc inv-none); sed -i 's/^## Branch inventory/## Branches/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: section missing" "exactly one 'Branch inventory' section" $vr "$r"
@@ -544,5 +544,30 @@ r=$(rc rel-gov); printf '\nNo tags exist (API: 0 tags, 0 releases).\n' >> "$r/GO
 r=$(rc rel-gate); sed -i '0,/no signing key and no signature exist;/s//no key, no signature, no tag, no release;/' "$r/legal/RELEASE-READINESS.md"; expect_msg "Gate I says no tag, no release" 'says no tag or release exists although nsal-1.0 is published' $chk releasestatus "$r"
 r=$(rc rel-readme); printf '\nNo release or tag exists.\n' >> "$r/README.md"; expect_msg "README says no release or tag exists" 'says no tag or release exists although nsal-1.0 is published' $chk releasestatus "$r"
 r=$(rc rel-hist); printf '\nHistorical record: no release exists at the time of this note.\n' >> "$r/GOVERNANCE.md"; expect "historical no-release wording stays accepted" 0 $chk releasestatus "$r"
+# ---- occurrence register (master correction round 2, 2026-12-06)
+expect "occurrence register passes on the repository" 0 $chk occurrence "$repo"
+r=$(rc occ-miss); python3 - "$r" <<'PY'
+import json,sys
+p=sys.argv[1]+"/legal/occurrence-register.json"; j=json.load(open(p)); j["files"]=[f for f in j["files"] if f["path"]!="README.md"]; json.dump(j,open(p,"w"))
+PY
+expect_msg "register lacks a tracked file (README.md)" 'tracked file missing from the register: README.md' $chk occurrence "$r"
+r=$(rc occ-ghost); python3 - "$r" <<'PY'
+import json,sys
+p=sys.argv[1]+"/legal/occurrence-register.json"; j=json.load(open(p)); j["files"].append({"path":"ghost.md","treatment":"current-document","reason":"x","bytes":1,"occurrences":[]}); json.dump(j,open(p,"w"))
+PY
+expect_msg "register lists an untracked path" 'register lists a path that is not tracked: ghost.md' $chk occurrence "$r"
+r=$(rc occ-dup); python3 - "$r" <<'PY'
+import json,sys
+p=sys.argv[1]+"/legal/occurrence-register.json"; j=json.load(open(p)); j["files"].append(j["files"][0]); json.dump(j,open(p,"w"))
+PY
+expect_msg "register lists a path twice" 'register lists a path twice' $chk occurrence "$r"
+r=$(rc occ-json); printf '{ not json' > "$r/legal/occurrence-register.json"; expect_msg "register JSON is malformed" 'does not parse' $chk occurrence "$r"
+r=$(rc occ-schema); printf '{ "a": ' > "$r/templates/cla-acceptance-record.schema.json"; expect_msg "tracked schema JSON is malformed" 'tracked JSON file does not parse: templates/cla-acceptance-record.schema.json' $chk occurrence "$r"
+r=$(rc occ-empty); : > "$r/FAQ.md"; expect_msg "a tracked document is empty" 'tracked file is empty: FAQ.md' $chk occurrence "$r"
+r=$(rc occ-new); printf '\nThe owner decision is still pending and unresolved.\n' >> "$r/FAQ.md"; expect_msg "new unreviewed status wording is not in the register" 'occurrence not in the register' $chk occurrence "$r"
+r=$(rc occ-gone); sed -i '0,/^\(.*\)[Nn]one\(.*\)$/{//d}' "$r/docs/adoption-standard.md"; expect_msg "a registered occurrence disappears" 'no longer exists|differs from the tree|occurrence not in the register' $chk occurrence "$r"
+r=$(rc occ-stray); printf '\nSee finding R3-14.\n' >> "$r/FAQ.md"; expect_msg "defect id outside the register range" 'defect identifier outside DD-1..14 / R3-1..13: R3-14' $chk occurrence "$r"
+r=$(rc occ-dd); sed -i '0,/^| DD-5 |/s//| DD-5x |/' "$r/legal/DRAFTING-DEFECTS.md"; expect_msg "defect register loses DD-5" 'DD-5 appears 0 times in the defect register' $chk occurrence "$r"
+r=$(rc occ-link); printf '\nSee [gone](docs/does-not-exist.md).\n' >> "$r/FAQ.md"; expect_msg "broken relative link added" 'broken|does not exist|no such' $chk all "$r"
 echo "passed=$pass failed=$failn"
 [ "$failn" = 0 ]
