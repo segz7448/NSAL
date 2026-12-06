@@ -13,7 +13,7 @@ Statuses used: PENDING OWNER DECISION (the owner has not answered), BLOCKED (can
 | 3 | NSAL CLA mandatory before accepting contributions | PENDING OWNER DECISION (wording is in CLA.md Sections 5 and 7; activation not decided) | Gate E; activation of the acceptance process; see [RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md) |
 | 4 | Independent counsel review of the final NASL and NSAL texts | ANSWERED 2026-12-05 (attorney review recorded as completed and passed) | Nothing; Gates A, B, D, G, L follow the recorded milestone |
 | 5 | Ownership evidence for Nova's authority to publish and license | BLOCKED (not supplied) | Gate C |
-| 6 | Trademark review or clearance for the names and logos | BLOCKED (not done) | Gate F |
+| 6 | Trademark review or clearance for the names and logos | SETTLED: completed (owner-stated 2026-12-05, not independently verified) | Gate F |
 | 7 | Official publication and download location | ANSWERED 2026-12-05 | Website verification, canonical download, release |
 | 8 | Release authorization for each license version | BLOCKED (not given) | Any tag, release or publication |
 
@@ -91,7 +91,7 @@ NASL is a separate license. This wording is not copied into NSAL and NSAL wordin
 |---|---|---|---|
 | 4 | Has qualified independent counsel reviewed the final NASL and NSAL operative texts? | Gates A, D, G and L depended on it | ANSWERED 2026-12-05 by the owner (message phonemsg-01M93S5H2W1435PC8P8A9BW67E, Section 1): legal review by a licensed attorney is completed and passed. Recorded as a project milestone in [LEGAL-REVIEW.md](LEGAL-REVIEW.md); no attorney report is stored here |
 | 5 | Can the owner provide documents that establish Nova's authority to publish and license the materials? | Gate C stays PARTIAL on an owner declaration alone | Not supplied. [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md); D1, D2 |
-| 6 | Has the owner obtained trademark review or clearance for the names and logos? | Gate F | No. [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md): preliminary web search only; D12 decided at the owner's risk |
+| 6 | Has the owner obtained trademark review or clearance for the names and logos? | Gate F | Yes, as stated by the owner on 2026-12-05 (D12). Recorded as stated, not independently verified; no report or opinion is stored. [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md) holds the preliminary web search only |
 | 7 | What is the official publication and download location? | Website and canonical download cannot be verified until named | ANSWERED 2026-12-05 by the owner (message phonemsg-01M93JAA0Z0VWQG6S3PPG1MFP6): the official licensing website is https://license.novamail.store. The agent checked it on 2026-12-05: HTTPS 200, NSAL text byte-identical to LICENSE (SHA-256 `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf`). This is an owner designation plus a technical check, not a legal certification. A separate download endpoint for release archives does not exist |
 | 8 | Has the owner explicitly authorized publication of each license version? | No tag, release or publication may be created without it | No authorization has been given. No tag or release exists |
 
