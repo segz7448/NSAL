@@ -125,7 +125,7 @@ Files tracked in the repository at the commit this inventory describes: **109** 
 | `tools/nsal-logo.sh` | Inserts and checks the required logo in an adopter README | n/a | New | Created in the RC4 pass | D16 | nsal-check brand; run-tests fixtures | VERIFIED |
 | `legal/FILE-AUDIT-MATRIX.md` | Current per-file matrix: size, hash, link and stale-wording scan, class, change | n/a | New | Created in the final audit pass (2026-12-05) | Master prompt Part 6 | tools/nsal-check.sh inventory | NEW |
 | `docs/release-artifacts.md` | Procedure for the reproducible release archive and its checksums (written for the RC5 candidate; applies to NSAL 1.0) | n/a | New | Created in the final audit pass (2026-12-05) | Master prompt Parts 10 and 11 | tools/nsal-check.sh inventory | NEW |
-| `tools/make-release-archive.sh` | Builds the reproducible candidate archive and SHA256SUMS from one commit | n/a | New | Created in the final audit pass (2026-12-05) | Master prompt Parts 10 and 11 | run twice and compared with cmp | NEW |
+| `tools/make-release-archive.sh` | Builds the reproducible release archive and SHA256SUMS from one commit | n/a | New | Created in the final audit pass (2026-12-05) | Master prompt Parts 10 and 11 | run twice and compared with cmp | NEW |
 | `.github/workflows/cla-acceptance.yml` | Pull request check that runs the CLA acceptance statement validation | n/a | New | Created in the CLA activation pass (2026-12-05) | Master prompt section 5.2 | run-tests fixtures | NEW |
 | `tools/cla-acceptance-check.sh` | Validates the CLA acceptance statement in a pull request body (version and CLA.md checksum) | n/a | New | Created in the CLA activation pass (2026-12-05) | Master prompt section 5.2 | run-tests fixtures | NEW |
 
