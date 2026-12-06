@@ -4,7 +4,7 @@ Status: **procedure only.** The current text is NSAL 1.0 (root `LICENSE`); the R
 
 ## What the script does
 
-`tools/make-release-archive.sh [COMMIT] [OUTDIR]` builds `NSAL-1.0-RC5-source-<short commit>.tar.gz` from the adopter-facing files of one commit: the root `LICENSE`, `rc5/LICENSE`, `CLA.md`, the README, adoption, compliance, attribution, notice, credits, policy and versioning documents, `docs/`, `templates/`, `assets/`, `legal/CHECKSUMS.txt`, `legal/RELEASE-READINESS.md` and the preserved `rc4/`, `rc3/` and `versions/` texts. It leaves out the internal audit notes, tests and tools. It also writes `SHA256SUMS` and a file list.
+`tools/make-release-archive.sh [COMMIT] [OUTDIR]` builds `NSAL-1.0-source-<short commit>.tar.gz` from the adopter-facing files of one commit: the root `LICENSE`, `rc5/LICENSE`, `CLA.md`, the README, adoption, compliance, attribution, notice, credits, policy and versioning documents, `docs/`, `templates/`, `assets/`, `legal/CHECKSUMS.txt`, `legal/RELEASE-READINESS.md` and the preserved `rc4/`, `rc3/` and `versions/` texts. It leaves out the internal audit notes, tests and tools. It also writes `SHA256SUMS` and a file list.
 
 The same commit always gives the same archive bytes (git archive order and commit time, `gzip -n`). Run it twice and compare with `cmp` to check.
 
