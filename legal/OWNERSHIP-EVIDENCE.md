@@ -1,5 +1,7 @@
 # Ownership evidence register
 
+Status update 2026-12-05: the owner states that everything is legally done through the legal process and procedures (phonemsg-01M94B737WPQPFHYKCF7NV47GP). Ownership evidence is recorded as completed (owner-stated, not independently verified). No ownership document, address or registration number was supplied, so none is stored or invented here. The rows below record what the repository itself holds.
+
 For counsel and the owner. On 2026-12-04 the owner declared that ownership belongs to Nova Inc. (D1, D2), and declared further that Nova Inc. is the only owner and the only party claiming the Nova and NSAL names and marks. **Those declarations are recorded as the owner's word and are not independently verified; no evidence below has been supplied.** Rows stay open until evidence exists and its outcome is recorded here. Do not upload confidential agreements, registry extracts with personal data or identity documents to this public repository. Record only the outcome and a private evidence reference (a storage location and a document ID kept outside Git).
 
 Not evidence: a GitHub account, a README statement, a NOTICE line, a Git author name, or a commit date does not prove corporate ownership or authorship.
