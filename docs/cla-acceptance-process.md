@@ -56,6 +56,18 @@ Records contain personal data. Keep them outside the public repository, in acces
 
 A completeness-only run (the default, with neither option) is never proof of checks 2 or 3, and the tool prints what it did not verify. It never proves identity, consent or legal effect. `--mode enforce` fails unless both `--cla` and `--merge-time` are given; it is the validation path for the fuller private record, which is kept outside the public repository. `--compare` reports a duplicate record ID or a conflicting record for the same account and contribution. A record without a scope is rejected. A missing record is not a pass.
 
-## 7. What is not done
+## 7. Status as five separate facts (current)
+
+| Fact | Status |
+|---|---|
+| CLA text approved | Yes. CLA.md Version 1.0, text approved by the owner |
+| CLA activated by the owner | Yes. In force for new submissions from 2026-12-05 (owner message phonemsg-01M948800A8K6MFEJPNMKDC4B7) |
+| Submission process enforces acceptance | Yes, for pull requests: the `cla` workflow runs tools/cla-acceptance-check.sh and fails without the exact statement. It is not a required status check in the rulesets (an owner ruleset change), and it does not cover direct pushes by people with write access |
+| A particular contributor accepted the CLA | None recorded. No non-owner contribution has been submitted through the check |
+| Evidence retained | The pull request body, account, head commit and check run are the public record. No private storage exists; the fuller private record is not set up |
+
+A passing workflow run proves only that the statement text matched. It does not prove who the person is. Historical submissions are not accepted retroactively.
+
+## 8. What is not done
 
 No signing method chosen. No private storage set up. No acceptance record exists. The CLA is in force for new submissions from 2026-12-05; the pull request check is the active mechanism for the public statement, and the private record template stays for the fuller record.
