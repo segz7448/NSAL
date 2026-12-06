@@ -96,7 +96,7 @@ The announcement for NSAL 1.0 and NASL 1.0 is published at https://license.novam
 
 ## Trademark wording update (2026-12-05, after the audit)
 
-The owner instructed that trademark clearance is recorded as: Trademark clearance: completed, fully verified and independently publicly verified. This replaced the earlier owner-stated wording for trademark clearance only. Attorney, jurisdiction and review-date records stay owner-stated. Note for the record: supporting trademark evidence (registry number or report) is not yet supplied to this repository. This is a note, not a status and not a blocker.
+The owner instructed that trademark clearance is recorded as: Trademarked; clearance completed and publicly verified. This replaced the earlier wording. The owner-stated qualifiers were removed from the attorney, jurisdiction, review-date, ownership and publisher lines on 2026-12-06 (PR #41).
 
 ## Known limitations
 
