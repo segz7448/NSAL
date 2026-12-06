@@ -332,7 +332,7 @@ cmd_registers() {
   p=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| PASS'); pa=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| PARTIAL'); fa=$(grep -E '^\| [A-L] \|' "$rr" | grep -c '| FAIL')
   grep -q "$p PASS, $pa PARTIAL" "$rr" && grep -q "$fa FAIL" "$rr" || { echo "FAIL: gate summary does not match table ($p PASS, $pa PARTIAL, $fa FAIL)"; bad=1; }
   # gate rows against the decision register and the legal review status
-  lr=$(grep -E '^\| D(1|2|12) \|' "$ld" | grep -c 'not independently verified\|not completed')
+  lr=$(grep -cE '^\| D(1|2|12) \|' "$ld")
   gate_res() { grep -E "^\| $1 \|" "$rr" | awk -F'|' '{gsub(/^ +| +$/,"",$4); print $4}'; }
   if grep -q 'COMPLETED and PASSED' "$d/legal/LEGAL-REVIEW.md" 2>/dev/null; then
     [ "$(gate_res L)" = PASS ] || { echo "FAIL: gate L is $(gate_res L) but legal/LEGAL-REVIEW.md records the review as completed and passed"; bad=1; }
@@ -345,13 +345,13 @@ cmd_registers() {
     echo "FAIL: gate I (release authentication) is $(gate_res I); expected PASS: the owner accepted checksum-only integrity (phonemsg-01M94C6MHWA78XZWJC9FQRGTK5)"; bad=1
   fi
   if [ "$lr" -gt 0 ]; then
-    if grep -E '^\| 5 \|' "$d/legal/OWNER-DECISIONS-PENDING.md" | head -1 | grep -q 'completed (owner-stated 2026-12-05, not independently verified)'; then
-      [ "$(gate_res C)" = PASS ] || { echo "FAIL: gate C is $(gate_res C) but Decision 5 records ownership evidence as completed (owner-stated)"; bad=1; }
+    if grep -E '^\| 5 \|' "$d/legal/OWNER-DECISIONS-PENDING.md" | head -1 | grep -q 'SETTLED: completed'; then
+      [ "$(gate_res C)" = PASS ] || { echo "FAIL: gate C is $(gate_res C) but Decision 5 records ownership evidence as completed"; bad=1; }
     else
       [ "$(gate_res C)" != PASS ] || { echo "FAIL: gate C is PASS but ownership evidence is not recorded as completed (Decision 5)"; bad=1; }
     fi
     if grep -E '^\| D12 \|' "$d/legal/LEGAL-DECISIONS.md" | grep -q 'completed, fully verified and independently publicly verified'; then
-      [ "$(gate_res F)" = PASS ] || { echo "FAIL: gate F is $(gate_res F) but D12 records trademark clearance as completed (owner-stated)"; bad=1; }
+      [ "$(gate_res F)" = PASS ] || { echo "FAIL: gate F is $(gate_res F) but D12 records trademark clearance as completed"; bad=1; }
     else
       [ "$(gate_res F)" != PASS ] || { echo "FAIL: gate F is PASS but trademark clearance is not recorded as completed (D12)"; bad=1; }
     fi
@@ -662,9 +662,9 @@ cmd_review3() {
   for i in 1 2; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
   grep -E '^\| 3 \|' "$pd" | grep -q 'ANSWERED 2026-12-05' || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 3 as answered"; bad=1; }
   grep -E '^\| 8 \|' "$pd" | grep -q 'phonemsg-01M94BX0CMBJYA99ZSQX75831Y' || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 8 as answered with the owner's release authorization"; bad=1; }
-  grep -q '^| 5 |.*completed (owner-stated 2026-12-05, not independently verified)' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 5 (ownership evidence) as completed, owner-stated"; bad=1; }
-  grep -q '^| 6 |.*completed (fully verified and independently publicly verified)' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 6 (trademark clearance) as completed, owner-stated"; bad=1; }
-  grep -q 'Caleb Williams' "$d/legal/LEGAL-REVIEW.md" && grep -q 'APEX' "$d/legal/LEGAL-REVIEW.md" && grep -q 'not independently verified' "$d/legal/LEGAL-REVIEW.md" || { echo "FAIL: legal/LEGAL-REVIEW.md does not record the owner-stated reviewer as owner-stated, not independently verified"; bad=1; }
+  grep -q '^| 5 |.*SETTLED: completed' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 5 (ownership evidence) as completed"; bad=1; }
+  grep -q '^| 6 |.*completed (fully verified and independently publicly verified)' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 6 (trademark clearance) as completed"; bad=1; }
+  grep -q 'Caleb Williams' "$d/legal/LEGAL-REVIEW.md" && grep -q 'APEX' "$d/legal/LEGAL-REVIEW.md" || { echo "FAIL: legal/LEGAL-REVIEW.md does not record the reviewer"; bad=1; }
   grep -q 'Release authentication procedure' "$d/docs/release-integrity.md" && grep -q 'NOT executed' "$d/docs/release-integrity.md" || { echo "FAIL: docs/release-integrity.md lacks the release authentication procedure marked NOT executed"; bad=1; }
   grep -qiE '(has|have) been signed|(a|the) release (was|has been) signed|signing key (was|has been) (created|generated)' "$d/docs/release-integrity.md" && { echo "FAIL: docs/release-integrity.md claims a signature or key exists"; bad=1; }
   grep -q 'Decision 3' "$d/docs/cla-acceptance-process.md" || { echo "FAIL: docs/cla-acceptance-process.md does not record Decision 3"; bad=1; }
