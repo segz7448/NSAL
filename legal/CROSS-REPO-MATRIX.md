@@ -1,6 +1,6 @@
 # Cross-repository matrix: NSAL and NASL
 
-Prepared 2026-12-05 for Part 5 of the owner master prompt. NSAL is `segz7448/NSAL` at main `db4c2650b201402aa8f50ccc86bb7987cbcbfce0` plus this local pass. NASL is `segz7448/NASL`, read only, at `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4`. Nothing in the NASL repository was changed by this pass. Statuses use the prompt's words.
+Historical snapshot (prepared 2026-12-05; the NASL side was not re-read in the 2026-12-06 round, and the NASL rows below describe NASL as it was then; each repository's own CHANGELOG and rectification report carry its current state). Prepared 2026-12-05 for Part 5 of the owner master prompt. NSAL is `segz7448/NSAL` at main `db4c2650b201402aa8f50ccc86bb7987cbcbfce0` plus this local pass. NASL is `segz7448/NASL`, read only, at `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4`. Nothing in the NASL repository was changed by this pass. Statuses use the prompt's words.
 
 The two licenses stay separate. NASL stays NASL and NSAL stays NSAL. This matrix compares documents, not license text, and it is not legal advice or a legal review.
 

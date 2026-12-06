@@ -95,3 +95,13 @@ Findings and dispositions:
 
 Not done, needs the owner (signed in, with GitHub authenticator confirmation): add the required status check `cla` to `protect-main`; optionally edit the release body, whose line "owner-stated, not independently verified" was true as published and reads as a current claim, by adding a dated post-release note (the tag and assets must not change); decide whether to require approvals or code owner review (D13 names one maintainer).
 
+
+## H. Occurrence register, per-file treatment and audit two (2026-12-06, follow-up to section G)
+
+Added `tools/occurrence-register.py` (`generate` and `verify`), `legal/occurrence-register.json` (machine-readable) and `legal/OCCURRENCE-REGISTER.md` (generated view). The register records a treatment for each of the 109 tracked files and classifies every line that matches the status wording search (663 lines). It also holds the cross-reference of defect identifiers DD-1 to DD-14 and R3-1 to R3-13 to the files that mention them. `tools/nsal-check.sh occurrence` (part of `all`) runs `verify`, which fails on an unregistered or vanished occurrence, a missing, extra or duplicate path, an empty tracked file, malformed tracked JSON, and a defect identifier outside the two ranges.
+
+What was read, and what was not. Classification is rule-based (by file treatment and line pattern). I read by hand the matched lines of the current documents (129 lines), the CLA mechanism files and every file edited in rounds 1 and 2. I did not read all 106 earlier-tracked files line by line; the rest are classified by rule only. This record does not claim a full manual read.
+
+Findings from the manual read: the `legal/CROSS-REPO-MATRIX.md` rows were stale and are now labeled a historical snapshot. The line in `legal/RELEASE-READINESS.md` that states "not published" sits inside a historical record of the website state and is correct as history. The other current-document lines are correct or are genuinely open: pool terms, Decisions 1 and 2, outside-reader review, no backup, no signing key, and the `cla` required-check setting (needs the owner).
+
+Negative tests added: broken relative link, missing file, empty file, malformed JSON, duplicate path, ghost path, new unreviewed occurrence, vanished occurrence and a stray defect identifier. Repository files are Markdown, shell, Python and JSON; no YAML is tracked outside `.github/` workflows.
