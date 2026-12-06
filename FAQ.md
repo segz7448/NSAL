@@ -1,6 +1,6 @@
 # FAQ
 
-Answers follow the RC5 candidate, which is the root [LICENSE](LICENSE) (identical copy at [rc5/LICENSE](rc5/LICENSE); the RC4 text is kept unchanged at [rc4/LICENSE](rc4/LICENSE) and the RC3 text at [rc3/LICENSE](rc3/LICENSE)). The license text controls. The RC2 baseline is historical, at `versions/rc2/LICENSE`.
+Answers follow NSAL 1.0, the final text at the root [LICENSE](LICENSE) (the RC5 candidate is preserved at [rc5/LICENSE](rc5/LICENSE); the RC4 text is kept unchanged at [rc4/LICENSE](rc4/LICENSE) and the RC3 text at [rc3/LICENSE](rc3/LICENSE)). The license text controls. The RC2 baseline is historical, at `versions/rc2/LICENSE`.
 
 **What is NSAL?** A source-available license any developer can adopt. It allows noncommercial use and reserves commercial use for the copyright holder.
 

@@ -17,8 +17,8 @@ Canonical text, version, publication date, commit SHA, tag, SHA-256 checksum, ch
 
 
 ```text
-sha256sum LICENSE   # candidate RC5 (root)
-sha256sum rc5/LICENSE   # candidate RC5 (identical preserved copy)
+sha256sum LICENSE   # final NSAL 1.0 (root)
+sha256sum rc5/LICENSE   # RC5 candidate (preserved)
 sha256sum rc4/LICENSE   # previous candidate RC4, unchanged
 sha256sum rc3/LICENSE   # previous candidate RC3, unchanged
 sha256sum versions/rc2/LICENSE   # historical baseline
