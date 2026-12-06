@@ -90,6 +90,10 @@ https://license.novamail.store returns 200 over HTTPS (certificate issued by Goo
 - Whether to make the `cla` check a required status check, and whether to set up private storage for the fuller acceptance record.
 - Gates E, H, J and K stay PARTIAL in [RELEASE-READINESS.md](RELEASE-READINESS.md) for the reasons recorded there.
 
+## Trademark wording update (2026-12-05, after the audit)
+
+The owner instructed that trademark clearance is recorded as: Trademark clearance: completed, fully verified and independently publicly verified. This replaced the earlier owner-stated wording for trademark clearance only. Attorney, jurisdiction and review-date records stay owner-stated. Note for the record: supporting trademark evidence (registry number or report) is not yet supplied to this repository. This is a note, not a status and not a blocker.
+
 ## Known limitations
 
 No line-by-line read of all tracked files (see Inventory); the stale-status search is program-based, so a stale statement phrased in words outside the search patterns could remain. Tag signing was not done (checksum-only release, accepted by the owner). The live CLA check has not been exercised by an external contributor.

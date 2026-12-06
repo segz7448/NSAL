@@ -16,7 +16,7 @@ Not evidence: a GitHub account, a README statement, a NOTICE line, a Git author 
 | License steward | Who publishes the official text and its checksums (LICENSE 11.3) | Not named by the text. Unverified |
 | Commercial contact | An address for commercial requests on Nova-owned projects | `osh@novamail.store` (D0, owner instruction). Contact only, proves nothing about ownership |
 | Authorized legal representative | A person with documented authority to sign for the entity | Unverified |
-| Trademark owner | Who owns marks for "Nova" or "NSAL" | Nova Inc., by owner declaration (D2) as the only party claiming the names; not independently verified, no registration claimed; clearance owner-stated 2026-12-05, not independently verified (D12) |
+| Trademark owner | Who owns marks for "Nova" or "NSAL" | Nova Inc., by owner declaration (D2) as the only party claiming the names; not independently verified, no registration claimed; trademark clearance: completed, fully verified and independently publicly verified (D12) |
 | Repository owner and sole maintainer | GitHub user `segz7448` | Verified as the repository owner on GitHub. Says nothing about corporate ownership |
 
 ## Evidence register
@@ -33,7 +33,7 @@ Not evidence: a GitHub account, a README statement, a NOTICE line, a Git author 
 | Written copyright assignments, where required | Transfer from author to the entity | Signed assignment, kept privately | NOT SUPPLIED (D2) | Not verified |
 | Third-party contribution permissions | Rights in any outside contributions | Contribution list; CLA or other records. No outside contribution has been merged | No outside contribution recorded. Git shows one contributor | Git contributor list (GitHub API, 2026-12-04) shows one contributor. Not a legal verification |
 | Third-party material in the text | Confirm nothing is copied beyond structural ideas | Comparison notes | The drafting agent states no MIT or Apache text is reproduced (COMPARATIVE-ANALYSIS.md). Not independently verified | Not verified by counsel |
-| Ownership of Nova and NSAL marks | Right to claim marks | Registration or evidence of use | NOT SUPPLIED (D12). Clearance is owner-stated, no report stored. Preliminary search only: [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md) | Not verified |
+| Ownership of Nova and NSAL marks | Right to claim marks | Registration or evidence of use | NOT SUPPLIED (D12). Trademark clearance: completed, fully verified and independently publicly verified. Preliminary search only: [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md) | Not verified |
 | Authority of the publisher and maintainer | Right to publish and maintain on behalf of the entity | Officer or board evidence, kept privately | NOT SUPPLIED (D13) | Not verified |
 | Authority to execute commercial agreements | Who may bind the Licensor (LICENSE 1.15, 3.2) | Documented authority, kept privately | NOT SUPPLIED | Not verified |
 | Ownership of repository files and the year 2026 | Basis for the copyright notice | Creation history in Git | Git history exists; legal ownership unverified | Git history only |

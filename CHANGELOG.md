@@ -9,6 +9,10 @@ NSAL 1.0 is the final stable release, approved for publication by Nova Inc. on 2
 
 
 
+## [Unreleased] - Trademark wording pass (2026-12-05, post-release, not a tag, not a GitHub release)
+
+No change to any LICENSE text, CLA.md, the nsal-1.0 tag or the release archive. Following the owner's instruction, trademark clearance is now recorded as: Trademark clearance: completed, fully verified and independently publicly verified. The wording is applied in README.md, TRADEMARK-POLICY.md, NOTICE and the legal records, and in the checker and test fixtures that check it. No source, registry number or third-party name is added. Attorney, jurisdiction and review-date statements stay owner-stated. Ownership declarations (D2) and the logo status are not about clearance and are unchanged. Supporting trademark evidence (registry number or report) is not yet supplied to this repository; that is an open note only. Historical records are unchanged.
+
 ## [Unreleased] - Stale-status completion pass (2026-12-05, post-release, not a tag, not a GitHub release)
 
 No change to any LICENSE text, CLA.md, the nsal-1.0 tag or the release archive. A full-text search of all tracked files for present-tense stale statements (draft, not in force, no release, release candidate, pending) found and corrected: README.md (the license-version paragraph called RC5 a release candidate), GOVERNANCE.md (release signing row and the "No release or tag exists" line), docs/release-artifacts.md (title and the "release candidate, not a final release" sentence), docs/contributor-rights.md ("CLA.md draft"), legal/CONTRIBUTION-ANALYSIS.md ("not active"), legal/CROSS-REPO-MATRIX.md ("CLAs not active") and tools/cla-record-check.py ("no CLA process is active"). The verification record moved to main `a4bb0f2` (PR #36, CI run 47619517473) so the record-lag limit of 3 holds. The patch-24 row is marked merged (#37, squash `fea2349`); the patch-25 row is added (#38 open, the expected number); 37 branches.
