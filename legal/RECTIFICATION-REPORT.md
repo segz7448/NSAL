@@ -61,3 +61,37 @@ None blocks the confirmed status. These are administrative fields the owner may 
 - Operative texts: SHA-256 of LICENSE (`d55d1b8d...`), rc3/LICENSE (`7999a7ee...`), rc4/LICENSE (`c155e50f...`), rc5/LICENSE (`78647f2d...`) and versions/rc2/LICENSE (`ba43cca7...`) match legal/CHECKSUMS.txt, and `git diff` shows no change to any of them, to NOTICE or to CLA.md.
 - No completed legal or ownership process was reopened and no historical record was rewritten.
 - Tag `nsal-1.0` (`7a77600`) and the release were not touched.
+
+## G. Master correction round 2 (2026-12-06, NSAL findings NSAL-01 to NSAL-09)
+
+Starting commit `fcb24caf0ed25b40d3384659fcdf6cce2e635030` (main). The directive named `github.com/kilomene/NSAL`; that repository does not exist (web and API answer 404). The released NSAL is `segz7448/NSAL`, not a fork, and all work is here.
+
+Live discovery (public GitHub API and public site, 2026-12-06 about 16:01 UTC):
+
+| Item | Result |
+|---|---|
+| Tag `nsal-1.0` | Resolves to commit `7a7760079bd1b9bf6db7391f501eff09668543d4`, unchanged. 1 tag |
+| GitHub release NSAL 1.0 | Published 2026-12-06T05:07:35Z, not draft, not prerelease; assets `NSAL-1.0.tar.gz` and `SHA256SUMS` |
+| Release archive | SHA-256 `caff12bc590816d931bc1ec9af39d10d86c208aa4248e3d2920d32a5bc2d2c53`, equal to the `SHA256SUMS` line and to the digest GitHub reports |
+| LICENSE in archive, at the tag and on main | SHA-256 `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77`, all three identical; root LICENSE differs from `rc5/LICENSE`, as intended |
+| Site `https://license.novamail.store/nsal/LICENSE.txt` | HTTP 200, 2026-12-06T16:01:48Z, SHA-256 `d55d1b8d...6ac77`, equal to the repository LICENSE. The site's `verify.json` lists NSAL main `fcb24caf` and release tag `nsal-1.0` at `7a77600`. The deployment identifier (Worker version) is not visible from public endpoints and is not asserted here |
+| Rulesets | `protect-main` active (pull request required, 0 required approvals, code owner review off, linear history, no force push, no deletion, required check `check` only). `protect-release-tags` active on all tags (creation, update, deletion, non-fast-forward; `bypass_actors` null) |
+| CI | `documentation-check` on main `fcb24ca`: success (run 47644216118). `cla-acceptance` runs on pull requests only |
+| Open pull requests and issues | 0 and 0 before this round |
+
+Findings and dispositions:
+
+| ID | Finding | Result |
+|---|---|---|
+| NSAL-01 | README claims no release or tag | Already corrected before this round (README states tag `nsal-1.0` and the release). Verified. New validator `releasestatus` and 4 fixtures keep it that way |
+| NSAL-02 | RELEASE-READINESS contradictions | One remaining contradiction fixed: Gate I said "no tag, no release". Gate E and the CLA rows no longer say the check "enforces" acceptance. Historical gate snapshots stay labeled historical |
+| NSAL-03 | CLA published versus accepted | docs/cla-acceptance-process.md now has a six-term status table (published, validated, required, received, stored, verified). No acceptance record exists and none was created. The `cla` check is not a required check: owner action needed, see below |
+| NSAL-04 | Ownership evidence | Already reconciled in PR #45 and preserved. No evidence added or invented |
+| NSAL-05 | RC3 defect register | Register holds R3-1 to R3-13 and DD-1 to DD-14; every R3 identifier referenced in the repository is within R3-1 to R3-13 (checked by search 2026-12-06). The earlier "R3-10 not in R3-1 to R3-9" finding is historical |
+| NSAL-06 | Contributor pool terms | No term changed. The undefined pool terms stay open owner decisions |
+| NSAL-07 | Archive and checksums | Verified as in the table. The release is unsigned; no signature is claimed |
+| NSAL-08 | Website | Served LICENSE matches the repository, as in the table |
+| NSAL-09 | Governance | GOVERNANCE.md tag ruleset row was stale (said no tags exist, ruleset history). Updated from the live API. No setting changed |
+
+Not done, needs the owner (signed in, with GitHub authenticator confirmation): add the required status check `cla` to `protect-main`; optionally edit the release body, whose line "owner-stated, not independently verified" was true as published and reads as a current claim, by adding a dated post-release note (the tag and assets must not change); decide whether to require approvals or code owner review (D13 names one maintainer).
+
