@@ -56,7 +56,7 @@ None blocks the confirmed status. These are administrative fields the owner may 
 
 ## F. Audit two: independent regression review (run after audit one, from the resulting tree)
 
-- Repository-wide search repeated from the final tree: no current document calls a completed ownership, legal review, legal approval, trademark or publisher authority matter outstanding. Remaining negative wording is historical (CHANGELOG, HISTORICAL files, dated audits), a genuine administrative gap (entity type, jurisdiction and address), a genuine open item (pool terms, required `cla` status check, Decisions 1 and 2), a security statement (unverified senders), or a legal provision.
+- Repository-wide search repeated from the final tree: no current document calls a completed ownership, legal review, legal approval, trademark or publisher authority matter outstanding. Remaining negative wording is historical (CHANGELOG, HISTORICAL files, dated audits), a genuine administrative gap (entity type, jurisdiction and address), a genuine open item (pool definition details, Decisions 1 and 2), a security statement (unverified senders), or a legal provision.
 - legal/OWNERSHIP-EVIDENCE.md read from beginning to end: no sentence says ownership is both confirmed and unconfirmed.
 - Operative texts: SHA-256 of LICENSE (`d55d1b8d...`), rc3/LICENSE (`7999a7ee...`), rc4/LICENSE (`c155e50f...`), rc5/LICENSE (`78647f2d...`) and versions/rc2/LICENSE (`ba43cca7...`) match legal/CHECKSUMS.txt, and `git diff` shows no change to any of them, to NOTICE or to CLA.md.
 - No completed legal or ownership process was reopened and no historical record was rewritten.
@@ -88,7 +88,7 @@ Findings and dispositions:
 | NSAL-03 | CLA published versus accepted | docs/cla-acceptance-process.md now has a six-term status table (published, validated, required, received, stored, verified). No acceptance record exists and none was created. The `cla` check became a required check on 2026-12-06 (owner session, read back on the settings page) |
 | NSAL-04 | Ownership evidence | Already reconciled in PR #45 and preserved. No evidence added or invented |
 | NSAL-05 | RC3 defect register | Register holds R3-1 to R3-13 and DD-1 to DD-14; every R3 identifier referenced in the repository is within R3-1 to R3-13 (checked by search 2026-12-06). The earlier "R3-10 not in R3-1 to R3-9" finding is historical |
-| NSAL-06 | Contributor pool terms | No term changed. The undefined pool terms stay open owner decisions |
+| NSAL-06 | Contributor pool terms | No term changed. The owner confirmed the agreed pool terms on 2026-12-06; the allocation formula, eligibility criteria, accounting rules, qualifying income definitions and administrative procedures stay open by his explicit decision |
 | NSAL-07 | Archive and checksums | Verified as in the table. The release is unsigned; no signature is claimed |
 | NSAL-08 | Website | Served LICENSE matches the repository, as in the table |
 | NSAL-09 | Governance | GOVERNANCE.md tag ruleset row was stale (said no tags exist, ruleset history). Updated from the live API. No setting changed |
@@ -102,7 +102,7 @@ Added `tools/occurrence-register.py` (`generate` and `verify`), `legal/occurrenc
 
 What was read, and what was not. Classification is rule-based (by file treatment and line pattern). I read by hand the matched lines of the current documents (129 lines), the CLA mechanism files and every file edited in rounds 1 and 2. I did not read all 106 earlier-tracked files line by line; the rest are classified by rule only. This record does not claim a full manual read.
 
-Findings from the manual read: the `legal/CROSS-REPO-MATRIX.md` rows were stale and are now labeled a historical snapshot. The line in `legal/RELEASE-READINESS.md` that states "not published" sits inside a historical record of the website state and is correct as history. The other current-document lines are correct or are genuinely open: pool terms, Decisions 1 and 2, outside-reader review, no backup, no signing key, and the `cla` required-check setting (needs the owner).
+Findings from the manual read: the `legal/CROSS-REPO-MATRIX.md` rows were stale and are now labeled a historical snapshot. The line in `legal/RELEASE-READINESS.md` that states "not published" sits inside a historical record of the website state and is correct as history. The other current-document lines are correct or are genuinely open: pool definition details, Decisions 1 and 2, outside-reader review, no backup and no signing key.
 
 Negative tests added: broken relative link, missing file, empty file, malformed JSON, duplicate path, ghost path, new unreviewed occurrence, vanished occurrence and a stray defect identifier. Repository files are Markdown, shell, Python and JSON; no YAML is tracked outside `.github/` workflows.
 

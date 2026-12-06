@@ -25,15 +25,15 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 ## Totals
 
 - Tracked files: 109
-- Matched lines: 667
-- Class D: 355
-- Class E: 10
+- Matched lines: 668
+- Class D: 357
+- Class E: 9
 - Class F: 14
 - Class G: 12
 - Class J: 118
 - Class K: 25
-- Class N: 85
-- Class R: 48
+- Class N: 84
+- Class R: 49
 
 ## Per-file treatment (every tracked file)
 
@@ -47,7 +47,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `.github/workflows/cla-acceptance.yml` | current-document | 0 | none |
 | `.github/workflows/documentation-check.yml` | current-document | 0 | none |
 | `ADOPTION.md` | current-document | 1 | N 1 |
-| `CHANGELOG.md` | historical-record | 67 | D 67 |
+| `CHANGELOG.md` | historical-record | 68 | D 68 |
 | `CLA.md` | current-document | 2 | D 2 |
 | `CODE_OF_CONDUCT.md` | current-document | 0 | none |
 | `COMMERCIAL-LICENSE.md` | current-document | 2 | N 2 |
@@ -55,7 +55,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `CONTRIBUTING.md` | current-document | 0 | none |
 | `COPYRIGHT-AND-ATTRIBUTION.md` | current-document | 0 | none |
 | `FAQ.md` | current-document | 0 | none |
-| `GOVERNANCE.md` | current-document | 52 | F 1, N 3, R 48 |
+| `GOVERNANCE.md` | current-document | 52 | F 1, N 2, R 49 |
 | `LICENSE` | license-text | 5 | K 5 |
 | `NOTICE` | license-text | 1 | K 1 |
 | `NSAL-CREDITS.md` | current-document | 0 | none |
@@ -111,12 +111,12 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `legal/RC2-TO-RC3.md` | historical-record | 1 | D 1 |
 | `legal/RC3-TO-RC4.md` | historical-record | 4 | D 4 |
 | `legal/RC4-TO-RC5.md` | historical-record | 2 | D 2 |
-| `legal/RC5-BLOCKED-SOURCE-MATERIAL.md` | historical-record | 10 | D 10 |
+| `legal/RC5-BLOCKED-SOURCE-MATERIAL.md` | historical-record | 11 | D 11 |
 | `legal/RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md` | historical-record | 4 | D 4 |
 | `legal/RC5-REMOVAL-EVIDENCE.md` | historical-record | 0 | none |
 | `legal/RECTIFICATION-REPORT.md` | current-document | 22 | D 12, E 1, G 1, N 8 |
 | `legal/RELEASE-READINESS-RC4-HISTORICAL.md` | historical-record | 40 | D 40 |
-| `legal/RELEASE-READINESS.md` | current-document | 36 | D 15, E 2, F 9, G 1, N 9 |
+| `legal/RELEASE-READINESS.md` | current-document | 35 | D 15, E 1, F 9, G 1, N 9 |
 | `legal/RISK-REGISTER.md` | current-document | 2 | D 1, F 1 |
 | `legal/SCENARIOS-RC3.md` | historical-record | 43 | D 43 |
 | `legal/SCENARIOS-v1.md` | historical-record | 0 | none |
