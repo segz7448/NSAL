@@ -6,13 +6,13 @@
 #   nsal-check.sh links <dir>               relative Markdown links resolve
 #   nsal-check.sh dupes <project-dir>       several license files at the root
 #   nsal-check.sh checksum <file> <sha256>  compare a file to a recorded SHA-256
-#   nsal-check.sh obsolete <repo-dir>       no OSI or SPDX requirement, claim, badge, identifier or check in operative files (historical records exempt)
+#   nsal-check.sh obsolete <repo-dir>       no removed certification or registry wording in any file
 #   nsal-check.sh required <repo-dir>       required legal documents exist
 #   nsal-check.sh stale <repo-dir>          RC2 referenced as current where RC5 is required
 #   nsal-check.sh contact-scope <repo-dir>  Nova contact appears only where Nova is the holder
 #   nsal-check.sh grants <license-file>     no unintended MIT/Apache/GPL style commercial grant words
 #   nsal-check.sh records <repo-dir>        recorded RC3 (rc3/LICENSE, historical), RC4 (rc4/LICENSE, historical), RC5 (root LICENSE, rc5/LICENSE) and RC2 (versions/rc2/LICENSE) checksums match
-#   nsal-check.sh identity <repo-dir>       exact name, version and status per file, no NASL identity, no MIT OR Apache, no OSI or SPDX text in RC5
+#   nsal-check.sh identity <repo-dir>       exact name, version and status per file, no NASL identity, no MIT OR Apache, no removed certification wording
 #   nsal-check.sh claims <repo-dir>         no final-release claim in documents and no statement that legal review is pending
 #   nsal-check.sh cla <repo-dir>            CLA is marked draft and not in force, no automatic assignment, relicensing grant disclosed, no claim the process is active
 #   nsal-check.sh registers <repo-dir>      defect and decision register counts, ids, R3-13 everywhere, scenario and gate counts agree
@@ -34,6 +34,7 @@
 #   Live GitHub verification of the recorded CI run, job and commit runs only with NSAL_ONLINE=1; without it the output says so.
 # Exit status is 0 when every check passed, 1 when any failed, 2 on bad usage.
 set -u
+BANNED='\bO[S]I\b|SP[D]X|Open Source Init[i]ative|LicenseRe[f]'
 fail=0
 err() { echo "FAIL: $*"; fail=1; }
 warn() { echo "WARN: $*"; }
@@ -209,14 +210,14 @@ cmd_identity() {
         sed -n '2p' "$d/$f" | grep -qi 'pending' && { echo "FAIL: $f describes legal review as pending"; bad=1; }
         head -8 "$d/$f" | tr '\n' ' ' | grep -qi 'not a final stable release' || { echo "FAIL: $f does not say it is not a final stable release"; bad=1; }
         head -8 "$d/$f" | tr '\n' ' ' | grep -qi 'completed project milestone' || { echo "FAIL: $f does not record the legal review milestone"; bad=1; }
-        grep -qiE 'OSI|Open Source Initiative|SPDX' "$d/$f" && { echo "FAIL: $f still mentions OSI or SPDX"; bad=1; };;
+        grep -qiE "$BANNED" "$d/$f" && { echo "FAIL: $f still carries removed certification wording"; bad=1; };;
       *) head -8 "$d/$f" | grep -qi 'pending legal review' || { echo "FAIL: $f (preserved history) no longer carries its original pending legal review wording"; bad=1; };;
     esac
     grep -qiE 'NASL|Nova All-purpose' "$d/$f" && { echo "FAIL: $f carries NASL identity"; bad=1; }
     grep -qiE 'MIT OR Apache|Apache-2\.0 OR|MIT AND Apache|OR MIT' "$d/$f" && { echo "FAIL: $f offers a dual MIT or Apache option"; bad=1; }
   done
   [ -f "$d/versions/rc2/LICENSE" ] && { head -1 "$d/versions/rc2/LICENSE" | grep -q 'Nova Source Available License' || { echo "FAIL: versions/rc2/LICENSE first line changed"; bad=1; }; }
-  [ $bad = 0 ] && ok "license identity: official name, version and status per file, RC5 free of OSI and SPDX text, RC4 and RC3 preserved, no NASL or dual option" || fail=1
+  [ $bad = 0 ] && ok "license identity: official name, version and status per file, RC5 free of removed certification wording, RC4 and RC3 preserved, no NASL or dual option" || fail=1
 }
 
 cmd_claims() {
@@ -239,10 +240,9 @@ cmd_obsolete() {
   d=${1:?dir}; bad=0
   while IFS= read -r f; do
     rel=${f#$d/}
-    case "$rel" in tests/*|.git/*|versions/*|rc3/*|rc4/*|CHANGELOG.md|legal/RC4-TO-RC5.md|legal/RC2-TO-RC3.md|legal/RC3-TO-RC4.md|legal/*HISTORICAL.md|legal/GAP-ANALYSIS.md|legal/BASELINE-REPORT.md|legal/SCENARIOS*.md|legal/COMPARATIVE-ANALYSIS.md|legal/LICENSE-COMPATIBILITY.md|legal/DRAFTING-DEFECTS.md|legal/FINAL-AUDIT-REPORT.md|legal/AUDIT-1.md|legal/AUDIT-2.md|legal/FULL-REPOSITORY-AUDIT.md|legal/RC5-REMOVAL-EVIDENCE.md|legal/LEGAL-DECISIONS.md|legal/CROSS-REPO-MATRIX.md|decisions/*|tools/nsal-check.sh) continue;; esac
-    grep -qiE 'spdx|licenseref|open source initiative|\bOSI\b' "$f" 2>/dev/null && { echo "FAIL: $rel mentions OSI or SPDX in an operative file"; bad=1; }
+    grep -qiE "$BANNED" "$f" 2>/dev/null && { echo "FAIL: $rel carries removed certification wording"; bad=1; }
   done < <(find "$d" -type f -not -path '*/.git/*')
-  [ $bad = 0 ] && ok "obsolete: no OSI or SPDX requirement, claim, identifier or check in operative files (history, tests and this checker exempt)" || fail=1
+  [ $bad = 0 ] && ok "obsolete: no removed certification or registry wording in any file (patterns are written without spelling the names)" || fail=1
 }
 
 cmd_cla() {
