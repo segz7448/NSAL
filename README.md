@@ -143,7 +143,7 @@ Audit package: [legal/AUDIT-PACKAGE.md](legal/AUDIT-PACKAGE.md). Known defects: 
 
 ## What NSAL does not claim
 
-No guarantee of enforcement in any country, no compliance with any privacy or security law by adoption alone, and no claim that RC5 is a final stable release.
+No guarantee of enforcement in any country, no compliance with any privacy or security law by adoption alone, and no claim that this repository or its documents are legal advice.
 
 ## Project files
 

@@ -7,7 +7,7 @@ Format: `MAJOR.MINOR` (NSAL 1.0, 1.1, 2.0). Tags: `nsal-1.0`, `nsal-1.1`, `nsal-
 
 ## Immutability
 
-A published version is never edited. A defect is fixed in a new version with a new tag and an explanation in [CHANGELOG.md](CHANGELOG.md). Tags are protected once rulesets are enabled (see [GOVERNANCE.md](GOVERNANCE.md) for current status). A new version never overrides a license already granted. Adopters stay on the version named in their notice until they change it.
+A published version is never edited. A defect is fixed in a new version with a new tag and an explanation in [CHANGELOG.md](CHANGELOG.md). Release tags are covered by the ruleset `protect-release-tags` (see [GOVERNANCE.md](GOVERNANCE.md) for its current, verified state). A new version never overrides a license already granted. Adopters stay on the version named in their notice until they change it.
 
 ## Records kept per version
 

@@ -75,7 +75,7 @@ Live discovery (public GitHub API and public site, 2026-12-06 about 16:01 UTC):
 | Release archive | SHA-256 `caff12bc590816d931bc1ec9af39d10d86c208aa4248e3d2920d32a5bc2d2c53`, equal to the `SHA256SUMS` line and to the digest GitHub reports |
 | LICENSE in archive, at the tag and on main | SHA-256 `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77`, all three identical; root LICENSE differs from `rc5/LICENSE`, as intended |
 | Site `https://license.novamail.store/nsal/LICENSE.txt` | HTTP 200, 2026-12-06T16:01:48Z, SHA-256 `d55d1b8d...6ac77`, equal to the repository LICENSE. The site's `verify.json` lists NSAL main `fcb24caf` and release tag `nsal-1.0` at `7a77600`. The deployment identifier (Worker version) is not visible from public endpoints and is not asserted here |
-| Rulesets | `protect-main` active (pull request required, 0 required approvals, code owner review off, linear history, no force push, no deletion, required check `check` only). `protect-release-tags` active on all tags (creation, update, deletion, non-fast-forward; `bypass_actors` null) |
+| Rulesets | `protect-main` active (pull request required, 0 required approvals, code owner review off, linear history, no force push, no deletion, required checks `check` and, since 2026-12-06 in the owner's session, `cla`). `protect-release-tags` active on all tags (creation, update, deletion, non-fast-forward; `bypass_actors` null) |
 | CI | `documentation-check` on main `fcb24ca`: success (run 47644216118). `cla-acceptance` runs on pull requests only |
 | Open pull requests and issues | 0 and 0 before this round |
 
@@ -85,7 +85,7 @@ Findings and dispositions:
 |---|---|---|
 | NSAL-01 | README claims no release or tag | Already corrected before this round (README states tag `nsal-1.0` and the release). Verified. New validator `releasestatus` and 4 fixtures keep it that way |
 | NSAL-02 | RELEASE-READINESS contradictions | One remaining contradiction fixed: Gate I said "no tag, no release". Gate E and the CLA rows no longer say the check "enforces" acceptance. Historical gate snapshots stay labeled historical |
-| NSAL-03 | CLA published versus accepted | docs/cla-acceptance-process.md now has a six-term status table (published, validated, required, received, stored, verified). No acceptance record exists and none was created. The `cla` check is not a required check: owner action needed, see below |
+| NSAL-03 | CLA published versus accepted | docs/cla-acceptance-process.md now has a six-term status table (published, validated, required, received, stored, verified). No acceptance record exists and none was created. The `cla` check became a required check on 2026-12-06 (owner session, read back on the settings page) |
 | NSAL-04 | Ownership evidence | Already reconciled in PR #45 and preserved. No evidence added or invented |
 | NSAL-05 | RC3 defect register | Register holds R3-1 to R3-13 and DD-1 to DD-14; every R3 identifier referenced in the repository is within R3-1 to R3-13 (checked by search 2026-12-06). The earlier "R3-10 not in R3-1 to R3-9" finding is historical |
 | NSAL-06 | Contributor pool terms | No term changed. The undefined pool terms stay open owner decisions |
@@ -93,7 +93,7 @@ Findings and dispositions:
 | NSAL-08 | Website | Served LICENSE matches the repository, as in the table |
 | NSAL-09 | Governance | GOVERNANCE.md tag ruleset row was stale (said no tags exist, ruleset history). Updated from the live API. No setting changed |
 
-Not done, needs the owner (signed in, with GitHub authenticator confirmation): add the required status check `cla` to `protect-main`; optionally edit the release body, whose line "owner-stated, not independently verified" was true as published and reads as a current claim, by adding a dated post-release note (the tag and assets must not change); decide whether to require approvals or code owner review (D13 names one maintainer).
+Done 2026-12-06 in the owner's signed-in session (authenticator confirmed by the owner): the required status check `cla` was added to `protect-main`, and a dated post-release note was appended to the nsal-1.0 release body (original text kept; tag commit `7a77600` and assets unchanged; verified on the release page). Not done, needs the owner: decide whether to require approvals or code owner review (D13 names one maintainer).
 
 
 ## H. Occurrence register, per-file treatment and audit two (2026-12-06, follow-up to section G)
@@ -105,3 +105,9 @@ What was read, and what was not. Classification is rule-based (by file treatment
 Findings from the manual read: the `legal/CROSS-REPO-MATRIX.md` rows were stale and are now labeled a historical snapshot. The line in `legal/RELEASE-READINESS.md` that states "not published" sits inside a historical record of the website state and is correct as history. The other current-document lines are correct or are genuinely open: pool terms, Decisions 1 and 2, outside-reader review, no backup, no signing key, and the `cla` required-check setting (needs the owner).
 
 Negative tests added: broken relative link, missing file, empty file, malformed JSON, duplicate path, ghost path, new unreviewed occurrence, vanished occurrence and a stray defect identifier. Repository files are Markdown, shell, Python and JSON; no YAML is tracked outside `.github/` workflows.
+
+## I. Manual read, status of audit two (2026-12-06, after PR #48)
+
+Read in full by hand so far: README.md, ADOPTION.md, COMPLIANCE-GUIDE.md, COMMERCIAL-LICENSE.md, CLA.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, COPYRIGHT-AND-ATTRIBUTION.md, FAQ.md, NSAL-CREDITS.md, PATENT-POLICY.md, REDISTRIBUTION-GUIDE.md, SECURITY.md, TRADEMARK-POLICY.md, VERSIONING.md, every file under .github/, and the first part of docs/. Stale items found and fixed: README.md (a sentence about RC5 not being final), TRADEMARK-POLICY.md and COMPLIANCE-GUIDE.md (logo condition described as RC5 only), VERSIONING.md (tags "protected once rulesets are enabled" although the ruleset exists), legal/RISK-REGISTER.md R7 ("not active"), and the `cla` required-check wording in six records after the owner's ruleset change.
+
+NOT yet read line by line: the rest of docs/, examples/, templates/, the legal/ analysis and historical records, CHANGELOG.md older entries, tools/ and tests/ (their behavior is covered by the 437 fixtures, not by reading), the license texts (checksum-pinned) and the generated register. Audit two is therefore PARTIAL and this section does not claim a full read.

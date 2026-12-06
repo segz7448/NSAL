@@ -25,7 +25,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 ## Totals
 
 - Tracked files: 109
-- Matched lines: 664
+- Matched lines: 665
 - Class D: 354
 - Class E: 10
 - Class F: 14
@@ -33,7 +33,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 - Class J: 118
 - Class K: 25
 - Class N: 85
-- Class R: 46
+- Class R: 47
 
 ## Per-file treatment (every tracked file)
 
@@ -47,7 +47,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `.github/workflows/cla-acceptance.yml` | current-document | 0 | none |
 | `.github/workflows/documentation-check.yml` | current-document | 0 | none |
 | `ADOPTION.md` | current-document | 1 | N 1 |
-| `CHANGELOG.md` | historical-record | 65 | D 65 |
+| `CHANGELOG.md` | historical-record | 66 | D 66 |
 | `CLA.md` | current-document | 2 | D 2 |
 | `CODE_OF_CONDUCT.md` | current-document | 0 | none |
 | `COMMERCIAL-LICENSE.md` | current-document | 2 | N 2 |
@@ -55,7 +55,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `CONTRIBUTING.md` | current-document | 0 | none |
 | `COPYRIGHT-AND-ATTRIBUTION.md` | current-document | 0 | none |
 | `FAQ.md` | current-document | 0 | none |
-| `GOVERNANCE.md` | current-document | 50 | F 1, N 3, R 46 |
+| `GOVERNANCE.md` | current-document | 51 | F 1, N 3, R 47 |
 | `LICENSE` | license-text | 5 | K 5 |
 | `NOTICE` | license-text | 1 | K 1 |
 | `NSAL-CREDITS.md` | current-document | 0 | none |
@@ -114,7 +114,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `legal/RC5-BLOCKED-SOURCE-MATERIAL.md` | historical-record | 10 | D 10 |
 | `legal/RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md` | historical-record | 4 | D 4 |
 | `legal/RC5-REMOVAL-EVIDENCE.md` | historical-record | 0 | none |
-| `legal/RECTIFICATION-REPORT.md` | current-document | 23 | D 13, E 1, G 1, N 8 |
+| `legal/RECTIFICATION-REPORT.md` | current-document | 22 | D 12, E 1, G 1, N 8 |
 | `legal/RELEASE-READINESS-RC4-HISTORICAL.md` | historical-record | 40 | D 40 |
 | `legal/RELEASE-READINESS.md` | current-document | 36 | D 15, E 2, F 9, G 1, N 9 |
 | `legal/RISK-REGISTER.md` | current-document | 1 | F 1 |

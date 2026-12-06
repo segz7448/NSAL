@@ -538,7 +538,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 67577,
+   "bytes": 68264,
    "occurrences": [
     {
      "class": "D",
@@ -684,6 +684,11 @@
      "class": "D",
      "count": 1,
      "wording": "- Occurrence register pass (2026-12-06; no change to any LICENSE text; the NSAL 1.0 tag and GitHub release are untouched): added tools/occurrence-register.py with legal/occurrence-register.json and legal/OCCURRENCE-REGISTER.md (per-file tre"
+    },
+    {
+     "class": "D",
+     "count": 1,
+     "wording": "- Owner actions and stale wording (2026-12-06; no change to any LICENSE text; the NSAL 1.0 tag and release assets are untouched): the owner added `cla` as a second required status check on the `protect-main` ruleset and a dated post-release"
     },
     {
      "class": "D",
@@ -909,7 +914,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 3057,
+   "bytes": 3080,
    "occurrences": [],
    "path": "COMPLIANCE-GUIDE.md",
    "reason": "Current document; scanned for actual status claims",
@@ -937,7 +942,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 24200,
+   "bytes": 25260,
    "occurrences": [
     {
      "class": "F",
@@ -1017,6 +1022,11 @@
     {
      "class": "R",
      "count": 1,
+     "wording": "| `segz7448-nsal-cla-required` | `6757084cf0034a7b6d168795614938df39dae922` | #49 open (the expected number) | Corrections after the owner set `cla` as a required check and appended the release note; stale RC5 and ruleset wording | active |"
+    },
+    {
+     "class": "R",
+     "count": 1,
      "wording": "| `segz7448-nsal-final-audit-label` | `b20f3209afbff833b51ce39f54c2cc42ef76264a` | #47 merged (squash commit `7bf709b`) | Follow-up: legal/FINAL-AUDIT-REPORT.md stale sections labeled historical | merged, not deleted | none |"
     },
     {
@@ -1027,7 +1037,7 @@
     {
      "class": "R",
      "count": 1,
-     "wording": "| `segz7448-nsal-occurrence-register` | `7bf709b41ca658fefc780d11758daa52f1f730bf` | #48 open (the expected number) | Occurrence register, per-file treatment, defect cross-reference, extra negative tests | active | none |"
+     "wording": "| `segz7448-nsal-occurrence-register` | `7bf709b41ca658fefc780d11758daa52f1f730bf` | #48 merged (squash commit `6757084`) | Occurrence register, per-file treatment, defect cross-reference, extra negative tests | merged, not deleted | none |"
     },
     {
      "class": "R",
@@ -1255,7 +1265,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 18870,
+   "bytes": 18890,
    "occurrences": [
     {
      "class": "F",
@@ -1294,7 +1304,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 1919,
+   "bytes": 1950,
    "occurrences": [],
    "path": "VERSIONING.md",
    "reason": "Current document; scanned for actual status claims",
@@ -1364,7 +1374,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 9995,
+   "bytes": 10254,
    "occurrences": [
     {
      "class": "N",
@@ -2481,7 +2491,7 @@
    "treatment": "generated"
   },
   {
-   "bytes": 15582,
+   "bytes": 15589,
    "occurrences": [
     {
      "class": "N",
@@ -2769,7 +2779,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 16213,
+   "bytes": 17444,
    "occurrences": [
     {
      "class": "N",
@@ -2790,11 +2800,6 @@
      "class": "N",
      "count": 1,
      "wording": "None blocks the confirmed status. These are administrative fields the owner may add if wanted: the exact legal name, entity type, jurisdiction and address of Nova Inc.; a non-sensitive reference for each verification in the register; the ve"
-    },
-    {
-     "class": "D",
-     "count": 1,
-     "wording": "Not done, needs the owner (signed in, with GitHub authenticator confirmation): add the required status check `cla` to `protect-main`; optionally edit the release body, whose line \"owner-stated, not independently verified\" was true as publis"
     },
     {
      "class": "G",
@@ -2869,7 +2874,7 @@
     {
      "class": "N",
      "count": 1,
-     "wording": "| NSAL-03 | CLA published versus accepted | docs/cla-acceptance-process.md now has a six-term status table (published, validated, required, received, stored, verified). No acceptance record exists and none was created. The `cla` check is no"
+     "wording": "| NSAL-03 | CLA published versus accepted | docs/cla-acceptance-process.md now has a six-term status table (published, validated, required, received, stored, verified). No acceptance record exists and none was created. The `cla` check becam"
     },
     {
      "class": "D",
@@ -3100,7 +3105,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 27087,
+   "bytes": 27332,
    "occurrences": [
     {
      "class": "E",
@@ -3205,7 +3210,7 @@
     {
      "class": "E",
      "count": 1,
-     "wording": "| Gate E: contributor protection | PARTIAL | Owner definitions of the undefined pool terms; a required status check (a ruleset change only the owner can make) | [CLA.md](../CLA.md) Sections 3(b), 3(c), 5 and 7, [cla-acceptance-process.md](."
+     "wording": "| Gate E: contributor protection | PARTIAL | Owner definitions of the undefined pool terms (the required `cla` check was set on 2026-12-06) | [CLA.md](../CLA.md) Sections 3(b), 3(c), 5 and 7, [cla-acceptance-process.md](../docs/cla-acceptan"
     },
     {
      "class": "D",
@@ -3288,7 +3293,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 3350,
+   "bytes": 3445,
    "occurrences": [
     {
      "class": "F",
