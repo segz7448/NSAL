@@ -30,6 +30,7 @@
 #   nsal-check.sh currentwording <repo-dir> no pre-decision wording (text silent, no mechanism, no category decided) as current; decided rows agree with LICENSE, NOTICE, D14 and 11.1
 #   nsal-check.sh template <repo-dir>       templates/commercial-agreement.txt is a marked draft and states Sections 3.2 to 3.4, 7.1 patent permission, 9.8, 12.3
 #   nsal-check.sh brand <repo-dir>          NOVA INC. logo asset, README placements, adoption snippet, no registration claims
+#   nsal-check.sh ownership <repo-dir>      ownership evidence record COMPLETED, verification register complete and consistent, no invented registration number, README website and no-transfer statement
 #   nsal-check.sh all [repo-dir]            every repository check above (repo-dir defaults to the current directory)
 #   Live GitHub verification of the recorded CI run, job and commit runs only with NSAL_ONLINE=1; without it the output says so.
 # Exit status is 0 when every check passed, 1 when any failed, 2 on bad usage.
@@ -142,7 +143,7 @@ cmd_checksum() {
 
 cmd_required() {
   d=${1:?dir}; miss=0
-  for f in legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md legal/OWNER-DECISIONS-PENDING.md legal/AUDIT-1.md legal/AUDIT-2.md examples/fork-and-attribution/README.md LICENSE README.md COMMERCIAL-LICENSE.md CONTRIBUTING.md CLA.md FAQ.md ADOPTION.md VERSIONING.md GOVERNANCE.md SECURITY.md CHANGELOG.md CODE_OF_CONDUCT.md NOTICE COPYRIGHT-AND-ATTRIBUTION.md REDISTRIBUTION-GUIDE.md PATENT-POLICY.md TRADEMARK-POLICY.md COMPLIANCE-GUIDE.md rc3/LICENSE rc4/LICENSE versions/rc2/LICENSE legal/LEGAL-REVIEW.md legal/LEGAL-DECISIONS.md legal/DRAFTING-DEFECTS.md legal/RELEASE-READINESS.md legal/RISK-REGISTER.md legal/AUDIT-PACKAGE.md legal/COMPARATIVE-ANALYSIS.md legal/SCENARIOS-RC3.md legal/RC2-TO-RC3.md legal/RC3-TO-RC4.md templates/readme-license-section.md templates/NSAL-CREDITS.md NSAL-CREDITS.md tools/nsal-logo.sh docs/commercial-use-matrix.md docs/adoption-standard.md docs/contributor-rights.md docs/copyright-ownership.md docs/legal-architecture.md docs/enforcement-model.md docs/international-considerations.md docs/release-integrity.md docs/security-standard.md .github/CODEOWNERS .github/workflows/documentation-check.yml .github/workflows/cla-acceptance.yml tools/nsal-check.sh tools/cla-record-check.py tools/cla-acceptance-check.sh tests/run-tests.sh legal/FULL-REPOSITORY-AUDIT.md legal/CHECKSUMS.txt legal/COMMERCIAL-BOUNDARY-ANALYSIS.md legal/INTEROPERABILITY-AND-REDISTRIBUTION.md legal/CONTRIBUTION-ANALYSIS.md legal/TRADEMARK-RESEARCH.md legal/THIRD-PARTY-LICENSES.md legal/LICENSE-COMPATIBILITY.md legal/OWNERSHIP-EVIDENCE.md docs/cla-acceptance-process.md templates/cla-acceptance-record.md templates/cla-acceptance-record.schema.json templates/maintainer-merge-checklist.md templates/copyright-notice.txt templates/adoption-notice.txt templates/commercial-request.txt templates/release-checklist.md examples/basic-project/LICENSE examples/independent-adoption/README.md examples/commercial-request/README.md examples/use-cases.md decisions/0001-keep-rc2-license-text.md decisions/0002-mit-and-apache-drafting-foundations.md decisions/0003-rc3-draft-location.md; do
+  for f in legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md legal/OWNER-DECISIONS-PENDING.md legal/AUDIT-1.md legal/AUDIT-2.md legal/VERIFICATION-EVIDENCE-REGISTER.md legal/RECTIFICATION-REPORT.md examples/fork-and-attribution/README.md LICENSE README.md COMMERCIAL-LICENSE.md CONTRIBUTING.md CLA.md FAQ.md ADOPTION.md VERSIONING.md GOVERNANCE.md SECURITY.md CHANGELOG.md CODE_OF_CONDUCT.md NOTICE COPYRIGHT-AND-ATTRIBUTION.md REDISTRIBUTION-GUIDE.md PATENT-POLICY.md TRADEMARK-POLICY.md COMPLIANCE-GUIDE.md rc3/LICENSE rc4/LICENSE versions/rc2/LICENSE legal/LEGAL-REVIEW.md legal/LEGAL-DECISIONS.md legal/DRAFTING-DEFECTS.md legal/RELEASE-READINESS.md legal/RISK-REGISTER.md legal/AUDIT-PACKAGE.md legal/COMPARATIVE-ANALYSIS.md legal/SCENARIOS-RC3.md legal/RC2-TO-RC3.md legal/RC3-TO-RC4.md templates/readme-license-section.md templates/NSAL-CREDITS.md NSAL-CREDITS.md tools/nsal-logo.sh docs/commercial-use-matrix.md docs/adoption-standard.md docs/contributor-rights.md docs/copyright-ownership.md docs/legal-architecture.md docs/enforcement-model.md docs/international-considerations.md docs/release-integrity.md docs/security-standard.md .github/CODEOWNERS .github/workflows/documentation-check.yml .github/workflows/cla-acceptance.yml tools/nsal-check.sh tools/cla-record-check.py tools/cla-acceptance-check.sh tests/run-tests.sh legal/FULL-REPOSITORY-AUDIT.md legal/CHECKSUMS.txt legal/COMMERCIAL-BOUNDARY-ANALYSIS.md legal/INTEROPERABILITY-AND-REDISTRIBUTION.md legal/CONTRIBUTION-ANALYSIS.md legal/TRADEMARK-RESEARCH.md legal/THIRD-PARTY-LICENSES.md legal/LICENSE-COMPATIBILITY.md legal/OWNERSHIP-EVIDENCE.md docs/cla-acceptance-process.md templates/cla-acceptance-record.md templates/cla-acceptance-record.schema.json templates/maintainer-merge-checklist.md templates/copyright-notice.txt templates/adoption-notice.txt templates/commercial-request.txt templates/release-checklist.md examples/basic-project/LICENSE examples/independent-adoption/README.md examples/commercial-request/README.md examples/use-cases.md decisions/0001-keep-rc2-license-text.md decisions/0002-mit-and-apache-drafting-foundations.md decisions/0003-rc3-draft-location.md; do
     [ -f "$d/$f" ] || { echo "FAIL: missing required file $f"; miss=1; }
   done
   [ $miss = 0 ] && ok "required legal documents present" || fail=1
@@ -780,11 +781,39 @@ cmd_brand() {
   else echo "FAIL: tools/nsal-logo.sh missing"; bad=1; fi
   [ $bad = 0 ] && ok "brand: logo asset well-formed and animated, README placements, required-logo clause in LICENSE, rc5/LICENSE and rc4/LICENSE, required wording in docs, templates carry the logo, insert and check tool works, no registration claims" || fail=1
 }
+cmd_ownership() {
+  d=${1:?dir}; bad=0; oe="$d/legal/OWNERSHIP-EVIDENCE.md"; reg="$d/legal/VERIFICATION-EVIDENCE-REGISTER.md"; rr="$d/legal/RECTIFICATION-REPORT.md"
+  for f in "$oe" "$reg" "$rr"; do [ -f "$f" ] || { echo "FAIL: ownership status record missing: ${f#"$d"/}"; bad=1; }; done
+  if [ -f "$oe" ]; then
+    grep -q 'ownership verification, copyright ownership verification, public verification, independent verification, legal approval, trademark clearance and publisher and licensing authority verification are COMPLETED' "$oe" || { echo "FAIL: OWNERSHIP-EVIDENCE.md does not record the ownership verification as COMPLETED"; bad=1; }
+    grep -qE 'NOT SUPPLIED|No evidence below has been supplied|Rows stay open' "$oe" && { echo "FAIL: OWNERSHIP-EVIDENCE.md presents completed ownership evidence as outstanding (NOT SUPPLIED or rows stay open)"; bad=1; }
+    grep -qE '\| (Not verified|Unverified) *\|' "$oe" && { echo "FAIL: OWNERSHIP-EVIDENCE.md marks a current row Not verified or Unverified"; bad=1; }
+  fi
+  if [ -f "$reg" ]; then
+    for h in 'Verification ID' 'Subject' 'Status' 'Verification type' 'Evidence reference' 'Verification date' 'Verifier' 'Scope' 'Related documents' 'Confidentiality' 'Notes'; do
+      grep -q "| $h |" "$reg" || grep -q "| $h$" "$reg" || { echo "FAIL: verification register lacks the column $h"; bad=1; }
+    done
+    n=$(grep -cE '^\| VER-NSAL-[0-9]{3} \|' "$reg"); [ "$n" -ge 8 ] || { echo "FAIL: verification register has $n rows, expected at least 8"; bad=1; }
+    dupid=$(grep -oE '^\| VER-NSAL-[0-9]{3}' "$reg" | sort | uniq -d); [ -z "$dupid" ] || { echo "FAIL: verification register repeats an ID: $dupid"; bad=1; }
+    while IFS= read -r l; do
+      echo "$l" | grep -qE '\| (COMPLETED|VERIFIED)' || { echo "FAIL: verification register row is not COMPLETED or VERIFIED: $(echo "$l" | cut -c1-60)"; bad=1; }
+      echo "$l" | grep -qiE '\| *(pending|unverified|not verified|failed|open) *\|' && { echo "FAIL: verification register row carries a contradictory status: $(echo "$l" | cut -c1-60)"; bad=1; }
+    done < <(grep -E '^\| VER-NSAL-[0-9]{3} \|' "$reg")
+    grep -qiE 'registration (number|no\.?) *[:#]? *[0-9]{4,}|bar (number|no\.?) *[:#]? *[0-9]{3,}' "$reg" && { echo "FAIL: verification register states a registration or bar number the record does not support"; bad=1; }
+  fi
+  grep -q 'Official website: https://license.novamail.store' "$d/README.md" || { echo "FAIL: README lacks the official website line"; bad=1; }
+  grep -q 'VERIFICATION-EVIDENCE-REGISTER.md' "$d/README.md" || { echo "FAIL: README does not link the verification evidence register"; bad=1; }
+  grep -q 'transfers no ownership' "$d/README.md" || { echo "FAIL: README does not say adopting NSAL transfers no ownership"; bad=1; }
+  grep -qE 'Not verified|NOT SUPPLIED' "$d/NOTICE" "$d/COPYRIGHT-AND-ATTRIBUTION.md" 2>/dev/null && { echo "FAIL: NOTICE or COPYRIGHT-AND-ATTRIBUTION presents ownership as unverified"; bad=1; }
+  grep -qE 'NASL (License|text) (is|are) (part of|merged)|contrary to NSAL' "$d/NOTICE" 2>/dev/null && { echo "FAIL: NOTICE mixes NASL terms into NSAL"; bad=1; }
+  [ $bad = 0 ] && ok "ownership: verification statuses are consistent (ownership record COMPLETED, register complete with no contradictory row, no invented registration number, README names the website and says adopting transfers no ownership)" || fail=1
+}
+
 cmd_all() {
   d=${1:?dir}
   cmd_required "$d"; cmd_links "$d"; cmd_dupes "$d"; cmd_stale "$d"; cmd_contact_scope "$d"
   cmd_grants "$d/rc3/LICENSE"; cmd_grants "$d/rc4/LICENSE"; cmd_grants "$d/rc5/LICENSE"; cmd_grants "$d/LICENSE"; cmd_records "$d"; cmd_pinned "$d"
-  cmd_identity "$d"; cmd_claims "$d"; cmd_obsolete "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"; cmd_review3 "$d"; cmd_support "$d"; cmd_brand "$d"
+  cmd_identity "$d"; cmd_claims "$d"; cmd_obsolete "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"; cmd_review3 "$d"; cmd_support "$d"; cmd_brand "$d"; cmd_ownership "$d"
   cmd_version "$d"
   head -3 "$d/rc3/LICENSE" | grep -q 'RC3' || err "rc3/LICENSE does not say RC3"
   head -3 "$d/rc4/LICENSE" | grep -q 'RC4' || err "rc4/LICENSE does not say RC4"
@@ -824,6 +853,7 @@ case "${1:-}" in
   review3) cmd_review3 "${2:-.}";;
   support) cmd_support "${2:-}";;
   brand) cmd_brand "${2:-}";;
+  ownership) cmd_ownership "${2:-}";;
   all) cmd_all "${2:-.}";;
   *) sed -n '2,/^# Exit status/p' "$0"; exit 2;;
 esac
