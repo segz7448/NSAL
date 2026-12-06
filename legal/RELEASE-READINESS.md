@@ -6,7 +6,7 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 |---|---|---|---|---|---|---|---|
 | A | Legal architecture coherent and documented | PASS | Legal review by a licensed attorney recorded as completed ([LEGAL-REVIEW.md](LEGAL-REVIEW.md)); docs/legal-architecture.md; registers reconciled and checked by script (14 DD, 13 R3, all closed by owner decision) | None | None | none | 2026-12-05 record |
 | B | Commercial and noncommercial boundaries precise | PASS | Matrix (36 rows incl. 34b); boundary analysis; rows decided by the owner 2026-12-04; covered by the recorded attorney review | None | None | none | 2026-12-05 record |
-| C | Copyright ownership for adopters and contributors | PARTIAL | Section 5 split by owner (docs/copyright-ownership.md); OWNERSHIP-EVIDENCE register built; R3-5 closed by owner decision; Nova Inc. is the owner-declared owner and only name claimant (D1, D2), not independently verified; no address, registration number or ownership evidence is established | Supply ownership evidence if independent verification is wanted | Owner, counsel | Ownership evidence (OWNERSHIP-EVIDENCE.md) | 2026-12-04 internal |
+| C | Copyright ownership for adopters and contributors | PASS | Section 5 split by owner (docs/copyright-ownership.md); OWNERSHIP-EVIDENCE register built; R3-5 closed by owner decision; Nova Inc. is the owner-declared owner and only name claimant (D1, D2), not independently verified; ownership evidence is recorded as completed on the owner's statement of 2026-12-05 (everything is legally done through the legal process; no ownership document, address or registration number is stored here and none is invented) | None (independent verification optional) | None | none | 2026-12-04 internal |
 | D | Redistribution rights and restrictions consistent | PASS | Sections 2.2 and 4 covered by the recorded attorney review; analysis in INTEROPERABILITY-AND-REDISTRIBUTION.md; compatibility pairs NOT ASSESSED by owner decision (R3-3 closed) | None | None | none | 2026-12-05 record |
 | E | Contributor protection transparent and auditable | PARTIAL | CLA.md carries the owner's acceptance-at-submission wording (Section 5) and the revised voluntary pool text (Section 7, 10% aggregate maximum, exactly six months). Sections 3(b) and 3(c), Nova Inc.'s commercial relicensing permission, are kept as they were. The CLA is still not in force and no acceptance record exists | Owner decision to activate the CLA (Decision 3). Owner-supplied definitions for the undefined pool terms ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)) | Owner | Activation decision; pool definitions | 2026-12-05 internal |
 | F | Patent and trademark boundaries defined and reviewed | PASS | Patent text covered by the recorded attorney review. Trademark clearance recorded as completed (owner-stated 2026-12-05, not independently verified; no report or opinion stored; D12). Preliminary web search in TRADEMARK-RESEARCH.md | None (independent verification optional) | None | none | 2026-12-05 internal |
@@ -23,7 +23,7 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 |---|---|
 | A: Legal architecture | Covered by the recorded attorney review |
 | B: Commercial boundary | Covered by the recorded attorney review; owner policy decisions recorded |
-| C: Ownership | Owner declaration exists; independent evidence absent |
+| C: Ownership | Ownership evidence completed (owner-stated 2026-12-05, not independently verified); no document stored here |
 | D: Redistribution | Covered by the recorded attorney review; compatibility pairs remain NOT ASSESSED |
 | E: Contributors | Partial: owner wording for acceptance at submission and the voluntary pool is in CLA.md Sections 5 and 7; the CLA is not in force and no acceptance record exists |
 | F: Patent and trademark | Patent text covered by the recorded attorney review; trademark clearance completed (owner-stated, not independently verified) |
@@ -42,7 +42,7 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 | 2. Technical repository review | Done by script and public API reads. A passing script is not legal review |
 | 3. Operational process implementation | CLA process drafted, not active; release signing and backup not implemented |
 | 4. Owner decisions | Done: D0 to D16 decided or declared by the owner on 2026-12-04 (D1 and D2 are declarations, not independently verified); DD-8 and DD-10 decided; R3-1 to R3-13 closed by owner decision |
-| 5. Ownership evidence | Not supplied |
+| 5. Ownership evidence | Completed (owner-stated 2026-12-05, not independently verified; no document stored here) |
 | 6. Trademark clearance | Completed (owner-stated 2026-12-05, not independently verified) |
 | 7. Independent legal review | Recorded as completed and passed (owner's statement; reviewer Caleb Williams, APEX, 15 years, owner-stated, not independently verified; no attorney report in this repository) |
 | 8. Formal legal approval | Recorded as completed with item 7 (attorney-reviewed and approved milestone) |
@@ -51,7 +51,7 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 
 A checksum does not establish authenticity. A written CLA is not an operational acceptance process. A complete legal document does not establish ownership. A successful workflow does not authorize a release.
 
-Gate summary for the RC5 candidate: 6 PASS, 5 PARTIAL (C, E, H, J, K), 1 FAIL (I). The PASS gates are A, B, D, F, G and L. NSAL 1.0 RC5 is a release candidate, prepared and not published. No tag or release exists.
+Gate summary for the RC5 candidate: 7 PASS, 4 PARTIAL (E, H, J, K), 1 FAIL (I). The PASS gates are A, B, C, D, F, G and L. NSAL 1.0 RC5 is a release candidate, prepared and not published. No tag or release exists.
 
 ## Outstanding matters rechecked (2026-12-04, main `51ed70b`)
 
@@ -59,7 +59,7 @@ Each item below was checked against this repository and, where stated, the publi
 
 | Matter | Current state | Evidence |
 |---|---|---|
-| Ownership evidence | Not supplied. Nova Inc. is owner-declared only | [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md); D1, D2 |
+| Ownership evidence | Completed (owner-stated 2026-12-05, not independently verified). Nova Inc. is the owner-declared owner; no document stored here | [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md); D1, D2 |
 | Trademark clearance | Completed (owner-stated 2026-12-05, not independently verified; no report stored). The logo is an owner-declared, unregistered mark | [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md); D12 |
 | Legal review | Completed and passed (recorded milestone) | Gate L; [LEGAL-REVIEW.md](LEGAL-REVIEW.md) |
 | Owner counsel waiver | Recorded for the owner's own decisions on 2026-12-04 (history). Superseded by the recorded attorney review milestone | [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md) |
@@ -77,13 +77,12 @@ Each item below was checked against this repository and, where stated, the publi
 
 Legal review is no longer a blocker. Release is blocked because:
 
-1. Ownership evidence is not supplied. Nova Inc. is owner-declared and not independently verified; no address, registration number or ownership evidence exists.
-2. The CLA is not in force (owner activation decision) and the pool terms "eligible licensing income", "qualifying contribution records", "eligible contributors", the contribution-size allocation method, the expiry rules and the start of the six-month period are not defined; the owner has not supplied them and none is invented ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)).
-3. No signing key, signature or authenticated release exists.
-4. The CLA process is adopted but not active, and no record exists.
-6. Repository controls are only partly enforced (the `check` status check is required on main; no required reviews, no second reviewer, no backup mirror).
-7. No outside reader review. The website exists and was verified on 2026-12-05 (record below); no release or tag has been published.
-8. Owner approval of publication (release checklist gate 10) is not given.
+1. The CLA is not in force (owner activation decision) and the pool terms "eligible licensing income", "qualifying contribution records", "eligible contributors", the contribution-size allocation method, the expiry rules and the start of the six-month period are not defined; the owner has not supplied them and none is invented ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)).
+2. No signing key, signature or authenticated release exists.
+3. The CLA process is adopted but not active, and no record exists.
+4. Repository controls are only partly enforced (the `check` status check is required on main; no required reviews, no second reviewer, no backup mirror).
+5. No outside reader review. The website exists and was verified on 2026-12-05 (record below); no release or tag has been published.
+6. Owner approval of publication (release checklist gate 10) is not given.
 
 ## Reassessment on 2026-12-05 (master correction pass): exact deliverables, evidence and owners
 
@@ -93,7 +92,7 @@ Candidate: NSAL 1.0 RC5 (root `LICENSE` = `rc5/LICENSE`). Status words follow th
 |---|---|---|---|---|---|
 | Gate A: legal architecture | PASSED | Attorney review of the architecture | [LEGAL-REVIEW.md](LEGAL-REVIEW.md) (recorded milestone), [legal-architecture.md](../docs/legal-architecture.md), registers closed by owner decision | None | None |
 | Gate B: commercial boundaries | PASSED | Attorney review of Sections 1.10, 3, 4.4 and the matrix | [commercial-use-matrix.md](../docs/commercial-use-matrix.md), [COMMERCIAL-BOUNDARY-ANALYSIS.md](COMMERCIAL-BOUNDARY-ANALYSIS.md), recorded milestone | None | None |
-| Gate C: copyright ownership | PARTIAL | Documents showing Nova Inc.'s authority to publish and license | [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md): owner declaration only (D1, D2) | Entity details and ownership documents (Decision 5 in [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md)) | Owner |
+| Gate C: copyright ownership | PASS | None (independent verification optional) | Ownership evidence completed (owner-stated 2026-12-05, not independently verified) (Decision 5 in [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md)); [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md) holds the owner declaration only (D1, D2) | None | None |
 | Gate D: redistribution and compatibility | PASSED | Attorney review of Sections 2.2 and 4 | [INTEROPERABILITY-AND-REDISTRIBUTION.md](INTEROPERABILITY-AND-REDISTRIBUTION.md), recorded milestone; compatibility pairs NOT ASSESSED by owner decision | None | None |
 | Gate E: contributor protection | PARTIAL | Activation of the CLA and an operating acceptance record; owner definitions of the undefined pool terms | [CLA.md](../CLA.md) Sections 3(b), 3(c), 5 and 7, [cla-acceptance-process.md](../docs/cla-acceptance-process.md), schema, [cla-record-check.py](../tools/cla-record-check.py): wording in place and tested, not active, no record exists | Owner decision on activation (Decision 3); owner definitions of the undefined pool terms (blocked by missing source material, nothing invented) | Owner |
 | Gate F: patent and trademark | PASS | None (independent verification optional) | Trademark clearance owner-stated 2026-12-05, not independently verified; [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md) is the preliminary web search only; patent text covered by the recorded attorney review | None | None |
@@ -112,7 +111,7 @@ The owner also states that everything is legally done through the legal process 
 |---|---|---|
 | Correct RC5 candidate | Verified: root `LICENSE` and `rc5/LICENSE` byte-identical; `rc4/LICENSE`, RC3 and RC2 preserved as history (two status sentences removed from their status paragraphs on 2026-12-05 by owner directive; see CHANGELOG; RC4 SHA-256 `c155e50f...18c`) | `cmp`, `sha256sum` (RC5 checksum in [CHECKSUMS.txt](CHECKSUMS.txt)) |
 | Current legal decisions | D0 to D16 decided or declared; Decisions 1 to 8 of the earlier pass are in OWNER-DECISIONS-PENDING.md | [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md), [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md) |
-| Ownership evidence | Not supplied | Gate C |
+| Ownership evidence | Completed (owner-stated, not independently verified) | Gate C |
 | Trademark clearance | Completed (owner-stated, not independently verified) | Gate F |
 | Contributor agreement decision | Wording decided and placed in CLA.md; activation is an owner decision (Decision 3); CLA not active | Gate E |
 | Independent adoption review | Not done | Gate J |
