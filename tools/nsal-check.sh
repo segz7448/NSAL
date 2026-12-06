@@ -531,7 +531,11 @@ cmd_staleci() {
     echo "$ciline" | grep -qiE 'success' || { echo "FAIL: the recorded CI run on main does not state its conclusion"; bad=1; }
     if [ "${NSAL_ONLINE:-0}" = 1 ] && command -v curl >/dev/null 2>&1; then
       rid=$(echo "$ciline" | grep -oE 'actions/runs/[0-9]+' | head -1 | grep -oE '[0-9]+$')
-      hs=$(curl -s "https://api.github.com/repos/segz7448/NSAL/actions/runs/$rid" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("head_sha",""))' 2>/dev/null)
+      if [ -n "${GITHUB_TOKEN:-}" ]; then
+        hs=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/segz7448/NSAL/actions/runs/$rid" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("head_sha",""))' 2>/dev/null)
+      else
+        hs=$(curl -s "https://api.github.com/repos/segz7448/NSAL/actions/runs/$rid" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("head_sha",""))' 2>/dev/null)
+      fi
       [ "$hs" = "$c0" ] || { echo "FAIL: GitHub says run $rid ran on ${hs:-unknown}, not on the recorded commit $c0"; bad=1; }
     else
       echo "note: run-to-commit binding checked from the report text only; set NSAL_ONLINE=1 to compare with the GitHub API (not checkable offline)"
