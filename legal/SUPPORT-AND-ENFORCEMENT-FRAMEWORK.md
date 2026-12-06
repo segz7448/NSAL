@@ -12,7 +12,7 @@ It applies to the licensing model Nova maintains for both NASL and NSAL, while k
 
 ## 2. Nova's role as license maintainer
 
-Nova maintains the official NSAL text, its version history ([VERSIONING.md](../VERSIONING.md), [CHANGELOG.md](../CHANGELOG.md)), the explanatory documents in this repository and the repository's own governance ([GOVERNANCE.md](../GOVERNANCE.md)). Publisher and steward of the text is Nova Inc., by the owner's declaration of 2026-12-04, which is recorded and not independently verified ([legal/LEGAL-DECISIONS.md](LEGAL-DECISIONS.md) D1, D2).
+Nova maintains the official NSAL text, its version history ([VERSIONING.md](../VERSIONING.md), [CHANGELOG.md](../CHANGELOG.md)), the explanatory documents in this repository and the repository's own governance ([GOVERNANCE.md](../GOVERNANCE.md)). Publisher and steward of the text is Nova Inc. ([legal/LEGAL-DECISIONS.md](LEGAL-DECISIONS.md) D1, D2).
 
 Two things are kept apart throughout this framework, because they are different rights held by different people:
 

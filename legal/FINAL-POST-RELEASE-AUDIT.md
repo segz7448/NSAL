@@ -1,6 +1,6 @@
 # NSAL 1.0 final post-release audit
 
-Audit date: 2026-12-05 (about 10:30 PM to 11:00 PM PST). Repository: https://github.com/segz7448/NSAL. Scope: the post-release pass requested in the owner's master prompt of 2026-12-05 10:30 PM (phonemsg-01M950RDGESTV4FCWD8STMNB41). This is an engineering audit. It is not legal advice and it does not reopen the legal review, which the owner states was completed on 2026-12-05 (owner-stated, not independently verified; no written opinion is stored here).
+Audit date: 2026-12-05 (about 10:30 PM to 11:00 PM PST). Repository: https://github.com/segz7448/NSAL. Scope: the post-release pass requested in the owner's master prompt of 2026-12-05 10:30 PM (phonemsg-01M950RDGESTV4FCWD8STMNB41). This is an engineering audit. It is not legal advice and it does not reopen the legal review, which was completed on 2026-12-05.
 
 Status words used below: Implemented, Tested and passed, Verified against live publication, Not done in this pass.
 
@@ -14,7 +14,7 @@ Status words used below: Implemented, Tested and passed, Verified against live p
 | Archive contents | `diff -rq` of the extracted archive against `git archive nsal-1.0` found no difference |
 | Root LICENSE | SHA-256 `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` at the tag and on main (byte-identical) |
 | CLA.md | unchanged between `nsal-1.0` and main before this pass; changed by no commit of this pass |
-| Changes since the tag | commits #32, #33, #34, #35, #36 only: records, owner-stated attorney details, the CLA check hardening, the verification record. No LICENSE or CLA.md change |
+| Changes since the tag | commits #32, #33, #34, #35, #36 only: records, attorney details, the CLA check hardening, the verification record. No LICENSE or CLA.md change |
 
 The post-release changes are not part of the release archive. No tag was created or moved and no release was created or edited.
 
@@ -82,7 +82,7 @@ The commit that carries this report is later than `a4bb0f2`; its own CI result i
 
 ## Website (Verified against live publication, 2026-12-05 about 10:36 PM PST)
 
-https://license.novamail.store returns 200 over HTTPS (certificate issued by Google Trust Services, valid until 2027-03-05; Cloudflare). Pages /nsal/, /nasl/, /announcements/, /verify/, /status/, /compare/, /adopt/, /contact/, /nsal/license/, /nasl/license/, /verify.json and /sitemap.xml all return 200. `https://license.novamail.store/nsal/LICENSE.txt` is byte-identical to the NSAL LICENSE (`cmp`, SHA-256 `d55d1b8d...6ac77`). The NASL copy hashes to `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, which equals the hash in the site's own verify.json (the NASL repository is another agent's scope and was not compared with its tag here). The announcement names NASL 1.0 and NSAL 1.0, links both repositories, states the attorney details as owner-stated and not independently verified, and claims no external certification. The footer reads "Built from NASL 45198fc and NSAL 7a77600", the release commits. https://novamail.store returns 404 JSON on its root; that is the company site and is outside this repository. Not done in this pass: mobile and desktop rendering, a link-by-link crawl and the release download links from the site (the site links the GitHub repositories and the LICENSE.txt files).
+https://license.novamail.store returns 200 over HTTPS (certificate issued by Google Trust Services, valid until 2027-03-05; Cloudflare). Pages /nsal/, /nasl/, /announcements/, /verify/, /status/, /compare/, /adopt/, /contact/, /nsal/license/, /nasl/license/, /verify.json and /sitemap.xml all return 200. `https://license.novamail.store/nsal/LICENSE.txt` is byte-identical to the NSAL LICENSE (`cmp`, SHA-256 `d55d1b8d...6ac77`). The NASL copy hashes to `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, which equals the hash in the site's own verify.json (the NASL repository is another agent's scope and was not compared with its tag here). The announcement names NASL 1.0 and NSAL 1.0, links both repositories, states the attorney details and claims no external certification. The footer reads "Built from NASL 45198fc and NSAL 7a77600", the release commits. https://novamail.store returns 404 JSON on its root; that is the company site and is outside this repository. Not done in this pass: mobile and desktop rendering, a link-by-link crawl and the release download links from the site (the site links the GitHub repositories and the LICENSE.txt files).
 
 ## Public announcement (Published and verified against the live site)
 

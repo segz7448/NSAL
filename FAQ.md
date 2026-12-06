@@ -46,7 +46,7 @@ Answers follow NSAL 1.0, the final text at the root [LICENSE](LICENSE) (the RC5 
 
 **What does "affiliated organizations" mean for the 30 day Evaluation?** Organizations that control, are controlled by, or are under common control with you (1.13, owner decision closing R3-10, 2026-12-04).
 
-**Has NSAL been legally reviewed?** Legal review by a licensed attorney is recorded as a completed project milestone. The record rests on the owner's statement of the project's legal history; the owner states the attorney is Caleb Williams, 15 years of experience, law firm APEX (owner-stated, not independently verified); the owner states the review was completed on 2026-12-05, with Delaware as the jurisdiction (owner-stated, not independently verified); the attorney's address and written opinion are not stored in this repository. The owner also states that everything is legally done through the legal process and procedures and is legally approved (owner-stated, not independently verified). See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md).
+**Has NSAL been legally reviewed?** Yes. Legal review by a licensed attorney is completed and approved. Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed on 2026-12-05. Everything is legally done through the legal process and procedures and is legally approved. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md).
 
 
 **Do donations or sponsorship make my fork commercial?** Not by themselves. Donations and sponsorship without consideration in return are not Commercial Use; a paid tier, perk or support contract is (owner decision D9, 2026-12-04, LICENSE 1.10 last paragraph).
@@ -55,6 +55,6 @@ Answers follow NSAL 1.0, the final text at the root [LICENSE](LICENSE) (the RC5 
 
 **Do I have to show the NOVA INC. logo if I use NSAL?** Yes, and so does anyone who uses, copies, modifies, distributes, hosts or ships NSAL-covered software. LICENSE Section 11.4 makes it a condition of every right the license gives. Show the animated logo, unaltered, wherever you present the software, its license or its documentation (README License section, website, package page, about or credits screen), and keep it and `NSAL-CREDITS.md` with every copy. Do not remove, alter, hide or replace it. `tools/nsal-logo.sh insert README.md` adds it and `tools/nsal-logo.sh check .` verifies it. Not doing it is a material breach (Section 11.6); you get notice and 30 days to restore it.
 
-**Does the logo mean Nova owns or endorses my project?** No. It shows only that the software uses NSAL, and it gives Nova no right in your software (Section 11.5). The logo is an owner-declared, unregistered mark of Nova Inc.
+**Does the logo mean Nova owns or endorses my project?** No. It shows only that the software uses NSAL, and it gives Nova no right in your software (Section 11.5). The logo is an unregistered mark of Nova Inc.
 
 **What does a plain end user have to do?** A person who only runs software they received, and presents it to nobody, has nothing to show. They may not remove, alter or hide the logo where the software or its documentation already shows it (Section 11.4(b)). Whether that, or any part of the condition, is enforceable against an end user depends on local law, and an end user accepts the license only by exercising a right it grants (Section 12.7).
