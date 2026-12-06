@@ -96,7 +96,7 @@ r=$(rc stale); printf '\nThe current candidate is RC2.\n' >> "$r/README.md"; exp
 r=$(rc link); printf '\n[x](nope.md)\n' >> "$r/README.md";            expect_msg "broken relative link in the repository" 'broken link nope.md' $chk links "$r"
 r=$(rc anchor); printf '\n[x](README.md#no-such-heading)\n' >> "$r/FAQ.md"; expect_msg "broken anchor" 'anchor #no-such-heading not found' $chk anchors "$r"
 r=$(rc version); printf '\nLicensed under NSAL version 1.5.\n' >> "$r/README.md"; expect_msg "contradictory version in README" 'says version 1.5 but LICENSE says' $chk version "$r"
-r=$(rc cla-warning); sed -i 's/not in force/in force/g' "$r/CLA.md"; expect_msg "remove the CLA not-in-force warning" 'does not say it is not in force' $chk cla "$r"
+r=$(rc cla-warning); sed -i 's/no acceptance record exists/records exist/g' "$r/CLA.md"; expect_msg "remove the CLA no-record statement" 'does not state that no acceptance record exists' $chk cla "$r"
 r=$(rc cla-keep3c); sed -i 's/sublicensing the Contribution as part of the project/sublicensing nothing/' "$r/CLA.md"; expect_msg "CLA: Section 3(c) permission removed" 'no longer keeps the Section 3\(c\) commercial relicensing permission' $chk cla "$r"
 r=$(rc cla-accept); sed -i 's/Acceptance must occur at the time the contribution is submitted/Acceptance is optional/' "$r/CLA.md"; expect_msg "CLA: acceptance-at-submission wording removed" 'lacks the owner-approved acceptance-at-submission wording' $chk cla "$r"
 r=$(rc cla-pool); sed -i 's/exactly six (6) months/about six months/' "$r/CLA.md"; expect_msg "CLA: pool six-month period changed" 'lacks the owner-approved voluntary pool wording' $chk cla "$r"
@@ -105,8 +105,9 @@ r=$(rc cla-nocap); sed -i 's/There is no separate individual monetary cap/Each c
 r=$(rc cla-fix6); sed -i 's/shall not be shorter than six months or longer than six months/may vary/' "$r/CLA.md"; expect_msg "CLA: fixed six-month wording changed" 'fixed six-month wording' $chk cla "$r"
 r=$(rc cla-autopay); sed -i 's/does not require the applicable Licensor or rights holder to establish a pool/requires a pool/' "$r/CLA.md"; expect_msg "CLA: no-automatic-payment wording changed" 'no-automatic-payment wording' $chk cla "$r"
 r=$(rc cla-scale); printf '\nThe pool rises to 15%% when more contributors join.\n' >> "$r/CLA.md"; expect_msg "CLA: pool scaling above 10 percent added" 'higher percentage' $chk cla "$r"
-r=$(rc cla-draft); sed -i '1,12s/[Dd]raft/text/g; 1,12s/RC3-era/text/g' "$r/CLA.md"; expect_msg "remove the CLA draft marking" 'not marked draft' $chk cla "$r"
-r=$(rc cla-active); printf '\nThe acceptance process is now implemented.\n' >> "$r/CONTRIBUTING.md"; expect_msg "claim the CLA process is implemented" 'claim that the CLA process is implemented' $chk cla "$r"
+r=$(rc cla-draft); sed -i '1,12s/in force for new submissions/text/g' "$r/CLA.md"; expect_msg "remove the CLA activation marking" 'not marked in force for new submissions' $chk cla "$r"
+r=$(rc cla-nowf); rm "$r/.github/workflows/cla-acceptance.yml"; expect_msg "CLA acceptance workflow missing" 'workflows/cla-acceptance.yml missing' $chk cla "$r"
+r=$(rc cla-active); printf '\nAll contributors have accepted the CLA.\n' >> "$r/CONTRIBUTING.md"; expect_msg "false claim that contributors accepted" 'false claim that contributors have accepted' $chk cla "$r"
 r=$(rc cla-assign); printf '\nNova Inc. owns the Contribution.\n' >> "$r/CLA.md"; expect_msg "CLA implies assignment" 'implies assignment' $chk cla "$r"
 r=$(rc cla-reloc); sed -i 's/commercial agreements/other arrangements/g' "$r/CLA.md"; expect_msg "CLA relicensing grant not disclosed" 'does not disclose the commercial relicensing grant' $chk cla "$r"
 r=$(rc cla-schema); sed -i 's/"scope"/"scopes"/g' "$r/templates/cla-acceptance-record.schema.json"; expect_msg "CLA record schema loses a required field" 'schema lacks field scope' $chk cla "$r"
@@ -441,7 +442,7 @@ expect "nsal-check.sh all with no directory argument uses the current directory 
 expect "nsal-check.sh usage without a command prints usage and exits 2" 2 $chk
 out=$($chk 2>&1); echo "$out" | grep -q 'Live GitHub verification' && { pass=$((pass+1)); echo "PASS: usage text explains that live verification needs NSAL_ONLINE=1"; } || { failn=$((failn+1)); echo "TESTFAIL: usage text does not mention live verification"; }
 r=$(rc inv-stale-main); sed -i '/^| `main` | /s/`[0-9a-f]\{40\}`/`7f54fc4e58a88be6ca4f6fda48c1c00df9432815`/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: main row names a stale commit" 'branch inventory records main at 7f54fc4' $vr "$r"
-r=$(rc inv-count); sed -i 's/^26 branches exist/24 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 24 branches but lists 26' $vr "$r"
+r=$(rc inv-count); sed -i 's/^27 branches exist/24 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 24 branches but lists 27' $vr "$r"
 r=$(rc inv-dup); grep -m1 '^| `directive-v2` |' "$r/GOVERNANCE.md" > "$tmp/dup-row"; sed -i '/^| `directive-v2` |/r '"$tmp/dup-row" "$r/GOVERNANCE.md"; expect_msg "branch inventory: duplicate branch row" "lists branch 'directive-v2' more than once" $vr "$r"
 r=$(rc inv-nopr); sed -i '/^| `directive-v2` |/s/#2 merged/none/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: branch with no pull request" "row for 'directive-v2' names no pull request" $vr "$r"
 r=$(rc inv-none); sed -i 's/^## Branch inventory/## Branches/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: section missing" "exactly one 'Branch inventory' section" $vr "$r"
@@ -470,13 +471,25 @@ r=$(rc d14-rc3); sed -i 's/the root `LICENSE` is the final NSAL 1.0 text/the roo
 r=$(rc d14-op); sed -i 's/Operative today:\*\* NSAL 1.0/Operative today:** RC3/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "RC3 versus RC4: D14 does not say NSAL 1.0 is operative" 'D14 does not state that NSAL 1.0 is operative today' $chk review3 "$r"
 r=$(rc d14-hist); sed -i 's/What the RC3 decision originally stated/What was said/' "$r/legal/LEGAL-DECISIONS.md"; expect_msg "RC3 versus RC4: the historical RC3 decision was erased" 'does not preserve what the RC3 decision originally stated' $chk review3 "$r"
 r=$(rc rr-cand); sed -i 's/against the RC5 candidate/against the candidate/' "$r/legal/RELEASE-READINESS.md"; expect_msg "release readiness does not identify the RC5 candidate" 'does not identify the RC5 candidate' $chk review3 "$r"
+
+# ---- CLA acceptance check (active mechanism)
+r=$(rc cla-acc)
+printf 'I accept the Nova Inc. Contributor License Agreement Version 1.0 (CLA.md SHA-256 %s)\n' "$(sha256sum "$r/CLA.md" | cut -d' ' -f1)" > "$tmp/body-ok.txt"
+expect "CLA acceptance: valid statement passes" 0 bash "$repo/tools/cla-acceptance-check.sh" "$r" --author contributor1 --owner segz7448 --body-file "$tmp/body-ok.txt"
+expect "CLA acceptance: owner pull request needs no statement" 0 bash "$repo/tools/cla-acceptance-check.sh" "$r" --author segz7448 --owner segz7448 --body-file /dev/null
+expect_msg "CLA acceptance: missing statement fails" 'no CLA acceptance statement' bash "$repo/tools/cla-acceptance-check.sh" "$r" --author contributor1 --owner segz7448 --body-file /dev/null
+printf 'I accept the Nova Inc. Contributor License Agreement Version 2.0 (CLA.md SHA-256 %s)\n' "$(sha256sum "$r/CLA.md" | cut -d' ' -f1)" > "$tmp/body-ver.txt"
+expect_msg "CLA acceptance: wrong CLA version fails" 'does not name the current CLA version' bash "$repo/tools/cla-acceptance-check.sh" "$r" --author contributor1 --owner segz7448 --body-file "$tmp/body-ver.txt"
+printf 'I accept the Nova Inc. Contributor License Agreement Version 1.0 (CLA.md SHA-256 %s)\n' "0000000000000000000000000000000000000000000000000000000000000000" > "$tmp/body-sha.txt"
+expect_msg "CLA acceptance: wrong CLA checksum fails" 'does not name the current CLA.md SHA-256' bash "$repo/tools/cla-acceptance-check.sh" "$r" --author contributor1 --owner segz7448 --body-file "$tmp/body-sha.txt"
 r=$(rc rr-rc3); printf '\nAssessed 2026-12-05 assessed against the RC3 candidate.\n' >> "$r/legal/RELEASE-READINESS.md"; expect_msg "release readiness still assesses RC3 as current" 'still assesses the RC3 candidate as current' $chk review3 "$r"
 r=$(rc pend-missing); rm "$r/legal/OWNER-DECISIONS-PENDING.md"; expect_msg "pending decisions document missing" 'missing required file legal/OWNER-DECISIONS-PENDING.md' $chk required "$r"
-r=$(rc pend-d3); sed -i '/^| 3 |/s/BLOCKED/DECIDED/g;/^| 3 |/s/PENDING OWNER DECISION/DECIDED/g' "$r/legal/OWNER-DECISIONS-PENDING.md"; expect_msg "pending decisions: a decision marked decided without the owner" 'does not list Decision 3' $chk review3 "$r"
+r=$(rc pend-d1); sed -i '/^| 1 |/s/BLOCKED/DECIDED/g;/^| 1 |/s/PENDING OWNER DECISION/DECIDED/g' "$r/legal/OWNER-DECISIONS-PENDING.md"; expect_msg "pending decisions: a decision marked decided without the owner" 'does not list Decision 1' $chk review3 "$r"
+r=$(rc pend-d3); sed -i '/^| 3 |/s/ANSWERED 2026-12-05/UNDECIDED/' "$r/legal/OWNER-DECISIONS-PENDING.md"; expect_msg "pending decisions: Decision 3 not recorded as answered" 'does not record Decision 3 as answered' $chk review3 "$r"
 r=$(rc pend-d8); sed -i '/^| 8 |/s/phonemsg-01M94BX0CMBJYA99ZSQX75831Y/phonemsg-00000000000000000000000000/' "$r/legal/OWNER-DECISIONS-PENDING.md"; expect_msg "pending decisions: Decision 8 answered without the owner message" 'does not record Decision 8 as answered' $chk review3 "$r"
 r=$(rc rel-proc); sed -i 's/Release authentication procedure/Release notes/; s/NOT executed/executed/' "$r/docs/release-integrity.md"; expect_msg "release authentication procedure missing or presented as executed" 'lacks the release authentication procedure' $chk review3 "$r"
 r=$(rc rel-key); printf '\nA signing key was created and the release has been signed.\n' >> "$r/docs/release-integrity.md"; expect_msg "release document claims a key or signature exists" 'claims a signature or key exists' $chk review3 "$r"
-r=$(rc cla-d3); sed -i 's/Decision 3/the question/g' "$r/docs/cla-acceptance-process.md"; expect_msg "CLA process document does not record the pending decision" 'does not record Decision 3 as pending' $chk review3 "$r"
+r=$(rc cla-d3); sed -i 's/Decision 3/the question/g' "$r/docs/cla-acceptance-process.md"; expect_msg "CLA process document does not record Decision 3" 'does not record Decision 3' $chk review3 "$r"
 r=$(rc cla-active); printf '\nThe CLA is now active and all contributors have signed it.\n' >> "$r/CLA.md"; expect_msg "CLA documentation implies the CLA is active" 'FAIL' $chk cla "$r"
 r=$(rc ex-missing); rm "$r/examples/fork-and-attribution/README.md"; expect_msg "fork and attribution example missing" 'missing required file examples/fork-and-attribution/README.md' $chk required "$r"
 r=$(rc sf-jerry); sed -i 's/JERRY/JANE/' "$r/legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md"; expect_msg "support framework: Jerry illustration altered" 'does not contain the required Jerry illustration' $chk support "$r"

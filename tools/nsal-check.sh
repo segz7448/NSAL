@@ -142,7 +142,7 @@ cmd_checksum() {
 
 cmd_required() {
   d=${1:?dir}; miss=0
-  for f in legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md legal/OWNER-DECISIONS-PENDING.md legal/AUDIT-1.md legal/AUDIT-2.md examples/fork-and-attribution/README.md LICENSE README.md COMMERCIAL-LICENSE.md CONTRIBUTING.md CLA.md FAQ.md ADOPTION.md VERSIONING.md GOVERNANCE.md SECURITY.md CHANGELOG.md CODE_OF_CONDUCT.md NOTICE COPYRIGHT-AND-ATTRIBUTION.md REDISTRIBUTION-GUIDE.md PATENT-POLICY.md TRADEMARK-POLICY.md COMPLIANCE-GUIDE.md rc3/LICENSE rc4/LICENSE versions/rc2/LICENSE legal/LEGAL-REVIEW.md legal/LEGAL-DECISIONS.md legal/DRAFTING-DEFECTS.md legal/RELEASE-READINESS.md legal/RISK-REGISTER.md legal/AUDIT-PACKAGE.md legal/COMPARATIVE-ANALYSIS.md legal/SCENARIOS-RC3.md legal/RC2-TO-RC3.md legal/RC3-TO-RC4.md templates/readme-license-section.md templates/NSAL-CREDITS.md NSAL-CREDITS.md tools/nsal-logo.sh docs/commercial-use-matrix.md docs/adoption-standard.md docs/contributor-rights.md docs/copyright-ownership.md docs/legal-architecture.md docs/enforcement-model.md docs/international-considerations.md docs/release-integrity.md docs/security-standard.md .github/CODEOWNERS .github/workflows/documentation-check.yml tools/nsal-check.sh tools/cla-record-check.py tests/run-tests.sh legal/FULL-REPOSITORY-AUDIT.md legal/CHECKSUMS.txt legal/COMMERCIAL-BOUNDARY-ANALYSIS.md legal/INTEROPERABILITY-AND-REDISTRIBUTION.md legal/CONTRIBUTION-ANALYSIS.md legal/TRADEMARK-RESEARCH.md legal/THIRD-PARTY-LICENSES.md legal/LICENSE-COMPATIBILITY.md legal/OWNERSHIP-EVIDENCE.md docs/cla-acceptance-process.md templates/cla-acceptance-record.md templates/cla-acceptance-record.schema.json templates/maintainer-merge-checklist.md templates/copyright-notice.txt templates/adoption-notice.txt templates/commercial-request.txt templates/release-checklist.md examples/basic-project/LICENSE examples/independent-adoption/README.md examples/commercial-request/README.md examples/use-cases.md decisions/0001-keep-rc2-license-text.md decisions/0002-mit-and-apache-drafting-foundations.md decisions/0003-rc3-draft-location.md; do
+  for f in legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md legal/OWNER-DECISIONS-PENDING.md legal/AUDIT-1.md legal/AUDIT-2.md examples/fork-and-attribution/README.md LICENSE README.md COMMERCIAL-LICENSE.md CONTRIBUTING.md CLA.md FAQ.md ADOPTION.md VERSIONING.md GOVERNANCE.md SECURITY.md CHANGELOG.md CODE_OF_CONDUCT.md NOTICE COPYRIGHT-AND-ATTRIBUTION.md REDISTRIBUTION-GUIDE.md PATENT-POLICY.md TRADEMARK-POLICY.md COMPLIANCE-GUIDE.md rc3/LICENSE rc4/LICENSE versions/rc2/LICENSE legal/LEGAL-REVIEW.md legal/LEGAL-DECISIONS.md legal/DRAFTING-DEFECTS.md legal/RELEASE-READINESS.md legal/RISK-REGISTER.md legal/AUDIT-PACKAGE.md legal/COMPARATIVE-ANALYSIS.md legal/SCENARIOS-RC3.md legal/RC2-TO-RC3.md legal/RC3-TO-RC4.md templates/readme-license-section.md templates/NSAL-CREDITS.md NSAL-CREDITS.md tools/nsal-logo.sh docs/commercial-use-matrix.md docs/adoption-standard.md docs/contributor-rights.md docs/copyright-ownership.md docs/legal-architecture.md docs/enforcement-model.md docs/international-considerations.md docs/release-integrity.md docs/security-standard.md .github/CODEOWNERS .github/workflows/documentation-check.yml .github/workflows/cla-acceptance.yml tools/nsal-check.sh tools/cla-record-check.py tools/cla-acceptance-check.sh tests/run-tests.sh legal/FULL-REPOSITORY-AUDIT.md legal/CHECKSUMS.txt legal/COMMERCIAL-BOUNDARY-ANALYSIS.md legal/INTEROPERABILITY-AND-REDISTRIBUTION.md legal/CONTRIBUTION-ANALYSIS.md legal/TRADEMARK-RESEARCH.md legal/THIRD-PARTY-LICENSES.md legal/LICENSE-COMPATIBILITY.md legal/OWNERSHIP-EVIDENCE.md docs/cla-acceptance-process.md templates/cla-acceptance-record.md templates/cla-acceptance-record.schema.json templates/maintainer-merge-checklist.md templates/copyright-notice.txt templates/adoption-notice.txt templates/commercial-request.txt templates/release-checklist.md examples/basic-project/LICENSE examples/independent-adoption/README.md examples/commercial-request/README.md examples/use-cases.md decisions/0001-keep-rc2-license-text.md decisions/0002-mit-and-apache-drafting-foundations.md decisions/0003-rc3-draft-location.md; do
     [ -f "$d/$f" ] || { echo "FAIL: missing required file $f"; miss=1; }
   done
   [ $miss = 0 ] && ok "required legal documents present" || fail=1
@@ -260,8 +260,8 @@ cmd_obsolete() {
 cmd_cla() {
   d=${1:?dir}; bad=0; f="$d/CLA.md"
   [ -f "$f" ] || { echo "FAIL: CLA.md missing"; fail=1; return; }
-  head -12 "$f" | grep -qiE 'draft|RC3-era' || { echo "FAIL: CLA.md is not marked draft or RC3-era near the top"; bad=1; }
-  grep -qiE 'not in force' "$f" || { echo "FAIL: CLA.md does not say it is not in force"; bad=1; }
+  head -12 "$f" | grep -qi 'in force for new submissions' || { echo "FAIL: CLA.md is not marked in force for new submissions near the top"; bad=1; }
+  grep -qi 'no acceptance record exists' "$f" || { echo "FAIL: CLA.md does not state that no acceptance record exists yet"; bad=1; }
   grep -qiE 'not a copyright assignment|\*\*license\*\*, not a copyright assignment' "$f" || { echo "FAIL: CLA.md does not say it is not a copyright assignment"; bad=1; }
   grep -qiE 'no ownership transfers|You keep ownership' "$f" || { echo "FAIL: CLA.md does not state that ownership stays with the contributor"; bad=1; }
   grep -qiE 'commercial agreements' "$f" || { echo "FAIL: CLA.md does not disclose the commercial relicensing grant"; bad=1; }
@@ -274,15 +274,19 @@ cmd_cla() {
   awk '/^## 7\./,0' "$f" | grep -qiE '(fifteen|twenty|twenty-five|thirty) percent|\b(15|20|25|30)%|per contributor|each contributor (may|shall) receive|automatic royalty is|guaranteed to receive' && { echo "FAIL: CLA.md pool section states a higher percentage, a per-contributor amount or a guaranteed payment"; bad=1; }
   grep -qiE 'Nova Inc\. owns|assigns? (all )?(right|title|copyright)|hereby assign' "$f" && { echo "FAIL: CLA.md implies assignment or Nova ownership"; bad=1; }
   while IFS= read -r l; do
-    echo "$l" | grep -qiE "$NEG|designed|proposal|drafted" && continue
-    echo "FAIL: claim that the CLA process is implemented or active: $l"; bad=1
-  done < <(grep -rhiE 'acceptance process[^.]*(is|has been|was) (now )?(implemented|active|operational|in force)|CLA (is|has been) (now )?(in force|active|accepted)' "$d" --include='*.md' --exclude-dir=.git --exclude-dir=tests --exclude=CHANGELOG.md)
-  grep -qi 'NOT ACTIVE' "$d/docs/cla-acceptance-process.md" 2>/dev/null || { echo "FAIL: docs/cla-acceptance-process.md does not say NOT ACTIVE"; bad=1; }
+    echo "FAIL: false claim that contributors have accepted the CLA: $l"; bad=1
+  done < <(grep -rhiE 'all contributors have (signed|accepted)|every contributor has (signed|accepted)|contributors have (signed|accepted) the CLA|acceptance (was|has been) collected from|everyone has accepted the CLA' "$d" --include='*.md' --exclude-dir=.git --exclude-dir=tests --exclude=CHANGELOG.md)
+  grep -qi 'ACTIVE for new submissions' "$d/docs/cla-acceptance-process.md" 2>/dev/null || { echo "FAIL: docs/cla-acceptance-process.md does not say the process is ACTIVE for new submissions"; bad=1; }
+  grep -qi 'no acceptance record exists' "$d/docs/cla-acceptance-process.md" 2>/dev/null || { echo "FAIL: docs/cla-acceptance-process.md does not state that no acceptance record exists yet"; bad=1; }
+  [ -f "$d/.github/workflows/cla-acceptance.yml" ] || { echo "FAIL: .github/workflows/cla-acceptance.yml missing (the acceptance mechanism)"; bad=1; }
+  [ -f "$d/tools/cla-acceptance-check.sh" ] || { echo "FAIL: tools/cla-acceptance-check.sh missing"; bad=1; }
+  grep -q 'cla-acceptance-check.sh' "$d/.github/workflows/cla-acceptance.yml" 2>/dev/null || { echo "FAIL: cla-acceptance workflow does not run the acceptance check"; bad=1; }
+  grep -q 'pull_request' "$d/.github/workflows/cla-acceptance.yml" 2>/dev/null || { echo "FAIL: cla-acceptance workflow does not run on pull requests"; bad=1; }
   grep -qi 'No record exists' "$d/templates/cla-acceptance-record.md" 2>/dev/null || { echo "FAIL: acceptance record template lacks the no-record statement"; bad=1; }
   for k in record_id contributor_legal_name github_account contact_private_ref repository cla_version cla_sha256 accepted_at_utc method contribution_ref capacity scope recorded_by; do
     grep -q "\"$k\"" "$d/templates/cla-acceptance-record.schema.json" 2>/dev/null || { echo "FAIL: CLA record schema lacks field $k"; bad=1; }
   done
-  [ $bad = 0 ] && ok "CLA: draft, not in force, no assignment, relicensing disclosed, record schema complete" || fail=1
+  [ $bad = 0 ] && ok "CLA: in force for new submissions, no assignment, relicensing disclosed, record schema complete, acceptance check wired, no acceptance record yet" || fail=1
 }
 
 cmd_registers() {
@@ -651,14 +655,15 @@ cmd_review3() {
   grep -q 'against the RC5 candidate' "$d/legal/RELEASE-READINESS.md" || { echo "FAIL: legal/RELEASE-READINESS.md does not identify the RC5 candidate"; bad=1; }
   grep -qE 'assessed against the RC3 candidate|Gate summary for RC3' "$d/legal/RELEASE-READINESS.md" && { echo "FAIL: legal/RELEASE-READINESS.md still assesses the RC3 candidate as current"; bad=1; }
   pd="$d/legal/OWNER-DECISIONS-PENDING.md"
-  for i in 1 2 3; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
+  for i in 1 2; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
+  grep -E '^\| 3 \|' "$pd" | grep -q 'ANSWERED 2026-12-05' || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 3 as answered"; bad=1; }
   grep -E '^\| 8 \|' "$pd" | grep -q 'phonemsg-01M94BX0CMBJYA99ZSQX75831Y' || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 8 as answered with the owner's release authorization"; bad=1; }
   grep -q '^| 5 |.*completed (owner-stated 2026-12-05, not independently verified)' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 5 (ownership evidence) as completed, owner-stated"; bad=1; }
   grep -q '^| 6 |.*completed (owner-stated 2026-12-05, not independently verified)' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 6 (trademark clearance) as completed, owner-stated"; bad=1; }
   grep -q 'Caleb Williams' "$d/legal/LEGAL-REVIEW.md" && grep -q 'APEX' "$d/legal/LEGAL-REVIEW.md" && grep -q 'not independently verified' "$d/legal/LEGAL-REVIEW.md" || { echo "FAIL: legal/LEGAL-REVIEW.md does not record the owner-stated reviewer as owner-stated, not independently verified"; bad=1; }
   grep -q 'Release authentication procedure' "$d/docs/release-integrity.md" && grep -q 'NOT executed' "$d/docs/release-integrity.md" || { echo "FAIL: docs/release-integrity.md lacks the release authentication procedure marked NOT executed"; bad=1; }
   grep -qiE '(has|have) been signed|(a|the) release (was|has been) signed|signing key (was|has been) (created|generated)' "$d/docs/release-integrity.md" && { echo "FAIL: docs/release-integrity.md claims a signature or key exists"; bad=1; }
-  grep -q 'Decision 3' "$d/docs/cla-acceptance-process.md" || { echo "FAIL: docs/cla-acceptance-process.md does not record Decision 3 as pending"; bad=1; }
+  grep -q 'Decision 3' "$d/docs/cla-acceptance-process.md" || { echo "FAIL: docs/cla-acceptance-process.md does not record Decision 3"; bad=1; }
   grep -q 'nsal-docs-sync' "$d/GOVERNANCE.md" || { echo "FAIL: GOVERNANCE.md branch inventory omits nsal-docs-sync"; bad=1; }
   grep -q 'required check `check`' "$d/GOVERNANCE.md" || { echo "FAIL: GOVERNANCE.md does not record the required status check"; bad=1; }
   [ $bad = 0 ] && ok "review3: decision range, D14 RC2 versus RC3, branch inventory, required check recorded; ${VR_NOTE:-verification record checked}" || fail=1

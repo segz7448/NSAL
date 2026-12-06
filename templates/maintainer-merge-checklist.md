@@ -1,6 +1,8 @@
-# Maintainer merge checklist for external contributions (proposal, not active)
+# Maintainer merge checklist for external contributions (active for new submissions from 2026-12-05)
 
 Use for every pull request from someone other than the owner. See [docs/cla-acceptance-process.md](../docs/cla-acceptance-process.md).
+
+- [ ] The pull request check `cla` passed: the body of a pull request from a non-owner author carries the acceptance statement naming the CLA version and the CLA.md checksum.
 
 - [ ] Contribution type decided: NSAL only, or CLA (never assume CLA).
 - [ ] Nothing in the pull request is third-party code without its license and notice (CLA.md Section 2).

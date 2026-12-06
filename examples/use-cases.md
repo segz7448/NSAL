@@ -19,7 +19,7 @@ Each case cites the clause of [LICENSE](../LICENSE) it depends on. Where the tex
 | 10 | **Independent interoperability.** A separate program calls the software over HTTP and copies none of its code. | Not a Modification and not Covered Software | 1.5, 5.8 | R3-5 for borderline cases |
 | 11 | **Commercial agreement request.** A startup wants to sell a product built on the software. | It must request; a request or silence is not an agreement. Only a signed agreement counts | 3.1, 3.2 | No |
 | 12 | **Contribution under NSAL alone.** A contributor sends a bug fix with no signed agreement. | Licensed under NSAL only. No assignment. No commercial relicensing right | 6.1, 6.2 | R3-2 for withdrawal |
-| 13 | **Contribution under the CLA.** The same contributor also has a valid CLA record. | The project also gets the extra, disclosed rights in CLA.md 3. The CLA is a draft and not in force | 6.2, CLA.md | D6, D7 |
+| 13 | **Contribution under the CLA.** The same contributor also has a valid CLA record. | The project also gets the extra, disclosed rights in CLA.md 3. The CLA is in force for new submissions; the extra rights need a valid record | 6.2, CLA.md | D6, D7 |
 | 14 | **Independent adopter with no Nova affiliation.** Alex adopts NSAL with Alex's own notice and contact. | Alex is the Licensor. Nova has no rights in Alex's software | 1.1, 5.1, 11.1 | D14 for Alex's own repository files |
 | 15 | **Donation button on a noncommercial fork.** | Not Commercial Use if the giver receives nothing in return; a paid tier, perk or support contract is Commercial Use | 1.10 last paragraph, 1.11 | D9, R3-4 decided by the owner 2026-12-04 |
 

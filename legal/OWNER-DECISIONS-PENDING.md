@@ -10,12 +10,12 @@ Statuses used: PENDING OWNER DECISION (the owner has not answered), BLOCKED (can
 |---|---|---|---|
 | 1 | Express false ownership prohibition in the license texts | PENDING OWNER DECISION | Any change to LICENSE 9.1 or 4.1 wording; documentation stays explanatory |
 | 2 | Attribution scope | PENDING OWNER DECISION | Any change to the attribution conditions in 4.1; documentation reports only what 4.1 says |
-| 3 | NSAL CLA mandatory before accepting contributions | PENDING OWNER DECISION (wording is in CLA.md Sections 5 and 7; activation not decided) | Gate E; activation of the acceptance process; see [RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md) |
+| 3 | NSAL CLA mandatory before accepting contributions | ANSWERED 2026-12-05 (activated for new submissions under the master prompt section 5.2, phonemsg-01M948800A8K6MFEJPNMKDC4B7; the acceptance check runs on every pull request) | Gate E stays PARTIAL for the undefined pool terms; see [RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md) |
 | 4 | Independent counsel review of the final NASL and NSAL texts | ANSWERED 2026-12-05 (attorney review recorded as completed and passed) | Nothing; Gates A, B, D, G, L follow the recorded milestone |
 | 5 | Ownership evidence for Nova's authority to publish and license | SETTLED: completed (owner-stated 2026-12-05, not independently verified); no document stored here | Gate C |
 | 6 | Trademark review or clearance for the names and logos | SETTLED: completed (owner-stated 2026-12-05, not independently verified) | Gate F |
 | 7 | Official publication and download location | ANSWERED 2026-12-05 | Website verification, canonical download, release |
-| 8 | Release authorization for each license version | BLOCKED (not given) | Any tag, release or publication |
+| 8 | Release authorization for each license version | ANSWERED 2026-12-05 (NSAL 1.0 publication authorized; tag `nsal-1.0` confirmed; tag and release prepared, not created) | Nothing for NSAL 1.0; the tag waits on the owner |
 
 ## Decision 1: explicit false ownership prohibition
 
@@ -75,7 +75,7 @@ NASL is a separate license. This wording is not copied into NSAL and NSAL wordin
 
 **Question.** Should the NSAL CLA become mandatory before accepting contributions?
 
-**What is implemented.** Drafted and tested only: [CLA.md](../CLA.md) (draft, not in force), [docs/cla-acceptance-process.md](../docs/cla-acceptance-process.md), [templates/cla-acceptance-record.md](../templates/cla-acceptance-record.md), [templates/cla-acceptance-record.schema.json](../templates/cla-acceptance-record.schema.json), [templates/maintainer-merge-checklist.md](../templates/maintainer-merge-checklist.md) and [tools/cla-record-check.py](../tools/cla-record-check.py) (checks completeness, CLA checksum match and acceptance before merge). **Not implemented:** an active process, any pull request enforcement in CI, a storage location, a signing method and any acceptance record. No acceptance record exists and none was invented. No contributor has signed or accepted anything.
+**What is implemented.** Active for new submissions from 2026-12-05: [CLA.md](../CLA.md) (in force for new submissions), [docs/cla-acceptance-process.md](../docs/cla-acceptance-process.md), the pull request check `cla` in [.github/workflows/cla-acceptance.yml](../.github/workflows/cla-acceptance.yml) running [tools/cla-acceptance-check.sh](../tools/cla-acceptance-check.sh) on every pull request, [templates/cla-acceptance-record.md](../templates/cla-acceptance-record.md), [templates/cla-acceptance-record.schema.json](../templates/cla-acceptance-record.schema.json), [templates/maintainer-merge-checklist.md](../templates/maintainer-merge-checklist.md) and [tools/cla-record-check.py](../tools/cla-record-check.py). A pull request from anyone other than the repository owner must carry the acceptance statement naming the CLA version and the CLA.md SHA-256 checksum; the pull request is the public, verifiable record (GitHub account, pull request, head commit, statement, check-run timestamp). It records the GitHub account, not legal identity or employer authority. **Not implemented:** making the check a required status check (a ruleset change only the owner can make), a storage location for private records, a signing method and any acceptance record. No acceptance record exists and none was invented. No contributor has signed or accepted anything.
 
 | Option | Consequences |
 |---|---|
@@ -83,7 +83,7 @@ NASL is a separate license. This wording is not copied into NSAL and NSAL wordin
 | B. Keep the CLA inactive and say so in the documentation | Contributions come in under NSAL alone (LICENSE 6.1), with no commercial relicensing of them. The documents already say the CLA is not in force. This is the current state |
 | C. Replace the process with another owner-approved contributor agreement model | Needs the owner to name the model; the drafted files would be replaced |
 
-**Agent state.** Option B is the current state, and the documentation says so (CLA.md, the acceptance process, README, RELEASE-READINESS Gate E). The owner's acceptance-at-submission wording (CLA.md Section 5) and revised pool text (Section 7) are in the repository; CLA.md Sections 3(b) and 3(c) are kept. What remains is the activation decision itself. Gate E is PARTIAL.
+**Agent state.** Option A is implemented as the pull request acceptance check, activated 2026-12-05 under the master prompt section 5.2 (owner message phonemsg-01M948800A8K6MFEJPNMKDC4B7: "configure and test the actual acceptance mechanism ... implement the selected mechanism using available permissions"). The owner's written authorization is that message; the attorney legal review is recorded as a completed milestone (owner-stated, not independently verified). The owner's acceptance-at-submission wording (CLA.md Section 5) and revised pool text (Section 7) are in the repository; CLA.md Sections 3(b) and 3(c) are kept. Gate E stays PARTIAL: the pool definitions are still undefined and no acceptance record exists yet.
 
 ## Decisions 4 to 8: external and owner-controlled requirements
 
