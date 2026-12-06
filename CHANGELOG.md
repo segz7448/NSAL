@@ -2,6 +2,13 @@
 
 NSAL 1.0 is the final stable release, approved for publication by Nova Inc. on 2026-12-05 (Decision 8 in [legal/OWNER-DECISIONS-PENDING.md](legal/OWNER-DECISIONS-PENDING.md)). Earlier candidates are preserved as history. The attorney legal review is recorded as a completed milestone, based on the project's stated legal history. No release has been published and no tag exists.
 
+## [Unreleased] - Checker live-check authentication pass (2026-12-05, local until pushed, not a tag, not a GitHub release)
+
+Based on main at `82bf54d2d2944c847ed52e72d606599babb8b022` (PR #29, CI run https://github.com/segz7448/NSAL/actions/runs/47598096225, success). No change to any LICENSE text. No tag or release exists or was created.
+
+- CI infrastructure correction (no license or record content change): the run-to-commit live check in tools/nsal-check.sh called the GitHub API without authentication. Main `ac523564047ceeb99bae2395a66025608a059af8` (PR #30, the removed-domain correction pass) failed CI twice on 2026-12-05 (run https://github.com/segz7448/NSAL/actions/runs/47601157936, two attempts) with "GitHub says run 47598096225 ran on unknown" because the unauthenticated API call hit the runner's rate limit. The recorded run, commit and conclusion were and are correct (verified independently on 2026-12-05: run 47598096225 has head SHA `82bf54d2d2944c847ed52e72d606599babb8b022`, branch main, conclusion success). The check now sends the Actions token (GITHUB_TOKEN) when the environment provides it, matching tools/nsal-verify-record.py, and behaves exactly as before when it does not. The verification record is unchanged: the last externally verified green main remains `82bf54d` (PR #29, run 47598096225); `ac52356` has no green CI run and is not recorded as verified.
+- Branch inventory: the patch-17 row is marked merged (#30, squash commit `ac52356`); the patch-18 row is added (#31 open, the expected number); 30 branches. The file audit matrix rows for the changed files are regenerated. Gate counts unchanged: 8 PASS, 4 PARTIAL (E, H, J, K), 0 FAIL.
+
 ## [Unreleased] - Removed-domain correction pass (2026-12-05, local until pushed, not a tag, not a GitHub release)
 
 Based on main at `82bf54d2d2944c847ed52e72d606599babb8b022` (PR #29, CI run https://github.com/segz7448/NSAL/actions/runs/47598096225, success). No change to any LICENSE text. No tag or release exists or was created.
