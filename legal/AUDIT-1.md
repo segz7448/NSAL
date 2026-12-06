@@ -1,5 +1,8 @@
 # Audit 1: first self audit of the master correction pass (2026-12-05)
 
+Historical record, written before the release. Statements below that no tag or release exists were true when written. Tag `nsal-1.0` and the GitHub release NSAL 1.0 were published later on 2026-12-05.
+
+
 Scope: the NSAL repository, local tree based on main `db4c2650b201402aa8f50ccc86bb7987cbcbfce0`. Nothing committed or pushed. This is a self audit, not a legal review. Statuses use the prompt's words.
 
 | Check | Evidence | Status |

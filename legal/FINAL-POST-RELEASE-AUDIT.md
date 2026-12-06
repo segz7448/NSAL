@@ -84,6 +84,10 @@ The commit that carries this report is later than `a4bb0f2`; its own CI result i
 
 https://license.novamail.store returns 200 over HTTPS (certificate issued by Google Trust Services, valid until 2027-03-05; Cloudflare). Pages /nsal/, /nasl/, /announcements/, /verify/, /status/, /compare/, /adopt/, /contact/, /nsal/license/, /nasl/license/, /verify.json and /sitemap.xml all return 200. `https://license.novamail.store/nsal/LICENSE.txt` is byte-identical to the NSAL LICENSE (`cmp`, SHA-256 `d55d1b8d...6ac77`). The NASL copy hashes to `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, which equals the hash in the site's own verify.json (the NASL repository is another agent's scope and was not compared with its tag here). The announcement names NASL 1.0 and NSAL 1.0, links both repositories, states the attorney details as owner-stated and not independently verified, and claims no external certification. The footer reads "Built from NASL 45198fc and NSAL 7a77600", the release commits. https://novamail.store returns 404 JSON on its root; that is the company site and is outside this repository. Not done in this pass: mobile and desktop rendering, a link-by-link crawl and the release download links from the site (the site links the GitHub repositories and the LICENSE.txt files).
 
+## Public announcement (Published and verified against the live site)
+
+The announcement for NSAL 1.0 and NASL 1.0 is published at https://license.novamail.store/announcements/ (pages `/announcements/nsal-1-0/` and `/announcements/nasl-1-0/`; site version `508f9ea3`, verified by the site agent about 11:07 PM PST on 2026-12-05, and read again with `curl` about 11:31 PM PST: all three pages return 200). It is recorded as published, not as an open task. Other distribution channels are not done and stay not done unless the owner asks.
+
 ## Outstanding owner decisions
 
 - Pool definitions: "eligible licensing income", contribution eligibility, size measurement, allocation formula, establishment procedure, administration, record keeping and deductions. All undefined; none was invented ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)).

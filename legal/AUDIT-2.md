@@ -1,5 +1,8 @@
 # Audit 2: second audit, trying to disprove the completion claims (2026-12-05)
 
+Historical record, written before the release. Statements below that no tag or release exists were true when written. Tag `nsal-1.0` and the GitHub release NSAL 1.0 were published later on 2026-12-05.
+
+
 Method: start from the claims in Audit 1 and try to break each one on a copy of the final tree.
 
 | Attack | Result | Status |
