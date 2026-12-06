@@ -538,5 +538,11 @@ r=$(rc reg-regno); printf '\nTrademark registration number: 9876543.\n' >> "$r/l
 r=$(rc reg-col); sed -i 's/| Verifier |/| Person |/' "$r/legal/VERIFICATION-EVIDENCE-REGISTER.md"; expect_msg "register lacks the Verifier column" 'lacks the column Verifier' $chk ownership "$r"
 r=$(rc own-readme); sed -i 's/transfers no ownership/transfers ownership/' "$r/README.md"; expect_msg "README drops the no-transfer statement" 'does not say adopting NSAL transfers no ownership' $chk ownership "$r"
 r=$(rc own-notice); printf '\nOwnership: Not verified.\n' >> "$r/NOTICE"; expect_msg "NOTICE says ownership not verified" 'presents ownership as unverified' $chk ownership "$r"
+# ---- release status (master correction round 2, 2026-12-06)
+expect "release status passes on the repository" 0 $chk releasestatus "$repo"
+r=$(rc rel-gov); printf '\nNo tags exist (API: 0 tags, 0 releases).\n' >> "$r/GOVERNANCE.md"; expect_msg "GOVERNANCE says no tags exist" 'says no tag or release exists although nsal-1.0 is published' $chk releasestatus "$r"
+r=$(rc rel-gate); sed -i '0,/no signing key and no signature exist;/s//no key, no signature, no tag, no release;/' "$r/legal/RELEASE-READINESS.md"; expect_msg "Gate I says no tag, no release" 'says no tag or release exists although nsal-1.0 is published' $chk releasestatus "$r"
+r=$(rc rel-readme); printf '\nNo release or tag exists.\n' >> "$r/README.md"; expect_msg "README says no release or tag exists" 'says no tag or release exists although nsal-1.0 is published' $chk releasestatus "$r"
+r=$(rc rel-hist); printf '\nHistorical record: no release exists at the time of this note.\n' >> "$r/GOVERNANCE.md"; expect "historical no-release wording stays accepted" 0 $chk releasestatus "$r"
 echo "passed=$pass failed=$failn"
 [ "$failn" = 0 ]
