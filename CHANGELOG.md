@@ -3,6 +3,11 @@
 NSAL 1.0 is the final stable release, approved for publication by Nova Inc. on 2026-12-05 (Decision 8 in [legal/OWNER-DECISIONS-PENDING.md](legal/OWNER-DECISIONS-PENDING.md)). Earlier candidates are preserved as history. The attorney legal review is recorded as a completed milestone, based on the project's stated legal history. NSAL 1.0 was published on 2026-12-05 as tag `nsal-1.0` and the GitHub release [NSAL 1.0](https://github.com/segz7448/NSAL/releases/tag/nsal-1.0) (unsigned; integrity by SHA-256 checksums).
 
 
+
+## [Unreleased] - Attorney review date record (2026-12-05, local until pushed, not a tag, not a GitHub release)
+
+No change to any LICENSE text. The owner stated the attorney review date (phonemsg-01M94WVHBA091N50GYQA4T8NHX: the review date is today's date, 2026-12-05). Branch inventory: the patch-19 row is marked merged (#32, squash commit `d4bdcab`); the patch-20 row is added (#33 open, the expected number); 32 branches. Verification record unchanged (main `7a77600` is one commit behind live main `d4bdcab`, whose CI run 47612710982 also succeeded; within the recorded tolerance). Recorded as owner-stated, not independently verified, in legal/LEGAL-REVIEW.md, README.md, FAQ.md, GOVERNANCE.md and legal/CROSS-REPO-MATRIX.md. The attorney's address, bar number and written opinion were not supplied and are not stored or invented. Gate counts unchanged: 8 PASS, 4 PARTIAL (E, H, J, K), 0 FAIL.
+
 ## [Unreleased] - Post-release record synchronization pass (2026-12-05, local until pushed, not a tag, not a GitHub release)
 
 Based on main at `7a7760079bd1b9bf6db7391f501eff09668543d4` (PR #31, CI run https://github.com/segz7448/NSAL/actions/runs/47602012501, success). No change to any LICENSE text. Tag `nsal-1.0` and the GitHub release NSAL 1.0 exist: they were published 2026-12-05 under Decision 8.
