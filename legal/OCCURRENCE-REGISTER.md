@@ -25,7 +25,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 ## Totals
 
 - Tracked files: 109
-- Matched lines: 667
+- Matched lines: 668
 - Class D: 357
 - Class E: 9
 - Class F: 12
@@ -33,7 +33,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 - Class J: 118
 - Class K: 25
 - Class N: 84
-- Class R: 50
+- Class R: 51
 
 ## Per-file treatment (every tracked file)
 
@@ -55,7 +55,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `CONTRIBUTING.md` | current-document | 0 | none |
 | `COPYRIGHT-AND-ATTRIBUTION.md` | current-document | 0 | none |
 | `FAQ.md` | current-document | 0 | none |
-| `GOVERNANCE.md` | current-document | 53 | F 1, N 2, R 50 |
+| `GOVERNANCE.md` | current-document | 54 | F 1, N 2, R 51 |
 | `LICENSE` | license-text | 5 | K 5 |
 | `NOTICE` | license-text | 1 | K 1 |
 | `NSAL-CREDITS.md` | current-document | 0 | none |

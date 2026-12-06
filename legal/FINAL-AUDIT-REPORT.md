@@ -14,17 +14,17 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main 5b201a0)
+## Current verification (main aff04d3)
 
-Read from the GitHub API (public endpoints) on 2026-12-06 (about 1:00 PM PST), after PR #51 (squash merged 2026-12-06). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this record cannot name its own CI result.
+Read from the GitHub API (public endpoints) on 2026-12-06 (about 1:10 PM PST), after PR #52 (squash merged 2026-12-06). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this record cannot name its own CI result.
 
 | Item | Record |
 |---|---|
-| Main head verified | `5b201a04701f2e920cb7250291e030f88eb84d58` ("Apply owner decisions: contributor-pool record and code-owner review (#51)"), squash merge of PR #51 (https://github.com/segz7448/NSAL/pull/51), read from the GitHub API on 2026-12-06 |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47687702973 (push, `5b201a0`, branch `main`, workflow `documentation-check`, created 2026-12-06T18:50:25Z), conclusion **success** |
-| CI head SHA | `5b201a04701f2e920cb7250291e030f88eb84d58` |
+| Main head verified | `aff04d3550598cd0f5334dab6c7906eb59c6eb09` ("NSAL: final production reconciliation (stale ruleset and review status, 5b201a0 verification record) (#52)"), squash merge of PR #52 (https://github.com/segz7448/NSAL/pull/52), read from the GitHub API on 2026-12-06 |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47702031102 (push, `aff04d3`, branch `main`, workflow `documentation-check`, created 2026-12-06T21:08:45Z), conclusion **success** |
+| CI head SHA | `aff04d3550598cd0f5334dab6c7906eb59c6eb09` |
 | CI conclusion | success |
-| Required job | `check` (conclusion success, read from the jobs API of run 47687702973 on 2026-12-06) |
+| Required job | `check` (conclusion success, read from the jobs API of run 47702031102 on 2026-12-06) |
 | Tests | **437 of 437** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of the correction branch that carries this record on 2026-12-06 (a local result, not a CI result) |
 | Tracked files | 109 |
 | Root LICENSE SHA-256 | `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` (the final NSAL 1.0 text) |
@@ -42,6 +42,20 @@ Read from the GitHub API (public endpoints) on 2026-12-06 (about 1:00 PM PST), a
 A passing CI run and passing fixtures show that the repository checks pass. They are not legal review, legal approval or release authorization, and every gate in [RELEASE-READINESS.md](RELEASE-READINESS.md) stays as recorded there.
 
 The operative license files were not changed by this correction: the diff of the correction commit does not touch LICENSE, rc5/LICENSE, rc4/LICENSE, rc3/LICENSE or versions/rc2/LICENSE.
+
+### Historical record (main 5b201a0, PR #51, superseded by the table above)
+
+Read from the GitHub API (public endpoints) on 2026-12-06 (about 1:00 PM PST), after PR #51.
+
+| Item | Record |
+|---|---|
+| Main head verified | `5b201a04701f2e920cb7250291e030f88eb84d58` (PR #51), squash merge of PR #51 (https://github.com/segz7448/NSAL/pull/51) |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47687702973 (push, `5b201a0`, branch `main`, workflow `documentation-check`, created 2026-12-06T18:50:25Z), conclusion **success** |
+| CI head SHA | `5b201a04701f2e920cb7250291e030f88eb84d58` |
+| CI conclusion | success |
+| Required job | `check` (conclusion success) |
+| Tests | **437 of 437** validator fixtures passed, run locally on 2026-12-06 |
+| Tracked files | 109 |
 
 ### Historical record (main 8a2e967, PR #50, superseded by the table above)
 
