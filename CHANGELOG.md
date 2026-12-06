@@ -4,6 +4,11 @@ NSAL 1.0 is the final stable release, approved for publication by Nova Inc. on 2
 
 
 
+
+## [Unreleased] - Attorney jurisdiction record (2026-12-05, local until pushed, not a tag, not a GitHub release)
+
+No change to any LICENSE text. The owner stated the jurisdiction for the legal review as Delaware (owner messages phonemsg-01M91052RS4CHEJMHGNNWXXFQ0 and phonemsg-01M910AVZ63CYXX37DQDHCE6F5 of 2026-12-04, and the 2026-12-05 request phonemsg-01M94WF1XR00DK56VPE8ZFK8CM to record the attorney name and jurisdiction everywhere). Recorded as owner-stated, not independently verified, next to the attorney (Caleb Williams, APEX) and the review date 2026-12-05 in legal/LEGAL-REVIEW.md, README.md, FAQ.md, GOVERNANCE.md and legal/CROSS-REPO-MATRIX.md. No address, bar number or written opinion was supplied or invented. Branch inventory: the patch-20 row is marked merged (#33, squash commit `1606977`); the patch-21 row is added (#34 open, the expected number); 33 branches. Gate counts unchanged: 8 PASS, 4 PARTIAL (E, H, J, K), 0 FAIL.
+
 ## [Unreleased] - Attorney review date record (2026-12-05, local until pushed, not a tag, not a GitHub release)
 
 No change to any LICENSE text. The owner stated the attorney review date (phonemsg-01M94WVHBA091N50GYQA4T8NHX: the review date is today's date, 2026-12-05). Branch inventory: the patch-19 row is marked merged (#32, squash commit `d4bdcab`); the patch-20 row is added (#33 open, the expected number); 32 branches. Verification record unchanged (main `7a77600` is one commit behind live main `d4bdcab`, whose CI run 47612710982 also succeeded; within the recorded tolerance). Recorded as owner-stated, not independently verified, in legal/LEGAL-REVIEW.md, README.md, FAQ.md, GOVERNANCE.md and legal/CROSS-REPO-MATRIX.md. The attorney's address, bar number and written opinion were not supplied and are not stored or invented. Gate counts unchanged: 8 PASS, 4 PARTIAL (E, H, J, K), 0 FAIL.
