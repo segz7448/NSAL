@@ -10,7 +10,7 @@ In the Status column, Open means the risk remains. It does not mean an owner dec
 | R4 | Governing law and venue are the owner's choice (Delaware, D3 to D5) and enforceability is untested (D11). | Medium / Medium | Counsel review (waived by the owner). | Decided, unreviewed |
 | R5 | Ambiguous Commercial Use definition (DD-1 to DD-3). | Medium / High | RC3 draft addresses it; counsel review still needed. | Open |
 | R6 | Binary redistribution and sublicensing unclear (DD-5). | Medium / Medium | RC3 draft addresses it; counsel review still needed. | Open |
-| R7 | The CLA acceptance process is adopted (D6) but not active and no record exists; contributions cannot be relicensed until a valid record exists (DD-6). | High if external PRs arrive / Medium | Proposal and validator drafted, not active. Without a valid record a contribution is NSAL only and the CLA rights are not claimed. | Open |
+| R7 | The CLA acceptance process is active for new submissions from 2026-12-05 (the `cla` check is a required check on protect-main since 2026-12-06) and no acceptance record exists; contributions cannot be relicensed until a valid record exists (DD-6). | High if external PRs arrive / Medium | Process, workflow and validator in force. Without a valid record a contribution is NSAL only and the CLA rights are not claimed. | Open |
 | R8 | Wide patent termination trigger (DD-7, D10). | Medium / Medium | Counsel review. | Open |
 | R9 | Single maintainer: no second reviewer, account compromise risk. | Medium / High | Second maintainer; 2FA audit; backup mirror. | Open |
 | R10 | No signing key; release authenticity cannot be shown. | Certain until fixed / Medium | Choose signing method (docs/release-integrity.md). | Open |
