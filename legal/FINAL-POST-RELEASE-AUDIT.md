@@ -1,0 +1,98 @@
+# NSAL 1.0 final post-release audit
+
+Audit date: 2026-12-05 (about 10:30 PM to 11:00 PM PST). Repository: https://github.com/segz7448/NSAL. Scope: the post-release pass requested in the owner's master prompt of 2026-12-05 10:30 PM (phonemsg-01M950RDGESTV4FCWD8STMNB41). This is an engineering audit. It is not legal advice and it does not reopen the legal review, which the owner states was completed on 2026-12-05 (owner-stated, not independently verified; no written opinion is stored here).
+
+Status words used below: Implemented, Tested and passed, Verified against live publication, Not done in this pass.
+
+## Release verification (Verified against live publication)
+
+| Item | Result |
+|---|---|
+| Tag | `nsal-1.0` -> `7a7760079bd1b9bf6db7391f501eff09668543d4`, read from the GitHub API on 2026-12-05; the tag has not moved since the release |
+| Release | https://github.com/segz7448/NSAL/releases/tag/nsal-1.0, "NSAL 1.0", published 2026-12-06T05:07:35Z (2026-12-05 PST), assets `NSAL-1.0.tar.gz` (248623 bytes) and `SHA256SUMS` |
+| Archive SHA-256 | `caff12bc590816d931bc1ec9af39d10d86c208aa4248e3d2920d32a5bc2d2c53`; the downloaded asset hashed with `sha256sum` equals the published SHA256SUMS line |
+| Archive contents | `diff -rq` of the extracted archive against `git archive nsal-1.0` found no difference |
+| Root LICENSE | SHA-256 `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` at the tag and on main (byte-identical) |
+| CLA.md | unchanged between `nsal-1.0` and main before this pass; changed by no commit of this pass |
+| Changes since the tag | commits #32, #33, #34, #35, #36 only: records, owner-stated attorney details, the CLA check hardening, the verification record. No LICENSE or CLA.md change |
+
+The post-release changes are not part of the release archive. No tag was created or moved and no release was created or edited.
+
+## Inventory
+
+Tracked files: 104 including this report (103 before it). Folders containing tracked files: 20. The per-file matrix is [FILE-AUDIT-MATRIX.md](FILE-AUDIT-MATRIX.md) (path, type, size, SHA-256 prefix, stale-wording hits, result) and the inventory is [FULL-REPOSITORY-AUDIT.md](FULL-REPOSITORY-AUDIT.md). Both were produced by a program over every tracked file and are regenerated for the files changed in each pass.
+
+Depth of inspection, stated plainly: in this pass I read in full the CLA mechanism and every file that states the CLA status (CLA.md, the two workflows, `tools/cla-acceptance-check.sh`, `tools/nsal-check.sh` CLA section, `docs/cla-acceptance-process.md`, `legal/RELEASE-READINESS.md`, `legal/RC5-BLOCKED-SOURCE-MATERIAL.md`, `legal/OWNER-DECISIONS-PENDING.md`, `legal/FINAL-AUDIT-REPORT.md`), and ran the program-based stale-wording search and the checker over all tracked files. I did not re-read every line of every one of the 103 files in this pass. The earlier passes (2026-12-04 and 2026-12-05) recorded the line-by-line audit; this pass did not repeat it.
+
+## Corrections made in this pass
+
+| File | Correction |
+|---|---|
+| tools/cla-acceptance-check.sh | The acceptance statement must now be a line of its own and match the required statement exactly (version and CLA.md checksum). Quoted, partial, conflicting, extra-word, negated, wrong-version (including Version 1.05) and wrong-checksum statements fail with exit 1. Missing arguments exit 2 |
+| tests/run-tests.sh | 10 new fixtures for the cases above (408 total) and the branch count |
+| tools/nsal-check.sh | The usage comment said the CLA is "draft and not in force"; it now describes what the check enforces |
+| legal/RELEASE-READINESS.md | Two present-tense statements that the CLA is not in force corrected |
+| legal/RC5-BLOCKED-SOURCE-MATERIAL.md | The "not in force" statement marked as RC5-era history; the activation decision recorded |
+| legal/FINAL-AUDIT-REPORT.md | RC3-era answers labeled historical; the verification record moved to main `4a82237` |
+| docs/cla-acceptance-process.md | New Section 7 states the five CLA facts separately |
+| GOVERNANCE.md, CHANGELOG.md, legal/FILE-AUDIT-MATRIX.md | Branch inventory, change log, matrix rows |
+| GitHub repository metadata | Description now "Nova Source Available License (NSAL), Version 1.0, released ..." and website https://license.novamail.store (read back on the repository page). No topics were set |
+
+## Legal integrity
+
+- NSAL restrictions, noncommercial permissions and commercial licensing requirements: unchanged (LICENSE unchanged).
+- CLA Sections 3(b) and 3(c) (Nova Inc. commercial relicensing and sublicensing as part of the project): unchanged. No copyright assignment was introduced; contributors keep ownership.
+- NSAL and NASL stay separate; no NASL file was touched.
+- Contributor pool boundaries unchanged (voluntary, 10% aggregate maximum, no separate individual cap, exactly six months). Its definitions remain open owner decisions (below).
+- No external identifier or certification scheme is used or claimed.
+
+## CLA operational status (five separate facts)
+
+| Fact | Status |
+|---|---|
+| CLA text approved | Yes, CLA.md Version 1.0 |
+| Activated by the owner | Yes, in force for new submissions from 2026-12-05 (owner message phonemsg-01M948800A8K6MFEJPNMKDC4B7) |
+| Submission process enforces acceptance | Yes for pull requests: workflow `cla-acceptance` runs `tools/cla-acceptance-check.sh`. It is not a required status check in the repository rulesets (an owner change), and it does not cover direct pushes by people with write access |
+| A particular contributor accepted | None recorded. No non-owner pull request has exercised the live check. No acceptance record exists and none was invented |
+| Evidence retained | The pull request body, GitHub account, head commit and check run are the public record. No private storage exists or is claimed |
+
+## Security findings
+
+- Workflows use no third-party actions and no secrets; `cla-acceptance` has `contents: read`, `documentation-check` has `contents: read` and `actions: read`. Neither uses `pull_request_target`, so fork pull requests run unprivileged. Implemented, unchanged.
+- The CLA check fed the pull request body to a shell through a file, not through command text; the fix of this pass closed a looseness (statement parts matched anywhere in the body), not an injection hole.
+- Finding, not changed: tracked scripts in `tools/` have mode 100644 (not executable). They are run as `bash tools/...` in the workflows and docs, so nothing breaks. Changing file modes through the web upload path is not available here.
+- Finding, owner action: the `cla` check is not a required status check, so a maintainer can merge without it.
+
+## Tests (Tested and passed)
+
+Commands: `bash tests/run-tests.sh` (408 of 408 passed, 0 failed, run locally on the tree of PR #36; 398 of 398 on the tree of #34) and `bash tools/nsal-check.sh all .` (no FAIL; with `NSAL_ONLINE=1` the live checks passed except the expected "branch not yet created" line before each pass's own branch existed). Release archive, LICENSE and website checks were done with curl, sha256sum, cmp and diff as listed above.
+
+## CI runs (read from the GitHub API)
+
+| Run | Commit | Result |
+|---|---|---|
+| documentation-check 47613822011 (push, main) | `4a82237` (#34) | success |
+| cla-acceptance 47618765102, documentation-check 47618765151 (PR #35) | `669dff1` | success |
+| documentation-check 47618972725 (push, main) | `2dd530d` (#35) | **failure**: the verification record was 4 commits behind main (limit 3). A record-lag gate, not a test or license failure. Fixed by #36 |
+| cla-acceptance 47619337042, documentation-check 47619337047 (PR #36) | `ff1a587` | success |
+| documentation-check 47619517473 (push, main) | `a4bb0f2` (#36) | success |
+
+The commit that carries this report is later than `a4bb0f2`; its own CI result is not recorded here.
+
+## Website (Verified against live publication, 2026-12-05 about 10:36 PM PST)
+
+https://license.novamail.store returns 200 over HTTPS (certificate issued by Google Trust Services, valid until 2027-03-05; Cloudflare). Pages /nsal/, /nasl/, /announcements/, /verify/, /status/, /compare/, /adopt/, /contact/, /nsal/license/, /nasl/license/, /verify.json and /sitemap.xml all return 200. `https://license.novamail.store/nsal/LICENSE.txt` is byte-identical to the NSAL LICENSE (`cmp`, SHA-256 `d55d1b8d...6ac77`). The NASL copy hashes to `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, which equals the hash in the site's own verify.json (the NASL repository is another agent's scope and was not compared with its tag here). The announcement names NASL 1.0 and NSAL 1.0, links both repositories, states the attorney details as owner-stated and not independently verified, and claims no external certification. The footer reads "Built from NASL 45198fc and NSAL 7a77600", the release commits. https://novamail.store returns 404 JSON on its root; that is the company site and is outside this repository. Not done in this pass: mobile and desktop rendering, a link-by-link crawl and the release download links from the site (the site links the GitHub repositories and the LICENSE.txt files).
+
+## Outstanding owner decisions
+
+- Pool definitions: "eligible licensing income", contribution eligibility, size measurement, allocation formula, establishment procedure, administration, record keeping and deductions. All undefined; none was invented ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)).
+- Whether to make the `cla` check a required status check, and whether to set up private storage for the fuller acceptance record.
+- Gates E, H, J and K stay PARTIAL in [RELEASE-READINESS.md](RELEASE-READINESS.md) for the reasons recorded there.
+
+## Known limitations
+
+No line-by-line re-read of all 103 files in this pass (see Inventory). Tag signing was not done (checksum-only release, accepted by the owner). The live CLA check has not been exercised by an external contributor.
+
+## Final project status
+
+RELEASED WITH DOCUMENTED OWNER DECISIONS STILL OPEN.
