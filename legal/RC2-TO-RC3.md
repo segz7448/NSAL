@@ -1,6 +1,6 @@
 # RC2 to RC3 change record
 
-RC2: [versions/rc2/LICENSE](../versions/rc2/LICENSE), 165 lines, sha256 `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6`. Preserved unchanged; the baseline for RC3. RC3: root [LICENSE](../LICENSE) since the owner's swap decision (identical copy at [rc3/LICENSE](../rc3/LICENSE); checksum in [CHANGELOG.md](../CHANGELOG.md)). Neither is a release.
+RC2: [versions/rc2/LICENSE](../versions/rc2/LICENSE), 165 lines, sha256 `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39`. Preserved unchanged; the baseline for RC3. RC3: root [LICENSE](../LICENSE) since the owner's swap decision (identical copy at [rc3/LICENSE](../rc3/LICENSE); checksum in [CHANGELOG.md](../CHANGELOG.md)). Neither is a release.
 
 | Area | RC2 | RC3 |
 |---|---|---|

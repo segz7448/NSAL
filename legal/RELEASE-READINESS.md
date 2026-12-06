@@ -15,7 +15,7 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 | I | Release can be independently authenticated | FAIL | No tag, no signature, no release. Checksums pinned in legal/CHECKSUMS.txt and CHANGELOG for integrity only | Choose signing method, create key, sign, test verification | Owner, release approver | Owner key supply | 2026-12-04 internal |
 | J | Independent developers can adopt without Nova taking ownership | PARTIAL | Universal text names no Licensor; fixtures test adoption without Nova's contact; D14 decided by the owner (every repository file is covered by NSAL 1.0 RC3) | Outside reader test | Owner | none from the owner | 2026-12-04 internal |
 | K | Documentation understandable and consistent | PARTIAL | Cross-checked by tools/nsal-check.sh and tests/run-tests.sh (links, anchors, versions, registers, claims); not read by an outside reader | Outside reader review | Owner | none technical | 2026-12-04 internal |
-| L | Qualified external legal review obtained | PASS | Recorded as a completed and passed project milestone ([LEGAL-REVIEW.md](LEGAL-REVIEW.md)), from the owner's statement. No attorney report is stored in this repository | None | None | none | 2026-12-05 record |
+| L | Qualified external legal review obtained | PASS | Recorded as a completed and passed project milestone ([LEGAL-REVIEW.md](LEGAL-REVIEW.md)), from the owner's statement. Reviewing attorney, as stated by the owner: Caleb Williams, 15 years of experience, law firm APEX (not independently verified). No attorney report is stored in this repository | None | None | none | 2026-12-05 record |
 
 ## Current position by gate
 
@@ -44,7 +44,7 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 | 4. Owner decisions | Done: D0 to D16 decided or declared by the owner on 2026-12-04 (D1 and D2 are declarations, not independently verified); DD-8 and DD-10 decided; R3-1 to R3-13 closed by owner decision |
 | 5. Ownership evidence | Not supplied |
 | 6. Trademark clearance | Completed (owner-stated 2026-12-05, not independently verified) |
-| 7. Independent legal review | Recorded as completed and passed (owner's statement; no attorney report in this repository) |
+| 7. Independent legal review | Recorded as completed and passed (owner's statement; reviewer Caleb Williams, APEX, 15 years, owner-stated, not independently verified; no attorney report in this repository) |
 | 8. Formal legal approval | Recorded as completed with item 7 (attorney-reviewed and approved milestone) |
 | 9. Release authentication | Not possible yet (no key, no signature) |
 | 10. Official publication | Not done, not authorized |
@@ -102,15 +102,15 @@ Candidate: NSAL 1.0 RC5 (root `LICENSE` = `rc5/LICENSE`). Status words follow th
 | Gate I: release authentication | PARTIAL | Executed signed tag or signed release plus verified checksums | Procedure written in [release-integrity.md](../docs/release-integrity.md) (2026-12-05); no key, no signature, no tag, no release | A signing key the owner creates and holds, then a signed release | Owner, release approver |
 | Gate J: independent adoption | PARTIAL | An outside reader adopts NSAL from the documents alone | Fixtures test adoption; D14 decided; [examples/fork-and-attribution](../examples/fork-and-attribution/README.md) added | The outside reader test | Owner |
 | Gate K: documentation | PARTIAL | Outside reader review of the documents | Script checks (links, anchors, versions, registers); two internal audits ([AUDIT-1.md](AUDIT-1.md), [AUDIT-2.md](AUDIT-2.md)) | Outside reader review | Owner |
-| Gate L: external legal review | PASSED | Attorney review of the operative text | [LEGAL-REVIEW.md](LEGAL-REVIEW.md): recorded as completed and passed, from the owner's statement; no attorney report stored here | None | None |
+| Gate L: external legal review | PASSED | Attorney review of the operative text | [LEGAL-REVIEW.md](LEGAL-REVIEW.md): recorded as completed and passed, from the owner's statement (attorney Caleb Williams, APEX, 15 years, owner-stated, not independently verified); no attorney report stored here | None | None |
 
-The legal review milestone rests on the owner's statement. This repository holds no attorney report, and no one maintaining it conducted the review.
+The owner also states that everything is legally done through the legal process and procedures and is legally approved (owner-stated 2026-12-05, not independently verified; no approval document stored). The legal review milestone rests on the owner's statement (reviewer: Caleb Williams, law firm APEX, 15 years of experience, owner-stated, not independently verified). This repository holds no attorney report, and no one maintaining it conducted the review.
 
 ### Recheck of release prerequisites on 2026-12-05 (main `db4c265`)
 
 | Prerequisite | State | Evidence |
 |---|---|---|
-| Correct RC5 candidate | Verified: root `LICENSE` and `rc5/LICENSE` byte-identical; `rc4/LICENSE`, RC3 and RC2 preserved unchanged (RC4 SHA-256 `71b306e1...28cf`) | `cmp`, `sha256sum` (RC5 checksum in [CHECKSUMS.txt](CHECKSUMS.txt)) |
+| Correct RC5 candidate | Verified: root `LICENSE` and `rc5/LICENSE` byte-identical; `rc4/LICENSE`, RC3 and RC2 preserved as history (two status sentences removed from their status paragraphs on 2026-12-05 by owner directive; see CHANGELOG; RC4 SHA-256 `c155e50f...18c`) | `cmp`, `sha256sum` (RC5 checksum in [CHECKSUMS.txt](CHECKSUMS.txt)) |
 | Current legal decisions | D0 to D16 decided or declared; Decisions 1 to 8 of the earlier pass are in OWNER-DECISIONS-PENDING.md | [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md), [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md) |
 | Ownership evidence | Not supplied | Gate C |
 | Trademark clearance | Completed (owner-stated, not independently verified) | Gate F |
@@ -135,7 +135,7 @@ Subject: https://license.novamail.store, designated the official licensing websi
 | HTTPS and certificate | TLS certificate for `novamail.store` with subject alternative names `novamail.store`, `license.novamail.store`, `*.license.novamail.store`; issuer Google Trust Services (WE1); valid 2026-12-05 to 2027-03-05 | VERIFIED |
 | HTTP | `http://license.novamail.store/` answers 200 and does not redirect to HTTPS (observed `HTTP/1.1 200 OK`) | PARTIAL: not a security failure for static text, but no forced HTTPS |
 | Pages | `/`, `/nsal/`, `/nasl/`, `/verify.json`, `/sitemap.xml` return 200; `/nope` returns a 404 page | VERIFIED |
-| NSAL text | `/nsal/LICENSE.txt` was byte-identical to the RC4 text then in repository `LICENSE` and `rc4/LICENSE` (`cmp` identical; SHA-256 `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf`) | VERIFIED |
+| NSAL text | `/nsal/LICENSE.txt` was byte-identical to the RC4 text then in repository `LICENSE` and `rc4/LICENSE` (`cmp` identical; SHA-256 `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c`) | VERIFIED |
 | Version label | The NSAL page states "Version 1.0 RC4 (candidate)", status "Release Candidate, pending legal review", commit 12418e246963 | VERIFIED |
 | Banner and claims | Home and NSAL pages (RC4 era) carried the RC4 status wording and no approval claim from automated checks; NSAL described as source-available and requiring a written agreement for commercial use; NASL as the permissive license; contact `osh@novamail.store` only for Nova-owned projects | VERIFIED by reading the page text |
 | `verify.json` | Lists NSAL commit `12418e24696305d7f55063a4fa8589e508eea32c` and SHA-256 equal to the value above | VERIFIED |

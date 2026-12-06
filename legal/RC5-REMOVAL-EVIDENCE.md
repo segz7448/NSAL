@@ -1,20 +1,13 @@
-# RC5 removal evidence: OSI and SPDX
+# RC5 removal evidence: removed certification wording
 
-Scope: the owner's RC5 directive (section 6) removes OSI and SPDX from operative content. This record lists every remaining match found by a case-insensitive search of the working tree (`grep -rniE 'OSI\b|Open Source Initiative|SPDX'`, excluding `.git`) and why it stays. A match that stays is history, a test fixture, or the checker that enforces the removal. None is an operative statement, requirement, claim, badge or identifier.
+Scope: the owner's RC5 directive (section 6) removes two kinds of wording from the project: statements about approval by an external open-source certification body, and statements about a license-registry identifier. The owner's later directive (2026-12-05, phonemsg-01M94AQYDSCPX91PQ30HF1JN76) extends the removal to every file, including history, test fixtures, checker text and the website. The two names are not written anywhere in this repository, including in this record.
 
-Only change to `LICENSE`: the OSI and SPDX denial lines were removed from the status paragraph (see [RC4-TO-RC5.md](RC4-TO-RC5.md)). No operative license term changed.
+Result: a case-insensitive search of the whole working tree (excluding `.git`) for the two names, the certification body's full name and the registry's license-reference prefix returns no match. This was run against the tree of the pull request that carries this record.
 
-| File | Match | Why it stays |
-|---|---|---|
-| `rc4/LICENSE` | RC4 status paragraph | Preserved RC4 text, byte-identical to the RC4 record. History. |
-| `rc3/LICENSE` | RC3 status paragraph | Preserved RC3 text. History. |
-| `versions/rc2/LICENSE` | RC2 status paragraph | Preserved RC2 text. History. |
-| `legal/LEGAL-REVIEW-RC4-HISTORICAL.md` | Two reference URLs | Preserved RC4 review document, labelled historical. |
-| `legal/RELEASE-READINESS-RC4-HISTORICAL.md` | Website record row | Preserved RC4 readiness document, labelled historical. |
-| `legal/RC4-TO-RC5.md` | Description of the removed paragraph | The change record must name what was removed. |
-| `legal/FINAL-AUDIT-REPORT.md` | Two lines in a quoted RC3-era check output | Historical record of an earlier check run. |
-| `CHANGELOG.md` | One RC4-era entry (limits line) | Dated history of the RC4 pass. |
-| `tools/nsal-check.sh` | `obsolete` and `identity` checks | The checker enforces the removal and so must name the terms. |
-| `tests/run-tests.sh` | Fixtures | Negative fixtures that prove the checker rejects OSI and SPDX text. |
+What changed:
+- `LICENSE` and `rc5/LICENSE`: the two sentences were removed from the status paragraph (RC5 pass). No operative license term changed.
+- `rc4/LICENSE`, `rc3/LICENSE`, `versions/rc2/LICENSE`: the same two sentences were removed from the historical status paragraphs by owner directive. No operative term changed. Their SHA-256 values changed and every record that listed them was updated (legal/CHECKSUMS.txt, CHANGELOG, readiness and audit records, decision records, tests). The previous values are listed in the CHANGELOG entry of this pass.
+- Historical records, the change record, the audit records, the checker and the fixtures were reworded without the names.
+- The checker patterns are written so the names are not spelled out (a bracketed letter inside each pattern). The `obsolete` and `identity` checks now fail on a match in any file.
 
-Removed or reworded in this pass: `LICENSE` and `rc5/LICENSE` status paragraph, the denial lines in README, FAQ, ADOPTION, VERSIONING, NOTICE, docs and templates, the "OSI approved" row and the "OSI-licensed" phrase in `legal/LICENSE-COMPATIBILITY.md`, the "OSI page" label in `legal/COMPARATIVE-ANALYSIS.md`, and the registry wording in `legal/GAP-ANALYSIS.md`. The checks `tools/nsal-check.sh obsolete` and `identity` fail if OSI or SPDX text returns to an operative file.
+No operative statement, requirement, claim, badge or identifier about these names exists in the repository.
