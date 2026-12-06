@@ -26,6 +26,7 @@
 #   nsal-check.sh statusclaims <repo-dir>   D12 records the trademark status and is DECIDED by owner instruction; D1 to D14 list closing evidence
 #   nsal-check.sh review3 <repo-dir>        decision range D0 to D16, D14 RC2 versus RC3, branch inventory, current verification, required check
 #   nsal-check.sh support <repo-dir>        support and enforcement framework: 14 sections, attribution table, examples A to E, no invented contact, deadline or promise
+#   nsal-check.sh releasestatus <repo-dir>  no current governance or readiness document says no tag or release exists (nsal-1.0 is published) unless the line is marked historical
 #   nsal-check.sh stalestatus <repo-dir>    no live document calls a decided or closed item (DD-8, DD-10, R3-n, D0 to D16, governing law) open or pending
 #   nsal-check.sh currentwording <repo-dir> no pre-decision wording (text silent, no mechanism, no category decided) as current; decided rows agree with LICENSE, NOTICE, D14 and 11.1
 #   nsal-check.sh template <repo-dir>       templates/commercial-agreement.txt is a marked draft and states Sections 3.2 to 3.4, 7.1 patent permission, 9.8, 12.3
@@ -781,6 +782,18 @@ cmd_brand() {
   else echo "FAIL: tools/nsal-logo.sh missing"; bad=1; fi
   [ $bad = 0 ] && ok "brand: logo asset well-formed and animated, README placements, required-logo clause in LICENSE, rc5/LICENSE and rc4/LICENSE, required wording in docs, templates carry the logo, insert and check tool works, no registration claims" || fail=1
 }
+cmd_releasestatus() {
+  d=${1:?dir}; bad=0
+  # Current governance and readiness documents may not say no tag or no release exists unless the line is marked historical.
+  for rel in GOVERNANCE.md README.md legal/RELEASE-READINESS.md docs/release-artifacts.md docs/release-integrity.md docs/contributor-rights.md; do
+    f="$d/$rel"; [ -f "$f" ] || continue
+    while IFS= read -r l; do
+      echo "$l" | grep -qiE 'histor|superseded|before the release|pre-release|at the time|was true|were true|earlier|no release workflow|no tag or release may|creates no tag' && continue
+      echo "FAIL: $rel: says no tag or release exists although nsal-1.0 is published: $l" | cut -c1-260; bad=1
+    done < <(grep -hiE '(\bno tags?( or no| or|,| and) *(no )?releases?\b|\bno release or tag\b|\bno tags? exist|\b0 tags\b|\bno release exists)' "$f" 2>/dev/null)
+  done
+  [ $bad = 0 ] && ok "releasestatus: no current governance or readiness document says no tag or release exists" || fail=1
+}
 cmd_ownership() {
   d=${1:?dir}; bad=0; oe="$d/legal/OWNERSHIP-EVIDENCE.md"; reg="$d/legal/VERIFICATION-EVIDENCE-REGISTER.md"; rr="$d/legal/RECTIFICATION-REPORT.md"
   for f in "$oe" "$reg" "$rr"; do [ -f "$f" ] || { echo "FAIL: ownership status record missing: ${f#"$d"/}"; bad=1; }; done
@@ -813,7 +826,7 @@ cmd_all() {
   d=${1:?dir}
   cmd_required "$d"; cmd_links "$d"; cmd_dupes "$d"; cmd_stale "$d"; cmd_contact_scope "$d"
   cmd_grants "$d/rc3/LICENSE"; cmd_grants "$d/rc4/LICENSE"; cmd_grants "$d/rc5/LICENSE"; cmd_grants "$d/LICENSE"; cmd_records "$d"; cmd_pinned "$d"
-  cmd_identity "$d"; cmd_claims "$d"; cmd_obsolete "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"; cmd_review3 "$d"; cmd_support "$d"; cmd_brand "$d"; cmd_ownership "$d"
+  cmd_identity "$d"; cmd_claims "$d"; cmd_obsolete "$d"; cmd_cla "$d"; cmd_registers "$d"; cmd_workflow "$d"; cmd_anchors "$d"; cmd_historical "$d"; cmd_consistency "$d"; cmd_canonical "$d"; cmd_staleci "$d"; cmd_inventory "$d"; cmd_statusclaims "$d"; cmd_stalestatus "$d"; cmd_currentwording "$d"; cmd_template "$d"; cmd_review3 "$d"; cmd_support "$d"; cmd_brand "$d"; cmd_ownership "$d"; cmd_releasestatus "$d"
   cmd_version "$d"
   head -3 "$d/rc3/LICENSE" | grep -q 'RC3' || err "rc3/LICENSE does not say RC3"
   head -3 "$d/rc4/LICENSE" | grep -q 'RC4' || err "rc4/LICENSE does not say RC4"
@@ -848,6 +861,7 @@ case "${1:-}" in
   inventory) cmd_inventory "${2:-}";;
   statusclaims) cmd_statusclaims "${2:-}";;
   stalestatus) cmd_stalestatus "${2:-}";;
+  releasestatus) cmd_releasestatus "${2:-}";;
   currentwording) cmd_currentwording "${2:-}";;
   template) cmd_template "${2:-}";;
   review3) cmd_review3 "${2:-.}";;
