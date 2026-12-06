@@ -1,6 +1,6 @@
 # Release readiness assessment (gates A to L)
 
-Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58`, kept as history). Reassessed 2026-12-05 against the RC5 candidate (root `LICENSE` and `rc5/LICENSE`, main `72ab383` as the starting point; the RC5 checksum is in [CHECKSUMS.txt](CHECKSUMS.txt)). RC5 differs from RC4 only in the header and status paragraph ([RC4-TO-RC5.md](RC4-TO-RC5.md)). The earlier RC4-era assessment is kept unchanged as history in [RELEASE-READINESS-RC4-HISTORICAL.md](RELEASE-READINESS-RC4-HISTORICAL.md). **NSAL 1.0 RC5 is a release candidate, prepared and not published.** Legal review by a licensed attorney is recorded as a completed project milestone ([LEGAL-REVIEW.md](LEGAL-REVIEW.md)); that record rests on the owner's statement, and this repository holds no attorney report. No tag or release exists and none may be created without the owner's explicit authorization. Gates that depend on legal review now follow that milestone. Gates that need other evidence (ownership evidence, trademark clearance, signing, the contributor terms, an outside reader) keep their own status. The contributor and income-sharing terms are blocked by missing source material ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)).
+Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58`, kept as history). Reassessed 2026-12-05 against the RC5 candidate (root `LICENSE` and `rc5/LICENSE`, main `72ab383` as the starting point; the RC5 checksum is in [CHECKSUMS.txt](CHECKSUMS.txt)). RC5 differs from RC4 only in the header and status paragraph ([RC4-TO-RC5.md](RC4-TO-RC5.md)). The earlier RC4-era assessment is kept unchanged as history in [RELEASE-READINESS-RC4-HISTORICAL.md](RELEASE-READINESS-RC4-HISTORICAL.md). **NSAL 1.0 is the final stable release text, prepared and not published as a tag or release.** Updated 2026-12-05 for the final 1.0 text: the root `LICENSE` moved from the RC5 candidate to Version 1.0 (the version line and the status paragraph only; no operative term changed). `rc5/LICENSE` keeps the RC5 candidate. Release authorization is given (Decision 8 in [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md)) and the owner accepted a checksum-only, unsigned release (phonemsg-01M94C6MHWA78XZWJC9FQRGTK5), so Gate I is now PASS. Legal review by a licensed attorney is recorded as a completed project milestone ([LEGAL-REVIEW.md](LEGAL-REVIEW.md)); that record rests on the owner's statement, and this repository holds no attorney report. No tag or release exists and none may be created without the owner's explicit authorization. Gates that depend on legal review now follow that milestone. Gates that need other evidence (ownership evidence, trademark clearance, signing, the contributor terms, an outside reader) keep their own status. The contributor and income-sharing terms are blocked by missing source material ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)).
 
 | Gate | Requirement | Result | Evidence | Remaining action | Responsible role | Blocking dependency | Verified |
 |---|---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 | F | Patent and trademark boundaries defined and reviewed | PASS | Patent text covered by the recorded attorney review. Trademark clearance recorded as completed (owner-stated 2026-12-05, not independently verified; no report or opinion stored; D12). Preliminary web search in TRADEMARK-RESEARCH.md | None (independent verification optional) | None | none | 2026-12-05 internal |
 | G | Termination and liability consistent and reviewed | PASS | Sections 9 and 10 covered by the recorded attorney review | None | None | none | 2026-12-05 record |
 | H | Repository security controls implemented and verified | PARTIAL | Rulesets protect-main and protect-release-tags verified through the public rulesets API on 2026-12-04 (both active). The required status check `check` (GitHub Actions) is enabled and verified on protect-main; the pull request requirement, linear history, no force pushes and no deletion are also in the ruleset. `protect-release-tags` has the rules update, deletion and non-fast-forward only: it protects existing tags and does not restrict tag creation. Re-read live on 2026-12-05 (main `db4c265`): 0 tags, 0 releases, 0 open pull requests, 18 merged pull requests, 16 branches (GOVERNANCE.md), commit signature of main reported verified by GitHub (web-flow signature, not a Nova key). Not enabled: required approving reviews (count 0), code owner review, a second reviewer. Absent: release signing key, signed release, backup mirror. Unverified: the bypass-list state (the public API does not show it) | Owner chooses to enforce approving reviews and code owner review, names a second reviewer, supplies a signing key and a backup mirror, and checks the bypass list (D13 names the owner as maintainer; no second reviewer) | Owner | Repository settings; signing key | 2026-12-04 rulesets read through the public API in the correction pass; other items from earlier signed-in check |
-| I | Release can be independently authenticated | FAIL | No tag, no signature, no release. Checksums pinned in legal/CHECKSUMS.txt and CHANGELOG for integrity only | Choose signing method, create key, sign, test verification | Owner, release approver | Owner key supply | 2026-12-04 internal |
+| I | Release integrity can be independently verified | PASS | The owner accepted a checksum-only, unsigned release for NSAL 1.0 (owner decision 2026-12-05, phonemsg-01M94C6MHWA78XZWJC9FQRGTK5). Checksums pinned in [CHECKSUMS.txt](CHECKSUMS.txt) and [CHANGELOG.md](../CHANGELOG.md); `SHA256SUMS` will ship with the release; the release is described as integrity-only, not authenticated. No signing key exists and none is claimed | None for the 1.0 release; a signing key stays an open owner option for later releases | Owner, release approver | none | 2026-12-05 record |
 | J | Independent developers can adopt without Nova taking ownership | PARTIAL | Universal text names no Licensor; fixtures test adoption without Nova's contact; D14 decided by the owner (every repository file is covered by NSAL 1.0 RC3) | Outside reader test | Owner | none from the owner | 2026-12-04 internal |
 | K | Documentation understandable and consistent | PARTIAL | Cross-checked by tools/nsal-check.sh and tests/run-tests.sh (links, anchors, versions, registers, claims); not read by an outside reader | Outside reader review | Owner | none technical | 2026-12-04 internal |
 | L | Qualified external legal review obtained | PASS | Recorded as a completed and passed project milestone ([LEGAL-REVIEW.md](LEGAL-REVIEW.md)), from the owner's statement. Reviewing attorney, as stated by the owner: Caleb Williams, 15 years of experience, law firm APEX (not independently verified). No attorney report is stored in this repository | None | None | none | 2026-12-05 record |
@@ -29,7 +29,7 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 | F: Patent and trademark | Patent text covered by the recorded attorney review; trademark clearance completed (owner-stated, not independently verified) |
 | G: Termination and liability | Covered by the recorded attorney review |
 | H: Security | Main and release-tag rulesets exist; the required `check` status check is enabled and verified. Required approving reviews, code-owner review, a second reviewer, release signing and a backup mirror remain absent, and the bypass-list state is unverified |
-| I: Authentication | No signing key or signed release |
+| I: Integrity | Checksum-only integrity accepted by the owner (2026-12-05, phonemsg-01M94C6MHWA78XZWJC9FQRGTK5); no signing key or signed release exists and none is claimed |
 | J: Adoption and repository licensing | D14 decided; independent reader verification remains outstanding |
 | K: Documentation | Checked by script; no outside reader review |
 | L: Legal review | Completed and passed (recorded milestone, from the owner's statement) |
@@ -46,12 +46,12 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 | 6. Trademark clearance | Completed (owner-stated 2026-12-05, not independently verified) |
 | 7. Independent legal review | Recorded as completed and passed (owner's statement; reviewer Caleb Williams, APEX, 15 years, owner-stated, not independently verified; no attorney report in this repository) |
 | 8. Formal legal approval | Recorded as completed with item 7 (attorney-reviewed and approved milestone) |
-| 9. Release authentication | Not possible yet (no key, no signature) |
-| 10. Official publication | Not done, not authorized |
+| 9. Release authentication | Signature authentication waived by the owner for NSAL 1.0 (checksum-only accepted 2026-12-05, phonemsg-01M94C6MHWA78XZWJC9FQRGTK5); no key, no signature |
+| 10. Official publication | Authorized by the owner 2026-12-05 (Decision 8); not done |
 
 A checksum does not establish authenticity. A written CLA is not an operational acceptance process. A complete legal document does not establish ownership. A successful workflow does not authorize a release.
 
-Gate summary for the RC5 candidate: 7 PASS, 4 PARTIAL (E, H, J, K), 1 FAIL (I). The PASS gates are A, B, C, D, F, G and L. NSAL 1.0 RC5 is a release candidate, prepared and not published. No tag or release exists.
+Gate summary for NSAL 1.0: 8 PASS, 4 PARTIAL (E, H, J, K), 0 FAIL. The PASS gates are A, B, C, D, F, G, I and L. NSAL 1.0 is the final stable release text, prepared and not published. No tag or release exists.
 
 ## Outstanding matters rechecked (2026-12-04, main `51ed70b`)
 
@@ -67,8 +67,8 @@ Each item below was checked against this repository and, where stated, the publi
 | Signing key and signed release | None exists. None created | Gate I; 0 tags and 0 releases read from the API |
 | Backup mirror | None exists | Gate H; [GOVERNANCE.md](../GOVERNANCE.md) |
 | Outside reader review | Not done | Gates J and K |
-| Publication | Not done, not authorized | Release checklist gate 10 |
-| Release authorization | Not given | [release-checklist.md](../templates/release-checklist.md) |
+| Publication | Authorized by the owner 2026-12-05 (Decision 8); not done | Release checklist gate 10 |
+| Release authorization | Given by the owner 2026-12-05 (Decision 8: master prompt phonemsg-01M948800A8K6MFEJPNMKDC4B7, voice note phonemsg-01M94BX0CMBJYA99ZSQX75831Y) | [release-checklist.md](../templates/release-checklist.md) |
 | Scenario cases | 10 of 56 scenarios are not clear or only partly clear (the earlier audit counted 9 of 52, before RC4 added rows 53 to 56) | [SCENARIOS-RC3.md](SCENARIOS-RC3.md) |
 | Commercial Agreement | A draft template. Not signed, not independently reviewed, not approved | [commercial-agreement.txt](../templates/commercial-agreement.txt) |
 | Lawyer requests for documents | Procedure documented in 7 steps using routes the repository already has (public License question issue, the README contact for Nova-owned projects, private vulnerability reporting). No response time or outcome is promised | [SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md](SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md) Section 10 |
@@ -86,7 +86,7 @@ Legal review is no longer a blocker. Release is blocked because:
 
 ## Reassessment on 2026-12-05 (master correction pass): exact deliverables, evidence and owners
 
-Candidate: NSAL 1.0 RC5 (root `LICENSE` = `rc5/LICENSE`). Status words follow the master prompt: VERIFIED, PASSED, PARTIAL, BLOCKED, FAILED, NOT STARTED, NOT APPLICABLE. The table above keeps its own labels (FAIL means FAILED here). Every status below has a reason and an evidence reference. This table starts each row with the word Gate so that the gate-count check reads only the table above.
+Version: NSAL 1.0 final (root `LICENSE`); the RC5 candidate is preserved at `rc5/LICENSE`. Status words follow the master prompt: VERIFIED, PASSED, PARTIAL, BLOCKED, FAILED, NOT STARTED, NOT APPLICABLE. The table above keeps its own labels (FAIL means FAILED here). Every status below has a reason and an evidence reference. This table starts each row with the word Gate so that the gate-count check reads only the table above.
 
 | Gate | Status | Exact deliverable | Evidence that exists | Evidence still needed | Owner |
 |---|---|---|---|---|---|
@@ -98,28 +98,28 @@ Candidate: NSAL 1.0 RC5 (root `LICENSE` = `rc5/LICENSE`). Status words follow th
 | Gate F: patent and trademark | PASS | None (independent verification optional) | Trademark clearance owner-stated 2026-12-05, not independently verified; [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md) is the preliminary web search only; patent text covered by the recorded attorney review | None | None |
 | Gate G: termination and liability | PASSED | Attorney review of Sections 9 and 10 | Recorded milestone | None | None |
 | Gate H: repository security | PARTIAL | Enforced review, a second reviewer or an owner-accepted single-maintainer position, tag creation control (rule added 2026-12-05, see GOVERNANCE.md), signing key, backup mirror | Rulesets read live 2026-12-05: `protect-main` (pull request, linear history, required check `check`, no force push, no deletion, review count 0, code owner review off, stale approvals not dismissed) and `protect-release-tags` (creation, update, deletion, non-fast-forward since 2026-12-05 17:02 UTC; bypass list empty; enforcement not tested by creating a tag) | Owner's choices on approvals and tag creation; bypass list (not visible without sign-in); key; mirror | Owner |
-| Gate I: release authentication | PARTIAL | Executed signed tag or signed release plus verified checksums | Procedure written in [release-integrity.md](../docs/release-integrity.md) (2026-12-05); no key, no signature, no tag, no release | A signing key the owner creates and holds, then a signed release | Owner, release approver |
+| Gate I: release integrity | PASS | Owner-accepted checksum-only release: verified checksums, no signature (owner decision 2026-12-05, phonemsg-01M94C6MHWA78XZWJC9FQRGTK5) | Procedure written in [release-integrity.md](../docs/release-integrity.md) (2026-12-05, amended for the owner decision); checksums pinned in [CHECKSUMS.txt](CHECKSUMS.txt) and CHANGELOG; no key, no signature, no tag, no release; the release is described as unsigned and integrity-only | None for the 1.0 release; a signing key stays an open owner option for later releases | Owner, release approver |
 | Gate J: independent adoption | PARTIAL | An outside reader adopts NSAL from the documents alone | Fixtures test adoption; D14 decided; [examples/fork-and-attribution](../examples/fork-and-attribution/README.md) added | The outside reader test | Owner |
 | Gate K: documentation | PARTIAL | Outside reader review of the documents | Script checks (links, anchors, versions, registers); two internal audits ([AUDIT-1.md](AUDIT-1.md), [AUDIT-2.md](AUDIT-2.md)) | Outside reader review | Owner |
 | Gate L: external legal review | PASSED | Attorney review of the operative text | [LEGAL-REVIEW.md](LEGAL-REVIEW.md): recorded as completed and passed, from the owner's statement (attorney Caleb Williams, APEX, 15 years, owner-stated, not independently verified); no attorney report stored here | None | None |
 
 The owner also states that everything is legally done through the legal process and procedures and is legally approved (owner-stated 2026-12-05, not independently verified; no approval document stored). The legal review milestone rests on the owner's statement (reviewer: Caleb Williams, law firm APEX, 15 years of experience, owner-stated, not independently verified). This repository holds no attorney report, and no one maintaining it conducted the review.
 
-### Recheck of release prerequisites on 2026-12-05 (main `db4c265`)
+### Recheck of release prerequisites on 2026-12-05 (main `db4c265`; the version, signing and authorization rows were updated in the 1.0 pass)
 
 | Prerequisite | State | Evidence |
 |---|---|---|
-| Correct RC5 candidate | Verified: root `LICENSE` and `rc5/LICENSE` byte-identical; `rc4/LICENSE`, RC3 and RC2 preserved as history (two status sentences removed from their status paragraphs on 2026-12-05 by owner directive; see CHANGELOG; RC4 SHA-256 `c155e50f...18c`) | `cmp`, `sha256sum` (RC5 checksum in [CHECKSUMS.txt](CHECKSUMS.txt)) |
+| Correct version | Verified: the root `LICENSE` is the final NSAL 1.0 text (SHA-256 in [CHECKSUMS.txt](CHECKSUMS.txt)); `rc5/LICENSE` (the RC5 candidate), `rc4/LICENSE`, RC3 and RC2 are preserved as history (two status sentences removed from the RC4, RC3 and RC2 status paragraphs on 2026-12-05 by owner directive; see CHANGELOG; RC4 SHA-256 `c155e50f...18c`) | `cmp`, `sha256sum` |
 | Current legal decisions | D0 to D16 decided or declared; Decisions 1 to 8 of the earlier pass are in OWNER-DECISIONS-PENDING.md | [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md), [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md) |
 | Ownership evidence | Completed (owner-stated, not independently verified) | Gate C |
 | Trademark clearance | Completed (owner-stated, not independently verified) | Gate F |
 | Contributor agreement decision | Wording decided and placed in CLA.md; activation is an owner decision (Decision 3); CLA not active | Gate E |
 | Independent adoption review | Not done | Gate J |
 | Qualified legal review | Recorded as completed and passed | Gate L |
-| Release signing key, signed tag or release | None exist | Gate I |
+| Release signing key, signed tag or release | None exist; the owner accepted an unsigned, checksum-only release for NSAL 1.0 (2026-12-05, phonemsg-01M94C6MHWA78XZWJC9FQRGTK5) | Gate I |
 | Backup mirror | None exists | Gate H |
 | Archive and checksums | Checksums pinned for integrity ([CHECKSUMS.txt](CHECKSUMS.txt)); no release archive exists | Gate I |
-| Tag creation authorization, release authorization | Not given | [release-checklist.md](../templates/release-checklist.md) |
+| Tag creation authorization, release authorization | Release authorized by the owner 2026-12-05 (Decision 8: master prompt phonemsg-01M948800A8K6MFEJPNMKDC4B7, voice note phonemsg-01M94BX0CMBJYA99ZSQX75831Y); the tag name `nsal-1.0` is confirmed; the tag and the release are prepared, not created | [release-checklist.md](../templates/release-checklist.md) |
 | Website and canonical distribution | Owner designated https://license.novamail.store on 2026-12-05 (owner message phonemsg-01M93JAA0Z0VWQG6S3PPG1MFP6). Verified 2026-12-05, see the website verification record below: DNS, HTTPS, certificate, status codes, and the NSAL text byte-identical to LICENSE. No release archive or signed release exists; the page offers the candidate text only | Decision 7 (answered), Gate I |
 
 ## Website verification record (2026-12-05, RC4 content, historical)
