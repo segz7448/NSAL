@@ -2,6 +2,8 @@
 
 Status: **designed, not used.** No release, tag or signature exists.
 
+Owner decision (2026-12-05, message phonemsg-01M94C6MHWA78XZWJC9FQRGTK5): the owner accepted publishing NSAL 1.0 with checksums only, without a signature key. NSAL 1.0 will ship as an unsigned, integrity-only release: `SHA256SUMS` plus the pinned checksums in [CHANGELOG.md](../CHANGELOG.md) and [legal/CHECKSUMS.txt](../legal/CHECKSUMS.txt). The signing sections below stay as the procedure for any future signed release; for NSAL 1.0 the signature steps are waived by this decision, and no authenticity beyond the repository's own records is claimed.
+
 ## What each official release must have
 
 Version number; release date; immutable tag `nsal-X.Y` on the protected tag ruleset; the source commit SHA; changelog entry; release notes; LICENSE text; SHA-256 checksum file; signature where it works; verification instructions; recorded approval; recorded legal review status (completed milestone, see legal/LEGAL-REVIEW.md).
@@ -67,4 +69,4 @@ This procedure turns the proposals above into steps. It is a written procedure o
 11. **Release notes.** State the version, the date, what changed from the previous version, the checksums, the signature status (signed or unsigned), the legal review status as recorded in legal/LEGAL-REVIEW.md and that publication was authorized by the owner on a stated date.
 12. **Recovery procedure.** Follow the recovery steps in the previous section (verify against the offline copy and mirror, restore, publish a notice, issue a new version).
 
-Prerequisites that do not exist today: a release signing key (owner), an offline archive and a second-hosting mirror (owner), and the owner's written release authorization. Each is BLOCKED until the owner supplies it ([legal/OWNER-DECISIONS-PENDING.md](../legal/OWNER-DECISIONS-PENDING.md), [legal/RELEASE-READINESS.md](../legal/RELEASE-READINESS.md) Gate I).
+Prerequisites that do not exist today: an offline archive and a second-hosting mirror (owner). The owner's written release authorization is given (Decision 8, 2026-12-05, [legal/OWNER-DECISIONS-PENDING.md](../legal/OWNER-DECISIONS-PENDING.md)). A release signing key is waived for NSAL 1.0 by the owner's checksum-only decision above and stays an open owner option for future releases ([legal/RELEASE-READINESS.md](../legal/RELEASE-READINESS.md) Gate I).

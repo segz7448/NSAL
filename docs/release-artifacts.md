@@ -1,6 +1,6 @@
 # Release candidate archive and checksums
 
-Status: **procedure only.** This is the RC5 candidate. No tag, no release and no signature exists, and none is created by this procedure.
+Status: **procedure only.** The current text is NSAL 1.0 (root `LICENSE`); the RC5 candidate is preserved at `rc5/LICENSE`. No tag, no release and no signature exists, and none is created by this procedure.
 
 ## What the script does
 
