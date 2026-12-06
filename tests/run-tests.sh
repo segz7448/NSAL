@@ -245,7 +245,7 @@ r=$(rc vr-valid); expect "verification record 1: valid record (offline)" 0 $vr "
 out=$($vr "$r" 2>&1); echo "$out" | grep -q 'live GitHub state was NOT checked' && { pass=$((pass+1)); echo "PASS: verification record: offline mode says live GitHub state was not checked"; } || { failn=$((failn+1)); echo "TESTFAIL: offline mode does not say live state was not checked"; }
 r=$(rc vr-nosec); sed -i 's/^## Current verification/## Verification/' "$r/$R"; expect_msg "verification record 2: section missing" 'no current verification section' $vr "$r"
 r=$(rc vr-dupsec); printf '\n## Current verification (main '"$SH"')\n\n| Item | Record |\n|---|---|\n| Tags | 0 |\n' >> "$r/$R"; expect_msg "verification record 3: duplicate current sections" 'expected exactly one' $vr "$r"
-r=$(rc vr-duprow); sed -i '/^| Tags | 0 |/a | Tags | 1 |' "$r/$R"; expect_msg "verification record: duplicate row" "'Tags' more than once" $vr "$r"
+r=$(rc vr-duprow); sed -i '/^| Tags | 1 |/a | Tags | 0 |' "$r/$R"; expect_msg "verification record: duplicate row" "'Tags' more than once" $vr "$r"
 r=$(rc vr-badsha); sed -i '/^| Main head verified/s/'"$MS"'/'"$SH"'/' "$r/$R"; expect_msg "verification record 4: invalid main SHA" 'not a full 40-character SHA' $vr "$r"
 r=$(rc vr-nourl); sed -i '/^| CI on main/s|https://github.com/segz7448/NSAL/actions/runs/'"$RUN"'|no link|' "$r/$R"; expect_msg "verification record 5: CI URL missing" 'exactly one CI run URL' $vr "$r"
 r=$(rc vr-badrun); sed -i '/^| CI on main/s|runs/'"$RUN"'|runs/abc|' "$r/$R"; expect_msg "verification record 6: invalid run id" 'exactly one CI run URL' $vr "$r"
@@ -443,7 +443,7 @@ expect "nsal-check.sh all with no directory argument uses the current directory 
 expect "nsal-check.sh usage without a command prints usage and exits 2" 2 $chk
 out=$($chk 2>&1); echo "$out" | grep -q 'Live GitHub verification' && { pass=$((pass+1)); echo "PASS: usage text explains that live verification needs NSAL_ONLINE=1"; } || { failn=$((failn+1)); echo "TESTFAIL: usage text does not mention live verification"; }
 r=$(rc inv-stale-main); sed -i '/^| `main` | /s/`[0-9a-f]\{40\}`/`7f54fc4e58a88be6ca4f6fda48c1c00df9432815`/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: main row names a stale commit" 'branch inventory records main at 7f54fc4' $vr "$r"
-r=$(rc inv-count); sed -i 's/^30 branches exist/24 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 24 branches but lists 30' $vr "$r"
+r=$(rc inv-count); sed -i 's/^31 branches exist/24 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 24 branches but lists 31' $vr "$r"
 r=$(rc inv-dup); grep -m1 '^| `directive-v2` |' "$r/GOVERNANCE.md" > "$tmp/dup-row"; sed -i '/^| `directive-v2` |/r '"$tmp/dup-row" "$r/GOVERNANCE.md"; expect_msg "branch inventory: duplicate branch row" "lists branch 'directive-v2' more than once" $vr "$r"
 r=$(rc inv-nopr); sed -i '/^| `directive-v2` |/s/#2 merged/none/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: branch with no pull request" "row for 'directive-v2' names no pull request" $vr "$r"
 r=$(rc inv-none); sed -i 's/^## Branch inventory/## Branches/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: section missing" "exactly one 'Branch inventory' section" $vr "$r"

@@ -30,4 +30,4 @@ GitHub may show a custom license as "Other".
 
 ## Current status
 
-No release exists. NSAL 1.0 RC5 (root `LICENSE`, identical copy at `rc5/LICENSE`) is the current candidate; RC4 (`rc4/LICENSE`) and RC3 (`rc3/LICENSE`) are earlier candidates, kept unchanged; RC2 (`versions/rc2/LICENSE`) is the historical baseline and is never edited. No tag has been created. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md) for the legal review milestone and [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md) for release gates.
+NSAL 1.0 (root `LICENSE`) is published as tag `nsal-1.0` (2026-12-05). RC5 (`rc5/LICENSE`), RC4 (`rc4/LICENSE`) and RC3 (`rc3/LICENSE`) are earlier candidates, kept unchanged; RC2 (`versions/rc2/LICENSE`) is the historical baseline and is never edited. See [legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md) for the legal review milestone and [legal/RELEASE-READINESS.md](legal/RELEASE-READINESS.md) for release gates.
