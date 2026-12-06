@@ -14,7 +14,7 @@
 
 ## Release status
 
-NSAL 1.0 RC5 is a release candidate. It is prepared, not published as a final stable release. See [RELEASE-READINESS.md](RELEASE-READINESS.md).
+NSAL 1.0 is the final stable release text. It is prepared, not yet tagged or published. See [RELEASE-READINESS.md](RELEASE-READINESS.md).
 
 ## History
 

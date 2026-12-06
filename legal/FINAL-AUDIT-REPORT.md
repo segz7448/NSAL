@@ -14,26 +14,26 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main 7161f59)
+## Current verification (main d16cb17)
 
-Read from the GitHub API (public endpoints) on 2026-12-05 (about 5:00 PM PST), after PR #27 (the NSAL 1.0 final release pass, squash merged 2026-12-05). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
+Read from the GitHub API (public endpoints) on 2026-12-05 (about 6:10 PM PST), after PR #28 (the CLA activation pass, squash merged 2026-12-05). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
 
 | Item | Record |
 |---|---|
-| Main head verified | `7161f595795a5e84e189a2e6fa26ea562a43e60a` ("NSAL: final 1.0 version identity, Gate I checksum-only (owner decision), Decision 8 release authorization (#27)"), squash merge of PR #27 (https://github.com/segz7448/NSAL/pull/27), read from the GitHub run page on 2026-12-05 |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47590674628 (push, `7161f59`, branch `main`, workflow `documentation-check`, completed 2026-12-05), conclusion **success** |
-| CI head SHA | `7161f595795a5e84e189a2e6fa26ea562a43e60a` |
+| Main head verified | `d16cb1784c4c5151c3e718f0d1250f267e7260a7` ("NSAL: activate the CLA for new submissions - pull request acceptance check (Decision 3, master prompt 5.2) (#28)"), squash merge of PR #28 (https://github.com/segz7448/NSAL/pull/28), read from the GitHub run page on 2026-12-05 |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47596655281 (push, `d16cb17`, branch `main`, workflow `documentation-check`, completed 2026-12-05), conclusion **success** |
+| CI head SHA | `d16cb1784c4c5151c3e718f0d1250f267e7260a7` |
 | CI conclusion | success |
-| Required job | `check` (conclusion success, read from the run page of run 47590674628 on 2026-12-05) |
-| Tests | **390 of 390** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of `7161f59` on 2026-12-05 (a local result, not a CI result). The CI job passed on the same tree |
-| Tracked files | 101 |
-| Root LICENSE SHA-256 | `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` (the final NSAL 1.0 text of this pass; at the recorded main `e7368c7` the root LICENSE was the RC5 candidate `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034`) |
+| Required job | `check` (conclusion success, read from the run page of run 47596655281 on 2026-12-05) |
+| Tests | **397 of 397** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of `d16cb17` on 2026-12-05 (a local result, not a CI result). The CI job passed on the same tree |
+| Tracked files | 103 |
+| Root LICENSE SHA-256 | `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` (the final NSAL 1.0 text) |
 | rc5/LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
 | rc4/LICENSE SHA-256 | `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c` |
 | rc3/LICENSE SHA-256 | `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319` |
 | RC2 LICENSE SHA-256 | `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39` |
 | Root and rc5 | Differ by design in this pass: the root `LICENSE` is the final NSAL 1.0 text and `rc5/LICENSE` is the preserved RC5 candidate. rc4/LICENSE is preserved history and differs |
-| Root and RC3 | Differ by design: the root is RC5. rc3/LICENSE is preserved unchanged and versions/rc2/LICENSE is unchanged |
+| Root and RC3 | Differ by design: the root is the final NSAL 1.0 text. rc3/LICENSE is preserved unchanged and versions/rc2/LICENSE is unchanged |
 | Tags | 0 |
 | Releases | 0 |
 | Required status check | `check` (GitHub Actions) is enabled and verified on the active ruleset `protect-main`, read from the rulesets API |
