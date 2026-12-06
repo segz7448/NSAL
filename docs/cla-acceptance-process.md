@@ -66,6 +66,19 @@ A completeness-only run (the default, with neither option) is never proof of che
 | A particular contributor accepted the CLA | None recorded. No non-owner contribution has been submitted through the check |
 | Evidence retained | The pull request body, account, head commit and check run are the public record. No private storage exists; the fuller private record is not set up |
 
+Status in six separate terms (read 2026-12-06; none implies the next):
+
+| Term | State |
+|---|---|
+| CLA published | Yes. CLA.md Version 1.0 is in the repository and in the 1.0 release archive; main differs from the published copy only by the sentence removed from line 5 (see CHANGELOG) |
+| CLA technically validated | Yes, for structure and checksum, by `tools/nsal-check.sh` and `tools/cla-acceptance-check.sh` |
+| CLA acceptance required | By the contributor text and the `cla-acceptance` workflow, which fails a pull request without the statement. Not enforced by the ruleset: `cla` is not a required status check (live rules for `main`, 2026-12-06: only `check`) |
+| CLA acceptance received | None. No non-owner pull request has been submitted |
+| Acceptance record stored | No. The public pull request is the only record; no private store exists and none is claimed |
+| Acceptance verified | No record exists to verify |
+
+Owner action to make the requirement enforceable (not done, needs the owner's signed-in session and GitHub confirmation): in the ruleset `protect-main`, add the required status check `cla` (GitHub Actions). Until then the workflow only reports.
+
 A passing workflow run proves only that the statement text matched. It does not prove who the person is. Historical submissions are not accepted retroactively.
 
 ## 8. What is not done
