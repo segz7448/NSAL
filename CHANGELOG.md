@@ -9,6 +9,10 @@ NSAL 1.0 is the final stable release, approved for publication by Nova Inc. on 2
 
 
 
+## [Unreleased] - Master correction round 2 (2026-12-06, post-release, not a tag, not a GitHub release)
+
+Starting commit `fcb24caf0ed25b40d3384659fcdf6cce2e635030`. No LICENSE, CLA.md, NOTICE or checksum change; the `nsal-1.0` tag (`7a77600`) and the release assets are untouched. Fixed: the Gate I row in legal/RELEASE-READINESS.md no longer says no tag or release exists; the Gate E, CLA and open-item rows say the `cla` check runs but is not a required status check; GOVERNANCE.md tag ruleset row updated from the live API (tag and release exist); docs/cla-acceptance-process.md has a six-term CLA status table; legal/RECTIFICATION-REPORT.md section G records the live verification of the tag, release archive, checksums, LICENSE copies, ruleset state and served site LICENSE. New validator `releasestatus` and 4 fixtures (425 fixtures). Needs the owner: make `cla` a required check, optional dated note on the release body.
+
 ## [Unreleased] - Ownership and legal status rectification pass (2026-12-06, post-release, not a tag, not a GitHub release)
 
 No change to any LICENSE text, CLA.md, NOTICE, legal/CHECKSUMS.txt, the nsal-1.0 tag or the release archive. legal/OWNERSHIP-EVIDENCE.md, D1 and D2 in legal/LEGAL-DECISIONS.md, legal/OWNER-DECISIONS-PENDING.md, legal/RELEASE-READINESS.md, legal/RISK-REGISTER.md and README.md now state the owner-confirmed completed verifications (ownership, public, independent, legal review and approval, trademark, publisher and licensing authority) and no longer list them as outstanding. New: legal/VERIFICATION-EVIDENCE-REGISTER.md and legal/RECTIFICATION-REPORT.md (findings, classification, first and second audit). New `ownership` check in tools/nsal-check.sh with 11 fixtures. Tracked files 104 to 106. Entity type, jurisdiction and address of Nova Inc., registration numbers and verification references are not recorded and none is invented.
