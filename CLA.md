@@ -2,7 +2,7 @@
 
 Applies to Contributions to repositories owned by Nova Inc. that reference this CLA, including this one. It is a **license**, not a copyright assignment. **You keep ownership of your Contribution.**
 
-**Nova Inc. is named as grantee, by the owner's declaration of 2026-12-04 (D1, D2); the declaration is recorded, not independently verified.** Entity type, jurisdiction of formation and address were not supplied and are not stated.
+**Nova Inc. is named as grantee (D1, D2).** Entity type, jurisdiction of formation and address were not supplied and are not stated.
 
 **Status: in force for new submissions from 2026-12-05** (activated under the master prompt section 5.2, owner message phonemsg-01M948800A8K6MFEJPNMKDC4B7; Decision 3 answered). The acceptance process (below, and [docs/cla-acceptance-process.md](docs/cla-acceptance-process.md)) is active: every pull request runs the acceptance check, and a pull request from anyone other than the repository owner must carry the acceptance statement naming this CLA's version and SHA-256 checksum. No contributor has accepted the CLA yet and no acceptance record exists. Acceptance happens at the time a Contribution is submitted, under Section 5 (the owner's approved wording). A Contribution submitted before activation, or one with no retained record, is a default NSAL-only Contribution (LICENSE 6.1); the maintainer may still accept it, but the extra rights below are not claimed. Section numbers outside this file refer to the root [LICENSE](LICENSE) (NSAL 1.0). The 2026-12-05 activation changed no CLA right or duty.
 
