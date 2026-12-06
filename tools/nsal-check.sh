@@ -34,7 +34,7 @@
 #   Live GitHub verification of the recorded CI run, job and commit runs only with NSAL_ONLINE=1; without it the output says so.
 # Exit status is 0 when every check passed, 1 when any failed, 2 on bad usage.
 set -u
-BANNED='\bO[S]I\b|SP[D]X|Open Source Init[i]ative|LicenseRe[f]'
+BANNED='\bO[S]I\b|SP[D]X|Open Source Init[i]ative|LicenseRe[f]|open[s]ource[.]org'
 fail=0
 err() { echo "FAIL: $*"; fail=1; }
 warn() { echo "WARN: $*"; }
