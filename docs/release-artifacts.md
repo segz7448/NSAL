@@ -1,4 +1,4 @@
-# Release candidate archive and checksums
+# Release archive and checksums (procedure; first used for the NSAL 1.0 release)
 
 Status: **procedure only.** The current text is NSAL 1.0 (root `LICENSE`); the RC5 candidate is preserved at `rc5/LICENSE`. Tag `nsal-1.0` and the unsigned GitHub release NSAL 1.0 exist (2026-12-05); no signature exists, and none is created by this procedure.
 
@@ -17,4 +17,4 @@ The same commit always gives the same archive bytes (git archive order and commi
 
 ## Limits
 
-An archive hash shows integrity only. It does not show who made the file, because no signing key exists ([release-integrity.md](release-integrity.md)). The archive is a release candidate, not a final 1.0 release. A final archive needs the release gates in [legal/RELEASE-READINESS.md](../legal/RELEASE-READINESS.md) and the owner's written release instruction.
+An archive hash shows integrity only. It does not show who made the file, because no signing key exists ([release-integrity.md](release-integrity.md)). The published archive `NSAL-1.0.tar.gz` (tag `nsal-1.0`) is the NSAL 1.0 release archive, unsigned and checked by SHA-256 only. A later archive needs the release gates in [legal/RELEASE-READINESS.md](../legal/RELEASE-READINESS.md) and the owner's written release instruction.
