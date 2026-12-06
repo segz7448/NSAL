@@ -25,15 +25,15 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 ## Totals
 
 - Tracked files: 109
-- Matched lines: 668
+- Matched lines: 667
 - Class D: 357
 - Class E: 9
-- Class F: 14
+- Class F: 12
 - Class G: 12
 - Class J: 118
 - Class K: 25
 - Class N: 84
-- Class R: 49
+- Class R: 50
 
 ## Per-file treatment (every tracked file)
 
@@ -47,7 +47,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `.github/workflows/cla-acceptance.yml` | current-document | 0 | none |
 | `.github/workflows/documentation-check.yml` | current-document | 0 | none |
 | `ADOPTION.md` | current-document | 1 | N 1 |
-| `CHANGELOG.md` | historical-record | 68 | D 68 |
+| `CHANGELOG.md` | historical-record | 69 | D 69 |
 | `CLA.md` | current-document | 2 | D 2 |
 | `CODE_OF_CONDUCT.md` | current-document | 0 | none |
 | `COMMERCIAL-LICENSE.md` | current-document | 2 | N 2 |
@@ -55,7 +55,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `CONTRIBUTING.md` | current-document | 0 | none |
 | `COPYRIGHT-AND-ATTRIBUTION.md` | current-document | 0 | none |
 | `FAQ.md` | current-document | 0 | none |
-| `GOVERNANCE.md` | current-document | 52 | F 1, N 2, R 49 |
+| `GOVERNANCE.md` | current-document | 53 | F 1, N 2, R 50 |
 | `LICENSE` | license-text | 5 | K 5 |
 | `NOTICE` | license-text | 1 | K 1 |
 | `NSAL-CREDITS.md` | current-document | 0 | none |
@@ -96,7 +96,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `legal/CROSS-REPO-MATRIX.md` | current-document | 2 | E 1, G 1 |
 | `legal/DRAFTING-DEFECTS.md` | current-document | 4 | D 2, N 2 |
 | `legal/FILE-AUDIT-MATRIX.md` | historical-record | 4 | D 4 |
-| `legal/FINAL-AUDIT-REPORT.md` | historical-record | 10 | D 10 |
+| `legal/FINAL-AUDIT-REPORT.md` | historical-record | 9 | D 9 |
 | `legal/FINAL-POST-RELEASE-AUDIT.md` | historical-record | 9 | D 9 |
 | `legal/FULL-REPOSITORY-AUDIT.md` | historical-record | 52 | D 52 |
 | `legal/GAP-ANALYSIS.md` | historical-record | 7 | D 7 |
@@ -116,7 +116,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `legal/RC5-REMOVAL-EVIDENCE.md` | historical-record | 0 | none |
 | `legal/RECTIFICATION-REPORT.md` | current-document | 22 | D 12, E 1, G 1, N 8 |
 | `legal/RELEASE-READINESS-RC4-HISTORICAL.md` | historical-record | 40 | D 40 |
-| `legal/RELEASE-READINESS.md` | current-document | 35 | D 15, E 1, F 9, G 1, N 9 |
+| `legal/RELEASE-READINESS.md` | current-document | 33 | D 15, E 1, F 7, G 1, N 9 |
 | `legal/RISK-REGISTER.md` | current-document | 2 | D 1, F 1 |
 | `legal/SCENARIOS-RC3.md` | historical-record | 43 | D 43 |
 | `legal/SCENARIOS-v1.md` | historical-record | 0 | none |

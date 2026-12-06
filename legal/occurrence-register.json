@@ -538,7 +538,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 71107,
+   "bytes": 73908,
    "occurrences": [
     {
      "class": "D",
@@ -648,12 +648,17 @@
     {
      "class": "D",
      "count": 1,
+     "wording": "- Earlier verification synchronization (historical, superseded by the entry in the final production reconciliation pass; 2026-12-06; no change to any LICENSE text; the NSAL 1.0 tag and GitHub release are untouched): last verified main `8a2e"
+    },
+    {
+     "class": "D",
+     "count": 1,
      "wording": "- Final audit pass (2026-12-05; no change to LICENSE, rc4/LICENSE, rc3/LICENSE or versions/rc2/LICENSE): added `legal/FILE-AUDIT-MATRIX.md` (per-file matrix of every tracked file, machine-scanned for size, hash, links and stale wording; the"
     },
     {
      "class": "D",
      "count": 1,
-     "wording": "- Final verification synchronization (2026-12-06; no change to any LICENSE text; the NSAL 1.0 tag and GitHub release are untouched): last verified main `8a2e9676a83d34de6aeae6f9c574c19abf8319e4` (PR #50); CI run https://github.com/segz7448/"
+     "wording": "- Final verification synchronization (2026-12-06; no change to any LICENSE text; the NSAL 1.0 tag and GitHub release are untouched): last verified main `5b201a04701f2e920cb7250291e030f88eb84d58` (PR #51); CI run https://github.com/segz7448/"
     },
     {
      "class": "D",
@@ -924,7 +929,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 3080,
+   "bytes": 3251,
    "occurrences": [],
    "path": "COMPLIANCE-GUIDE.md",
    "reason": "Current document; scanned for actual status claims",
@@ -952,7 +957,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 26698,
+   "bytes": 27513,
    "occurrences": [
     {
      "class": "F",
@@ -1177,7 +1182,12 @@
     {
      "class": "R",
      "count": 1,
-     "wording": "| `segz7448-patch-35` | `8a2e9676a83d34de6aeae6f9c574c19abf8319e4` | #51 open (the expected number; the pull request is opened after this row was written) | Owner-decisions pass: pool terms confirmation recorded, code-owner review enforceme"
+     "wording": "| `segz7448-patch-35` | `8a2e9676a83d34de6aeae6f9c574c19abf8319e4` | #51 merged (squash commit `5b201a0`) | Owner-decisions pass: pool terms confirmation recorded, code-owner review enforcement recorded; the SHA is the base commit, the tip "
+    },
+    {
+     "class": "R",
+     "count": 1,
+     "wording": "| `segz7448-patch-36` | `5b201a04701f2e920cb7250291e030f88eb84d58` | #52 open (the expected number; the pull request is opened after this row was written) | Final reconciliation pass: stale review-rule and ruleset records corrected, verific"
     },
     {
      "class": "R",
@@ -1862,7 +1872,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 31079,
+   "bytes": 32400,
    "occurrences": [
     {
      "class": "D",
@@ -1902,11 +1912,6 @@
     {
      "class": "D",
      "count": 1,
-     "wording": "| External review | Independent review outside this project | Recorded through the owner's statements (attorney Caleb Williams, APEX, [LEGAL-REVIEW.md](LEGAL-REVIEW.md)); independence is not verified by this repository | RECORDED (owner-sou"
-    },
-    {
-     "class": "D",
-     "count": 1,
      "wording": "| Release gates blocked? | All twelve (A to L): none passes. See legal/RELEASE-READINESS.md. |"
     },
     {
@@ -1920,7 +1925,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 11879,
+   "bytes": 12652,
    "occurrences": [
     {
      "class": "D",
@@ -2302,7 +2307,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 32134,
+   "bytes": 32300,
    "occurrences": [
     {
      "class": "N",
@@ -2794,7 +2799,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 21540,
+   "bytes": 21979,
    "occurrences": [
     {
      "class": "N",
@@ -3120,7 +3125,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 27561,
+   "bytes": 28692,
    "occurrences": [
     {
      "class": "E",
@@ -3241,16 +3246,6 @@
      "class": "D",
      "count": 1,
      "wording": "| Gate L: external legal review | PASSED | Attorney review of the operative text | [LEGAL-REVIEW.md](LEGAL-REVIEW.md): recorded as completed and passed (attorney Caleb Williams, APEX, 15 years) | None | None |"
-    },
-    {
-     "class": "F",
-     "count": 1,
-     "wording": "| H | Repository security controls implemented and verified | PARTIAL | Rulesets protect-main and protect-release-tags verified through the public rulesets API on 2026-12-04 (both active). The required status check `check` (GitHub Actions) "
-    },
-    {
-     "class": "F",
-     "count": 1,
-     "wording": "| H: Security | Main and release-tag rulesets exist; the required `check` status check is enabled and verified. Required approving reviews, code-owner review, a second reviewer, release signing and a backup mirror remain absent, and the byp"
     },
     {
      "class": "N",

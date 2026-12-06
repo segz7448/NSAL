@@ -75,7 +75,7 @@ Live discovery (public GitHub API and public site, 2026-12-06 about 16:01 UTC):
 | Release archive | SHA-256 `caff12bc590816d931bc1ec9af39d10d86c208aa4248e3d2920d32a5bc2d2c53`, equal to the `SHA256SUMS` line and to the digest GitHub reports |
 | LICENSE in archive, at the tag and on main | SHA-256 `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77`, all three identical; root LICENSE differs from `rc5/LICENSE`, as intended |
 | Site `https://license.novamail.store/nsal/LICENSE.txt` | HTTP 200, 2026-12-06T16:01:48Z, SHA-256 `d55d1b8d...6ac77`, equal to the repository LICENSE. The site's `verify.json` lists NSAL main `fcb24caf` and release tag `nsal-1.0` at `7a77600`. The deployment identifier (Worker version) is not visible from public endpoints and is not asserted here |
-| Rulesets | `protect-main` active (pull request required, 0 required approvals, code owner review off, linear history, no force push, no deletion, required checks `check` and, since 2026-12-06 in the owner's session, `cla`). `protect-release-tags` active on all tags (creation, update, deletion, non-fast-forward; `bypass_actors` null) |
+| Rulesets | `protect-main` active (pull request required, 0 required approvals, code owner review off, linear history, no force push, no deletion, required checks `check` and, since 2026-12-06 in the owner's session, `cla`). `protect-release-tags` active on all tags (creation, update, deletion, non-fast-forward; `bypass_actors` null). Updated 2026-12-06 (final reconciliation): `protect-main` re-read through the public rulesets API now lists 1 required approving review with code-owner review on (owner decision 2026-12-06) and the required checks `check` and `cla`; Repository admin is a bypass actor (always allow, read back on the settings page) |
 | CI | `documentation-check` on main `fcb24ca`: success (run 47644216118). `cla-acceptance` runs on pull requests only |
 | Open pull requests and issues | 0 and 0 before this round |
 
@@ -93,7 +93,7 @@ Findings and dispositions:
 | NSAL-08 | Website | Served LICENSE matches the repository, as in the table |
 | NSAL-09 | Governance | GOVERNANCE.md tag ruleset row was stale (said no tags exist, ruleset history). Updated from the live API. No setting changed |
 
-Done 2026-12-06 in the owner's signed-in session (authenticator confirmed by the owner): the required status check `cla` was added to `protect-main`, and a dated post-release note was appended to the nsal-1.0 release body (original text kept; tag commit `7a77600` and assets unchanged; verified on the release page). Not done, needs the owner: decide whether to require approvals or code owner review (D13 names one maintainer).
+Done 2026-12-06 in the owner's signed-in session (authenticator confirmed by the owner): the required status check `cla` was added to `protect-main`, and a dated post-release note was appended to the nsal-1.0 release body (original text kept; tag commit `7a77600` and assets unchanged; verified on the release page). Decided 2026-12-06: the owner required one approving code-owner review on `protect-main`, with the Repository admin bypass so the single code owner can merge (D13 names one maintainer). Still outstanding: a second eligible code owner.
 
 
 ## H. Occurrence register, per-file treatment and audit two (2026-12-06, follow-up to section G)
