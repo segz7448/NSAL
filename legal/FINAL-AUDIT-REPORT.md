@@ -14,7 +14,36 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main b20f320)
+## Current verification (main 598bb41)
+
+Read from the GitHub API (public endpoints) on 2026-12-06 (about 9:25 AM PST), after PR #49 (squash merged 2026-12-06). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this record cannot name its own CI result.
+
+| Item | Record |
+|---|---|
+| Main head verified | `598bb417372025ddf9135baede3ee5f24ccaf47a` ("NSAL: record required cla check and release note, correct stale RC5 and ruleset wording (#49)"), squash merge of PR #49 (https://github.com/segz7448/NSAL/pull/49), read from the GitHub API on 2026-12-06 |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47677810320 (push, `598bb41`, branch `main`, workflow `documentation-check`, completed 2026-12-06), conclusion **success** |
+| CI head SHA | `598bb417372025ddf9135baede3ee5f24ccaf47a` |
+| CI conclusion | success |
+| Required job | `check` (conclusion success, read from the jobs API of run 47677810320 on 2026-12-06) |
+| Tests | **437 of 437** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of the correction branch that carries this record on 2026-12-06 (a local result, not a CI result) |
+| Tracked files | 109 |
+| Root LICENSE SHA-256 | `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` (the final NSAL 1.0 text) |
+| rc5/LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
+| rc4/LICENSE SHA-256 | `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c` |
+| rc3/LICENSE SHA-256 | `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319` |
+| RC2 LICENSE SHA-256 | `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39` |
+| Root and rc5 | Differ by design: the root `LICENSE` is the final NSAL 1.0 text and `rc5/LICENSE` is the preserved RC5 candidate. rc4/LICENSE is preserved history and differs |
+| Root and RC3 | Differ by design: the root is the final NSAL 1.0 text. rc3/LICENSE is preserved unchanged and versions/rc2/LICENSE is unchanged |
+| Tags | 1 |
+| Releases | 1 |
+| Required status check | `check` and `cla` (GitHub Actions) are required status checks on the active ruleset `protect-main`; `check` was read back through the rulesets API and the `cla` addition was read back on the ruleset settings page on 2026-12-06 (GOVERNANCE.md has the detail) |
+| This commit | This report cannot record the CI of its own commit. The correction commit's CI result is recorded after it runs |
+
+A passing CI run and passing fixtures show that the repository checks pass. They are not legal review, legal approval or release authorization, and every gate in [RELEASE-READINESS.md](RELEASE-READINESS.md) stays as recorded there.
+
+The operative license files were not changed by this correction: the diff of the correction commit does not touch LICENSE, rc5/LICENSE, rc4/LICENSE, rc3/LICENSE or versions/rc2/LICENSE.
+
+### Historical record (main b20f320, PR #46, superseded by the table above)
 
 Read from the GitHub API (public endpoints) on 2026-12-06 (about 8:15 AM PST), after PR #46 (the master correction round 2, squash merged 2026-12-06). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
 
@@ -127,9 +156,9 @@ This report does not constitute legal approval or a release.
 | --- | --- | --- | --- |
 | Technical audit | Scripts, tests, workflow, links, anchors, file inventory, license blob hashes | This report, `tests/run-tests.sh`, `tools/nsal-check.sh all` | PASSED locally; live state VERIFIED at main `db4c265`, not at the local tree |
 | Documentation audit | Version labels (RC3 vs RC4), cross-repo matrix, support framework, pending decisions | [AUDIT-1.md](AUDIT-1.md), [AUDIT-2.md](AUDIT-2.md), [CROSS-REPO-MATRIX.md](CROSS-REPO-MATRIX.md) | PASSED locally, see the audits for open points |
-| Legal review | Whether a lawyer has reviewed the license text | None exists | NOT STARTED |
-| External review | Independent review outside this project | None exists | NOT STARTED |
-| Release authorization | Owner approval, signed tag, release | None exists; no tag, no release | NOT STARTED |
+| Legal review | Whether a lawyer has reviewed the license text | [LEGAL-REVIEW.md](LEGAL-REVIEW.md): recorded as completed and passed (owner-sourced record, 2026-12-05); the repository did not conduct the review | PASSED as recorded (owner-sourced) |
+| External review | Independent review outside this project | Recorded through the owner's statements (attorney Caleb Williams, APEX, [LEGAL-REVIEW.md](LEGAL-REVIEW.md)); independence is not verified by this repository | RECORDED (owner-sourced, independence unverified) |
+| Release authorization | Owner approval, signed tag, release | Tag `nsal-1.0` and the GitHub release NSAL 1.0 published 2026-12-05 on owner instruction; unsigned (no signing key, [RISK-REGISTER.md](RISK-REGISTER.md) R10) | PUBLISHED (unsigned) |
 
 A technical or documentation pass is not a legal review and does not authorize a release.
 
