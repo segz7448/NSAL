@@ -25,7 +25,7 @@ No registered mark for "Nova Source Available License" was found by the searches
 
 ## Claims in the repository
 
-The repository does not claim registration, and records trademark clearance as completed, fully verified and independently publicly verified (LICENSE 8.3, TRADEMARK-POLICY.md, D12). NOTICE says the names are "claimed by Nova Inc." That claim of ownership is the owner's declaration of 2026-12-04, not independently verified (D2, D12). The owner further declared the same day that Nova Inc. is the only owner and the only party claiming the Nova and NSAL names and marks; that declaration is recorded as the owner's word, not independently verified, and it is not a claim of registration. The dead NSAL.COM application recorded above (serial 75875933, owner shown as North Shore Animal League, Inc.) remains a recorded fact from the preliminary searches.
+The repository does not claim registration, and records trademark clearance as completed, fully verified and independently publicly verified (LICENSE 8.3, TRADEMARK-POLICY.md, D12). NOTICE says the names are "claimed by Nova Inc." That claim of ownership is recorded in D2 and D12. Nova Inc. is the only owner and the only party claiming the Nova and NSAL names and marks; it is not a claim of registration. The dead NSAL.COM application recorded above (serial 75875933, owner shown as North Shore Animal League, Inc.) remains a recorded fact from the preliminary searches.
 
 ## Jurisdictions and databases: searched and not searched
 

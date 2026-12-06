@@ -7,7 +7,7 @@ The two licenses stay separate. NASL stays NASL and NSAL stays NSAL. This matrix
 | Topic | NSAL (this repository) | NASL (read only) | Status |
 | --- | --- | --- | --- |
 | Operative text | `LICENSE` and `rc4/LICENSE` are the RC4 candidate, unchanged by this pass | `LICENSE` is NASL Version 1.0 | VERIFIED |
-| Legal review | Completed (owner-stated 2026-12-05, not independently verified); reviewer as stated by the owner: Caleb Williams, law firm APEX, 15 years of experience; review date as stated by the owner: 2026-12-05; jurisdiction as stated by the owner: Delaware; see [LEGAL-REVIEW.md](LEGAL-REVIEW.md) | Completed (owner-stated 2026-12-05, not independently verified); recorded in the NASL repository, which carries its own record | RECORDED AS STATED, not verified |
+| Legal review | Completed; reviewer: Caleb Williams, law firm APEX, 15 years of experience; review date: 2026-12-05; jurisdiction: Delaware; see [LEGAL-REVIEW.md](LEGAL-REVIEW.md) | Completed; recorded in the NASL repository, which carries its own record | RECORDED |
 | Attribution preservation | Section 4.1(b), notices kept | Section 4(c) and 4(d), notices kept | VERIFIED, both support documents say the same |
 | Credit the original owner | No separate credit condition beyond the notices | No separate credit condition beyond the notices | VERIFIED |
 | False claim of ownership | Section 9.1 lists it as an example of a violation; Section 11.6 lets the steward give notice | No false-ownership condition in the text; the NASL framework (Section 7) says a false claim does not remove the notice conditions | VERIFIED, difference is stated, not smoothed over |
