@@ -14,17 +14,17 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main 8a2e967)
+## Current verification (main 5b201a0)
 
-Read from the GitHub API (public endpoints) on 2026-12-06 (about 10:35 AM PST), after PR #50 (squash merged 2026-12-06). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this record cannot name its own CI result.
+Read from the GitHub API (public endpoints) on 2026-12-06 (about 1:00 PM PST), after PR #51 (squash merged 2026-12-06). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this record cannot name its own CI result.
 
 | Item | Record |
 |---|---|
-| Main head verified | `8a2e9676a83d34de6aeae6f9c574c19abf8319e4` ("NSAL: audit-two completion (full manual read, stale-status reconciliation, verification record synchronization) (#50)"), squash merge of PR #50 (https://github.com/segz7448/NSAL/pull/50), read from the GitHub API on 2026-12-06 |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47680763681 (push, `8a2e967`, branch `main`, workflow `documentation-check`, created 2026-12-06T17:42:41Z), conclusion **success** |
-| CI head SHA | `8a2e9676a83d34de6aeae6f9c574c19abf8319e4` |
+| Main head verified | `5b201a04701f2e920cb7250291e030f88eb84d58` ("Apply owner decisions: contributor-pool record and code-owner review (#51)"), squash merge of PR #51 (https://github.com/segz7448/NSAL/pull/51), read from the GitHub API on 2026-12-06 |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47687702973 (push, `5b201a0`, branch `main`, workflow `documentation-check`, created 2026-12-06T18:50:25Z), conclusion **success** |
+| CI head SHA | `5b201a04701f2e920cb7250291e030f88eb84d58` |
 | CI conclusion | success |
-| Required job | `check` (conclusion success, read from the jobs API of run 47680763681 on 2026-12-06) |
+| Required job | `check` (conclusion success, read from the jobs API of run 47687702973 on 2026-12-06) |
 | Tests | **437 of 437** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of the correction branch that carries this record on 2026-12-06 (a local result, not a CI result) |
 | Tracked files | 109 |
 | Root LICENSE SHA-256 | `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` (the final NSAL 1.0 text) |
@@ -42,6 +42,20 @@ Read from the GitHub API (public endpoints) on 2026-12-06 (about 10:35 AM PST), 
 A passing CI run and passing fixtures show that the repository checks pass. They are not legal review, legal approval or release authorization, and every gate in [RELEASE-READINESS.md](RELEASE-READINESS.md) stays as recorded there.
 
 The operative license files were not changed by this correction: the diff of the correction commit does not touch LICENSE, rc5/LICENSE, rc4/LICENSE, rc3/LICENSE or versions/rc2/LICENSE.
+
+### Historical record (main 8a2e967, PR #50, superseded by the table above)
+
+Read from the GitHub API (public endpoints) on 2026-12-06 (about 10:35 AM PST), after PR #50 (squash merged 2026-12-06).
+
+| Item | Record |
+|---|---|
+| Main head verified | `8a2e9676a83d34de6aeae6f9c574c19abf8319e4` (PR #50), squash merge of PR #50 (https://github.com/segz7448/NSAL/pull/50), read from the GitHub API on 2026-12-06 |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47680763681 (push, `8a2e967`, branch `main`, workflow `documentation-check`, created 2026-12-06T17:42:41Z), conclusion **success** |
+| CI head SHA | `8a2e9676a83d34de6aeae6f9c574c19abf8319e4` |
+| CI conclusion | success |
+| Required job | `check` (conclusion success, read from the jobs API of run 47680763681 on 2026-12-06) |
+| Tests | **437 of 437** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, run locally on 2026-12-06 |
+| Tracked files | 109 |
 
 ### Historical record (main 598bb41, PR #49, superseded by the table above)
 
@@ -186,7 +200,7 @@ This report does not constitute legal approval or a release.
 | Technical audit | Scripts, tests, workflow, links, anchors, file inventory, license blob hashes | This report, `tests/run-tests.sh`, `tools/nsal-check.sh all` | PASSED locally; live state VERIFIED at main `db4c265`, not at the local tree |
 | Documentation audit | Version labels (RC3 vs RC4), cross-repo matrix, support framework, pending decisions | [AUDIT-1.md](AUDIT-1.md), [AUDIT-2.md](AUDIT-2.md), [CROSS-REPO-MATRIX.md](CROSS-REPO-MATRIX.md) | PASSED locally, see the audits for open points |
 | Legal review | Whether a lawyer has reviewed the license text | [LEGAL-REVIEW.md](LEGAL-REVIEW.md): recorded as completed and passed (owner-sourced record, 2026-12-05); the repository did not conduct the review | PASSED as recorded (owner-sourced) |
-| External review | Independent review outside this project | Recorded through the owner's statements (attorney Caleb Williams, APEX, [LEGAL-REVIEW.md](LEGAL-REVIEW.md)); independence is not verified by this repository | RECORDED (owner-sourced, independence unverified) |
+| External review | Independent review outside this project | Recorded through the owner's statements (attorney Caleb Williams, APEX, [LEGAL-REVIEW.md](LEGAL-REVIEW.md)). Independent verification is recorded as completed (owner-confirmed 2026-12-06, [VERIFICATION-EVIDENCE-REGISTER.md](VERIFICATION-EVIDENCE-REGISTER.md) VER-NSAL-001); this repository does not itself perform independent verification | RECORDED (owner-sourced; independent verification recorded as completed 2026-12-06) |
 | Release authorization | Owner approval, signed tag, release | Tag `nsal-1.0` and the GitHub release NSAL 1.0 published 2026-12-05 on owner instruction; unsigned (no signing key, [RISK-REGISTER.md](RISK-REGISTER.md) R10) | PUBLISHED (unsigned) |
 
 A technical or documentation pass is not a legal review and does not authorize a release.
@@ -226,7 +240,7 @@ The owner reported recurring errors. This pass re-read the full prompt (Parts 1 
 - legal/TRADEMARK-RESEARCH.md: lists the jurisdictions and databases searched and not searched, with dates, and separates copyright ownership from trademark ownership.
 - legal/DRAFTING-DEFECTS.md, legal/LEGAL-REVIEW.md, COMMERCIAL-LICENSE.md: three new license questions recorded as R3-11 (5.4 against 9.1), R3-12 (12.1 against the notice template) and R3-13 (7.1 patent grant and Commercial Agreements). R3 counts updated everywhere. The license text is unchanged. COMMERCIAL-LICENSE.md also gained the adopter steps for a changed contact (R3-9) and a patent permission paragraph.
 - .github/workflows/documentation-check.yml: fetches the exact `github.sha` and verifies `HEAD` equals it (check `workflow`). This can only be proven in a real CI run of the pull request.
-- tools/cla-record-check.py: states which of three checks ran (completeness, CLA checksum match, acceptance before merge) and what was not verified; new `--mode enforce` requires `--cla` and `--merge-time`; new `--compare` reports duplicate and conflicting records. The CLA process stays a proposal and is not active.
+- tools/cla-record-check.py: states which of three checks ran (completeness, CLA checksum match, acceptance before merge) and what was not verified; new `--mode enforce` requires `--cla` and `--merge-time`; new `--compare` reports duplicate and conflicting records. The CLA process stays a proposal and is not active. (Historical: written 2026-12-04. The CLA was activated for new submissions on 2026-12-05 and `cla` is a required status check on `protect-main` since 2026-12-06.)
 
 ## Tests actually run (historical local record at the Task 12 pass, 128 of 128)
 

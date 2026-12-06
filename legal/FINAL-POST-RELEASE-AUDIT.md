@@ -4,6 +4,8 @@ Audit date: 2026-12-05 (about 10:30 PM to 11:00 PM PST). Repository: https://git
 
 Status words used below: Implemented, Tested and passed, Verified against live publication, Not done in this pass.
 
+Historical note added 2026-12-06 (final reconciliation pass): the statements below that the `cla` check is not a required status check (CLA operational status, Security findings and Outstanding owner decisions) were true when this audit was written. Later on 2026-12-06 the owner made `cla` a required status check on `protect-main` and turned on required code-owner review (one approving review) with the Repository admin bypass; see [GOVERNANCE.md](../GOVERNANCE.md) and [RELEASE-READINESS.md](RELEASE-READINESS.md) Gate H. The rest of this audit stands as written.
+
 ## Release verification (Verified against live publication)
 
 | Item | Result |
@@ -53,7 +55,7 @@ Depth of inspection, stated plainly: in this pass I read in full the CLA mechani
 |---|---|
 | CLA text approved | Yes, CLA.md Version 1.0 |
 | Activated by the owner | Yes, in force for new submissions from 2026-12-05 (owner message phonemsg-01M948800A8K6MFEJPNMKDC4B7) |
-| Submission process enforces acceptance | Yes for pull requests: workflow `cla-acceptance` runs `tools/cla-acceptance-check.sh`. It is not a required status check in the repository rulesets (an owner change), and it does not cover direct pushes by people with write access |
+| Submission process enforces acceptance | Yes for pull requests: workflow `cla-acceptance` runs `tools/cla-acceptance-check.sh`. It is not a required status check in the repository rulesets (an owner change), and it does not cover direct pushes by people with write access (superseded 2026-12-06: `cla` is a required status check on `protect-main`) |
 | A particular contributor accepted | None recorded. No non-owner pull request has exercised the live check. No acceptance record exists and none was invented |
 | Evidence retained | The pull request body, GitHub account, head commit and check run are the public record. No private storage exists or is claimed |
 
@@ -62,7 +64,7 @@ Depth of inspection, stated plainly: in this pass I read in full the CLA mechani
 - Workflows use no third-party actions and no secrets; `cla-acceptance` has `contents: read`, `documentation-check` has `contents: read` and `actions: read`. Neither uses `pull_request_target`, so fork pull requests run unprivileged. Implemented, unchanged.
 - The CLA check fed the pull request body to a shell through a file, not through command text; the fix of this pass closed a looseness (statement parts matched anywhere in the body), not an injection hole.
 - Finding, not changed: tracked scripts in `tools/` have mode 100644 (not executable). They are run as `bash tools/...` in the workflows and docs, so nothing breaks. Changing file modes through the web upload path is not available here.
-- Finding, owner action: the `cla` check is not a required status check, so a maintainer can merge without it.
+- Finding, owner action: the `cla` check is not a required status check, so a maintainer can merge without it. (Done 2026-12-06: the owner made `cla` a required status check on `protect-main`.)
 
 ## Tests (Tested and passed)
 
@@ -91,7 +93,7 @@ The announcement for NSAL 1.0 and NASL 1.0 is published at https://license.novam
 ## Outstanding owner decisions
 
 - Pool definitions: "eligible licensing income", contribution eligibility, size measurement, allocation formula, establishment procedure, administration, record keeping and deductions. All undefined; none was invented ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)).
-- Whether to make the `cla` check a required status check, and whether to set up private storage for the fuller acceptance record.
+- Whether to make the `cla` check a required status check (done 2026-12-06, owner change), and whether to set up private storage for the fuller acceptance record (still open).
 - Gates E, H, J and K stay PARTIAL in [RELEASE-READINESS.md](RELEASE-READINESS.md) for the reasons recorded there.
 
 ## Trademark wording update (2026-12-05, after the audit)
