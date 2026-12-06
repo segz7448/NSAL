@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "NSAL CLA acceptance record (private; never commit a real record)",
-  "description": "Draft schema. Not active. Real records hold personal data and must be kept outside the public repository.",
+  "description": "Record schema for the active acceptance process (the acceptance statement check is active for new submissions from 2026-12-05; no signed record exists yet). Real records hold personal data and must be kept outside the public repository.",
   "type": "object",
   "additionalProperties": false,
   "required": [
