@@ -20,9 +20,9 @@ The post-release changes are not part of the release archive. No tag was created
 
 ## Inventory
 
-Tracked files: 104 including this report (103 before it). Folders containing tracked files: 20. The per-file matrix is [FILE-AUDIT-MATRIX.md](FILE-AUDIT-MATRIX.md) (path, type, size, SHA-256 prefix, stale-wording hits, result) and the inventory is [FULL-REPOSITORY-AUDIT.md](FULL-REPOSITORY-AUDIT.md). Both were produced by a program over every tracked file and are regenerated for the files changed in each pass.
+Tracked files: 104 including this report (103 before it); PR #38 adds no file. Folders containing tracked files: 20. The per-file matrix is [FILE-AUDIT-MATRIX.md](FILE-AUDIT-MATRIX.md) (path, type, size, SHA-256 prefix, stale-wording hits, result) and the inventory is [FULL-REPOSITORY-AUDIT.md](FULL-REPOSITORY-AUDIT.md). Both were produced by a program over every tracked file and are regenerated for the files changed in each pass.
 
-Depth of inspection, stated plainly: in this pass I read in full the CLA mechanism and every file that states the CLA status (CLA.md, the two workflows, `tools/cla-acceptance-check.sh`, `tools/nsal-check.sh` CLA section, `docs/cla-acceptance-process.md`, `legal/RELEASE-READINESS.md`, `legal/RC5-BLOCKED-SOURCE-MATERIAL.md`, `legal/OWNER-DECISIONS-PENDING.md`, `legal/FINAL-AUDIT-REPORT.md`), and ran the program-based stale-wording search and the checker over all tracked files. I did not re-read every line of every one of the 103 files in this pass. The earlier passes (2026-12-04 and 2026-12-05) recorded the line-by-line audit; this pass did not repeat it.
+Depth of inspection, stated plainly: in this pass I read in full the CLA mechanism and every file that states the CLA status (CLA.md, the two workflows, `tools/cla-acceptance-check.sh`, `tools/nsal-check.sh` CLA section, `docs/cla-acceptance-process.md`, `legal/RELEASE-READINESS.md`, `legal/RC5-BLOCKED-SOURCE-MATERIAL.md`, `legal/OWNER-DECISIONS-PENDING.md`, `legal/FINAL-AUDIT-REPORT.md`), and ran the program-based stale-wording search and the checker over all tracked files. I did not read every line of every tracked file by eye in this pass, and I do not claim 104 of 104 files were audited line by line. What was done for all tracked files outside the preserved rc3, rc4, rc5 and versions folders: a program-based full-text search (patterns for draft, not in force, no release, release candidate, pending, not active and similar), with every match opened in context. That search found more stale present-tense statements in seven files, corrected in the stale-status completion pass (PR #38). Files whose every line was read in this pass: the CLA mechanism and CLA-status files listed above. The earlier passes (2026-12-04 and 2026-12-05) recorded a line-by-line audit; this pass did not repeat it. Not done: a full line-by-line read of the remaining files, and of the preserved rc3, rc4, rc5 and versions texts (kept unchanged as history).
 
 ## Corrections made in this pass
 
@@ -36,6 +36,7 @@ Depth of inspection, stated plainly: in this pass I read in full the CLA mechani
 | legal/FINAL-AUDIT-REPORT.md | RC3-era answers labeled historical; the verification record moved to main `4a82237` |
 | docs/cla-acceptance-process.md | New Section 7 states the five CLA facts separately |
 | GOVERNANCE.md, CHANGELOG.md, legal/FILE-AUDIT-MATRIX.md | Branch inventory, change log, matrix rows |
+| README.md, GOVERNANCE.md, docs/release-artifacts.md, docs/contributor-rights.md, legal/CONTRIBUTION-ANALYSIS.md, legal/CROSS-REPO-MATRIX.md, tools/cla-record-check.py | Further stale present-tense statements corrected in PR #38 (release candidate, no release exists, CLA draft, CLA not active, no CLA process active) |
 | GitHub repository metadata | Description now "Nova Source Available License (NSAL), Version 1.0, released ..." and website https://license.novamail.store (read back on the repository page). No topics were set |
 
 ## Legal integrity
@@ -91,7 +92,7 @@ https://license.novamail.store returns 200 over HTTPS (certificate issued by Goo
 
 ## Known limitations
 
-No line-by-line re-read of all 103 files in this pass (see Inventory). Tag signing was not done (checksum-only release, accepted by the owner). The live CLA check has not been exercised by an external contributor.
+No line-by-line read of all tracked files (see Inventory); the stale-status search is program-based, so a stale statement phrased in words outside the search patterns could remain. Tag signing was not done (checksum-only release, accepted by the owner). The live CLA check has not been exercised by an external contributor.
 
 ## Final project status
 

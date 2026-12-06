@@ -37,4 +37,4 @@ Owner decision (2026-12-04, R3-2): 6.1 now says a license granted under it ends 
 
 ## 4. D6 and the acceptance process
 
-A practical process is drafted in [docs/cla-acceptance-process.md](../docs/cla-acceptance-process.md). It is **not active**. The owner adopted it as the mechanism (D6, 2026-12-04); D7 was kept as drafted. Counsel has not reviewed the CLA. Until a first valid record exists, nobody has accepted the CLA.
+A practical process is drafted in [docs/cla-acceptance-process.md](../docs/cla-acceptance-process.md). It is **active for new submissions from 2026-12-05** (Decision 3 answered). The owner adopted it as the mechanism (D6, 2026-12-04); D7 was kept as drafted. No written legal opinion on the CLA is stored in this repository. Until a first valid acceptance exists, no contributor has accepted the CLA.

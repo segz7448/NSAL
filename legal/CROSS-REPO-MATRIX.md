@@ -16,7 +16,7 @@ The two licenses stay separate. NASL stays NASL and NSAL stays NSAL. This matrix
 | Support and enforcement document | `legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md`, 14 sections | `docs/support-and-enforcement-framework.md`, refers to NSAL 1.0 RC4 | VERIFIED, no contradiction found |
 | Pending owner decisions | `legal/OWNER-DECISIONS-PENDING.md`, Decisions 1 to 8 | Not read for this pass; the other agent owns NASL | NOT APPLICABLE here, PARTIAL across repositories until the NASL side reports |
 | Sponsor link | None added | NASL change report says the sponsor link waits for the owner's handle | PARTIAL, waiting for the owner |
-| CLA | CLAs not active, Decision 3 pending | Not changed by this pass | VERIFIED for NSAL only |
+| CLA | CLA in force for new submissions from 2026-12-05 (Decision 3 answered); no acceptance record exists | Not changed by this pass | VERIFIED for NSAL only |
 
 ## Contradiction search
 
