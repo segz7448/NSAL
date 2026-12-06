@@ -7,6 +7,11 @@ NSAL 1.0 is the final stable release, approved for publication by Nova Inc. on 2
 
 
 
+
+## [Unreleased] - Final post-release audit report (2026-12-05, post-release, not a tag, not a GitHub release)
+
+No change to any LICENSE text, CLA.md, the nsal-1.0 tag or the release archive. Adds legal/FINAL-POST-RELEASE-AUDIT.md (release verification, inventory, corrections of PRs #35 and #36, legal integrity, CLA status as five separate facts, security findings, tests, CI run IDs including the failed run 47618972725 and its fix, website verification, owner decisions still open). The GitHub repository description now reads as the released NSAL 1.0 and links https://license.novamail.store. The patch-23 row is marked merged (#36, squash `a4bb0f2`) and the patch-24 row added (#37 open, the expected number); 36 branches; 104 tracked files.
+
 ## [Unreleased] - Verification record pass (2026-12-05, post-release, not a tag, not a GitHub release)
 
 No change to any LICENSE text, CLA.md, the nsal-1.0 tag or the release archive. After PR #35 (squash `2dd530d`) the documentation-check run 47618972725 on main failed because the verification record named a main commit more than 3 commits behind live main. The record moved to main `4a82237` (PR #34, CI run 47613822011, success): legal/FINAL-AUDIT-REPORT.md "Current verification", the CHANGELOG synchronization entry and the GOVERNANCE main row. The failed run is kept as history: it was a record-lag gate, not a license or test failure. The patch-22 row is marked merged (#35, squash `2dd530d`) and the patch-23 row added (#36 open, the expected number); 35 branches.
