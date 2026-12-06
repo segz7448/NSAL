@@ -20,7 +20,7 @@ Still blocked by missing source material (the owner has not supplied them, and n
 | 6 | When the six-month period starts and how it is counted | Same |
 | 7 | The meaning of "rights holder" (LICENSE defines only "Licensor") | CLA.md Section 7 |
 
-Owner decision, not missing source material: whether to activate the CLA (OWNER-DECISIONS-PENDING.md Decision 3). Until then CLA.md is not in force and no acceptance record exists.
+Owner decision, answered 2026-12-05: the CLA is activated for new submissions (OWNER-DECISIONS-PENDING.md Decision 3). Earlier RC5-era records said it was not in force; that was true then and is historical. No acceptance record exists.
 
 ## History: the register as written before the owner's wording arrived
 
