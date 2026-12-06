@@ -14,19 +14,19 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main a4bb0f2)
+## Current verification (main be7aca8)
 
-Read from the GitHub API (public endpoints) on 2026-12-05 (about 10:58 PM PST), after PR #36 (the verification record pass, squash merged 2026-12-05). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
+Read from the GitHub API (public endpoints) on 2026-12-05 (about 11:27 PM PST), after PR #39 (the trademark wording pass, squash merged 2026-12-05). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
 
 | Item | Record |
 |---|---|
-| Main head verified | `a4bb0f256bfac016640afa1f96f562a8b29d51de` ("NSAL: move the verification record to main 4a82237 (#36)"), squash merge of PR #36 (https://github.com/segz7448/NSAL/pull/36), read from the GitHub run page on 2026-12-05 |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47619517473 (push, `a4bb0f2`, branch `main`, workflow `documentation-check`, completed 2026-12-05), conclusion **success** |
-| CI head SHA | `a4bb0f256bfac016640afa1f96f562a8b29d51de` |
+| Main head verified | `be7aca80badf2a5369db829119536ddd42968dee` ("NSAL: record trademark clearance with the owner's final wording (#39)"), squash merge of PR #39 (https://github.com/segz7448/NSAL/pull/39), read from the GitHub run page on 2026-12-05 |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47622779972 (push, `be7aca8`, branch `main`, workflow `documentation-check`, completed 2026-12-05), conclusion **success** |
+| CI head SHA | `be7aca80badf2a5369db829119536ddd42968dee` |
 | CI conclusion | success |
-| Required job | `check` (conclusion success, read from the run page of run 47619517473 on 2026-12-05) |
-| Tests | **408 of 408** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of `a4bb0f2` on 2026-12-05 (a local result, not a CI result). The CI job passed on the same tree |
-| Tracked files | 103 |
+| Required job | `check` (conclusion success, read from the run page of run 47622779972 on 2026-12-05) |
+| Tests | **408 of 408** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of `be7aca8` on 2026-12-05 (a local result, not a CI result). The CI job passed on the same tree |
+| Tracked files | 104 |
 | Root LICENSE SHA-256 | `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` (the final NSAL 1.0 text) |
 | rc5/LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
 | rc4/LICENSE SHA-256 | `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c` |
