@@ -2,13 +2,13 @@
 
 <p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
 
-**Version:** NSAL 1.0 RC5 (candidate) | **Status:** Release Candidate, attorney review recorded as completed | **Publisher (owner-declared 2026-12-04, not independently verified, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) D1):** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
+**Version:** NSAL 1.0 | **Status:** Final stable release text, approved for publication, not yet tagged or published; attorney review recorded as completed | **Publisher (owner-declared 2026-12-04, not independently verified, see [legal/LEGAL-DECISIONS.md](legal/LEGAL-DECISIONS.md) D1):** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
 
 Nova Source Available License. A reusable software licensing framework for community development, copyright protection and controlled commercial authorization.
 
 > **Which file is which.** The root [LICENSE](LICENSE) is the final NSAL 1.0 text. [rc5/LICENSE](rc5/LICENSE) is the preserved RC5 candidate text (RC5 differed from RC4 only in the header and status paragraph, and 1.0 differs from RC5 the same way; see [legal/RC4-TO-RC5.md](legal/RC4-TO-RC5.md) and [CHANGELOG.md](CHANGELOG.md)). [rc4/LICENSE](rc4/LICENSE) is the RC4 text, preserved unchanged as history. [rc3/LICENSE](rc3/LICENSE) is the RC3 text, preserved unchanged as history. The RC2 baseline is kept unchanged at [versions/rc2/LICENSE](versions/rc2/LICENSE); see [decisions/0003](decisions/0003-rc3-draft-location.md) and [legal/RC2-TO-RC3.md](legal/RC2-TO-RC3.md). No release or tag exists.
 
-> NSAL is a **source-available** license. It reserves commercial use for a written agreement. Legal review by a licensed attorney is recorded as a completed project milestone ([legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md)). RC5 is a release candidate, not a final stable release.
+> NSAL is a **source-available** license. It reserves commercial use for a written agreement. Legal review by a licensed attorney is recorded as a completed project milestone ([legal/LEGAL-REVIEW.md](legal/LEGAL-REVIEW.md)). The root [LICENSE](LICENSE) is the final NSAL 1.0 text; the RC5 candidate is preserved at [rc5/LICENSE](rc5/LICENSE).
 
 ## What NSAL is and why it exists
 

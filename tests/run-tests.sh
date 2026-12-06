@@ -253,7 +253,7 @@ r=$(rc vr-concl); sed -i '/^| CI conclusion/s/success/failure/' "$r/$R"; expect_
 r=$(rc vr-nojob); sed -i '/^| Required job/s/`check`/build/' "$r/$R"; expect_msg "verification record 9: job check missing" 'required job `check` is not recorded' $vr "$r"
 r=$(rc vr-notests); sed -i '/^| Tests/s/[0-9]\+ of [0-9]\+/some/' "$r/$R"; expect_msg "verification record 10: test count missing" 'no valid test count' $vr "$r"
 r=$(rc vr-badtests); sed -i '/^| Tests/s/'"$TN of $TN"'/'"$((TN-1)) of $TN"'/' "$r/$R"; expect_msg "verification record 11: invalid test count" 'not a complete passing run' $vr "$r"
-r=$(rc vr-rootsum); sed -i '/^| Root LICENSE SHA-256/s/d55d1b8d572e04/0000000000000000/' "$r/$R"; expect_msg "verification record 12: wrong root checksum" 'recorded Root LICENSE SHA-256 .* differs from the actual' $vr "$r"
+r=$(rc vr-rootsum); sed -i '/^| Root LICENSE SHA-256/s/`d55d1b8d/`0055d1b8/' "$r/$R"; expect_msg "verification record 12: wrong root checksum" 'recorded Root LICENSE SHA-256 .* differs from the actual' $vr "$r"
 r=$(rc vr-rootrc3); sed -i '/^| rc3\/LICENSE SHA-256/s/7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319/d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77/' "$r/$R"; expect_msg "verification record 13: root and RC3 recorded equal (root is RC5, they must differ)" 'root LICENSE and rc3/LICENSE checksums are equal' $vr "$r"
 r=$(rc vr-rc2sum); sed -i '/^| RC2 LICENSE SHA-256/s/ba43cca7ace104f5/ffffffffffffffff/' "$r/$R"; expect_msg "verification record 14: wrong RC2 checksum" 'recorded RC2 LICENSE SHA-256 .* differs from the actual' $vr "$r"
 r=$(rc vr-hist); sed -i 's/^## Current verification (main '"$SH"'\([^)]*\))/## Current verification (main '"$SH"'\1, historical)/' "$r/$R"; expect_msg "verification record 15: historical mistaken for current" 'labelled historical' $vr "$r"
@@ -442,7 +442,7 @@ expect "nsal-check.sh all with no directory argument uses the current directory 
 expect "nsal-check.sh usage without a command prints usage and exits 2" 2 $chk
 out=$($chk 2>&1); echo "$out" | grep -q 'Live GitHub verification' && { pass=$((pass+1)); echo "PASS: usage text explains that live verification needs NSAL_ONLINE=1"; } || { failn=$((failn+1)); echo "TESTFAIL: usage text does not mention live verification"; }
 r=$(rc inv-stale-main); sed -i '/^| `main` | /s/`[0-9a-f]\{40\}`/`7f54fc4e58a88be6ca4f6fda48c1c00df9432815`/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: main row names a stale commit" 'branch inventory records main at 7f54fc4' $vr "$r"
-r=$(rc inv-count); sed -i 's/^27 branches exist/24 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 24 branches but lists 27' $vr "$r"
+r=$(rc inv-count); sed -i 's/^28 branches exist/24 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 24 branches but lists 28' $vr "$r"
 r=$(rc inv-dup); grep -m1 '^| `directive-v2` |' "$r/GOVERNANCE.md" > "$tmp/dup-row"; sed -i '/^| `directive-v2` |/r '"$tmp/dup-row" "$r/GOVERNANCE.md"; expect_msg "branch inventory: duplicate branch row" "lists branch 'directive-v2' more than once" $vr "$r"
 r=$(rc inv-nopr); sed -i '/^| `directive-v2` |/s/#2 merged/none/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: branch with no pull request" "row for 'directive-v2' names no pull request" $vr "$r"
 r=$(rc inv-none); sed -i 's/^## Branch inventory/## Branches/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: section missing" "exactly one 'Branch inventory' section" $vr "$r"
