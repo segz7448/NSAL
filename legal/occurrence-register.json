@@ -538,7 +538,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 73908,
+   "bytes": 73942,
    "occurrences": [
     {
      "class": "D",
@@ -658,7 +658,7 @@
     {
      "class": "D",
      "count": 1,
-     "wording": "- Final verification synchronization (2026-12-06; no change to any LICENSE text; the NSAL 1.0 tag and GitHub release are untouched): last verified main `5b201a04701f2e920cb7250291e030f88eb84d58` (PR #51); CI run https://github.com/segz7448/"
+     "wording": "- Final verification synchronization (2026-12-06; no change to any LICENSE text; the NSAL 1.0 tag and GitHub release are untouched): last verified main `aff04d3550598cd0f5334dab6c7906eb59c6eb09` (PR #52); CI run https://github.com/segz7448/"
     },
     {
      "class": "D",
@@ -957,7 +957,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 27513,
+   "bytes": 27859,
    "occurrences": [
     {
      "class": "F",
@@ -1187,7 +1187,12 @@
     {
      "class": "R",
      "count": 1,
-     "wording": "| `segz7448-patch-36` | `5b201a04701f2e920cb7250291e030f88eb84d58` | #52 open (the expected number; the pull request is opened after this row was written) | Final reconciliation pass: stale review-rule and ruleset records corrected, verific"
+     "wording": "| `segz7448-patch-36` | `5b201a04701f2e920cb7250291e030f88eb84d58` | #52 merged (squash commit `aff04d3`); the SHA is the base commit of the branch | Final reconciliation pass: stale review-rule and ruleset records corrected, verification r"
+    },
+    {
+     "class": "R",
+     "count": 1,
+     "wording": "| `segz7448-patch-37` | `aff04d3550598cd0f5334dab6c7906eb59c6eb09` | #53 open (the expected number; the pull request is opened after this row was written) | Matrix recomputation pass: legal/FILE-AUDIT-MATRIX.md Lines, Bytes and SHA-256 colu"
     },
     {
      "class": "R",
@@ -1844,7 +1849,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 26191,
+   "bytes": 27132,
    "occurrences": [
     {
      "class": "D",
@@ -1854,7 +1859,7 @@
     {
      "class": "D",
      "count": 1,
-     "wording": "| `legal/FILE-AUDIT-MATRIX.md` | File audit matrix (NSAL 1.0) | Legal record | 129 | 26193 | 39680abe1431 | 1 | 0 | 10 | 0 | This file; its own hash is not recorded | Corrected in the audit-two completion pass (2026-12-06) |"
+     "wording": "| `legal/FILE-AUDIT-MATRIX.md` | File audit matrix (NSAL 1.0) | Legal record | 129 | 26193 | 39680abe1431 | 1 | 0 | 10 | 0 | This file; its own hash is not recorded | Corrected in the audit-two completion pass (2026-12-06); recomputed in th"
     },
     {
      "class": "D",
@@ -1872,7 +1877,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 32400,
+   "bytes": 33211,
    "occurrences": [
     {
      "class": "D",
