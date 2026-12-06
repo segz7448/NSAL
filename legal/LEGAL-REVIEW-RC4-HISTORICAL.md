@@ -41,8 +41,6 @@ No lawyer has reviewed this text. Drafting here is by the project's tooling and 
 Only MIT and Apache 2.0 were re-read for RC3 (see COMPARATIVE-ANALYSIS.md). Other sources listed in earlier passes are context and are not claimed as re-reviewed for RC3.
 
 - Open Source Definition: https://opensource.org/osd
-- SPDX License List: https://spdx.org/licenses/
-- SPDX custom license references: https://spdx.github.io/spdx-spec/v2.3/other-licensing-information-detected/
 - MIT: https://opensource.org/license/mit
 - Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0
 - GitHub licensing guidance: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-license-to-a-repository

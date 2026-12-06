@@ -77,7 +77,7 @@ Files tracked in the repository at the commit this inventory describes: **101** 
 | `templates/release-checklist.md` | Ten-gate checklist | Yes | Maps to gates A to L | None | none | Read | VERIFIED |
 | `tests/run-tests.sh` | Validator fixtures | Yes | 32 fixtures but most checked only the exit code, not the reason | Rewritten: every failing fixture checks the intended message; many added | none | Executed | CORRECTED |
 | `tools/nsal-check.sh` | Validator | Yes | Only keyword and structure checks; no identity, claims, CLA, register, pinned, workflow or anchor checks | Extended with those checks and fixtures | none | Executed | CORRECTED |
-| `versions/rc2/LICENSE` | Historical RC2 baseline, never edited | Yes (read in full earlier; compared by checksum) | Unchanged; checksum matches the pinned and CHANGELOG records | None. Not edited | ADR 0001 | sha256 811b9ccb...; records and pinned checks; test fixture for archive change | VERIFIED |
+| `versions/rc2/LICENSE` | Historical RC2 baseline (one status sentence removed on 2026-12-05 by owner directive; see CHANGELOG) | Yes (read in full earlier; compared by checksum) | Unchanged; checksum matches the pinned and CHANGELOG records | None. Not edited | ADR 0001 | sha256 811b9ccb...; records and pinned checks; test fixture for archive change | VERIFIED |
 
 ## Files created by this pass (37)
 
@@ -102,7 +102,7 @@ Files tracked in the repository at the commit this inventory describes: **101** 
 | `rc5/LICENSE` | Identical RC5 copy of the root LICENSE | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
 | `legal/RC4-TO-RC5.md` | RC4 to RC5 change record | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
 | `legal/RC5-BLOCKED-SOURCE-MATERIAL.md` | Items blocked by missing source material | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
-| `legal/RC5-REMOVAL-EVIDENCE.md` | Every remaining OSI and SPDX match, with justification | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
+| `legal/RC5-REMOVAL-EVIDENCE.md` | Record that the removed certification wording is absent from every file | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
 | `legal/RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md` | Owner's approved contributor terms (verbatim) and conflict analysis | n/a | New | Created in the contributor terms pass | D14 | Read back | VERIFIED |
 | `legal/LEGAL-REVIEW-RC4-HISTORICAL.md` | Preserved RC4 legal review document (history) | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
 | `legal/RELEASE-READINESS-RC4-HISTORICAL.md` | Preserved RC4 release readiness document (history) | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |

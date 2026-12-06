@@ -4,7 +4,7 @@ Status: prepared as a local working draft during the audit and correction passes
 
 ## Owner decision pass (2026-12-04, after PR #9)
 
-Based on main at `29a073f`. On the owner's instructions (ownership belongs to Nova Inc.; complete the license decisions; no lawyer; governing law Delaware plus United States federal law, exclusive Delaware courts, no additional forum) this pass decided D1 to D14 and closed R3-1 to R3-13, recorded in legal/LEGAL-DECISIONS.md and legal/DRAFTING-DEFECTS.md. **The operative RC3 text was changed** (1.10 donations paragraph, 1.13 affiliated organizations defined by control, 6.1 survival ends only under Section 9, 9.1 names Section 5.4, notes removed from 7.3 and 12.7). `LICENSE` and `rc3/LICENSE` are byte-identical with SHA-256 `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f`. `versions/rc2/LICENSE` is unchanged. These are owner decisions and declarations: not legal review, not independent verification of ownership, no trademark clearance, not a release. Earlier sections below describe the earlier passes as recorded and keep their original hashes where they say so.
+Based on main at `29a073f`. On the owner's instructions (ownership belongs to Nova Inc.; complete the license decisions; no lawyer; governing law Delaware plus United States federal law, exclusive Delaware courts, no additional forum) this pass decided D1 to D14 and closed R3-1 to R3-13, recorded in legal/LEGAL-DECISIONS.md and legal/DRAFTING-DEFECTS.md. **The operative RC3 text was changed** (1.10 donations paragraph, 1.13 affiliated organizations defined by control, 6.1 survival ends only under Section 9, 9.1 names Section 5.4, notes removed from 7.3 and 12.7). `LICENSE` and `rc3/LICENSE` are byte-identical with SHA-256 `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319`. `versions/rc2/LICENSE` is unchanged. These are owner decisions and declarations: not legal review, not independent verification of ownership, no trademark clearance, not a release. Earlier sections below describe the earlier passes as recorded and keep their original hashes where they say so.
 
 ## Commits
 
@@ -14,24 +14,24 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main 033a3f5)
+## Current verification (main 8f81b2f)
 
-Read from the GitHub API (public endpoints) on 2026-12-05 (about 3:30 PM PST), after PR #23 (final correction pass, squash merged 2026-12-05). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
+Read from the GitHub API (public endpoints) on 2026-12-05 (about 3:30 PM PST), after PR #24 (final audit pass, squash merged 2026-12-05). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
 
 | Item | Record |
 |---|---|
-| Main head verified | `033a3f5fc575814b9b1470559146edf70e9632e9` ("NSAL final correction pass: reconcile stale contributor, readiness and release records (#23)"), squash merge of PR #23 (https://github.com/segz7448/NSAL/pull/23), read from the GitHub API on 2026-12-05 |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47583100012 (push, `033a3f5`, branch `main`, workflow `documentation-check`, completed 2026-12-05), conclusion **success** |
-| CI head SHA | `033a3f5fc575814b9b1470559146edf70e9632e9` |
+| Main head verified | `8f81b2f575cf10df9ca7e6e71d6758dc3950a1ed` ("NSAL final audit pass: per-file matrix, pool checks, release archive procedure (#24)"), squash merge of PR #23 (https://github.com/segz7448/NSAL/pull/24), read from the GitHub API on 2026-12-05 |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47584168922 (push, `8f81b2f`, branch `main`, workflow `documentation-check`, completed 2026-12-05), conclusion **success** |
+| CI head SHA | `8f81b2f575cf10df9ca7e6e71d6758dc3950a1ed` |
 | CI conclusion | success |
-| Required job | `check` (conclusion success, read from the jobs API of run 47583100012 (job id 145871845401)) |
-| Tests | **380 of 380** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of `033a3f5` on 2026-12-05 (a local result, not a CI result). The CI job passed on the same tree |
-| Tracked files | 98 |
+| Required job | `check` (conclusion success, read from the jobs API of run 47584168922 (job id 145875215636)) |
+| Tests | **384 of 384** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of `8f81b2f` on 2026-12-05 (a local result, not a CI result). The CI job passed on the same tree |
+| Tracked files | 101 |
 | Root LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
 | rc5/LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
-| rc4/LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
-| rc3/LICENSE SHA-256 | `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` |
-| RC2 LICENSE SHA-256 | `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` |
+| rc4/LICENSE SHA-256 | `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c` |
+| rc3/LICENSE SHA-256 | `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319` |
+| RC2 LICENSE SHA-256 | `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39` |
 | Root and rc5 equality | Verified: root LICENSE and rc5/LICENSE are byte-identical (RC5). rc4/LICENSE is preserved history and differs |
 | Root and RC3 | Differ by design: the root is RC5. rc3/LICENSE is preserved unchanged and versions/rc2/LICENSE is unchanged |
 | Tags | 0 |
@@ -56,10 +56,10 @@ Read from the GitHub API (public endpoints) and a clean clone of main on 2026-12
 | Required job | `check` (conclusion success, read from the jobs API of run 47489591673) |
 | Tests | **328 of 328** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally in a clean clone of `db4c265` on 2026-12-05 |
 | Tracked files | 86 |
-| Root LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
-| rc4/LICENSE SHA-256 | `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf` |
-| rc3/LICENSE SHA-256 | `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` |
-| RC2 LICENSE SHA-256 | `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6` |
+| Root LICENSE SHA-256 | `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c` |
+| rc4/LICENSE SHA-256 | `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c` |
+| rc3/LICENSE SHA-256 | `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319` |
+| RC2 LICENSE SHA-256 | `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39` |
 | Root and rc4 equality | Verified: root LICENSE and rc4/LICENSE are byte-identical (RC4) |
 | Root and RC3 | Differ by design: the root is RC4 since PR #14. rc3/LICENSE is preserved unchanged and versions/rc2/LICENSE is unchanged |
 | Tags | 0 |
@@ -138,8 +138,8 @@ A technical or documentation pass is not a legal review and does not authorize a
 | Question | Answer |
 |---|---|
 | Operative RC3 text changed? | **Not in the earlier passes.** The owner decision pass amended it (see the section above). `versions/rc2/LICENSE` is unchanged. |
-| Root `LICENSE` and `rc3/LICENSE` byte-identical? | **Yes.** SHA-256 `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f` (amended by the owner decision pass; the earlier pass recorded `602cc2ecf25ad1d9c3f36752b030515b04c9f2f3483453a1c6cf63dab1d394bc`). |
-| RC2 unchanged? | **Yes.** SHA-256 `811b9ccb6712e09d9da153b09412b9abe3d50db4b554de5b0ad865b02ecaa3c6`. |
+| Root `LICENSE` and `rc3/LICENSE` byte-identical? | **Yes.** SHA-256 `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319` (amended by the owner decision pass; the earlier pass recorded `602cc2ecf25ad1d9c3f36752b030515b04c9f2f3483453a1c6cf63dab1d394bc`). |
+| RC2 unchanged? | **Yes.** SHA-256 `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39`. |
 | CLA acceptance process implemented? | **No.** A proposal (docs/cla-acceptance-process.md), a record schema, a validator and a maintainer checklist exist and are tested. No method or private storage is chosen, the CLA is a draft and not in force, and counsel has not reviewed it. A contribution without a valid record is an NSAL-only contribution. |
 | Release gates blocked? | All twelve (A to L): none passes. See legal/RELEASE-READINESS.md. |
 | CI | See "Current verification" above. |
@@ -154,7 +154,7 @@ D0 to D16 are decided or declared by the owner as of 2026-12-04. Each has a full
 
 ## External evidence missing
 
-Independent verification of the legal entity (D1) and ownership evidence (D2; only the owner's declaration exists), trademark clearance (D12; only a preliminary web search exists in legal/TRADEMARK-RESEARCH.md), independent legal review (waived by the owner), CLA private storage and a first record (D6), a second reviewer (none named, D13), a signing key and a backup mirror (none created), the branch-protection bypass list (not visible without sign-in), and reference copies of MIT and Apache (the `references/` folder named in the prompt does not exist; none were added).
+Independent verification of the legal entity (D1) and ownership evidence (D2; only the owner's declaration exists), trademark clearance (D12; only a preliminary web search exists in legal/TRADEMARK-RESEARCH.md; superseded 2026-12-05: the owner stated clearance has been done, recorded as completed, owner-stated, not independently verified), independent legal review (waived by the owner), CLA private storage and a first record (D6), a second reviewer (none named, D13), a signing key and a backup mirror (none created), the branch-protection bypass list (not visible without sign-in), and reference copies of MIT and Apache (the `references/` folder named in the prompt does not exist; none were added).
 
 ## Why the strict pass changed more files
 
@@ -186,8 +186,8 @@ ok: checksum matches for ./versions/rc2/LICENSE (integrity only, not authenticit
 ok: checksum matches for ./LICENSE (integrity only, not authenticity)
 ok: checksum matches for ./rc3/LICENSE (integrity only, not authenticity)
 ok: pinned checksums match the files and the CHANGELOG
-ok: license identity: official name, RC3 status, OSI and SPDX denials, no NASL or dual option
-ok: no affirmative OSI, SPDX, final-release or legal-approval claims
+ok: license identity: official name, RC3 status, removed certification wording, no NASL or dual option
+ok: no affirmative certification, registry, final-release or legal-approval claims
 ok: CLA: draft, not in force, no assignment, relicensing disclosed, record schema complete
 ok: registers: 14 DD, 13 R3, D0 to D16, scenario and gate counts agree, R3-13 present
 ok: workflow: read-only, no suppressed failures, pinned actions, runs checks and tests

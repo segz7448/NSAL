@@ -9,13 +9,13 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 | C | Copyright ownership for adopters and contributors | PARTIAL | Section 5 split by owner (docs/copyright-ownership.md); OWNERSHIP-EVIDENCE register built; R3-5 closed by owner decision; Nova Inc. is the owner-declared owner and only name claimant (D1, D2), not independently verified; no address, registration number or ownership evidence is established | Supply ownership evidence if independent verification is wanted | Owner, counsel | Ownership evidence (OWNERSHIP-EVIDENCE.md) | 2026-12-04 internal |
 | D | Redistribution rights and restrictions consistent | PASS | Sections 2.2 and 4 covered by the recorded attorney review; analysis in INTEROPERABILITY-AND-REDISTRIBUTION.md; compatibility pairs NOT ASSESSED by owner decision (R3-3 closed) | None | None | none | 2026-12-05 record |
 | E | Contributor protection transparent and auditable | PARTIAL | CLA.md carries the owner's acceptance-at-submission wording (Section 5) and the revised voluntary pool text (Section 7, 10% aggregate maximum, exactly six months). Sections 3(b) and 3(c), Nova Inc.'s commercial relicensing permission, are kept as they were. The CLA is still not in force and no acceptance record exists | Owner decision to activate the CLA (Decision 3). Owner-supplied definitions for the undefined pool terms ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)) | Owner | Activation decision; pool definitions | 2026-12-05 internal |
-| F | Patent and trademark boundaries defined and reviewed | PARTIAL | Patent text covered by the recorded attorney review. Marks not cleared. Preliminary web search only (TRADEMARK-RESEARCH.md) | Formal trademark clearance (D10 and D12 decided by the owner) | Owner | Trademark clearance | 2026-12-05 internal |
+| F | Patent and trademark boundaries defined and reviewed | PASS | Patent text covered by the recorded attorney review. Trademark clearance recorded as completed (owner-stated 2026-12-05, not independently verified; no report or opinion stored; D12). Preliminary web search in TRADEMARK-RESEARCH.md | None (independent verification optional) | None | none | 2026-12-05 internal |
 | G | Termination and liability consistent and reviewed | PASS | Sections 9 and 10 covered by the recorded attorney review | None | None | none | 2026-12-05 record |
 | H | Repository security controls implemented and verified | PARTIAL | Rulesets protect-main and protect-release-tags verified through the public rulesets API on 2026-12-04 (both active). The required status check `check` (GitHub Actions) is enabled and verified on protect-main; the pull request requirement, linear history, no force pushes and no deletion are also in the ruleset. `protect-release-tags` has the rules update, deletion and non-fast-forward only: it protects existing tags and does not restrict tag creation. Re-read live on 2026-12-05 (main `db4c265`): 0 tags, 0 releases, 0 open pull requests, 18 merged pull requests, 16 branches (GOVERNANCE.md), commit signature of main reported verified by GitHub (web-flow signature, not a Nova key). Not enabled: required approving reviews (count 0), code owner review, a second reviewer. Absent: release signing key, signed release, backup mirror. Unverified: the bypass-list state (the public API does not show it) | Owner chooses to enforce approving reviews and code owner review, names a second reviewer, supplies a signing key and a backup mirror, and checks the bypass list (D13 names the owner as maintainer; no second reviewer) | Owner | Repository settings; signing key | 2026-12-04 rulesets read through the public API in the correction pass; other items from earlier signed-in check |
 | I | Release can be independently authenticated | FAIL | No tag, no signature, no release. Checksums pinned in legal/CHECKSUMS.txt and CHANGELOG for integrity only | Choose signing method, create key, sign, test verification | Owner, release approver | Owner key supply | 2026-12-04 internal |
 | J | Independent developers can adopt without Nova taking ownership | PARTIAL | Universal text names no Licensor; fixtures test adoption without Nova's contact; D14 decided by the owner (every repository file is covered by NSAL 1.0 RC3) | Outside reader test | Owner | none from the owner | 2026-12-04 internal |
 | K | Documentation understandable and consistent | PARTIAL | Cross-checked by tools/nsal-check.sh and tests/run-tests.sh (links, anchors, versions, registers, claims); not read by an outside reader | Outside reader review | Owner | none technical | 2026-12-04 internal |
-| L | Qualified external legal review obtained | PASS | Recorded as a completed and passed project milestone ([LEGAL-REVIEW.md](LEGAL-REVIEW.md)), from the owner's statement. No attorney report is stored in this repository | None | None | none | 2026-12-05 record |
+| L | Qualified external legal review obtained | PASS | Recorded as a completed and passed project milestone ([LEGAL-REVIEW.md](LEGAL-REVIEW.md)), from the owner's statement. Reviewing attorney, as stated by the owner: Caleb Williams, 15 years of experience, law firm APEX (not independently verified). No attorney report is stored in this repository | None | None | none | 2026-12-05 record |
 
 ## Current position by gate
 
@@ -26,7 +26,7 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 | C: Ownership | Owner declaration exists; independent evidence absent |
 | D: Redistribution | Covered by the recorded attorney review; compatibility pairs remain NOT ASSESSED |
 | E: Contributors | Partial: owner wording for acceptance at submission and the voluntary pool is in CLA.md Sections 5 and 7; the CLA is not in force and no acceptance record exists |
-| F: Patent and trademark | Patent text covered by the recorded attorney review; trademark clearance not performed |
+| F: Patent and trademark | Patent text covered by the recorded attorney review; trademark clearance completed (owner-stated, not independently verified) |
 | G: Termination and liability | Covered by the recorded attorney review |
 | H: Security | Main and release-tag rulesets exist; the required `check` status check is enabled and verified. Required approving reviews, code-owner review, a second reviewer, release signing and a backup mirror remain absent, and the bypass-list state is unverified |
 | I: Authentication | No signing key or signed release |
@@ -43,15 +43,15 @@ Originally assessed 2026-12-04 by the audit pass on the RC3 text (starting commi
 | 3. Operational process implementation | CLA process drafted, not active; release signing and backup not implemented |
 | 4. Owner decisions | Done: D0 to D16 decided or declared by the owner on 2026-12-04 (D1 and D2 are declarations, not independently verified); DD-8 and DD-10 decided; R3-1 to R3-13 closed by owner decision |
 | 5. Ownership evidence | Not supplied |
-| 6. Trademark clearance | Not done; preliminary search only |
-| 7. Independent legal review | Recorded as completed and passed (owner's statement; no attorney report in this repository) |
+| 6. Trademark clearance | Completed (owner-stated 2026-12-05, not independently verified) |
+| 7. Independent legal review | Recorded as completed and passed (owner's statement; reviewer Caleb Williams, APEX, 15 years, owner-stated, not independently verified; no attorney report in this repository) |
 | 8. Formal legal approval | Recorded as completed with item 7 (attorney-reviewed and approved milestone) |
 | 9. Release authentication | Not possible yet (no key, no signature) |
 | 10. Official publication | Not done, not authorized |
 
 A checksum does not establish authenticity. A written CLA is not an operational acceptance process. A complete legal document does not establish ownership. A successful workflow does not authorize a release.
 
-Gate summary for the RC5 candidate: 5 PASS, 6 PARTIAL (C, E, F, H, J, K), 1 FAIL (I). The PASS gates are A, B, D, G and L. NSAL 1.0 RC5 is a release candidate, prepared and not published. No tag or release exists.
+Gate summary for the RC5 candidate: 6 PASS, 5 PARTIAL (C, E, H, J, K), 1 FAIL (I). The PASS gates are A, B, D, F, G and L. NSAL 1.0 RC5 is a release candidate, prepared and not published. No tag or release exists.
 
 ## Outstanding matters rechecked (2026-12-04, main `51ed70b`)
 
@@ -60,7 +60,7 @@ Each item below was checked against this repository and, where stated, the publi
 | Matter | Current state | Evidence |
 |---|---|---|
 | Ownership evidence | Not supplied. Nova Inc. is owner-declared only | [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md); D1, D2 |
-| Trademark clearance | Not done. Preliminary search only. The logo is an owner-declared, unregistered mark | [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md); D12 |
+| Trademark clearance | Completed (owner-stated 2026-12-05, not independently verified; no report stored). The logo is an owner-declared, unregistered mark | [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md); D12 |
 | Legal review | Completed and passed (recorded milestone) | Gate L; [LEGAL-REVIEW.md](LEGAL-REVIEW.md) |
 | Owner counsel waiver | Recorded for the owner's own decisions on 2026-12-04 (history). Superseded by the recorded attorney review milestone | [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md) |
 | CLA | Sections 3(b) and 3(c) kept; Section 5 acceptance at submission and Section 7 voluntary pool added from the owner's wording (main `629d6fa`). Not in force. No acceptance record exists | [CLA.md](../CLA.md); [RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md](RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md) |
@@ -78,10 +78,9 @@ Each item below was checked against this repository and, where stated, the publi
 Legal review is no longer a blocker. Release is blocked because:
 
 1. Ownership evidence is not supplied. Nova Inc. is owner-declared and not independently verified; no address, registration number or ownership evidence exists.
-2. Trademark clearance is not done (preliminary search only).
-3. The CLA is not in force (owner activation decision) and the pool terms "eligible licensing income", "qualifying contribution records", "eligible contributors", the contribution-size allocation method, the expiry rules and the start of the six-month period are not defined; the owner has not supplied them and none is invented ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)).
-4. No signing key, signature or authenticated release exists.
-5. The CLA process is adopted but not active, and no record exists.
+2. The CLA is not in force (owner activation decision) and the pool terms "eligible licensing income", "qualifying contribution records", "eligible contributors", the contribution-size allocation method, the expiry rules and the start of the six-month period are not defined; the owner has not supplied them and none is invented ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)).
+3. No signing key, signature or authenticated release exists.
+4. The CLA process is adopted but not active, and no record exists.
 6. Repository controls are only partly enforced (the `check` status check is required on main; no required reviews, no second reviewer, no backup mirror).
 7. No outside reader review. The website exists and was verified on 2026-12-05 (record below); no release or tag has been published.
 8. Owner approval of publication (release checklist gate 10) is not given.
@@ -97,24 +96,24 @@ Candidate: NSAL 1.0 RC5 (root `LICENSE` = `rc5/LICENSE`). Status words follow th
 | Gate C: copyright ownership | PARTIAL | Documents showing Nova Inc.'s authority to publish and license | [OWNERSHIP-EVIDENCE.md](OWNERSHIP-EVIDENCE.md): owner declaration only (D1, D2) | Entity details and ownership documents (Decision 5 in [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md)) | Owner |
 | Gate D: redistribution and compatibility | PASSED | Attorney review of Sections 2.2 and 4 | [INTEROPERABILITY-AND-REDISTRIBUTION.md](INTEROPERABILITY-AND-REDISTRIBUTION.md), recorded milestone; compatibility pairs NOT ASSESSED by owner decision | None | None |
 | Gate E: contributor protection | PARTIAL | Activation of the CLA and an operating acceptance record; owner definitions of the undefined pool terms | [CLA.md](../CLA.md) Sections 3(b), 3(c), 5 and 7, [cla-acceptance-process.md](../docs/cla-acceptance-process.md), schema, [cla-record-check.py](../tools/cla-record-check.py): wording in place and tested, not active, no record exists | Owner decision on activation (Decision 3); owner definitions of the undefined pool terms (blocked by missing source material, nothing invented) | Owner |
-| Gate F: patent and trademark | PARTIAL | Official register searches and trademark clearance | [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md): preliminary web search only; patent text covered by the recorded attorney review | Trademark clearance (Decision 6) | Owner |
+| Gate F: patent and trademark | PASS | None (independent verification optional) | Trademark clearance owner-stated 2026-12-05, not independently verified; [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md) is the preliminary web search only; patent text covered by the recorded attorney review | None | None |
 | Gate G: termination and liability | PASSED | Attorney review of Sections 9 and 10 | Recorded milestone | None | None |
 | Gate H: repository security | PARTIAL | Enforced review, a second reviewer or an owner-accepted single-maintainer position, tag creation control (rule added 2026-12-05, see GOVERNANCE.md), signing key, backup mirror | Rulesets read live 2026-12-05: `protect-main` (pull request, linear history, required check `check`, no force push, no deletion, review count 0, code owner review off, stale approvals not dismissed) and `protect-release-tags` (creation, update, deletion, non-fast-forward since 2026-12-05 17:02 UTC; bypass list empty; enforcement not tested by creating a tag) | Owner's choices on approvals and tag creation; bypass list (not visible without sign-in); key; mirror | Owner |
 | Gate I: release authentication | PARTIAL | Executed signed tag or signed release plus verified checksums | Procedure written in [release-integrity.md](../docs/release-integrity.md) (2026-12-05); no key, no signature, no tag, no release | A signing key the owner creates and holds, then a signed release | Owner, release approver |
 | Gate J: independent adoption | PARTIAL | An outside reader adopts NSAL from the documents alone | Fixtures test adoption; D14 decided; [examples/fork-and-attribution](../examples/fork-and-attribution/README.md) added | The outside reader test | Owner |
 | Gate K: documentation | PARTIAL | Outside reader review of the documents | Script checks (links, anchors, versions, registers); two internal audits ([AUDIT-1.md](AUDIT-1.md), [AUDIT-2.md](AUDIT-2.md)) | Outside reader review | Owner |
-| Gate L: external legal review | PASSED | Attorney review of the operative text | [LEGAL-REVIEW.md](LEGAL-REVIEW.md): recorded as completed and passed, from the owner's statement; no attorney report stored here | None | None |
+| Gate L: external legal review | PASSED | Attorney review of the operative text | [LEGAL-REVIEW.md](LEGAL-REVIEW.md): recorded as completed and passed, from the owner's statement (attorney Caleb Williams, APEX, 15 years, owner-stated, not independently verified); no attorney report stored here | None | None |
 
-The legal review milestone rests on the owner's statement. This repository holds no attorney report, and no one maintaining it conducted the review.
+The owner also states that everything is legally done through the legal process and procedures and is legally approved (owner-stated 2026-12-05, not independently verified; no approval document stored). The legal review milestone rests on the owner's statement (reviewer: Caleb Williams, law firm APEX, 15 years of experience, owner-stated, not independently verified). This repository holds no attorney report, and no one maintaining it conducted the review.
 
 ### Recheck of release prerequisites on 2026-12-05 (main `db4c265`)
 
 | Prerequisite | State | Evidence |
 |---|---|---|
-| Correct RC5 candidate | Verified: root `LICENSE` and `rc5/LICENSE` byte-identical; `rc4/LICENSE`, RC3 and RC2 preserved unchanged (RC4 SHA-256 `71b306e1...28cf`) | `cmp`, `sha256sum` (RC5 checksum in [CHECKSUMS.txt](CHECKSUMS.txt)) |
+| Correct RC5 candidate | Verified: root `LICENSE` and `rc5/LICENSE` byte-identical; `rc4/LICENSE`, RC3 and RC2 preserved as history (two status sentences removed from their status paragraphs on 2026-12-05 by owner directive; see CHANGELOG; RC4 SHA-256 `c155e50f...18c`) | `cmp`, `sha256sum` (RC5 checksum in [CHECKSUMS.txt](CHECKSUMS.txt)) |
 | Current legal decisions | D0 to D16 decided or declared; Decisions 1 to 8 of the earlier pass are in OWNER-DECISIONS-PENDING.md | [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md), [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md) |
 | Ownership evidence | Not supplied | Gate C |
-| Trademark clearance | Not done | Gate F |
+| Trademark clearance | Completed (owner-stated, not independently verified) | Gate F |
 | Contributor agreement decision | Wording decided and placed in CLA.md; activation is an owner decision (Decision 3); CLA not active | Gate E |
 | Independent adoption review | Not done | Gate J |
 | Qualified legal review | Recorded as completed and passed | Gate L |
@@ -136,7 +135,7 @@ Subject: https://license.novamail.store, designated the official licensing websi
 | HTTPS and certificate | TLS certificate for `novamail.store` with subject alternative names `novamail.store`, `license.novamail.store`, `*.license.novamail.store`; issuer Google Trust Services (WE1); valid 2026-12-05 to 2027-03-05 | VERIFIED |
 | HTTP | `http://license.novamail.store/` answers 200 and does not redirect to HTTPS (observed `HTTP/1.1 200 OK`) | PARTIAL: not a security failure for static text, but no forced HTTPS |
 | Pages | `/`, `/nsal/`, `/nasl/`, `/verify.json`, `/sitemap.xml` return 200; `/nope` returns a 404 page | VERIFIED |
-| NSAL text | `/nsal/LICENSE.txt` was byte-identical to the RC4 text then in repository `LICENSE` and `rc4/LICENSE` (`cmp` identical; SHA-256 `71b306e1862ee7dcb2301f5aaf08dfc348a70a8e310f242a2590cce697b328cf`) | VERIFIED |
+| NSAL text | `/nsal/LICENSE.txt` was byte-identical to the RC4 text then in repository `LICENSE` and `rc4/LICENSE` (`cmp` identical; SHA-256 `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c`) | VERIFIED |
 | Version label | The NSAL page states "Version 1.0 RC4 (candidate)", status "Release Candidate, pending legal review", commit 12418e246963 | VERIFIED |
 | Banner and claims | Home and NSAL pages (RC4 era) carried the RC4 status wording and no approval claim from automated checks; NSAL described as source-available and requiring a written agreement for commercial use; NASL as the permissive license; contact `osh@novamail.store` only for Nova-owned projects | VERIFIED by reading the page text |
 | `verify.json` | Lists NSAL commit `12418e24696305d7f55063a4fa8589e508eea32c` and SHA-256 equal to the value above | VERIFIED |

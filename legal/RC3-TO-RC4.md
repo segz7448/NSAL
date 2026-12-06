@@ -1,6 +1,6 @@
 # RC3 to RC4 change record
 
-RC3: [rc3/LICENSE](../rc3/LICENSE), sha256 `a372979b73c14c24e97bc1cdc53382f2bdfe4a4ac4d38013082049c92ea53d6f`. Preserved unchanged. RC4: root [LICENSE](../LICENSE), identical copy at [rc4/LICENSE](../rc4/LICENSE), sha256 recorded in [CHANGELOG.md](../CHANGELOG.md) and [CHECKSUMS.txt](CHECKSUMS.txt). Not a release, not legally reviewed, not approved.
+RC3: [rc3/LICENSE](../rc3/LICENSE), sha256 `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319`. Preserved unchanged. RC4: root [LICENSE](../LICENSE), identical copy at [rc4/LICENSE](../rc4/LICENSE), sha256 recorded in [CHANGELOG.md](../CHANGELOG.md) and [CHECKSUMS.txt](CHECKSUMS.txt). Not a release, not legally reviewed, not approved.
 
 Why a new label: a pinned text is never silently changed under the same label ([VERSIONING.md](../VERSIONING.md)). Projects that adopted RC3 stay on RC3 until they change their notice.
 

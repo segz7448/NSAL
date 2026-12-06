@@ -6,13 +6,13 @@
 #   nsal-check.sh links <dir>               relative Markdown links resolve
 #   nsal-check.sh dupes <project-dir>       several license files at the root
 #   nsal-check.sh checksum <file> <sha256>  compare a file to a recorded SHA-256
-#   nsal-check.sh obsolete <repo-dir>       no OSI or SPDX requirement, claim, badge, identifier or check in operative files (historical records exempt)
+#   nsal-check.sh obsolete <repo-dir>       no removed certification or registry wording in any file
 #   nsal-check.sh required <repo-dir>       required legal documents exist
 #   nsal-check.sh stale <repo-dir>          RC2 referenced as current where RC5 is required
 #   nsal-check.sh contact-scope <repo-dir>  Nova contact appears only where Nova is the holder
 #   nsal-check.sh grants <license-file>     no unintended MIT/Apache/GPL style commercial grant words
 #   nsal-check.sh records <repo-dir>        recorded RC3 (rc3/LICENSE, historical), RC4 (rc4/LICENSE, historical), RC5 (root LICENSE, rc5/LICENSE) and RC2 (versions/rc2/LICENSE) checksums match
-#   nsal-check.sh identity <repo-dir>       exact name, version and status per file, no NASL identity, no MIT OR Apache, no OSI or SPDX text in RC5
+#   nsal-check.sh identity <repo-dir>       exact name, version and status per file, no NASL identity, no MIT OR Apache, no removed certification wording
 #   nsal-check.sh claims <repo-dir>         no final-release claim in documents and no statement that legal review is pending
 #   nsal-check.sh cla <repo-dir>            CLA is marked draft and not in force, no automatic assignment, relicensing grant disclosed, no claim the process is active
 #   nsal-check.sh registers <repo-dir>      defect and decision register counts, ids, R3-13 everywhere, scenario and gate counts agree
@@ -34,6 +34,7 @@
 #   Live GitHub verification of the recorded CI run, job and commit runs only with NSAL_ONLINE=1; without it the output says so.
 # Exit status is 0 when every check passed, 1 when any failed, 2 on bad usage.
 set -u
+BANNED='\bO[S]I\b|SP[D]X|Open Source Init[i]ative|LicenseRe[f]'
 fail=0
 err() { echo "FAIL: $*"; fail=1; }
 warn() { echo "WARN: $*"; }
@@ -209,14 +210,14 @@ cmd_identity() {
         sed -n '2p' "$d/$f" | grep -qi 'pending' && { echo "FAIL: $f describes legal review as pending"; bad=1; }
         head -8 "$d/$f" | tr '\n' ' ' | grep -qi 'not a final stable release' || { echo "FAIL: $f does not say it is not a final stable release"; bad=1; }
         head -8 "$d/$f" | tr '\n' ' ' | grep -qi 'completed project milestone' || { echo "FAIL: $f does not record the legal review milestone"; bad=1; }
-        grep -qiE 'OSI|Open Source Initiative|SPDX' "$d/$f" && { echo "FAIL: $f still mentions OSI or SPDX"; bad=1; };;
+        grep -qiE "$BANNED" "$d/$f" && { echo "FAIL: $f still carries removed certification wording"; bad=1; };;
       *) head -8 "$d/$f" | grep -qi 'pending legal review' || { echo "FAIL: $f (preserved history) no longer carries its original pending legal review wording"; bad=1; };;
     esac
     grep -qiE 'NASL|Nova All-purpose' "$d/$f" && { echo "FAIL: $f carries NASL identity"; bad=1; }
     grep -qiE 'MIT OR Apache|Apache-2\.0 OR|MIT AND Apache|OR MIT' "$d/$f" && { echo "FAIL: $f offers a dual MIT or Apache option"; bad=1; }
   done
   [ -f "$d/versions/rc2/LICENSE" ] && { head -1 "$d/versions/rc2/LICENSE" | grep -q 'Nova Source Available License' || { echo "FAIL: versions/rc2/LICENSE first line changed"; bad=1; }; }
-  [ $bad = 0 ] && ok "license identity: official name, version and status per file, RC5 free of OSI and SPDX text, RC4 and RC3 preserved, no NASL or dual option" || fail=1
+  [ $bad = 0 ] && ok "license identity: official name, version and status per file, RC5 free of removed certification wording, RC4 and RC3 preserved, no NASL or dual option" || fail=1
 }
 
 cmd_claims() {
@@ -239,10 +240,9 @@ cmd_obsolete() {
   d=${1:?dir}; bad=0
   while IFS= read -r f; do
     rel=${f#$d/}
-    case "$rel" in tests/*|.git/*|versions/*|rc3/*|rc4/*|CHANGELOG.md|legal/RC4-TO-RC5.md|legal/RC2-TO-RC3.md|legal/RC3-TO-RC4.md|legal/*HISTORICAL.md|legal/GAP-ANALYSIS.md|legal/BASELINE-REPORT.md|legal/SCENARIOS*.md|legal/COMPARATIVE-ANALYSIS.md|legal/LICENSE-COMPATIBILITY.md|legal/DRAFTING-DEFECTS.md|legal/FINAL-AUDIT-REPORT.md|legal/AUDIT-1.md|legal/AUDIT-2.md|legal/FULL-REPOSITORY-AUDIT.md|legal/RC5-REMOVAL-EVIDENCE.md|legal/LEGAL-DECISIONS.md|legal/CROSS-REPO-MATRIX.md|decisions/*|tools/nsal-check.sh) continue;; esac
-    grep -qiE 'spdx|licenseref|open source initiative|\bOSI\b' "$f" 2>/dev/null && { echo "FAIL: $rel mentions OSI or SPDX in an operative file"; bad=1; }
+    grep -qiE "$BANNED" "$f" 2>/dev/null && { echo "FAIL: $rel carries removed certification wording"; bad=1; }
   done < <(find "$d" -type f -not -path '*/.git/*')
-  [ $bad = 0 ] && ok "obsolete: no OSI or SPDX requirement, claim, identifier or check in operative files (history, tests and this checker exempt)" || fail=1
+  [ $bad = 0 ] && ok "obsolete: no removed certification or registry wording in any file (patterns are written without spelling the names)" || fail=1
 }
 
 cmd_cla() {
@@ -326,7 +326,11 @@ cmd_registers() {
   [ "$(gate_res I)" = FAIL ] || { echo "FAIL: gate I (release authentication) is $(gate_res I) but no signing key or signature exists"; bad=1; }
   if [ "$lr" -gt 0 ]; then
     [ "$(gate_res C)" != PASS ] || { echo "FAIL: gate C is PASS but D1, D2 and D12 are declarations or incomplete (no independent ownership evidence)"; bad=1; }
-    [ "$(gate_res F)" != PASS ] || { echo "FAIL: gate F is PASS but trademark clearance is not completed (D12)"; bad=1; }
+    if grep -E '^\| D12 \|' "$d/legal/LEGAL-DECISIONS.md" | grep -q 'completed, owner-stated, not independently verified'; then
+      [ "$(gate_res F)" = PASS ] || { echo "FAIL: gate F is $(gate_res F) but D12 records trademark clearance as completed (owner-stated)"; bad=1; }
+    else
+      [ "$(gate_res F)" != PASS ] || { echo "FAIL: gate F is PASS but trademark clearance is not recorded as completed (D12)"; bad=1; }
+    fi
   fi
   while IFS= read -r l; do
     gname=$(echo "$l" | awk -F'|' '{gsub(/ /,"",$2); print $2}')
@@ -540,7 +544,7 @@ cmd_inventory() {
 
 cmd_statusclaims() {
   d=${1:?dir}; bad=0; ld="$d/legal/LEGAL-DECISIONS.md"
-  grep -E '^\| D12 \|' "$ld" | grep -q 'preliminary web searches recorded; official trademark register searches and professional clearance not completed' || { echo "FAIL: D12 row does not say preliminary searches were recorded and official searches and clearance are incomplete"; bad=1; }
+  grep -E '^\| D12 \|' "$ld" | grep -q 'completed, owner-stated, not independently verified' || { echo "FAIL: D12 row does not record trademark clearance as completed (owner-stated, not independently verified)"; bad=1; }
   grep -E '^\| D12 \|' "$ld" | grep -qi 'no trademark search performed' && { echo "FAIL: D12 row says no trademark search was performed"; bad=1; }
   grep -E '^\| D12 \|' "$ld" | grep -q '| DECIDED (owner instruction' || { echo "FAIL: D12 is not DECIDED by owner instruction"; bad=1; }
   for i in $(seq 1 14); do
@@ -626,7 +630,9 @@ cmd_review3() {
   grep -q 'against the RC5 candidate' "$d/legal/RELEASE-READINESS.md" || { echo "FAIL: legal/RELEASE-READINESS.md does not identify the RC5 candidate"; bad=1; }
   grep -qE 'assessed against the RC3 candidate|Gate summary for RC3' "$d/legal/RELEASE-READINESS.md" && { echo "FAIL: legal/RELEASE-READINESS.md still assesses the RC3 candidate as current"; bad=1; }
   pd="$d/legal/OWNER-DECISIONS-PENDING.md"
-  for i in 1 2 3 5 6 8; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
+  for i in 1 2 3 5 8; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
+  grep -q '^| 6 |.*completed (owner-stated 2026-12-05, not independently verified)' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 6 (trademark clearance) as completed, owner-stated"; bad=1; }
+  grep -q 'Caleb Williams' "$d/legal/LEGAL-REVIEW.md" && grep -q 'APEX' "$d/legal/LEGAL-REVIEW.md" && grep -q 'not independently verified' "$d/legal/LEGAL-REVIEW.md" || { echo "FAIL: legal/LEGAL-REVIEW.md does not record the owner-stated reviewer as owner-stated, not independently verified"; bad=1; }
   grep -q 'Release authentication procedure' "$d/docs/release-integrity.md" && grep -q 'NOT executed' "$d/docs/release-integrity.md" || { echo "FAIL: docs/release-integrity.md lacks the release authentication procedure marked NOT executed"; bad=1; }
   grep -qiE '(has|have) been signed|(a|the) release (was|has been) signed|signing key (was|has been) (created|generated)' "$d/docs/release-integrity.md" && { echo "FAIL: docs/release-integrity.md claims a signature or key exists"; bad=1; }
   grep -q 'Decision 3' "$d/docs/cla-acceptance-process.md" || { echo "FAIL: docs/cla-acceptance-process.md does not record Decision 3 as pending"; bad=1; }
