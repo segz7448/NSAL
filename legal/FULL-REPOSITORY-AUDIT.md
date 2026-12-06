@@ -99,7 +99,7 @@ Files tracked in the repository at the commit this inventory describes: **101** 
 | `assets/nova-inc-logo.svg` | Animated NOVA INC. logo, the license visual identity | n/a | New | Created in the brand identity pass | D2, D14 | nsal-check brand; XML well-formedness; rendered preview | VERIFIED |
 | `rc4/LICENSE` | Preserved identical RC4 copy (required-logo condition, D16) | n/a | Byte-identical to LICENSE | Created in the RC4 pass | D16 | cmp LICENSE rc4/LICENSE; pinned checksum | VERIFIED |
 | `legal/RC3-TO-RC4.md` | RC3 to RC4 change record | n/a | New | Created in the RC4 pass | D16 | Read back | VERIFIED |
-| `rc5/LICENSE` | Identical RC5 copy of the root LICENSE | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
+| `rc5/LICENSE` | Preserved RC5 candidate text (the root LICENSE moved to the final 1.0 text on 2026-12-05) | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
 | `legal/RC4-TO-RC5.md` | RC4 to RC5 change record | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
 | `legal/RC5-BLOCKED-SOURCE-MATERIAL.md` | Items blocked by missing source material | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
 | `legal/RC5-REMOVAL-EVIDENCE.md` | Record that the removed certification wording is absent from every file | n/a | New | Created in the RC5 pass | D14 | Read back | VERIFIED |
@@ -118,7 +118,7 @@ Files tracked in the repository at the commit this inventory describes: **101** 
 | `legal/CROSS-REPO-MATRIX.md` | Cross-repository comparison of NSAL and NASL with contradiction search | n/a | New | Created in the master correction pass (2026-12-05) | Master prompt Part 5 | tools/nsal-check.sh inventory | NEW |
 | `tools/nsal-logo.sh` | Inserts and checks the required logo in an adopter README | n/a | New | Created in the RC4 pass | D16 | nsal-check brand; run-tests fixtures | VERIFIED |
 | `legal/FILE-AUDIT-MATRIX.md` | Current per-file matrix: size, hash, link and stale-wording scan, class, change | n/a | New | Created in the final audit pass (2026-12-05) | Master prompt Part 6 | tools/nsal-check.sh inventory | NEW |
-| `docs/release-artifacts.md` | Procedure for the reproducible RC5 candidate archive and its checksums | n/a | New | Created in the final audit pass (2026-12-05) | Master prompt Parts 10 and 11 | tools/nsal-check.sh inventory | NEW |
+| `docs/release-artifacts.md` | Procedure for the reproducible release archive and its checksums (written for the RC5 candidate; applies to NSAL 1.0) | n/a | New | Created in the final audit pass (2026-12-05) | Master prompt Parts 10 and 11 | tools/nsal-check.sh inventory | NEW |
 | `tools/make-release-archive.sh` | Builds the reproducible candidate archive and SHA256SUMS from one commit | n/a | New | Created in the final audit pass (2026-12-05) | Master prompt Parts 10 and 11 | run twice and compared with cmp | NEW |
 
 ## Non-file items inspected

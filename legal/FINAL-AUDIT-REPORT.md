@@ -14,25 +14,25 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main 378b15f)
+## Current verification (main e7368c7)
 
-Read from the GitHub API (public endpoints) on 2026-12-05 (about 3:30 PM PST), after PR #25 (trademark clearance, reviewing attorney and certification wording pass, squash merged 2026-12-05). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
+Read from the GitHub API (public endpoints) on 2026-12-05 (about 4:40 PM PST), after PR #26 (ownership evidence recorded as owner-stated, Gate C PASS, squash merged 2026-12-05). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
 
 | Item | Record |
 |---|---|
-| Main head verified | `378b15fdf0fe66d5bf695303eacc81f142b92f5b` ("NSAL: record trademark clearance and reviewing attorney as owner-stated (#25)"), squash merge of PR #23 (https://github.com/segz7448/NSAL/pull/25), read from the GitHub API on 2026-12-05 |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47587116930 (push, `378b15f`, branch `main`, workflow `documentation-check`, completed 2026-12-05), conclusion **success** |
-| CI head SHA | `378b15fdf0fe66d5bf695303eacc81f142b92f5b` |
+| Main head verified | `e7368c7a73aed9b4ac260fcbe3b3db49566edc06` ("NSAL: record ownership evidence as owner-stated, Gate C PASS (#26)"), squash merge of PR #26 (https://github.com/segz7448/NSAL/pull/26), read from the GitHub run page on 2026-12-05 |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47587922836 (push, `e7368c7`, branch `main`, workflow `documentation-check`, completed 2026-12-05), conclusion **success** |
+| CI head SHA | `e7368c7a73aed9b4ac260fcbe3b3db49566edc06` |
 | CI conclusion | success |
-| Required job | `check` (conclusion success, read from the jobs API of run 47587116930 (job id 145884644208)) |
-| Tests | **386 of 386** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of `378b15f` on 2026-12-05 (a local result, not a CI result). The CI job passed on the same tree |
+| Required job | `check` (conclusion success, read from the run page of run 47587922836 on 2026-12-05) |
+| Tests | **387 of 387** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of `e7368c7` on 2026-12-05 (a local result, not a CI result). The CI job passed on the same tree |
 | Tracked files | 101 |
-| Root LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
+| Root LICENSE SHA-256 | `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` (the final NSAL 1.0 text of this pass; at the recorded main `e7368c7` the root LICENSE was the RC5 candidate `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034`) |
 | rc5/LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
 | rc4/LICENSE SHA-256 | `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c` |
 | rc3/LICENSE SHA-256 | `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319` |
 | RC2 LICENSE SHA-256 | `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39` |
-| Root and rc5 equality | Verified: root LICENSE and rc5/LICENSE are byte-identical (RC5). rc4/LICENSE is preserved history and differs |
+| Root and rc5 | Differ by design in this pass: the root `LICENSE` is the final NSAL 1.0 text and `rc5/LICENSE` is the preserved RC5 candidate. rc4/LICENSE is preserved history and differs |
 | Root and RC3 | Differ by design: the root is RC5. rc3/LICENSE is preserved unchanged and versions/rc2/LICENSE is unchanged |
 | Tags | 0 |
 | Releases | 0 |
