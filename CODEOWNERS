@@ -1,0 +1,28 @@
+# Legal and governance files need review by the code owner.
+# D13 decided by the owner (2026-12-04): the legal maintainer and release approver is
+# the repository owner @segz7448; no second reviewer is named.
+# Code owner review is enforced by the protect-main ruleset since 2026-12-06: one approving code-owner review is required (see GOVERNANCE.md).
+/LICENSE @segz7448
+/rc3/ @segz7448
+/versions/ @segz7448
+/decisions/ @segz7448
+/COMMERCIAL-LICENSE.md @segz7448
+/CLA.md @segz7448
+/CONTRIBUTING.md @segz7448
+/VERSIONING.md @segz7448
+/GOVERNANCE.md @segz7448
+/SECURITY.md @segz7448
+/README.md @segz7448
+/CHANGELOG.md @segz7448
+/NOTICE @segz7448
+/COPYRIGHT-AND-ATTRIBUTION.md @segz7448
+/TRADEMARK-POLICY.md @segz7448
+/PATENT-POLICY.md @segz7448
+/REDISTRIBUTION-GUIDE.md @segz7448
+/docs/ @segz7448
+/legal/ @segz7448
+/templates/ @segz7448
+/tools/ @segz7448
+/tests/ @segz7448
+/examples/ @segz7448
+/.github/ @segz7448
