@@ -1,6 +1,6 @@
 # NSAL RC3 final audit report
 
-Status: prepared as a local working draft during the audit and correction passes of 2026-12-04 and subsequently committed (see "Current verification" and the historical record "Earlier verification record"). Internal drafting and technical review. Not legal advice, not legal review, not legal approval, not a release.
+Status: prepared as a local working draft during the audit and correction passes of 2026-12-04 and subsequently committed (see "Current verification" and the historical record "Earlier verification record"). Internal drafting and technical review. Not legal advice. Historical note added 2026-12-06: the statements "not legal review, not legal approval, not a release" describe this draft report as written on 2026-12-04, not the project; NSAL 1.0 was published on 2026-12-05 (tag `nsal-1.0`) and the legal review and approval are recorded as completed in legal/LEGAL-REVIEW.md.
 
 ## Owner decision pass (2026-12-04, after PR #9)
 
@@ -14,17 +14,17 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main fcb24ca)
+## Current verification (main b20f320)
 
-Read from the GitHub API (public endpoints) on 2026-12-06 (about 8:15 AM PST), after PR #45 (the ownership and legal status rectification, squash merged 2026-12-06). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
+Read from the GitHub API (public endpoints) on 2026-12-06 (about 8:15 AM PST), after PR #46 (the master correction round 2, squash merged 2026-12-06). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this report cannot record the CI result of its own commit. That result is recorded in CHANGELOG.md only after GitHub has produced it.
 
 | Item | Record |
 |---|---|
-| Main head verified | `fcb24caf0ed25b40d3384659fcdf6cce2e635030` ("NSAL: ownership and legal status rectification (#45)"), squash merge of PR #45 (https://github.com/segz7448/NSAL/pull/45), read from the GitHub API on 2026-12-06 |
-| CI on main | https://github.com/segz7448/NSAL/actions/runs/47644216118 (push, `fcb24ca`, branch `main`, workflow `documentation-check`, completed 2026-12-06), conclusion **success** |
-| CI head SHA | `fcb24caf0ed25b40d3384659fcdf6cce2e635030` |
+| Main head verified | `b20f3209afbff833b51ce39f54c2cc42ef76264a` ("NSAL: master correction round 2 (release status, CLA status, governance record) (#46)"), squash merge of PR #46 (https://github.com/segz7448/NSAL/pull/46), read from the GitHub API on 2026-12-06 |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47672258178 (push, `b20f320`, branch `main`, workflow `documentation-check`, completed 2026-12-06), conclusion **success** |
+| CI head SHA | `b20f3209afbff833b51ce39f54c2cc42ef76264a` |
 | CI conclusion | success |
-| Required job | `check` (conclusion success, read from the run page of run 47644216118 on 2026-12-06) |
+| Required job | `check` (conclusion success, read from the run page of run 47672258178 on 2026-12-06) |
 | Tests | **425 of 425** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of the correction branch that carries this record (the same tree as `fcb24ca` plus the changes of this pass) on 2026-12-06 (a local result, not a CI result). The CI job passed on the same tree |
 | Tracked files | 106 |
 | Root LICENSE SHA-256 | `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` (the final NSAL 1.0 text) |
@@ -152,7 +152,7 @@ At the time of the earlier passes all 13 R3 findings and DD-8, DD-10 were open. 
 
 D0 to D16 are decided or declared by the owner as of 2026-12-04. Each has a full record in legal/LEGAL-DECISIONS.md with alternatives and the decision taken.
 
-## External evidence missing
+## External evidence missing (historical: as of the RC3 audit pass, 2026-12-04; superseded, see legal/OWNERSHIP-EVIDENCE.md, legal/VERIFICATION-EVIDENCE-REGISTER.md and legal/RECTIFICATION-REPORT.md for the current status, where ownership, legal review, legal approval and trademark clearance are recorded as COMPLETED)
 
 Independent verification of the legal entity (D1) and ownership evidence (D2; only the owner's declaration exists), trademark clearance (D12; only a preliminary web search exists in legal/TRADEMARK-RESEARCH.md; superseded 2026-12-05: the owner stated clearance has been done, recorded as completed, owner-stated, not independently verified), independent legal review (waived by the owner), CLA private storage and a first record (D6), a second reviewer (none named, D13), a signing key and a backup mirror (none created), the branch-protection bypass list (not visible without sign-in), and reference copies of MIT and Apache (the `references/` folder named in the prompt does not exist; none were added).
 
