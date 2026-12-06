@@ -325,7 +325,11 @@ cmd_registers() {
   fi
   [ "$(gate_res I)" = FAIL ] || { echo "FAIL: gate I (release authentication) is $(gate_res I) but no signing key or signature exists"; bad=1; }
   if [ "$lr" -gt 0 ]; then
-    [ "$(gate_res C)" != PASS ] || { echo "FAIL: gate C is PASS but D1, D2 and D12 are declarations or incomplete (no independent ownership evidence)"; bad=1; }
+    if grep -E '^\| 5 \|' "$d/legal/OWNER-DECISIONS-PENDING.md" | head -1 | grep -q 'completed (owner-stated 2026-12-05, not independently verified)'; then
+      [ "$(gate_res C)" = PASS ] || { echo "FAIL: gate C is $(gate_res C) but Decision 5 records ownership evidence as completed (owner-stated)"; bad=1; }
+    else
+      [ "$(gate_res C)" != PASS ] || { echo "FAIL: gate C is PASS but ownership evidence is not recorded as completed (Decision 5)"; bad=1; }
+    fi
     if grep -E '^\| D12 \|' "$d/legal/LEGAL-DECISIONS.md" | grep -q 'completed, owner-stated, not independently verified'; then
       [ "$(gate_res F)" = PASS ] || { echo "FAIL: gate F is $(gate_res F) but D12 records trademark clearance as completed (owner-stated)"; bad=1; }
     else
@@ -630,7 +634,8 @@ cmd_review3() {
   grep -q 'against the RC5 candidate' "$d/legal/RELEASE-READINESS.md" || { echo "FAIL: legal/RELEASE-READINESS.md does not identify the RC5 candidate"; bad=1; }
   grep -qE 'assessed against the RC3 candidate|Gate summary for RC3' "$d/legal/RELEASE-READINESS.md" && { echo "FAIL: legal/RELEASE-READINESS.md still assesses the RC3 candidate as current"; bad=1; }
   pd="$d/legal/OWNER-DECISIONS-PENDING.md"
-  for i in 1 2 3 5 8; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
+  for i in 1 2 3 8; do grep -q "^| $i |.*\(PENDING OWNER DECISION\|BLOCKED\)" "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not list Decision $i as PENDING OWNER DECISION or BLOCKED"; bad=1; }; done
+  grep -q '^| 5 |.*completed (owner-stated 2026-12-05, not independently verified)' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 5 (ownership evidence) as completed, owner-stated"; bad=1; }
   grep -q '^| 6 |.*completed (owner-stated 2026-12-05, not independently verified)' "$pd" 2>/dev/null || { echo "FAIL: legal/OWNER-DECISIONS-PENDING.md does not record Decision 6 (trademark clearance) as completed, owner-stated"; bad=1; }
   grep -q 'Caleb Williams' "$d/legal/LEGAL-REVIEW.md" && grep -q 'APEX' "$d/legal/LEGAL-REVIEW.md" && grep -q 'not independently verified' "$d/legal/LEGAL-REVIEW.md" || { echo "FAIL: legal/LEGAL-REVIEW.md does not record the owner-stated reviewer as owner-stated, not independently verified"; bad=1; }
   grep -q 'Release authentication procedure' "$d/docs/release-integrity.md" && grep -q 'NOT executed' "$d/docs/release-integrity.md" || { echo "FAIL: docs/release-integrity.md lacks the release authentication procedure marked NOT executed"; bad=1; }
