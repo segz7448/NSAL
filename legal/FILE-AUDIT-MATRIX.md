@@ -10,9 +10,9 @@ Every tracked file was processed by a program: size, line count, SHA-256, relati
 
 - Tracked files: 103
 - Folders: 20
-- Bytes: 856138
+- Bytes: 859422
 - Broken relative Markdown links: 0
-- Files changed since `3990362` by the final correction passes: 51
+- Files changed since `3990362` by the final correction passes: 52
 
 ## Matrix
 
@@ -26,7 +26,7 @@ Every tracked file was processed by a program: size, line count, SHA-256, relati
 | `.github/workflows/cla-acceptance.yml` | name: cla-acceptance | Tooling and tests | 29 | 950 | 6813bd66a560 | 0 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
 | `.github/workflows/documentation-check.yml` | name: documentation-check | Tooling and tests | 45 | 1879 | 33d5605227dc | 0 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
 | `ADOPTION.md` | Adopting NSAL | Operative documentation | 22 | 3956 | 9ff85863641a | 8 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
-| `CHANGELOG.md` | Changelog | Historical record | 189 | 45817 | d710db686621 | 7 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
+| `CHANGELOG.md` | Changelog | Historical record | 197 | 48189 | 8e77f20b8407 | 7 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
 | `CLA.md` | Contributor License Agreement (Version 1.0, in force for new submissions from 2026-12-05) | Operative documentation | 105 | 8882 | 4570095fc46c | 6 | 0 | 1 | 0 | Hits are open owner items (ownership, entity details), not stale claims | Corrected in the final correction passes (#22, #23, this pass) |
 | `CODE_OF_CONDUCT.md` | Code of Conduct | Operative documentation | 11 | 488 | eeffbb3b0802 | 0 | 0 | 0 | 0 | No stale-wording hit | No change needed |
 | `COMMERCIAL-LICENSE.md` | Commercial Authorization | Operative documentation | 47 | 5476 | dd0374650513 | 9 | 0 | 0 | 0 | No stale-wording hit | No change needed |
@@ -34,7 +34,7 @@ Every tracked file was processed by a program: size, line count, SHA-256, relati
 | `CONTRIBUTING.md` | Contributing | Operative documentation | 13 | 1896 | de2e74982f43 | 3 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `COPYRIGHT-AND-ATTRIBUTION.md` | Copyright and attribution guide (explanation, not part of the license) | Operative documentation | 22 | 2138 | 07b436a910ef | 6 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `FAQ.md` | FAQ | Operative documentation | 61 | 7173 | e3e619af22dd | 9 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
-| `GOVERNANCE.md` | Governance | Operative documentation | 107 | 17357 | a8a5eb5312ec | 7 | 0 | 1 | 0 | Hits are open owner items (ownership, entity details), not stale claims | Corrected in the final correction passes (#22, #23, this pass) |
+| `GOVERNANCE.md` | Governance | Operative documentation | 108 | 17676 | 4a03681b4ea5 | 7 | 0 | 1 | 0 | Hits are open owner items (ownership, entity details), not stale claims | Corrected in the final correction passes (#22, #23, this pass) |
 | `LICENSE` | Nova Source Available License (NSAL) | Operative license text | 420 | 26312 | d55d1b8d572e | 0 | 0 | 0 | 0 | CHECK | Corrected in the final correction passes (#22, #23, this pass) |
 | `NOTICE` | Nova Source Available License (NSAL) repository | Operative documentation | 13 | 2295 | 59239296ddc2 | 0 | 0 | 1 | 0 | Hits are open owner items (ownership, entity details), not stale claims | Corrected in the final correction passes (#22, #23, this pass) |
 | `NSAL-CREDITS.md` | NSAL credits and logo notice | Operative documentation | 10 | 1160 | dd29a21a52ed | 0 | 0 | 0 | 0 | No stale-wording hit | No change needed |
@@ -61,7 +61,7 @@ Every tracked file was processed by a program: size, line count, SHA-256, relati
 | `docs/security-standard.md` | Repository security standard | Operative documentation | 32 | 3042 | 800f8b37b5b8 | 1 | 0 | 0 | 0 | No stale-wording hit | No change needed |
 | `examples/basic-project/LICENSE` | Copyright (c) 2026 Example Author | Operative documentation | 9 | 406 | c8339d9cd0bb | 0 | 0 | 0 | 0 | No stale-wording hit | No change needed |
 | `examples/commercial-request/README.md` | Example: commercial request | Operative documentation | 4 | 326 | ffe44f22212e | 2 | 0 | 0 | 0 | No stale-wording hit | No change needed |
-| `examples/fork-and-attribution/README.md` | Example: Jerry's project, Alex's fork, attribution and false ownership | Operative documentation | 54 | 2652 | 38c3978da259 | 2 | 0 | 0 | 0 | No stale-wording hit | No change needed |
+| `examples/fork-and-attribution/README.md` | Example: Jerry's project, Alex's fork, attribution and false ownership | Operative documentation | 54 | 2652 | 38c3978da259 | 2 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `examples/independent-adoption/README.md` | Example: independent adoption | Operative documentation | 15 | 915 | 5c4f1a993dd9 | 0 | 0 | 0 | 0 | No stale-wording hit | No change needed |
 | `examples/use-cases.md` | Worked use cases (RC3) | Operative documentation | 27 | 4260 | 0d4cf46733e8 | 7 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/AUDIT-1.md` | Audit 1: first self audit of the master correction pass (2026-12-05) | Historical record | 50 | 5537 | ffdb3426c7c1 | 3 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
@@ -70,19 +70,19 @@ Every tracked file was processed by a program: size, line count, SHA-256, relati
 | `legal/BASELINE-REPORT.md` | Baseline report (before the master engineering directive) | Historical record | 34 | 2171 | 1cdf03a7742f | 2 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/CHECKSUMS.txt` | Pinned SHA-256 records. Integrity only, not authenticity. Checked by tools/nsal-check.sh. | Legal record | 8 | 514 | b183caca1b01 | 0 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/COMMERCIAL-BOUNDARY-ANALYSIS.md` | Commercial Use boundary analysis (RC3) | Legal record | 107 | 13383 | 3c6f977a021c | 5 | 0 | 0 | 0 | No stale-wording hit | No change needed |
-| `legal/COMPARATIVE-ANALYSIS.md` | Comparative analysis: MIT and Apache 2.0 as NSAL's reference licenses | Legal record | 57 | 8115 | 8145ee890d2a | 4 | 0 | 0 | 0 | No stale-wording hit | No change needed |
+| `legal/COMPARATIVE-ANALYSIS.md` | Comparative analysis: MIT and Apache 2.0 as NSAL's reference licenses | Legal record | 57 | 8192 | c952b6ed7c33 | 4 | 0 | 0 | 0 | No stale-wording hit | No change needed |
 | `legal/CONTRIBUTION-ANALYSIS.md` | Contributions, the CLA and contributor withdrawal (RC3) | Legal record | 41 | 4302 | 2550e30d2149 | 4 | 0 | 0 | 0 | No stale-wording hit | No change needed |
 | `legal/CROSS-REPO-MATRIX.md` | Cross-repository matrix: NSAL and NASL | Legal record | 26 | 3368 | 234e0137a26c | 1 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/DRAFTING-DEFECTS.md` | Drafting defects: RC2 register (DD-1 to DD-14) and RC3 findings (R3-1 to R3-13) | Legal record | 57 | 14547 | c5175f58bfce | 17 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/FILE-AUDIT-MATRIX.md` | File audit matrix (RC5 candidate) | Legal record | 2 | 36 | cc8f98b3ba27 | 0 | 0 | 0 | 0 | This file; its own hash is not recorded | Corrected in the final correction passes (#22, #23, this pass) |
-| `legal/FINAL-AUDIT-REPORT.md` | NSAL RC3 final audit report | Legal record | 293 | 23647 | fe50a8f19ae0 | 5 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
+| `legal/FINAL-AUDIT-REPORT.md` | NSAL RC3 final audit report | Legal record | 293 | 23650 | f993de484318 | 5 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/FULL-REPOSITORY-AUDIT.md` | Full repository audit and file inventory | Historical record | 136 | 24270 | d29cf147b159 | 4 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/GAP-ANALYSIS.md` | Gap analysis against the master engineering directive | Historical record | 38 | 4819 | 0ac2658b2bc1 | 19 | 0 | 0 | 0 | Historical or tooling; no hits | No change needed |
 | `legal/INTEROPERABILITY-AND-REDISTRIBUTION.md` | Modification versus interoperability, and redistribution (RC3) | Legal record | 62 | 6731 | 0bb0e635d0b5 | 4 | 0 | 0 | 0 | No stale-wording hit | No change needed |
 | `legal/LEGAL-DECISIONS.md` | Legal decisions register | Legal record | 182 | 31930 | 7d18df0340f9 | 10 | 0 | 2 | 0 | Hits are open owner items (ownership, entity details), not stale claims | Corrected in the final correction passes (#22, #23, this pass) |
-| `legal/LEGAL-REVIEW-RC4-HISTORICAL.md` | Legal review status and checklist | Historical record | 55 | 4966 | f02181833780 | 3 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
+| `legal/LEGAL-REVIEW-RC4-HISTORICAL.md` | Legal review status and checklist | Historical record | 55 | 5099 | 000042e6be4b | 3 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/LEGAL-REVIEW.md` | Legal review status | Legal record | 22 | 2369 | a56d6ef7f0c1 | 5 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
-| `legal/LICENSE-COMPATIBILITY.md` | Comparison with other licenses | Legal record | 57 | 5443 | 0a63683c1fc0 | 2 | 0 | 0 | 0 | No stale-wording hit | No change needed |
+| `legal/LICENSE-COMPATIBILITY.md` | Comparison with other licenses | Legal record | 57 | 5486 | 10bcdc936b73 | 2 | 0 | 0 | 0 | No stale-wording hit | No change needed |
 | `legal/OWNER-DECISIONS-PENDING.md` | Owner decisions pending (master correction pass, 2026-12-05) | Legal record | 99 | 15959 | fa08adab65cc | 14 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/OWNERSHIP-EVIDENCE.md` | Ownership evidence register | Legal record | 45 | 5685 | a0c1ad711d5b | 1 | 0 | 14 | 0 | Hits are open owner items (ownership, entity details), not stale claims | Corrected in the final correction passes (#22, #23, this pass) |
 | `legal/RC2-TO-RC3.md` | RC2 to RC3 change record | Historical record | 22 | 2346 | 6624209f6ac1 | 5 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
@@ -98,7 +98,7 @@ Every tracked file was processed by a program: size, line count, SHA-256, relati
 | `legal/SCENARIOS-v1.md` | Scenario validation (self-check, not legal advice) | Historical record | 32 | 2625 | 4054839593f1 | 0 | 0 | 0 | 0 | Historical or tooling; no hits | No change needed |
 | `legal/SCENARIOS.md` | Scenario test report | Legal record | 45 | 5855 | d3bb3d7e2719 | 2 | 0 | 1 | 0 | Hits are open owner items (ownership, entity details), not stale claims | No change needed |
 | `legal/SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md` | Nova support and enforcement framework (explanation, not part of the license) | Legal record | 363 | 35370 | fd4a29338d4e | 31 | 0 | 0 | 0 | No stale-wording hit | No change needed |
-| `legal/THIRD-PARTY-LICENSES.md` | Third-party licenses and reference materials | Legal record | 15 | 2005 | b6573ca1a498 | 0 | 0 | 0 | 0 | No stale-wording hit | No change needed |
+| `legal/THIRD-PARTY-LICENSES.md` | Third-party licenses and reference materials | Legal record | 15 | 2082 | a678625b02f5 | 0 | 0 | 0 | 0 | No stale-wording hit | No change needed |
 | `legal/TRADEMARK-RESEARCH.md` | Preliminary trademark research record (not clearance) | Legal record | 49 | 5282 | 57ee5738c819 | 1 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `rc3/LICENSE` | Nova Source Available License (NSAL) | Preserved historical text | 355 | 21749 | 7999a7ee096f | 0 | 0 | 1 | 0 | Preserved history (status paragraph sentences removed 2026-12-05 by owner directive) | Corrected in the final correction passes (#22, #23, this pass) |
 | `rc4/LICENSE` | Nova Source Available License (NSAL) | Preserved historical text | 420 | 26377 | c155e50fec07 | 0 | 0 | 1 | 0 | Preserved history (status paragraph sentences removed 2026-12-05 by owner directive) | Corrected in the final correction passes (#22, #23, this pass) |
@@ -113,11 +113,11 @@ Every tracked file was processed by a program: size, line count, SHA-256, relati
 | `templates/maintainer-merge-checklist.md` | Maintainer merge checklist for external contributions (active for new submissions from 202 | Template | 16 | 1544 | e148c4c390d4 | 1 | 0 | 0 | 0 | No stale-wording hit | Corrected in the final correction passes (#22, #23, this pass) |
 | `templates/readme-license-section.md` | License | Template | 8 | 989 | 499b37b87493 | 0 | 0 | 0 | 0 | No stale-wording hit | No change needed |
 | `templates/release-checklist.md` | Release checklist (per NSAL version) | Template | 22 | 1082 | 22730663d379 | 1 | 0 | 0 | 0 | No stale-wording hit | No change needed |
-| `tests/run-tests.sh` | Deterministic fixtures for tools/nsal-check.sh and tools/cla-record-check.py. | Tooling and tests | 508 | 86492 | 8dad576418eb | 0 | 0 | 2 | 0 | Historical or tooling; stale-wording hits are not current claims | Corrected in the final correction passes (#22, #23, this pass) |
+| `tests/run-tests.sh` | Deterministic fixtures for tools/nsal-check.sh and tools/cla-record-check.py. | Tooling and tests | 509 | 86733 | 404cbea59285 | 0 | 0 | 2 | 0 | Historical or tooling; stale-wording hits are not current claims | Corrected in the final correction passes (#22, #23, this pass) |
 | `tools/cla-acceptance-check.sh` | CLA acceptance check for pull requests (active for new submissions from 2026-12-05). | Tooling and tests | 38 | 2436 | 0fd74e183160 | 0 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
 | `tools/cla-record-check.py` | """Validate an NSAL CLA acceptance record (JSON). It never proves identity, consent or leg | Tooling and tests | 188 | 8650 | 515269445c82 | 0 | 0 | 0 | 0 | Historical or tooling; no hits | No change needed |
 | `tools/make-release-archive.sh` | Build a reproducible release-candidate archive of the adopter-facing files from a commit. | Tooling and tests | 20 | 1261 | 51ea9fc2e48b | 0 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
-| `tools/nsal-check.sh` | nsal-check.sh: mechanical checks only. It does not establish legal compliance. | Tooling and tests | 827 | 70609 | 9874aab0a55a | 0 | 0 | 4 | 0 | Historical or tooling; stale-wording hits are not current claims | Corrected in the final correction passes (#22, #23, this pass) |
+| `tools/nsal-check.sh` | nsal-check.sh: mechanical checks only. It does not establish legal compliance. | Tooling and tests | 827 | 70628 | 014541b38923 | 0 | 0 | 4 | 0 | Historical or tooling; stale-wording hits are not current claims | Corrected in the final correction passes (#22, #23, this pass) |
 | `tools/nsal-logo.sh` | nsal-logo.sh: insert, carry and check the NOVA INC. logo that NSAL Section 11.4 requires. | Tooling and tests | 77 | 5033 | 914a83cf2c2e | 0 | 0 | 0 | 0 | Historical or tooling; no hits | No change needed |
 | `tools/nsal-verify-record.py` | """Validate the current verification record of NSAL (legal/FINAL-AUDIT-REPORT.md). | Tooling and tests | 381 | 20916 | b895666efc9d | 0 | 0 | 0 | 0 | Historical or tooling; no hits | Corrected in the final correction passes (#22, #23, this pass) |
 | `versions/rc2/LICENSE` | Nova Source Available License (NSAL) | Preserved historical text | 165 | 8423 | ba43cca7ace1 | 0 | 0 | 1 | 0 | Preserved history (status paragraph sentences removed 2026-12-05 by owner directive) | Corrected in the final correction passes (#22, #23, this pass) |
