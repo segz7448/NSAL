@@ -355,7 +355,7 @@ Privacy: Nova keeps no register of adopters' projects, and this framework does n
 
 Open owner decisions that affect this framework: Decision 1 (an express false ownership prohibition in the license texts) and Decision 2 (attribution scope) in [OWNER-DECISIONS-PENDING.md](OWNER-DECISIONS-PENDING.md). They are PENDING OWNER DECISION. Until the owner decides, the operative license files are unchanged and everything in this framework about attribution and false ownership is explanation, not a license condition.
 
-No lawyer has reviewed this framework or the license. Legal review is needed before any new operative legal obligation or major legal policy is published, and before a final release ([legal/RELEASE-READINESS.md](RELEASE-READINESS.md) Gate L). The owner waived counsel review of the owner's own decisions; that is not independent legal review.
+No lawyer has reviewed this framework. A legal review of the license text is recorded as completed and passed (owner-sourced record, [LEGAL-REVIEW.md](LEGAL-REVIEW.md), 2026-12-05); the repository did not conduct it and cannot independently verify it. Legal review is needed before any new operative legal obligation or major legal policy is published; before the final release it was required through [legal/RELEASE-READINESS.md](RELEASE-READINESS.md) Gate L, recorded as passed. The owner waived counsel review of the owner's own decisions; that waiver is not independent legal review.
 
 ## 14. Document versioning and governance
 

@@ -18,4 +18,4 @@ Corrections ship as a new version, never an edited tag.
 
 ## Mapping to the directive's gates A to L
 
-The ten gates above are the original checklist. The directive's gates A to L are assessed in [legal/RELEASE-READINESS.md](../legal/RELEASE-READINESS.md). Both must pass. Today most fail.
+The ten gates above are the original checklist. The directive's gates A to L are assessed in [legal/RELEASE-READINESS.md](../legal/RELEASE-READINESS.md). Both must pass. The current result of each gate is in that file.

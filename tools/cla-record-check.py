@@ -9,7 +9,7 @@ Three different checks exist and the output names which ones ran:
   3. timing         accepted_at_utc is not later than --merge-time
 Default mode "completeness" runs check 1 and, if given, 2 and 3. It must never be described as proof of 2 or 3
 when --cla or --merge-time was omitted. Mode "enforce" fails unless --cla and --merge-time are both given.
-Enforce mode is a design for a future owner-approved process. The process is NOT active (see CLA.md, D6).
+Enforce mode is the design for the owner-approved private-record process (D6); the pull request acceptance statement check is active for new submissions since 2026-12-05 (see CLA.md, docs/cla-acceptance-process.md).
 --compare reports a duplicate record_id or a conflicting record for the same account and contribution.
 Exit 0 when valid, 1 when invalid, 2 on bad usage.
 """

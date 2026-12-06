@@ -98,7 +98,7 @@ Done 2026-12-06 in the owner's signed-in session (authenticator confirmed by the
 
 ## H. Occurrence register, per-file treatment and audit two (2026-12-06, follow-up to section G)
 
-Added `tools/occurrence-register.py` (`generate` and `verify`), `legal/occurrence-register.json` (machine-readable) and `legal/OCCURRENCE-REGISTER.md` (generated view). The register records a treatment for each of the 109 tracked files and classifies every line that matches the status wording search (663 lines). It also holds the cross-reference of defect identifiers DD-1 to DD-14 and R3-1 to R3-13 to the files that mention them. `tools/nsal-check.sh occurrence` (part of `all`) runs `verify`, which fails on an unregistered or vanished occurrence, a missing, extra or duplicate path, an empty tracked file, malformed tracked JSON, and a defect identifier outside the two ranges.
+Added `tools/occurrence-register.py` (`generate` and `verify`), `legal/occurrence-register.json` (machine-readable) and `legal/OCCURRENCE-REGISTER.md` (generated view). The register records a treatment for each of the 109 tracked files and classifies every line that matches the status wording search (665 lines; this report originally said 663, corrected in the audit-two completion pass of 2026-12-06). It also holds the cross-reference of defect identifiers DD-1 to DD-14 and R3-1 to R3-13 to the files that mention them. `tools/nsal-check.sh occurrence` (part of `all`) runs `verify`, which fails on an unregistered or vanished occurrence, a missing, extra or duplicate path, an empty tracked file, malformed tracked JSON, and a defect identifier outside the two ranges.
 
 What was read, and what was not. Classification is rule-based (by file treatment and line pattern). I read by hand the matched lines of the current documents (129 lines), the CLA mechanism files and every file edited in rounds 1 and 2. I did not read all 106 earlier-tracked files line by line; the rest are classified by rule only. This record does not claim a full manual read.
 
@@ -111,3 +111,27 @@ Negative tests added: broken relative link, missing file, empty file, malformed 
 Read in full by hand so far: README.md, ADOPTION.md, COMPLIANCE-GUIDE.md, COMMERCIAL-LICENSE.md, CLA.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, COPYRIGHT-AND-ATTRIBUTION.md, FAQ.md, NSAL-CREDITS.md, PATENT-POLICY.md, REDISTRIBUTION-GUIDE.md, SECURITY.md, TRADEMARK-POLICY.md, VERSIONING.md, every file under .github/, and the first part of docs/. Stale items found and fixed: README.md (a sentence about RC5 not being final), TRADEMARK-POLICY.md and COMPLIANCE-GUIDE.md (logo condition described as RC5 only), VERSIONING.md (tags "protected once rulesets are enabled" although the ruleset exists), legal/RISK-REGISTER.md R7 ("not active"), and the `cla` required-check wording in six records after the owner's ruleset change.
 
 NOT yet read line by line: the rest of docs/, examples/, templates/, the legal/ analysis and historical records, CHANGELOG.md older entries, tools/ and tests/ (their behavior is covered by the 437 fixtures, not by reading), the license texts (checksum-pinned) and the generated register. Audit two is therefore PARTIAL and this section does not claim a full read.
+
+## Section J: second audit completed by a full manual read (2026-12-06)
+
+The owner asked for the master directive to be re-checked line by line and for the second audit to be completed by reading every tracked file, not by search alone.
+
+Method: every tracked file (109 files) was read line by line on 2026-12-06 (about 8:00 to 9:30 AM PST) from a clean clone of main `598bb41` plus the working tree of this pass. The five pinned license texts (LICENSE, rc5/LICENSE, rc4/LICENSE, rc3/LICENSE, versions/rc2/LICENSE) were verified by SHA-256 against [CHECKSUMS.txt](CHECKSUMS.txt) through the checker instead of a line re-read, as their integrity treatment requires. The generated register files (occurrence-register.json, OCCURRENCE-REGISTER.md) were verified by `python3 tools/occurrence-register.py verify .` instead of a line re-read, as their generation record states.
+
+Findings of the read, all corrected in this pass:
+
+- RISK-REGISTER.md rows R1, R2, R5, R6, R8, R15 and R16 still carried premises from before the recorded legal-review and ownership-verification milestones. The rows now record the owner-sourced completion records with their source and keep the risks that remain open (R15 stays open for the court test only; R16 stays open as a policy risk). R11 gained the `cla` required-check sentence.
+- LEGAL-DECISIONS.md: the D6 summary and record still said the CLA process is not active and no record exists, stale since the Decision 3 activation of 2026-12-05; the D14 summary, status and license-text lines still named RC4 as the operative license. Both records now state the final NSAL 1.0 identity and the active acceptance check. The "Evidence required to close it" lines stay as the record format of their decision entries.
+- SUPPORT-AND-ENFORCEMENT-FRAMEWORK.md line about legal review still said no lawyer has reviewed the license; it now records the owner-sourced legal-review milestone and keeps the standing rule that new obligations need review. The owner waiver sentence is unchanged.
+- DRAFTING-DEFECTS.md summary line still said the items stay subject to counsel confirmation; it now records the owner-sourced legal-review record. The sentence "No defect is marked RESOLVED WITH EVIDENCE" stays: the review record is owner-sourced, and this repository did not conduct the review.
+- FILE-AUDIT-MATRIX.md still recorded 106 tracked files and main `033a3f5`; it now records 109 files (the three occurrence-register files added in #48 now have rows), recomputed numeric columns, and main `598bb41`.
+- templates/commercial-agreement.txt still said "version 1.0 RC3"; now "version 1.0". The sentence "No lawyer has reviewed it." stays: the template is not the license text and no review of the template is recorded.
+- templates/cla-acceptance-record.schema.json and tools/cla-record-check.py still said the process is not active; both now record the active acceptance check for new submissions since 2026-12-05.
+- tools/make-release-archive.sh still built an "RC5" named archive; it now builds `NSAL-1.0-source-<short commit>.tar.gz`, and docs/release-artifacts.md and FULL-REPOSITORY-AUDIT.md name it accordingly.
+- GOVERNANCE.md: the main row, the branch count (49), the #44 and #49 rows and the remaining-gaps line (required checks are done) are synchronized; the patch-34 row is added.
+
+Left as is, with reasons:
+
+- Documentation H1 labels "(NSAL 1.0 RC3)" on older docs are explained by their version notes and are historical section labels, not current version claims.
+- The public website still serves the RC4 text at the time of this pass (the site redeploy is the owner's action, recorded in RELEASE-READINESS-RC4-HISTORICAL.md); no repository file claims the site serves 1.0.
+- The `cla` required check is recorded from the settings page and the rulesets API; its enforcement has not been tested with a real failing pull request, and no file claims it has been.
