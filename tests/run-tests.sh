@@ -443,7 +443,7 @@ expect "nsal-check.sh all with no directory argument uses the current directory 
 expect "nsal-check.sh usage without a command prints usage and exits 2" 2 $chk
 out=$($chk 2>&1); echo "$out" | grep -q 'Live GitHub verification' && { pass=$((pass+1)); echo "PASS: usage text explains that live verification needs NSAL_ONLINE=1"; } || { failn=$((failn+1)); echo "TESTFAIL: usage text does not mention live verification"; }
 r=$(rc inv-stale-main); sed -i '/^| `main` | /s/`[0-9a-f]\{40\}`/`7f54fc4e58a88be6ca4f6fda48c1c00df9432815`/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: main row names a stale commit" 'branch inventory records main at 7f54fc4' $vr "$r"
-r=$(rc inv-count); sed -i 's/^33 branches exist/24 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 24 branches but lists 33' $vr "$r"
+r=$(rc inv-count); sed -i 's/^34 branches exist/24 branches exist/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: stated count differs from the rows" 'states 24 branches but lists 34' $vr "$r"
 r=$(rc inv-dup); grep -m1 '^| `directive-v2` |' "$r/GOVERNANCE.md" > "$tmp/dup-row"; sed -i '/^| `directive-v2` |/r '"$tmp/dup-row" "$r/GOVERNANCE.md"; expect_msg "branch inventory: duplicate branch row" "lists branch 'directive-v2' more than once" $vr "$r"
 r=$(rc inv-nopr); sed -i '/^| `directive-v2` |/s/#2 merged/none/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: branch with no pull request" "row for 'directive-v2' names no pull request" $vr "$r"
 r=$(rc inv-none); sed -i 's/^## Branch inventory/## Branches/' "$r/GOVERNANCE.md"; expect_msg "branch inventory: section missing" "exactly one 'Branch inventory' section" $vr "$r"
@@ -483,6 +483,27 @@ printf 'I accept the Nova Inc. Contributor License Agreement Version 2.0 (CLA.md
 expect_msg "CLA acceptance: wrong CLA version fails" 'does not name the current CLA version' bash "$repo/tools/cla-acceptance-check.sh" "$r" --author contributor1 --owner segz7448 --body-file "$tmp/body-ver.txt"
 printf 'I accept the Nova Inc. Contributor License Agreement Version 1.0 (CLA.md SHA-256 %s)\n' "0000000000000000000000000000000000000000000000000000000000000000" > "$tmp/body-sha.txt"
 expect_msg "CLA acceptance: wrong CLA checksum fails" 'does not name the current CLA.md SHA-256' bash "$repo/tools/cla-acceptance-check.sh" "$r" --author contributor1 --owner segz7448 --body-file "$tmp/body-sha.txt"
+ACC="bash $repo/tools/cla-acceptance-check.sh $r --author contributor1 --owner segz7448 --body-file"
+SHA=$(sha256sum "$r/CLA.md" | cut -d' ' -f1)
+S="I accept the Nova Inc. Contributor License Agreement Version 1.0 (CLA.md SHA-256 $SHA)"
+printf 'I have read the Nova Inc. Contributor License Agreement Version 1.0 (CLA.md SHA-256 %s)\n' "$SHA" > "$tmp/b-read.txt"
+expect_msg "CLA acceptance: reading the CLA without accepting it fails" 'no CLA acceptance statement' $ACC "$tmp/b-read.txt"
+printf '> %s\n' "$S" > "$tmp/b-quote.txt"
+expect_msg "CLA acceptance: a quoted statement does not count" 'no CLA acceptance statement' $ACC "$tmp/b-quote.txt"
+printf '%s\r\n' "$S" > "$tmp/b-crlf.txt"
+expect "CLA acceptance: statement with CRLF line ending passes" 0 $ACC "$tmp/b-crlf.txt"
+printf 'Thanks.\n\n%s.\n' "$S" > "$tmp/b-period.txt"
+expect "CLA acceptance: statement with a trailing period among other text passes" 0 $ACC "$tmp/b-period.txt"
+printf '%s and I may change my mind\n' "$S" > "$tmp/b-trail.txt"
+expect_msg "CLA acceptance: extra words after the statement fail" 'not exactly the required statement' $ACC "$tmp/b-trail.txt"
+printf 'I accept the Nova Inc. Contributor License Agreement Version 1.05 (CLA.md SHA-256 %s)\n' "$SHA" > "$tmp/b-v105.txt"
+expect_msg "CLA acceptance: Version 1.05 is not Version 1.0" 'does not name the current CLA version' $ACC "$tmp/b-v105.txt"
+printf '%s\nI do not accept the CLA.\n' "$S" > "$tmp/b-neg.txt"
+expect_msg "CLA acceptance: a statement that declines acceptance is ambiguous and fails" 'ambiguous' $ACC "$tmp/b-neg.txt"
+printf '%s\nI accept the Nova Inc. Contributor License Agreement Version 1.0 (CLA.md SHA-256 %s)\n' "$S" "0000000000000000000000000000000000000000000000000000000000000000" > "$tmp/b-conf.txt"
+expect_msg "CLA acceptance: a second conflicting statement fails" 'not exactly the required statement' $ACC "$tmp/b-conf.txt"
+expect "CLA acceptance: missing author argument exits 2" 2 bash "$repo/tools/cla-acceptance-check.sh" "$r" --body-file /dev/null
+expect_msg "CLA acceptance: missing CLA.md fails" 'CLA.md missing' bash "$repo/tools/cla-acceptance-check.sh" "$tmp" --author contributor1 --owner segz7448 --body-file /dev/null
 r=$(rc rr-rc3); printf '\nAssessed 2026-12-05 assessed against the RC3 candidate.\n' >> "$r/legal/RELEASE-READINESS.md"; expect_msg "release readiness still assesses RC3 as current" 'still assesses the RC3 candidate as current' $chk review3 "$r"
 r=$(rc pend-missing); rm "$r/legal/OWNER-DECISIONS-PENDING.md"; expect_msg "pending decisions document missing" 'missing required file legal/OWNER-DECISIONS-PENDING.md' $chk required "$r"
 r=$(rc pend-d1); sed -i '/^| 1 |/s/BLOCKED/DECIDED/g;/^| 1 |/s/PENDING OWNER DECISION/DECIDED/g' "$r/legal/OWNER-DECISIONS-PENDING.md"; expect_msg "pending decisions: a decision marked decided without the owner" 'does not list Decision 1' $chk review3 "$r"

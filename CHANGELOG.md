@@ -5,6 +5,11 @@ NSAL 1.0 is the final stable release, approved for publication by Nova Inc. on 2
 
 
 
+
+## [Unreleased] - CLA acceptance check hardening and CLA status reconciliation (2026-12-05, post-release, not a tag, not a GitHub release)
+
+No change to LICENSE, CLA.md, the nsal-1.0 tag or the release archive (the root LICENSE SHA-256 `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` and CLA.md are byte-identical to the tag). tools/cla-acceptance-check.sh now requires the acceptance statement on a line of its own, exactly as specified (version and CLA.md checksum), and fails on quoted, partial, conflicting, extra-word or negated statements; 10 new fixtures cover this. Stale present-tense statements that the CLA is not in force were corrected in legal/RELEASE-READINESS.md, legal/RC5-BLOCKED-SOURCE-MATERIAL.md and the tools/nsal-check.sh usage comment; the RC3-era answers in legal/FINAL-AUDIT-REPORT.md are labeled historical. docs/cla-acceptance-process.md Section 7 states the five separate CLA facts (text approved, activated, process enforces acceptance, a contributor accepted, evidence retained). No acceptance record exists and none was invented. The patch-21 row is marked merged (#34, squash `4a82237`) and the patch-22 row added (#35 open); 34 branches.
+
 ## [Unreleased] - Attorney jurisdiction record (2026-12-05, local until pushed, not a tag, not a GitHub release)
 
 No change to any LICENSE text. The owner stated the jurisdiction for the legal review as Delaware (owner messages phonemsg-01M91052RS4CHEJMHGNNWXXFQ0 and phonemsg-01M910AVZ63CYXX37DQDHCE6F5 of 2026-12-04, and the 2026-12-05 request phonemsg-01M94WF1XR00DK56VPE8ZFK8CM to record the attorney name and jurisdiction everywhere). Recorded as owner-stated, not independently verified, next to the attorney (Caleb Williams, APEX) and the review date 2026-12-05 in legal/LEGAL-REVIEW.md, README.md, FAQ.md, GOVERNANCE.md and legal/CROSS-REPO-MATRIX.md. No address, bar number or written opinion was supplied or invented. Branch inventory: the patch-20 row is marked merged (#33, squash commit `1606977`); the patch-21 row is added (#34 open, the expected number); 33 branches. Gate counts unchanged: 8 PASS, 4 PARTIAL (E, H, J, K), 0 FAIL.

@@ -133,7 +133,7 @@ This report does not constitute legal approval or a release.
 
 A technical or documentation pass is not a legal review and does not authorize a release.
 
-## Answers required by the audit prompt (Part 17)
+## Answers required by the audit prompt (Part 17) (historical: answers as of the RC3 audit pass, 2026-12-04; the CLA was activated for new submissions on 2026-12-05, see docs/cla-acceptance-process.md)
 
 | Question | Answer |
 |---|---|

@@ -63,7 +63,7 @@ Each item below was checked against this repository and, where stated, the publi
 | Trademark clearance | Completed (owner-stated 2026-12-05, not independently verified; no report stored). The logo is an owner-declared, unregistered mark | [TRADEMARK-RESEARCH.md](TRADEMARK-RESEARCH.md); D12 |
 | Legal review | Completed and passed (recorded milestone) | Gate L; [LEGAL-REVIEW.md](LEGAL-REVIEW.md) |
 | Owner counsel waiver | Recorded for the owner's own decisions on 2026-12-04 (history). Superseded by the recorded attorney review milestone | [LEGAL-DECISIONS.md](LEGAL-DECISIONS.md) |
-| CLA | Sections 3(b) and 3(c) kept; Section 5 acceptance at submission and Section 7 voluntary pool added from the owner's wording (main `629d6fa`). Not in force. No acceptance record exists | [CLA.md](../CLA.md); [RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md](RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md) |
+| CLA | Sections 3(b) and 3(c) kept; Section 5 acceptance at submission and Section 7 voluntary pool added from the owner's wording (main `629d6fa`). In force for new submissions from 2026-12-05 (owner activation, recorded in CLA.md and docs/cla-acceptance-process.md); no acceptance record exists | [CLA.md](../CLA.md); [RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md](RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md) |
 | Signing key and signed release | None exists. None created | Gate I; 0 tags and 0 releases read from the API |
 | Backup mirror | None exists | Gate H; [GOVERNANCE.md](../GOVERNANCE.md) |
 | Outside reader review | Not done | Gates J and K |
@@ -77,7 +77,7 @@ Each item below was checked against this repository and, where stated, the publi
 
 Legal review is no longer a blocker. Release is blocked because:
 
-1. The CLA is not in force (owner activation decision) and the pool terms "eligible licensing income", "qualifying contribution records", "eligible contributors", the contribution-size allocation method, the expiry rules and the start of the six-month period are not defined; the owner has not supplied them and none is invented ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)).
+1. The CLA is in force for new submissions (owner activation decision of 2026-12-05, implemented) and the pool terms "eligible licensing income", "qualifying contribution records", "eligible contributors", the contribution-size allocation method, the expiry rules and the start of the six-month period are not defined; the owner has not supplied them and none is invented ([RC5-BLOCKED-SOURCE-MATERIAL.md](RC5-BLOCKED-SOURCE-MATERIAL.md)).
 2. No signing key, signature or authenticated release exists.
 3. The CLA process is adopted but not active, and no record exists.
 4. Repository controls are only partly enforced (the `check` status check is required on main; no required reviews, no second reviewer, no backup mirror).

@@ -14,7 +14,7 @@
 #   nsal-check.sh records <repo-dir>        recorded NSAL 1.0 (root LICENSE), RC5 (rc5/LICENSE, historical), RC4 (rc4/LICENSE, historical), RC3 (rc3/LICENSE, historical) and RC2 (versions/rc2/LICENSE) checksums match
 #   nsal-check.sh identity <repo-dir>       exact name, version and status per file, no NASL identity, no MIT OR Apache, no removed certification wording
 #   nsal-check.sh claims <repo-dir>         no final-release claim in documents and no statement that legal review is pending
-#   nsal-check.sh cla <repo-dir>            CLA is marked draft and not in force, no automatic assignment, relicensing grant disclosed, no claim the process is active
+#   nsal-check.sh cla <repo-dir>            CLA is marked in force for new submissions, no automatic assignment, relicensing grant disclosed, acceptance check wired, no claim that contributors have accepted
 #   nsal-check.sh registers <repo-dir>      defect and decision register counts, ids, R3-13 everywhere, scenario and gate counts agree
 #   nsal-check.sh pinned <repo-dir>         legal/CHECKSUMS.txt matches the files and the CHANGELOG records
 #   nsal-check.sh workflow <repo-dir>       CI workflow safety: least privilege, no suppressed failures, pinned actions, required steps, YAML parses
