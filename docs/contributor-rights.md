@@ -15,7 +15,7 @@ Five separate things. They are never interchangeable.
 | Option | Fit for NSAL | Notes |
 |---|---|---|
 | Developer Certificate of Origin (sign-off) | Good for "I have the right to submit". Does not grant commercial relicensing. | Fine for adopters who never relicense contributions. |
-| CLA (license, not assignment) | Needed if the project wants to offer contributions under commercial agreements. | The CLA.md draft. Explicit about relicensing so contributors do not grant it unknowingly. |
+| CLA (license, not assignment) | Needed if the project wants to offer contributions under commercial agreements. | CLA.md (Version 1.0, in force for new submissions from 2026-12-05). Explicit about relicensing so contributors do not grant it unknowingly. |
 | Copyright assignment | Not recommended as a default. | Needs a separate, reviewed, signed document. NSAL never requires it. |
 | Project-specific terms | Allowed | Must not contradict LICENSE. |
 
@@ -25,7 +25,7 @@ Without a signed agreement a Contribution is licensed under NSAL only and no cop
 
 ## Questions the CLA answers
 
-| Question | Answer (CLA.md draft) |
+| Question | Answer (CLA.md Version 1.0) |
 |---|---|
 | Who owns the Contribution? | The contributor (Sec 3e). |
 | Does the contributor keep copyright? | Yes. |

@@ -179,7 +179,7 @@ def main(argv):
     print("ok: record is complete (this does not prove identity, consent or legal effect)")
     print("checked: completeness" + (", CLA checksum match" if cla else "") + (", acceptance before merge time" if mt else ""))
     nv = [n for n, v in (("CLA checksum match", cla), ("acceptance before merge time", mt)) if not v]
-    print("NOT verified: identity, consent" + "".join(", " + n for n in nv) + " (mode: " + mode + "; no CLA process is active)")
+    print("NOT verified: identity, consent" + "".join(", " + n for n in nv) + " (mode: " + mode + "; this tool checks a record, it does not prove who the person is)")
     return 0
 
 
