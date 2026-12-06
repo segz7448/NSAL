@@ -2,7 +2,7 @@
 
 Version note (2026-12-05): written for NSAL 1.0 RC3. The current candidate is RC5 (root LICENSE). RC4 differs from RC3 only in the header, 4.1(b), 9.1, 11.1 and new 11.4 to 11.6 ([RC3-TO-RC4.md](../legal/RC3-TO-RC4.md)); RC5 differs from RC4 only in the header and status paragraph ([RC4-TO-RC5.md](../legal/RC4-TO-RC5.md)). The Section 1 to 10 and 12 clauses cited here read the same in RC5. This document is an analysis of the RC3 text and was not otherwise rewritten for RC5.
 
-Nova Inc. is the owner-declared entity (D1, 2026-12-04; recorded, not independently verified; type, place of formation and address were not supplied and are not stated). For Nova-owned projects the notice states Delaware law and the Delaware courts (D3 to D5, 2026-12-04, see NOTICE). RC3 uses an adopter-specific model: each Licensor may state law and venue in its notice (rc3/LICENSE 12.1); otherwise ordinary private international law applies.
+Nova Inc. is the entity (D1, 2026-12-04; type, place of formation and address were not supplied and are not stated). For Nova-owned projects the notice states Delaware law and the Delaware courts (D3 to D5, 2026-12-04, see NOTICE). RC3 uses an adopter-specific model: each Licensor may state law and venue in its notice (rc3/LICENSE 12.1); otherwise ordinary private international law applies.
 
 | Topic | Note | Local advice may help? |
 |---|---|---|
