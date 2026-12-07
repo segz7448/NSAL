@@ -13,7 +13,8 @@
 set -u
 URL='https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg'
 ALT='NOVA INC. (animated logo)'
-BLOCK='<p><img src="'"$URL"'" alt="'"$ALT"'" width="168" height="36"></p>'
+LOGO_HOME='https://license.novamail.store/'
+BLOCK='<p><a href="'"$LOGO_HOME"'"><img src="'"$URL"'" alt="'"$ALT"'" width="168" height="36"></a></p>'
 CREDITS_BODY='# NSAL credits and logo notice
 
 '"$BLOCK"'
@@ -63,7 +64,7 @@ cmd_check() {
 cmd_snippet() {
   case "${1:-}" in
     html) echo "$BLOCK";;
-    markdown) echo "![${ALT}](${URL})";;
+    markdown) echo "[![${ALT}](${URL})](${LOGO_HOME})";;
     text) echo "NOVA INC. ${URL}";;
     *) echo "usage: nsal-logo.sh snippet html|markdown|text" >&2; return 2;;
   esac

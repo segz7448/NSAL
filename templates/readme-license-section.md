@@ -1,6 +1,6 @@
 ## License
 
-<p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
+<p><a href="https://license.novamail.store/"><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></a></p>
 
 [PROJECT NAME] is licensed under the Nova Source Available License (NSAL) version 1.0, copyright [YEAR] [COPYRIGHT HOLDER]. See the LICENSE file. Commercial use needs a written agreement with [COPYRIGHT HOLDER]: [YOUR OWN CONTACT EMAIL].
 
