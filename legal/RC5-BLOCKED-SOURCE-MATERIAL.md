@@ -1,6 +1,6 @@
 # RC5: items blocked by missing source material
 
-## Current status (2026-12-05, main `629d6fa`): active register
+## Current status (updated 2026-12-06, final correction pass): active register
 
 Resolved, no longer blocked (kept below as history):
 
@@ -8,19 +8,34 @@ Resolved, no longer blocked (kept below as history):
 - Voluntary pool provision: placed in CLA.md Section 7 from the owner's revised wording (10% aggregate maximum, no individual monetary cap, exactly six months, voluntary, applicable Licensor or rights holder).
 - Commercial permission: the owner decided to keep CLA.md Sections 3(b) and 3(c) (Nova Inc.'s commercial relicensing and sublicensing as part of the project). The earlier noncommercial-only terms were not applied.
 
-Confirmed by the owner on 2026-12-06 (owner message phonemsg-01M969ZTPN0TDCJWD561M7NR7V): the agreed pool terms are preserved, a 10% maximum aggregate pool, exactly six months, no individual allocation cap, voluntary participation and distribution, and no automatic payment obligation. The owner did not supply an allocation formula, eligibility criteria, accounting rules, qualifying income definitions or administrative procedures and explicitly kept those matters open for a separate owner decision; none is invented and the existing license provisions are not weakened or rewritten.
+## Owner-Approved Contributor Pool Terms
 
-Still open by that owner decision (not supplied, none invented):
+Confirmed by the owner on 2026-12-06 (owner message phonemsg-01M969ZTPN0TDCJWD561M7NR7V). Only these boundaries are agreed, and they are preserved exactly as agreed in both repositories wherever their contributor terms apply:
 
-| # | Undefined term | Where it would go |
-|---|---|---|
-| 1 | "eligible licensing income" (the income base) | CLA.md Section 7 or a separate sharing document |
-| 2 | "qualifying contribution records" | Same |
-| 3 | "eligible contributors" | Same |
-| 4 | The contribution-size allocation method (no formula exists) | Same |
-| 5 | The expiry rules and the "governing distribution records and rules" | Same |
-| 6 | When the six-month period starts and how it is counted | Same |
-| 7 | The meaning of "rights holder" (LICENSE defines only "Licensor") | CLA.md Section 7 |
+- Maximum aggregate pool: exactly 10%.
+- Duration: exactly six months.
+- No individual allocation cap.
+- Participation and distribution are voluntary.
+- No automatic payment obligation.
+
+The agreed boundaries are not widened, narrowed, converted or rewritten, the pool is not made mandatory, and the existing license provisions (including NSAL's commercial relicensing permission in CLA.md Sections 3(b) and 3(c)) are not weakened.
+
+## Outstanding Pool Administration Definitions
+
+The owner did not supply the following definitions and explicitly kept them open for a separate owner decision. Each row explains what the missing definition controls; these are explanations of unresolved decisions, not proposed legal terms. No rule, formula, cap, date or procedure is invented for any of them.
+
+| # | Undefined term | What it controls | Where it would go |
+|---|---|---|---|
+| 1 | Eligible licensing income | Identifies which receipts enter the pool calculation | CLA.md Section 7 or a separate sharing document |
+| 2 | Qualifying contribution records | Identifies what evidence establishes a qualifying contribution | Same |
+| 3 | Contributor eligibility | Identifies who may participate | Same |
+| 4 | Allocation formula | Determines how the aggregate pool is divided (no individual cap exists) | Same |
+| 5 | Administration procedure | Identifies who maintains records and calculates allocations | Same |
+| 6 | Expiry and distribution mechanics | Explains what happens when the six-month period ends | Same |
+| 7 | Commencement (start date mechanics) | Identifies when the six-month period begins and how it is counted | Same |
+| 8 | Definition of rights holder | CLA.md Section 7 uses "rights holder"; LICENSE defines only "Licensor" | CLA.md Section 7 |
+
+Status distinction: **LEGAL APPROVAL: COMPLETED** (the recorded attorney review milestone, [LEGAL-REVIEW.md](LEGAL-REVIEW.md)); **POOL ADMINISTRATION: PARTIALLY SPECIFIED** (the owner-approved boundaries above are in force in CLA.md Section 7; the administration definitions above stay open by owner decision). These gaps do not claim that the attorney review or the overall legal approval failed. If the owner decides not to activate or administer the optional pool, the existing legal terms are preserved and that decision is recorded separately.
 
 Owner decision, answered 2026-12-05: the CLA is activated for new submissions (OWNER-DECISIONS-PENDING.md Decision 3). Earlier RC5-era records said it was not in force; that was true then and is historical. No acceptance record exists.
 

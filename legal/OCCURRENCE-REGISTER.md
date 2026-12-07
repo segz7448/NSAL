@@ -25,15 +25,15 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 ## Totals
 
 - Tracked files: 109
-- Matched lines: 668
+- Matched lines: 671
 - Class D: 357
 - Class E: 9
-- Class F: 12
+- Class F: 11
 - Class G: 12
 - Class J: 118
 - Class K: 25
-- Class N: 84
-- Class R: 51
+- Class N: 87
+- Class R: 52
 
 ## Per-file treatment (every tracked file)
 
@@ -47,7 +47,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `.github/workflows/cla-acceptance.yml` | current-document | 0 | none |
 | `.github/workflows/documentation-check.yml` | current-document | 0 | none |
 | `ADOPTION.md` | current-document | 1 | N 1 |
-| `CHANGELOG.md` | historical-record | 69 | D 69 |
+| `CHANGELOG.md` | historical-record | 70 | D 70 |
 | `CLA.md` | current-document | 2 | D 2 |
 | `CODE_OF_CONDUCT.md` | current-document | 0 | none |
 | `COMMERCIAL-LICENSE.md` | current-document | 2 | N 2 |
@@ -55,7 +55,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `CONTRIBUTING.md` | current-document | 0 | none |
 | `COPYRIGHT-AND-ATTRIBUTION.md` | current-document | 0 | none |
 | `FAQ.md` | current-document | 0 | none |
-| `GOVERNANCE.md` | current-document | 54 | F 1, N 2, R 51 |
+| `GOVERNANCE.md` | current-document | 57 | F 1, N 4, R 52 |
 | `LICENSE` | license-text | 5 | K 5 |
 | `NOTICE` | license-text | 1 | K 1 |
 | `NSAL-CREDITS.md` | current-document | 0 | none |
@@ -69,7 +69,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `decisions/0001-keep-rc2-license-text.md` | historical-record | 0 | none |
 | `decisions/0002-mit-and-apache-drafting-foundations.md` | historical-record | 0 | none |
 | `decisions/0003-rc3-draft-location.md` | historical-record | 2 | D 2 |
-| `docs/adoption-standard.md` | current-document | 1 | N 1 |
+| `docs/adoption-standard.md` | current-document | 2 | G 1, N 1 |
 | `docs/cla-acceptance-process.md` | current-document | 8 | D 1, N 7 |
 | `docs/commercial-use-matrix.md` | current-document | 0 | none |
 | `docs/contributor-rights.md` | current-document | 3 | G 1, N 2 |
@@ -78,7 +78,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `docs/international-considerations.md` | current-document | 0 | none |
 | `docs/legal-architecture.md` | current-document | 0 | none |
 | `docs/release-artifacts.md` | current-document | 1 | D 1 |
-| `docs/release-integrity.md` | current-document | 3 | F 1, G 1, N 1 |
+| `docs/release-integrity.md` | current-document | 2 | F 1, N 1 |
 | `docs/security-standard.md` | current-document | 4 | F 1, G 1, N 2 |
 | `examples/basic-project/LICENSE` | template-or-example | 0 | none |
 | `examples/commercial-request/README.md` | template-or-example | 0 | none |
@@ -111,12 +111,12 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `legal/RC2-TO-RC3.md` | historical-record | 1 | D 1 |
 | `legal/RC3-TO-RC4.md` | historical-record | 4 | D 4 |
 | `legal/RC4-TO-RC5.md` | historical-record | 2 | D 2 |
-| `legal/RC5-BLOCKED-SOURCE-MATERIAL.md` | historical-record | 11 | D 11 |
+| `legal/RC5-BLOCKED-SOURCE-MATERIAL.md` | historical-record | 10 | D 10 |
 | `legal/RC5-CONTRIBUTOR-TERMS-APPROVED-TEXT.md` | historical-record | 4 | D 4 |
 | `legal/RC5-REMOVAL-EVIDENCE.md` | historical-record | 0 | none |
 | `legal/RECTIFICATION-REPORT.md` | current-document | 22 | D 12, E 1, G 1, N 8 |
 | `legal/RELEASE-READINESS-RC4-HISTORICAL.md` | historical-record | 40 | D 40 |
-| `legal/RELEASE-READINESS.md` | current-document | 33 | D 15, E 1, F 7, G 1, N 9 |
+| `legal/RELEASE-READINESS.md` | current-document | 33 | D 15, E 1, F 6, G 1, N 10 |
 | `legal/RISK-REGISTER.md` | current-document | 2 | D 1, F 1 |
 | `legal/SCENARIOS-RC3.md` | historical-record | 43 | D 43 |
 | `legal/SCENARIOS-v1.md` | historical-record | 0 | none |

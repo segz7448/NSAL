@@ -476,7 +476,7 @@
  ],
  "files": [
   {
-   "bytes": 912,
+   "bytes": 1222,
    "occurrences": [],
    "path": ".github/CODEOWNERS",
    "reason": "Current document; scanned for actual status claims",
@@ -538,7 +538,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 73942,
+   "bytes": 76948,
    "occurrences": [
     {
      "class": "D",
@@ -658,7 +658,7 @@
     {
      "class": "D",
      "count": 1,
-     "wording": "- Final verification synchronization (2026-12-06; no change to any LICENSE text; the NSAL 1.0 tag and GitHub release are untouched): last verified main `aff04d3550598cd0f5334dab6c7906eb59c6eb09` (PR #52); CI run https://github.com/segz7448/"
+     "wording": "- Final verification synchronization (2026-12-06 evening; no change to any LICENSE text; the NSAL 1.0 tag and GitHub release are untouched): last verified main `88aaceeb27532f405e3d7988e75b52cfeae69d3c` (PR #53); CI run https://github.com/s"
     },
     {
      "class": "D",
@@ -873,6 +873,11 @@
     {
      "class": "D",
      "count": 1,
+     "wording": "Starting commit `88aaceeb27532f405e3d7988e75b52cfeae69d3c`. No LICENSE, CLA.md, NOTICE or checksum change; the `nsal-1.0` tag (`7a77600`) and the release assets are untouched. Under the owner's FINAL CORRECTION PROMPT of 2026-12-06: .github"
+    },
+    {
+     "class": "D",
+     "count": 1,
      "wording": "Starting commit `e9c18cb8cf0cefc38bc1e7c7e2886bc83e737e58` (main). **The operative RC3 license text was not changed.** Root `LICENSE` and `rc3/LICENSE` remain byte-identical (RC3 checksum unchanged, recorded below). `versions/rc2/LICENSE` i"
     },
     {
@@ -957,8 +962,18 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 27859,
+   "bytes": 32532,
    "occurrences": [
+    {
+     "class": "N",
+     "count": 1,
+     "wording": "- **Exact outstanding action.** Only if the owner decides to appoint one: he names the exact GitHub username and authorizes the appointment, the account is invited as a collaborator with the access above, the username is appended to the glo"
+    },
+    {
+     "class": "N",
+     "count": 1,
+     "wording": "- **How enforcement is tested.** After an authorized second owner is added: open a controlled test pull request that changes a CODEOWNERS-covered file, confirm GitHub automatically requests the second owner's review, confirm the author's ow"
+    },
     {
      "class": "F",
      "count": 1,
@@ -1192,7 +1207,12 @@
     {
      "class": "R",
      "count": 1,
-     "wording": "| `segz7448-patch-37` | `aff04d3550598cd0f5334dab6c7906eb59c6eb09` | #53 open (the expected number; the pull request is opened after this row was written) | Matrix recomputation pass: legal/FILE-AUDIT-MATRIX.md Lines, Bytes and SHA-256 colu"
+     "wording": "| `segz7448-patch-37` | `aff04d3550598cd0f5334dab6c7906eb59c6eb09` | #53 merged (squash commit `88aacee`); the SHA is the base commit of the branch | Matrix recomputation pass: legal/FILE-AUDIT-MATRIX.md Lines, Bytes and SHA-256 columns rec"
+    },
+    {
+     "class": "R",
+     "count": 1,
+     "wording": "| `segz7448-patch-38` | `88aaceeb27532f405e3d7988e75b52cfeae69d3c` | #54 open (the expected number; the pull request is opened after this row was written) | Final correction pass: CODEOWNERS global fallback and second code owner procedure, "
     },
     {
      "class": "R",
@@ -1391,8 +1411,13 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 4688,
+   "bytes": 6802,
    "occurrences": [
+    {
+     "class": "G",
+     "count": 1,
+     "wording": "- **Outstanding action.** The owner arranges the independent external adoption tester. Status: BLOCKED: awaiting an independent external adoption tester."
+    },
     {
      "class": "N",
      "count": 1,
@@ -1529,7 +1554,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 9391,
+   "bytes": 10458,
    "occurrences": [
     {
      "class": "F",
@@ -1540,11 +1565,6 @@
      "class": "N",
      "count": 1,
      "wording": "Prerequisites that do not exist today: an offline archive and a second-hosting mirror (owner). The owner's written release authorization is given (Decision 8, 2026-12-05, [legal/OWNER-DECISIONS-PENDING.md](../legal/OWNER-DECISIONS-PENDING.m"
-    },
-    {
-     "class": "G",
-     "count": 1,
-     "wording": "| GitHub immutable releases | Platform-level immutability. | Availability and settings not verified here. |"
     }
    ],
    "path": "docs/release-integrity.md",
@@ -1849,7 +1869,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 27132,
+   "bytes": 27823,
    "occurrences": [
     {
      "class": "D",
@@ -1859,17 +1879,17 @@
     {
      "class": "D",
      "count": 1,
-     "wording": "| `legal/FILE-AUDIT-MATRIX.md` | File audit matrix (NSAL 1.0) | Legal record | 129 | 26193 | 39680abe1431 | 1 | 0 | 10 | 0 | This file; its own hash is not recorded | Corrected in the audit-two completion pass (2026-12-06); recomputed in th"
+     "wording": "| `legal/FILE-AUDIT-MATRIX.md` | File audit matrix (NSAL 1.0) | Legal record | 129 | 27824 | 39680abe1431 | 1 | 0 | 1 | 0 | This file; its own hash is not recorded | Corrected in the audit-two completion pass (2026-12-06); recomputed in the"
     },
     {
      "class": "D",
      "count": 1,
-     "wording": "| `legal/OWNER-DECISIONS-PENDING.md` | Owner decisions pending (master correction pass, 2026-12-05) | Legal record | 98 | 16271 | 9e3cfb35e2fd | 14 | 0 | 0 | 0 | No stale-wording hit | Corrected in the audit-two completion pass (2026-12-06)"
+     "wording": "| `legal/OWNER-DECISIONS-PENDING.md` | Owner decisions pending (master correction pass, 2026-12-05) | Legal record | 98 | 16761 | ab48d030f94d | 15 | 0 | 0 | 0 | No stale-wording hit | Corrected in the audit-two completion pass (2026-12-06)"
     },
     {
      "class": "D",
      "count": 1,
-     "wording": "| `legal/RC5-BLOCKED-SOURCE-MATERIAL.md` | RC5: items blocked by missing source material | Legal record | 46 | 5630 | 85f1b09952ca | 2 | 0 | 3 | 0 | Hits are open owner items (ownership, entity details), not stale claims | Corrected in the "
+     "wording": "| `legal/RC5-BLOCKED-SOURCE-MATERIAL.md` | RC5: items blocked by missing source material | Legal record | 61 | 6999 | 97aca7a8b7b4 | 3 | 0 | 2 | 0 | Hits are open owner items (ownership, entity details), not stale claims | Corrected in the "
     }
    ],
    "path": "legal/FILE-AUDIT-MATRIX.md",
@@ -1877,7 +1897,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 33211,
+   "bytes": 36339,
    "occurrences": [
     {
      "class": "D",
@@ -2511,7 +2531,7 @@
    "treatment": "generated"
   },
   {
-   "bytes": 16271,
+   "bytes": 16761,
    "occurrences": [
     {
      "class": "N",
@@ -2706,17 +2726,12 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 5630,
+   "bytes": 6999,
    "occurrences": [
     {
      "class": "D",
      "count": 1,
      "wording": "# RC5: items blocked by missing source material"
-    },
-    {
-     "class": "D",
-     "count": 1,
-     "wording": "Confirmed by the owner on 2026-12-06 (owner message phonemsg-01M969ZTPN0TDCJWD561M7NR7V): the agreed pool terms are preserved, a 10% maximum aggregate pool, exactly six months, no individual allocation cap, voluntary participation and distr"
     },
     {
      "class": "D",
@@ -2741,7 +2756,7 @@
     {
      "class": "D",
      "count": 1,
-     "wording": "Still open by that owner decision (not supplied, none invented):"
+     "wording": "The owner did not supply the following definitions and explicitly kept them open for a separate owner decision. Each row explains what the missing definition controls; these are explanations of unresolved decisions, not proposed legal terms"
     },
     {
      "class": "D",
@@ -3130,7 +3145,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 28692,
+   "bytes": 30685,
    "occurrences": [
     {
      "class": "E",
@@ -3265,12 +3280,12 @@
     {
      "class": "D",
      "count": 1,
-     "wording": "| J | Independent developers can adopt without Nova taking ownership | PARTIAL | Universal text names no Licensor; fixtures test adoption without Nova's contact; D14 decided by the owner (every repository file is covered by NSAL 1.0 RC3) | "
+     "wording": "| J | Independent developers can adopt without Nova taking ownership | PARTIAL | Universal text names no Licensor; fixtures test adoption without Nova's contact; D14 decided by the owner (every repository file is covered by NSAL 1.0 RC3). T"
     },
     {
-     "class": "F",
+     "class": "N",
      "count": 1,
-     "wording": "| K | Documentation understandable and consistent | PARTIAL | Cross-checked by tools/nsal-check.sh and tests/run-tests.sh (links, anchors, versions, registers, claims); not read by an outside reader | Outside reader review | Owner | none te"
+     "wording": "| K | Documentation understandable and consistent | PARTIAL | Cross-checked by tools/nsal-check.sh and tests/run-tests.sh (links, anchors, versions, registers, claims); rerun 2026-12-06 evening (437 of 437 fixtures passed, no FAIL); not rea"
     },
     {
      "class": "D",
