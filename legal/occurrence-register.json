@@ -538,7 +538,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 77726,
+   "bytes": 79962,
    "occurrences": [
     {
      "class": "D",
@@ -658,7 +658,7 @@
     {
      "class": "D",
      "count": 1,
-     "wording": "- Final verification synchronization (2026-12-06 evening; no change to any LICENSE text; the NSAL 1.0 tag and GitHub release are untouched): last verified main `88aaceeb27532f405e3d7988e75b52cfeae69d3c` (PR #53); CI run https://github.com/s"
+     "wording": "- Final verification synchronization (2026-12-07; no change to any LICENSE text): last verified main `ab0a34aded13d138285500d514f1b102fcf0a6e0` (PR #55); CI run https://github.com/segz7448/NSAL/actions/runs/47789461702, workflow `documentat"
     },
     {
      "class": "D",
@@ -967,7 +967,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 33485,
+   "bytes": 34361,
    "occurrences": [
     {
      "class": "N",
@@ -1222,12 +1222,17 @@
     {
      "class": "R",
      "count": 1,
-     "wording": "| `segz7448-patch-39` | `ea2e52c35e87fd50500b99fe364ea1e42287101d` | #55 open (the expected number; the pull request is opened after this row was written); the SHA is the base commit of the branch | Second code owners pass: `@mceeomoba` and"
+     "wording": "| `segz7448-patch-39` | `ea2e52c35e87fd50500b99fe364ea1e42287101d` | #55 merged (squash commit `ab0a34a`); the SHA is the base commit of the branch | Second code owners pass: `@mceeomoba` and `@novamailinc` named by the owner and added to t"
     },
     {
      "class": "R",
      "count": 1,
      "wording": "| `segz7448-patch-3` | `d7a2cb8e56228eb8953a01b5cea976b4820f67f8` | #15 merged | NOVA INC. logo line in the commercial agreement template | inactive | none |"
+    },
+    {
+     "class": "R",
+     "count": 1,
+     "wording": "| `segz7448-patch-40` | `ab0a34aded13d138285500d514f1b102fcf0a6e0` | #56 open (the expected number; the pull request is opened after this row was written); the SHA is the base commit of the branch | 1.0 release retarget document synchroniza"
     },
     {
      "class": "R",
@@ -1421,7 +1426,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 6802,
+   "bytes": 6892,
    "occurrences": [
     {
      "class": "G",
@@ -1884,7 +1889,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 27823,
+   "bytes": 28555,
    "occurrences": [
     {
      "class": "D",
@@ -1912,7 +1917,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 36339,
+   "bytes": 39470,
    "occurrences": [
     {
      "class": "D",
@@ -1965,7 +1970,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 12652,
+   "bytes": 13156,
    "occurrences": [
     {
      "class": "D",
@@ -2001,6 +2006,11 @@
      "class": "D",
      "count": 1,
      "wording": "| A particular contributor accepted | None recorded. No non-owner pull request has exercised the live check. No acceptance record exists and none was invented |"
+    },
+    {
+     "class": "D",
+     "count": 1,
+     "wording": "| Changes since the tag | none: since the 2026-12-07 retarget the tag resolves to current main `ab0a34a`. At the audit date this row recorded commits #32, #33, #34, #35, #36 only (records, attorney details, the CLA check hardening, the veri"
     },
     {
      "class": "D",
@@ -2834,7 +2844,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 21979,
+   "bytes": 22681,
    "occurrences": [
     {
      "class": "N",
@@ -3160,7 +3170,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 31118,
+   "bytes": 31246,
    "occurrences": [
     {
      "class": "E",

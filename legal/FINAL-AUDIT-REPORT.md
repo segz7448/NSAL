@@ -14,7 +14,36 @@ Based on main at `29a073f`. On the owner's instructions (ownership belongs to No
 - Correction pass: `02ef886b345ca9228d965ef917053e0fbe65ca77`, merged to main as PR #7 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47376148302 (success).
 - Task 12 pass: `b596bcf26ba477e4eb82cbc9868453f21eb658b6`, merged to main as PR #8 (squash), CI run https://github.com/segz7448/NSAL/actions/runs/47379281825 (success). The PR SHA run was https://github.com/segz7448/NSAL/actions/runs/47379084397 (success). The follow-up commit that carries this version of the report cannot record its own CI result; that is recorded in CHANGELOG.md after it lands.
 
-## Current verification (main 88aacee)
+## Current verification (main ab0a34a)
+
+Read from the GitHub API (public endpoints) on 2026-12-07 (about 4:40 AM PST), after PR #55 (squash merged 2026-12-07). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this record cannot name its own CI result.
+
+| Item | Record |
+|---|---|
+| Main head verified | `ab0a34aded13d138285500d514f1b102fcf0a6e0` ("NSAL: second code owners (mceeomoba, novamailinc) in CODEOWNERS and records (#55)"), squash merge of PR #55 (https://github.com/segz7448/NSAL/pull/55), read from the GitHub API on 2026-12-07 |
+| CI on main | https://github.com/segz7448/NSAL/actions/runs/47789461702 (push, `ab0a34a`, branch `main`, workflow `documentation-check`, created 2026-12-07T09:23:30Z), conclusion **success** |
+| CI head SHA | `ab0a34aded13d138285500d514f1b102fcf0a6e0` |
+| CI conclusion | success |
+| Required job | `check` (conclusion success, read from the jobs API of run 47789461702 on 2026-12-07) |
+| Tests | **437 of 437** validator fixtures passed (`bash tests/run-tests.sh`), and `bash tools/nsal-check.sh all .` printed no FAIL, both run locally on the tree of the correction branch that carries this record on 2026-12-07 (a local result, not a CI result) |
+| Tracked files | 109 |
+| Root LICENSE SHA-256 | `d55d1b8d572e043e8395abaedd43557368bd56ff238f18b7594eda54fff6ac77` (the final NSAL 1.0 text) |
+| rc5/LICENSE SHA-256 | `78647f2d9b87b28ec46630f7b294d88c64cd41104d8aca61372ec48b1325b034` |
+| rc4/LICENSE SHA-256 | `c155e50fec071c461e0bad1ec68e41ff4b9b581066bc1adb70804cadb35a818c` |
+| rc3/LICENSE SHA-256 | `7999a7ee096f6d8dccf39b70b52de7cd8193876ee1e92b7bd16be42e2667a319` |
+| RC2 LICENSE SHA-256 | `ba43cca7ace104f517513cb7cd77ed57d159790e2ce4817ca2dde972bb295f39` |
+| Root and rc5 | Differ by design: the root `LICENSE` is the final NSAL 1.0 text and `rc5/LICENSE` is the preserved RC5 candidate. rc4/LICENSE is preserved history and differs |
+| Root and RC3 | Differ by design: the root is the final NSAL 1.0 text. rc3/LICENSE is preserved unchanged and versions/rc2/LICENSE is unchanged |
+| Tags | 1 |
+| Releases | 1 |
+| Required status check | `check` and `cla` (GitHub Actions) are required status checks on the active ruleset `protect-main`; required code-owner review (one approving review) was added on 2026-12-06 by owner decision and read back through the public rules API and the settings page; Repository admin is a bypass actor so the single code owner is not locked out of merging (GOVERNANCE.md has the detail) |
+| This commit | This report cannot record the CI of its own commit. The correction commit's CI result is recorded after it runs |
+
+A passing CI run and passing fixtures show that the repository checks pass. They are not legal review, legal approval or release authorization, and every gate in [RELEASE-READINESS.md](RELEASE-READINESS.md) stays as recorded there.
+
+The operative license files were not changed by this correction: the diff of the correction commit does not touch LICENSE, rc5/LICENSE, rc4/LICENSE, rc3/LICENSE or versions/rc2/LICENSE.
+
+### Historical record (main 88aacee, PR #53, superseded by the table above)
 
 Read from the GitHub API (public endpoints) on 2026-12-06 (about 9:25 PM PST), after PR #53 (squash merged 2026-12-06). This is the last externally verified main snapshot. The correction commit that carries this record is a later commit, and this record cannot name its own CI result.
 
