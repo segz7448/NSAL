@@ -476,7 +476,7 @@
  ],
  "files": [
   {
-   "bytes": 1222,
+   "bytes": 1290,
    "occurrences": [],
    "path": ".github/CODEOWNERS",
    "reason": "Current document; scanned for actual status claims",
@@ -538,7 +538,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 76948,
+   "bytes": 77726,
    "occurrences": [
     {
      "class": "D",
@@ -813,6 +813,11 @@
     {
      "class": "D",
      "count": 1,
+     "wording": "By the owner's decision (`phonemsg-01M97R0YPZWT4WTMF1RE8R3QC3`, `phonemsg-01M97R1FQ3TCVGNKE7BYGR8W3Y`) `@mceeomoba` and `@novamailinc` were invited to this repository and to NASL (Write access, accepted) and added to the global `*` rule of "
+    },
+    {
+     "class": "D",
+     "count": 1,
      "wording": "NSAL 1.0 is the final stable release, approved for publication by Nova Inc. on 2026-12-05 (Decision 8 in [legal/OWNER-DECISIONS-PENDING.md](legal/OWNER-DECISIONS-PENDING.md)). Earlier candidates are preserved as history. The attorney legal "
     },
     {
@@ -962,22 +967,22 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 32532,
+   "bytes": 33485,
    "occurrences": [
     {
      "class": "N",
      "count": 1,
-     "wording": "- **Exact outstanding action.** Only if the owner decides to appoint one: he names the exact GitHub username and authorizes the appointment, the account is invited as a collaborator with the access above, the username is appended to the glo"
-    },
-    {
-     "class": "N",
-     "count": 1,
-     "wording": "- **How enforcement is tested.** After an authorized second owner is added: open a controlled test pull request that changes a CODEOWNERS-covered file, confirm GitHub automatically requests the second owner's review, confirm the author's ow"
+     "wording": "- **Whether a second owner has been appointed.** Yes, configured: both accounts are named in the global rule of `.github/CODEOWNERS` on `main` and hold collaborator access. Independent review in practice is **NOT VERIFIED**: no review by ei"
     },
     {
      "class": "F",
      "count": 1,
      "wording": "| Backup mirror and offline archive | Not enabled | None created. Nothing may be called a backup until it exists and is verified. |"
+    },
+    {
+     "class": "N",
+     "count": 1,
+     "wording": "| Code owner review | Enabled 2026-12-06 (owner decision, phonemsg-01M969ZTPN0TDCJWD561M7NR7V) | `.github/CODEOWNERS` names @segz7448 for every path and, since 2026-12-07, also @mceeomoba and @novamailinc in the global `*` rule only; the pr"
     },
     {
      "class": "N",
@@ -1212,7 +1217,12 @@
     {
      "class": "R",
      "count": 1,
-     "wording": "| `segz7448-patch-38` | `88aaceeb27532f405e3d7988e75b52cfeae69d3c` | #54 open (the expected number; the pull request is opened after this row was written) | Final correction pass: CODEOWNERS global fallback and second code owner procedure, "
+     "wording": "| `segz7448-patch-38` | `88aaceeb27532f405e3d7988e75b52cfeae69d3c` | #54 merged (squash commit `ea2e52c`) | Final correction pass: CODEOWNERS global fallback and second code owner procedure, pool terms two-section split, gates E, H, J and K"
+    },
+    {
+     "class": "R",
+     "count": 1,
+     "wording": "| `segz7448-patch-39` | `ea2e52c35e87fd50500b99fe364ea1e42287101d` | #55 open (the expected number; the pull request is opened after this row was written); the SHA is the base commit of the branch | Second code owners pass: `@mceeomoba` and"
     },
     {
      "class": "R",
@@ -1572,8 +1582,13 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 3117,
+   "bytes": 3356,
    "occurrences": [
+    {
+     "class": "F",
+     "count": 1,
+     "wording": "- **Independent reviewer for legal changes (D13, 2026-12-04: no second reviewer named then; on 2026-12-07 the owner named `mceeomoba` and `novamailinc` as second code owners in the global CODEOWNERS rule only, independent review NOT VERIFIE"
+    },
     {
      "class": "G",
      "count": 1,
@@ -3145,12 +3160,17 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 30685,
+   "bytes": 31118,
    "occurrences": [
     {
      "class": "E",
      "count": 1,
      "wording": "1. Pool terms: \"eligible licensing income\", \"qualifying contribution records\", \"eligible contributors\", the contribution-size allocation method, the expiry rules and the start of the six-month period are not defined. The owner confirmed the"
+    },
+    {
+     "class": "N",
+     "count": 1,
+     "wording": "4. Repository controls are only partly enforced: the `check` and `cla` status checks and one approving code-owner review are required on main (since 2026-12-06); second code owners `@mceeomoba` and `@novamailinc` were added to the global CO"
     },
     {
      "class": "N",
@@ -3260,12 +3280,27 @@
     {
      "class": "N",
      "count": 1,
+     "wording": "| Gate H: repository security | PARTIAL | Enforced review (done 2026-12-06: one approving code-owner review required), second code owners (named 2026-12-07 and configured in the global rule; independent review NOT VERIFIED, enforcement test"
+    },
+    {
+     "class": "N",
+     "count": 1,
      "wording": "| Gate I: release integrity | PASS | Owner-accepted checksum-only release: verified checksums, no signature (owner decision 2026-12-05, phonemsg-01M94C6MHWA78XZWJC9FQRGTK5) | Procedure written in [release-integrity.md](../docs/release-integ"
     },
     {
      "class": "D",
      "count": 1,
      "wording": "| Gate L: external legal review | PASSED | Attorney review of the operative text | [LEGAL-REVIEW.md](LEGAL-REVIEW.md): recorded as completed and passed (attorney Caleb Williams, APEX, 15 years) | None | None |"
+    },
+    {
+     "class": "F",
+     "count": 1,
+     "wording": "| H | Repository security controls implemented and verified | PARTIAL | Rulesets protect-main and protect-release-tags verified through the public rulesets API on 2026-12-04 (both active). The required status check `check` (GitHub Actions) "
+    },
+    {
+     "class": "F",
+     "count": 1,
+     "wording": "| H: Security | Main and release-tag rulesets exist and are active; `check` and `cla` are required status checks and one approving code-owner review is required on main (re-read 2026-12-06), and tag creation is restricted. Second code owner"
     },
     {
      "class": "N",

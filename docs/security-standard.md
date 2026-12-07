@@ -24,8 +24,8 @@ Never place secrets, private contributor details or confidential agreements in t
 
 ## Recommendations (not enabled unless GOVERNANCE.md says so)
 
-- **Independent reviewer for legal changes (D13: decided, no second reviewer named; this is the recommended control if one is added):** a second person with a GitHub account and 2FA, ideally a software licensing lawyer or a trusted technical reviewer who is not the owner, named in CODEOWNERS for LICENSE, CLA.md and the legal folder. Do not require approvals until that person exists, or the owner is locked out.
+- **Independent reviewer for legal changes (D13, 2026-12-04: no second reviewer named then; on 2026-12-07 the owner named `mceeomoba` and `novamailinc` as second code owners in the global CODEOWNERS rule only, independent review NOT VERIFIED; this is the recommended control):** a second person with a GitHub account and 2FA, ideally a software licensing lawyer or a trusted technical reviewer who is not the owner, named in CODEOWNERS for LICENSE, CLA.md and the legal folder. Do not require approvals until that person exists, or the owner is locked out.
 - Done: the `documentation-check` job `check` and, since 2026-12-06, the `cla` job are required status checks on `protect-main` (GOVERNANCE.md has the verified state).
-- Require code owner review only after the second reviewer exists.
+- Require code owner review only after the second reviewer exists (code owner review has been required since 2026-12-06; the second owners were added 2026-12-07).
 - Choose a release signing method (docs/release-integrity.md) and keep an offline copy of each approved text.
 - Keep a backup mirror in a second hosting account and verify it.
