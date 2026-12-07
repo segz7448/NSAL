@@ -25,15 +25,15 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 ## Totals
 
 - Tracked files: 109
-- Matched lines: 678
-- Class D: 358
+- Matched lines: 680
+- Class D: 359
 - Class E: 9
 - Class F: 14
 - Class G: 12
 - Class J: 118
 - Class K: 25
 - Class N: 89
-- Class R: 53
+- Class R: 54
 
 ## Per-file treatment (every tracked file)
 
@@ -55,7 +55,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `CONTRIBUTING.md` | current-document | 0 | none |
 | `COPYRIGHT-AND-ATTRIBUTION.md` | current-document | 0 | none |
 | `FAQ.md` | current-document | 0 | none |
-| `GOVERNANCE.md` | current-document | 58 | F 1, N 4, R 53 |
+| `GOVERNANCE.md` | current-document | 59 | F 1, N 4, R 54 |
 | `LICENSE` | license-text | 5 | K 5 |
 | `NOTICE` | license-text | 1 | K 1 |
 | `NSAL-CREDITS.md` | current-document | 0 | none |
@@ -97,7 +97,7 @@ This is a rule-based scan for the status wording listed in the tool (none, not e
 | `legal/DRAFTING-DEFECTS.md` | current-document | 4 | D 2, N 2 |
 | `legal/FILE-AUDIT-MATRIX.md` | historical-record | 4 | D 4 |
 | `legal/FINAL-AUDIT-REPORT.md` | historical-record | 9 | D 9 |
-| `legal/FINAL-POST-RELEASE-AUDIT.md` | historical-record | 9 | D 9 |
+| `legal/FINAL-POST-RELEASE-AUDIT.md` | historical-record | 10 | D 10 |
 | `legal/FULL-REPOSITORY-AUDIT.md` | historical-record | 52 | D 52 |
 | `legal/GAP-ANALYSIS.md` | historical-record | 7 | D 7 |
 | `legal/INTEROPERABILITY-AND-REDISTRIBUTION.md` | current-document | 2 | N 2 |
