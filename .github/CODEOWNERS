@@ -1,11 +1,10 @@
 # Legal and governance files need review by the code owner.
 # D13 decided by the owner (2026-12-04): the legal maintainer and release approver is
-# the repository owner @segz7448; no second reviewer is named.
+# the repository owner @segz7448. On 2026-12-07 the owner named and authorized @mceeomoba and
+# @novamailinc as second code owners (see GOVERNANCE.md, "Second Code Owner and Independent Review").
 # Code owner review is enforced by the protect-main ruleset since 2026-12-06: one approving code-owner review is required (see GOVERNANCE.md).
-# Global fallback owner. A second eligible code owner is appended to this line only after the owner
-# supplies that person's exact GitHub username and authorizes the appointment; the placeholder from
-# the procedure in GOVERNANCE.md ("Second Code Owner and Independent Review") is never committed.
-* @segz7448
+# The second owners are in the global fallback rule only. The path-specific rules below name @segz7448 only and, because the most specific rule wins, GitHub does not request the second owners for those paths.
+* @segz7448 @mceeomoba @novamailinc
 /LICENSE @segz7448
 /rc3/ @segz7448
 /versions/ @segz7448
