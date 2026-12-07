@@ -193,3 +193,4 @@ Rows come from legal/DRAFTING-DEFECTS.md. Every identifier must have exactly one
 | R3-13 | 1 | CLOSED BY OWNER DECISION (2026-12-04): the documentation rule in COMMERCIAL-LICENSE.md stands (a Commercial Agreement st | 17 |
 
 Stray identifiers outside the ranges: none.
+
