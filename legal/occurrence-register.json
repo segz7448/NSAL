@@ -967,7 +967,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 34361,
+   "bytes": 34854,
    "occurrences": [
     {
      "class": "N",
@@ -1232,7 +1232,12 @@
     {
      "class": "R",
      "count": 1,
-     "wording": "| `segz7448-patch-40` | `ab0a34aded13d138285500d514f1b102fcf0a6e0` | #56 open (the expected number; the pull request is opened after this row was written); the SHA is the base commit of the branch | 1.0 release retarget document synchroniza"
+     "wording": "| `segz7448-patch-40` | `ab0a34aded13d138285500d514f1b102fcf0a6e0` | #56 merged (squash commit `93d4e3b`); the SHA is the base commit of the branch | 1.0 release retarget document synchronization: current documents and records name the reta"
+    },
+    {
+     "class": "R",
+     "count": 1,
+     "wording": "| `segz7448-patch-41` | `93d4e3ba4797abd450f3143819fc4a591d5bcea7` | #57 open (the expected number; the pull request is opened after this row was written); the SHA is the base commit of the branch | Attorney review record pass: decision rec"
     },
     {
      "class": "R",
@@ -2357,7 +2362,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 32300,
+   "bytes": 32479,
    "occurrences": [
     {
      "class": "N",
@@ -2705,7 +2710,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 2489,
+   "bytes": 2738,
    "occurrences": [
     {
      "class": "D",
@@ -4538,7 +4543,7 @@
    "treatment": "fixture-or-tool"
   },
   {
-   "bytes": 5030,
+   "bytes": 4985,
    "occurrences": [
     {
      "class": "J",
