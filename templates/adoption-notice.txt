@@ -5,4 +5,4 @@ Commercial use needs a written agreement with [COPYRIGHT HOLDER]: [YOUR OWN CONT
 [COPYRIGHT HOLDER] owns this project. Nova Inc. does not.
 
 Required by NSAL Section 11.4: show the animated NOVA INC. logo, unaltered, first under the License heading of your README and wherever you present the license.
-<p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
+<p><a href="https://license.novamail.store/"><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></a></p>
