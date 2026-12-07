@@ -19,7 +19,7 @@ Version number; release date; immutable tag `nsal-X.Y` on the protected tag rule
 |---|---|---|
 | GPG signed tags | Widely understood. Offline key possible. | Key management; the public key must be published and verified out of band. |
 | Sigstore (keyless, GitHub OIDC) | No long-lived key. Signature logged publicly. | Needs a workflow with `id-token: write` and a third-party action pinned by SHA, and it proves the GitHub identity, not the legal approval. |
-| GitHub immutable releases | Platform-level immutability. | Availability and settings not verified here. |
+| GitHub immutable releases | Platform-level immutability: once a release is published under the setting, its assets cannot be added, replaced or deleted and its tag cannot be moved or deleted while the release exists; title and notes stay editable. | Verified 2026-12-06 through the GitHub releases API: the published NSAL 1.0 release object reports `immutable: false`. The `protect-release-tags` ruleset protects the tag, which is a different property and does not make the release object immutable. The repository setting is not enabled; GitHub applies immutability to releases published after enabling and does not convert the already published NSAL 1.0 release. Enabling it for future releases is an owner decision and is recorded here as an option, not as enabled. |
 
 Choice is open. Do not claim any of these is in place.
 
@@ -29,7 +29,8 @@ Choice is open. Do not claim any of these is in place.
 2. Freeze text. Record the commit SHA and the `sha256sum` value of the license file.
 3. Create the tag only on the owner's explicit instruction.
 4. Sign, if a key exists. Attach `SHA256SUMS` and verify from a fresh clone.
-5. Corrections ship as a new version. A published version is never edited.
+5. If the owner has enabled GitHub immutable releases for the repository, create the release as a draft, attach every asset, verify the checksums, then publish; after publication the API is re-read and the release's `immutable` flag is recorded in [legal/RELEASE-READINESS.md](../legal/RELEASE-READINESS.md). A protected tag under `protect-release-tags` is not the same as an immutable release object.
+6. Corrections ship as a new version. A published version is never edited.
 
 Verification of a copy:
 
