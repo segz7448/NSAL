@@ -1,6 +1,6 @@
 # Nova Source Available License (NSAL)
 
-<p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
+<p><a href="https://license.novamail.store/"><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></a></p>
 
 **Version:** NSAL 1.0 | **Status:** Final stable release text, published 2026-12-05 as tag `nsal-1.0` and GitHub release [NSAL 1.0](https://github.com/segz7448/NSAL/releases/tag/nsal-1.0); attorney review recorded as completed | **Publisher:** Nova Inc. | **Official repository:** https://github.com/segz7448/NSAL
 
@@ -99,7 +99,7 @@ Official contact for projects whose copyright holder is Nova Inc.: **osh@novamai
 
 ## License
 
-<p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
+<p><a href="https://license.novamail.store/"><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></a></p>
 
 This repository is published under the **Nova Source Available License (NSAL) version 1.0**, the final stable release (tag `nsal-1.0`). The controlling text is the root [LICENSE](LICENSE); [rc5/LICENSE](rc5/LICENSE) is the preserved RC5 candidate text (historical, not byte-identical to the root), [rc4/LICENSE](rc4/LICENSE) is the unchanged RC4 text, [rc3/LICENSE](rc3/LICENSE) is the unchanged RC3 text and [versions/rc2/LICENSE](versions/rc2/LICENSE) is the historical RC2 text. NSAL is a source-available license. Every file in this repository is Covered Software under NSAL 1.0 (owner decision D14); the license texts are the text itself.
 
