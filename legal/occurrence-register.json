@@ -2357,7 +2357,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 32300,
+   "bytes": 32479,
    "occurrences": [
     {
      "class": "N",
@@ -2705,7 +2705,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 2489,
+   "bytes": 2738,
    "occurrences": [
     {
      "class": "D",
@@ -4538,7 +4538,7 @@
    "treatment": "fixture-or-tool"
   },
   {
-   "bytes": 5030,
+   "bytes": 4985,
    "occurrences": [
     {
      "class": "J",
