@@ -9,6 +9,6 @@ Each is the Licensor of their own project and decides their own commercial permi
 
 ## License
 
-<p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
+<p><a href="https://license.novamail.store/"><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></a></p>
 
 Both projects show the NOVA INC. logo first under their README License heading, as NSAL Section 11.4 requires. `tools/nsal-logo.sh check` verifies that.
