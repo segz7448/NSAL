@@ -56,7 +56,7 @@ Anyone who uses, copies, modifies, distributes, hosts or ships NSAL-covered soft
 Copyable snippet:
 
 ````html
-<p><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></p>
+<p><a href="https://license.novamail.store/"><img src="https://raw.githubusercontent.com/segz7448/NSAL/main/assets/nova-inc-logo.svg" alt="NOVA INC. (animated logo)" width="168" height="36"></a></p>
 ````
 
 ## Conformance is self-declared
