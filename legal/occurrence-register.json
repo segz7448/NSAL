@@ -525,7 +525,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 3954,
+   "bytes": 4000,
    "occurrences": [
     {
      "class": "N",
@@ -967,7 +967,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 34854,
+   "bytes": 35261,
    "occurrences": [
     {
      "class": "N",
@@ -1237,7 +1237,12 @@
     {
      "class": "R",
      "count": 1,
-     "wording": "| `segz7448-patch-41` | `93d4e3ba4797abd450f3143819fc4a591d5bcea7` | #57 open (the expected number; the pull request is opened after this row was written); the SHA is the base commit of the branch | Attorney review record pass: decision rec"
+     "wording": "| `segz7448-patch-41` | `93d4e3ba4797abd450f3143819fc4a591d5bcea7` | #57 merged (squash commit `7139997`); the SHA is the base commit of the branch | Attorney review record pass: decision records D11 and D16 and the RC3 to RC4 change record"
+    },
+    {
+     "class": "R",
+     "count": 1,
+     "wording": "| `segz7448-patch-42` | `7139997830e5842cb87614c48244a1b15316f6f5` | #58 open (the expected number; the pull request is opened after this row was written); the SHA is the base commit of the branch | Logo link pass: the logo block in the REA"
     },
     {
      "class": "R",
@@ -1321,7 +1326,7 @@
    "treatment": "license-text"
   },
   {
-   "bytes": 1157,
+   "bytes": 1203,
    "occurrences": [],
    "path": "NSAL-CREDITS.md",
    "reason": "Current document; scanned for actual status claims",
@@ -1335,7 +1340,7 @@
    "treatment": "current-document"
   },
   {
-   "bytes": 18949,
+   "bytes": 19041,
    "occurrences": [
     {
      "class": "F",
@@ -1431,7 +1436,7 @@
    "treatment": "historical-record"
   },
   {
-   "bytes": 6892,
+   "bytes": 6938,
    "occurrences": [
     {
      "class": "G",
@@ -1646,7 +1651,7 @@
    "treatment": "template-or-example"
   },
   {
-   "bytes": 915,
+   "bytes": 961,
    "occurrences": [],
    "path": "examples/independent-adoption/README.md",
    "reason": "Template, example or asset; scanned, matches are template placeholders or examples",
@@ -3912,14 +3917,14 @@
    "treatment": "license-text"
   },
   {
-   "bytes": 1158,
+   "bytes": 1204,
    "occurrences": [],
    "path": "templates/NSAL-CREDITS.md",
    "reason": "Template, example or asset; scanned, matches are template placeholders or examples",
    "treatment": "template-or-example"
   },
   {
-   "bytes": 687,
+   "bytes": 733,
    "occurrences": [],
    "path": "templates/adoption-notice.txt",
    "reason": "Template, example or asset; scanned, matches are template placeholders or examples",
@@ -4019,7 +4024,7 @@
    "treatment": "template-or-example"
   },
   {
-   "bytes": 989,
+   "bytes": 1035,
    "occurrences": [],
    "path": "templates/readme-license-section.md",
    "reason": "Template, example or asset; scanned, matches are template placeholders or examples",
@@ -4543,7 +4548,7 @@
    "treatment": "fixture-or-tool"
   },
   {
-   "bytes": 4985,
+   "bytes": 5074,
    "occurrences": [
     {
      "class": "J",
